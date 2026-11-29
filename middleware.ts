@@ -1,4 +1,3 @@
-
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
@@ -27,6 +26,8 @@ const MAIN_ROUTES = [
   '/palmistry',
   '/face-reading',
   '/remedies',
+  '/orders',
+  '/support',
 ];
 
 export function middleware(request: NextRequest) {
