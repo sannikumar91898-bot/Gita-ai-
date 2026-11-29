@@ -1,251 +1,274 @@
-// ============================================================
-// app/api/matching/route.ts — SECTION 4: GENERAL MESSAGES (all 10 languages)
-// Purana poora "const GENERAL_MSGS ... };" aur "function getGeneral ... }" delete karke
-// ye poora block paste karein (LangKey type file me upar pehle se defined hai).
-// ============================================================
-const GENERAL_MSGS: Record<LangKey, GeneralMessages> = {
+import { NextResponse } from "next/server";
+import { and, eq } from "drizzle-orm";
+import { getUser } from "@/auth";
+import { db } from "@/index";
+import { users } from "@/schema";
+import { calculateVedicMatching } from "@/lib/vedic-matching";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+const FREE_MATCHING_LIMIT = 2;
+const COST_PER_MATCHING_PAISE = 200;
+
+type LangKey = "hi" | "hinglish" | "en" | "te" | "ta" | "kn" | "bn" | "mr" | "gu" | "ml";
+const LANG_KEYS: string[] = ["hi", "hinglish", "en", "te", "ta", "kn", "bn", "mr", "gu", "ml"];
+
+interface GeneralMessages {
+  soulSummary: string;
+  strengths: string[];
+  attentionAreas: string[];
+  practicalAdvice: string[];
+  nextMuhurat: string;
+  nextDasha: string;
+  nextChat: string;
+  nextPdf: string;
+  disclaimer: string;
+}
+
+const ERR: Record<string, Record<string, string>> = {
   hi: {
-    soulSummary: "{boy} और {girl} — मन की समझ अच्छी है, भावनाएं मिलती हैं। थोड़ा संवाद सुधारें तो यह रिश्ता दीर्घकाल तक बना रहेगा।",
-    strengths: [
-      "चंद्रमा की स्थिति से मन की समझ अच्छी है — सुख-दुख बांटने में आसानी।",
-      "ग्रह मैत्री मजबूत है — सोच और मूल्यों में सामंजस्य।",
-      "गण मिलान शुभ है — स्वभाव में तालमेल।",
-      "योनि मिलान सहज है — शारीरिक और मानसिक लय बनी रहती है।",
-      "वश्य और तारा मिलान संतुलित — एक-दूसरे को सहजता से समझ पाते हैं।",
-    ],
-    attentionAreas: [
-      "स्वभाव स्वतंत्र है → थोड़ा स्पेस दें, रिश्ता और मजबूत रहेगा।",
-      "बहस के समय थोड़ा धैर्य — प्रेम बना रहेगा।",
-      "आर्थिक निर्णय साथ लें — विश्वास बढ़ेगा।",
-    ],
-    practicalAdvice: [
-      "हर सोमवार साथ शिव जी को जल अर्पित करें।",
-      "महीने में एक बार आमने-सामने खुलकर बात करें।",
-    ],
-    nextMuhurat: "शुभ विवाह तिथि देखें",
-    nextDasha: "दोनों की वर्तमान दशा जानें",
-    nextChat: "ज्योतिषी से बात करें — पहली चैट FREE",
-    nextPdf: "PDF डाउनलोड करें",
-    disclaimer: "यह रिपोर्ट पारंपरिक वैदिक ज्योतिष सिद्धांतों पर आधारित है। यह व्यक्तिगत मार्गदर्शन है, चिकित्सीय/कानूनी/व्यावसायिक सलाह नहीं। अंतिम निर्णय अपनी समझ और परिवार के साथ लें।",
+    login: "कृपया पहले लॉगिन करें।",
+    invalid: "कृपया दोनों का नाम, जन्म तिथि, जन्म समय और जन्म स्थान सही भरें।",
+    future: "जन्म तिथि भविष्य की नहीं हो सकती। कृपया सही जन्म तिथि डालें।",
+    balance: "आपके फ्री मिलान खत्म हो गए हैं। जारी रखने के लिए वॉलेट रिचार्ज करें।",
+    calc: "कुंडली की गणना में समस्या आई। कृपया दोबारा कोशिश करें।",
   },
   hinglish: {
-    soulSummary: "{boy} aur {girl} — man ki samajh achi hai, bhavnayein milti hain. Thoda samvad sudharein toh yeh rishta deerghkal tak bana rahega.",
-    strengths: [
-      "Chandra ki sthiti se man ki samajh achi hai — sukh-dukh baantne mein aasani.",
-      "Graha maitri mazboot hai — soch aur values mein samanjasya.",
-      "Gana milan shubh hai — swabhav mein taalmel.",
-      "Yoni milan sahaj hai — sharirik aur manasik lay bani rehti hai.",
-      "Vashya aur Tara milan santulit — ek-doosre ko sahajta se samajh paate hain.",
-    ],
-    attentionAreas: [
-      "Swabhav swatantra hai → thoda space dein, rishta aur mazboot rahega.",
-      "Behes ke samay thoda dhairya — prem bana rahega.",
-      "Aarthik nirnay saath lein — vishwas badhega.",
-    ],
-    practicalAdvice: [
-      "Har Somvar saath Shiv ji ko jal arpit karein.",
-      "Mahine mein ek baar aamne-saamne khulkar baat karein.",
-    ],
-    nextMuhurat: "Shubh Vivah Tithi dekhein",
-    nextDasha: "Dono ki vartaman dasha jaanein",
-    nextChat: "Jyotishi se baat karein — pehli chat FREE",
-    nextPdf: "PDF Download karein",
-    disclaimer: "Yeh report traditional Vedic astrology siddhanton par aadharit hai. Yeh personal guidance hai, medical/legal/professional advice nahi. Final decision apni samajh aur family ke saath lein.",
+    login: "Kripya pehle login karein.",
+    invalid: "Kripya dono ka naam, janm tithi, janm samay aur janm sthan sahi bharein.",
+    future: "Janm tithi bhavishya ki nahi ho sakti. Kripya sahi janm tithi daalein.",
+    balance: "Aapke free milan khatam ho gaye hain. Jaari rakhne ke liye wallet recharge karein.",
+    calc: "Kundli ki ganana mein problem aayi. Kripya dobara try karein.",
   },
   en: {
-    soulSummary: "{boy} and {girl} — emotional understanding is good, feelings align. With slightly better communication, this bond will last long-term.",
-    strengths: [
-      "Moon placement gives strong emotional understanding — easy to share joys and sorrows.",
-      "Graha Maitri is strong — alignment in thoughts and values.",
-      "Gana match is auspicious — natural temperament harmony.",
-      "Yoni match is smooth — physical and mental rhythm stays aligned.",
-      "Vashya and Tara matches are balanced — you understand each other naturally.",
-    ],
-    attentionAreas: [
-      "Both have independent natures → giving each other space will strengthen the bond.",
-      "A little patience during arguments — love will stay intact.",
-      "Take financial decisions together — trust will grow.",
-    ],
-    practicalAdvice: [
-      "Offer water to Shiv ji together every Monday.",
-      "Have an open face-to-face conversation once a month.",
-    ],
-    nextMuhurat: "Check auspicious wedding date",
-    nextDasha: "Check current dasha for both",
-    nextChat: "Talk to astrologer — first chat FREE",
-    nextPdf: "Download PDF",
-    disclaimer: "This report is based on traditional Vedic astrology principles. It is personal guidance, not medical/legal/professional advice. Take final decisions with your own understanding and family.",
-  },
-  te: {
-    soulSummary: "{boy} మరియు {girl} — మనసుల అవగాహన బాగుంది, భావాలు కలుస్తాయి. సంభాషణ కొంచెం మెరుగుపరిస్తే ఈ బంధం చాలా కాలం నిలుస్తుంది.",
-    strengths: [
-      "చంద్రుడి స్థితి వల్ల మనసుల అవగాహన బాగుంది — సుఖదుఃఖాలు పంచుకోవడం సులభం.",
-      "గ్రహ మైత్రి బలంగా ఉంది — ఆలోచనలు, విలువల్లో సామరస్యం.",
-      "గణ మిలనం శుభప్రదం — స్వభావంలో సమన్వయం.",
-      "యోని మిలనం సాఫీగా ఉంది — శారీరక, మానసిక లయ నిలుస్తుంది.",
-      "వశ్య, తారా మిలనం సమతుల్యంగా ఉన్నాయి — ఒకరినొకరు సహజంగా అర్థం చేసుకుంటారు.",
-    ],
-    attentionAreas: [
-      "ఇద్దరిదీ స్వతంత్ర స్వభావం → కొంచెం స్పేస్ ఇవ్వండి, బంధం బలపడుతుంది.",
-      "వాదనల సమయంలో కొంచెం సహనం — ప్రేమ నిలిచి ఉంటుంది.",
-      "ఆర్థిక నిర్ణయాలు కలిసి తీసుకోండి — నమ్మకం పెరుగుతుంది.",
-    ],
-    practicalAdvice: [
-      "ప్రతి సోమవారం కలిసి శివుడికి నీరు సమర్పించండి.",
-      "నెలకోసారి ముఖాముఖి మనసు విప్పి మాట్లాడండి.",
-    ],
-    nextMuhurat: "శుభ వివాహ తేదీ చూడండి",
-    nextDasha: "ఇద్దరి ప్రస్తుత దశ తెలుసుకోండి",
-    nextChat: "జ్యోతిష్కుడితో మాట్లాడండి — మొదటి చాట్ FREE",
-    nextPdf: "PDF డౌన్‌లోడ్ చేయండి",
-    disclaimer: "ఈ నివేదిక సంప్రదాయ వైదిక జ్యోతిష్య సూత్రాలపై ఆధారపడింది. ఇది వ్యక్తిగత మార్గదర్శనం మాత్రమే, వైద్య/న్యాయ/వృత్తిపరమైన సలహా కాదు. తుది నిర్ణయం మీ అవగాహన మరియు కుటుంబంతో తీసుకోండి.",
-  },
-  ta: {
-    soulSummary: "{boy} மற்றும் {girl} — மன புரிதல் நன்றாக உள்ளது, உணர்வுகள் ஒத்துப்போகின்றன. தொடர்பை சிறிது மேம்படுத்தினால் இந்த உறவு நீண்ட காலம் நிலைக்கும்.",
-    strengths: [
-      "சந்திரன் நிலையால் மன புரிதல் நன்றாக உள்ளது — சுக துக்கங்களைப் பகிர்வது எளிது.",
-      "கிரக மைத்ரி வலுவாக உள்ளது — எண்ணங்கள் மற்றும் மதிப்புகளில் இணக்கம்.",
-      "கண பொருத்தம் சுபம் — குணத்தில் ஒற்றுமை.",
-      "யோனி பொருத்தம் சுமுகம் — உடல் மற்றும் மன இசைவு நிலைக்கும்.",
-      "வசிய மற்றும் தாரா பொருத்தம் சமநிலையில் உள்ளது — ஒருவரையொருவர் இயல்பாகப் புரிந்துகொள்வீர்கள்.",
-    ],
-    attentionAreas: [
-      "இருவருக்கும் சுதந்திர குணம் → சிறிது இடம் கொடுங்கள், உறவு வலுப்படும்.",
-      "வாக்குவாதத்தின் போது சிறிது பொறுமை — அன்பு நிலைத்திருக்கும்.",
-      "நிதி முடிவுகளை சேர்ந்து எடுங்கள் — நம்பிக்கை வளரும்.",
-    ],
-    practicalAdvice: [
-      "ஒவ்வொரு திங்கட்கிழமையும் சேர்ந்து சிவனுக்கு நீர் சமர்ப்பியுங்கள்.",
-      "மாதம் ஒருமுறை நேருக்கு நேர் மனம் திறந்து பேசுங்கள்.",
-    ],
-    nextMuhurat: "சுப திருமண தேதியைப் பாருங்கள்",
-    nextDasha: "இருவரின் தற்போதைய தசையை அறியுங்கள்",
-    nextChat: "ஜோதிடரிடம் பேசுங்கள் — முதல் அரட்டை FREE",
-    nextPdf: "PDF பதிவிறக்கவும்",
-    disclaimer: "இந்த அறிக்கை பாரம்பரிய வேத ஜோதிடக் கொள்கைகளை அடிப்படையாகக் கொண்டது. இது தனிப்பட்ட வழிகாட்டுதல் மட்டுமே, மருத்துவ/சட்ட/தொழில்முறை ஆலோசனை அல்ல. இறுதி முடிவை உங்கள் புரிதலுடனும் குடும்பத்துடனும் எடுங்கள்.",
-  },
-  kn: {
-    soulSummary: "{boy} ಮತ್ತು {girl} — ಮನಸ್ಸಿನ ತಿಳುವಳಿಕೆ ಚೆನ್ನಾಗಿದೆ, ಭಾವನೆಗಳು ಹೊಂದುತ್ತವೆ. ಸಂವಾದವನ್ನು ಸ್ವಲ್ಪ ಸುಧಾರಿಸಿದರೆ ಈ ಸಂಬಂಧ ದೀರ್ಘಕಾಲ ಉಳಿಯುತ್ತದೆ.",
-    strengths: [
-      "ಚಂದ್ರನ ಸ್ಥಿತಿಯಿಂದ ಮನಸ್ಸಿನ ತಿಳುವಳಿಕೆ ಚೆನ್ನಾಗಿದೆ — ಸುಖ-ದುಃಖ ಹಂಚಿಕೊಳ್ಳುವುದು ಸುಲಭ.",
-      "ಗ್ರಹ ಮೈತ್ರಿ ಬಲವಾಗಿದೆ — ಆಲೋಚನೆ ಮತ್ತು ಮೌಲ್ಯಗಳಲ್ಲಿ ಸಾಮರಸ್ಯ.",
-      "ಗಣ ಮಿಲನ ಶುಭ — ಸ್ವಭಾವದಲ್ಲಿ ಹೊಂದಾಣಿಕೆ.",
-      "ಯೋನಿ ಮಿಲನ ಸುಗಮ — ದೈಹಿಕ ಮತ್ತು ಮಾನಸಿಕ ಲಯ ಉಳಿಯುತ್ತದೆ.",
-      "ವಶ್ಯ ಮತ್ತು ತಾರಾ ಮಿಲನ ಸಮತೋಲನದಲ್ಲಿದೆ — ಒಬ್ಬರನ್ನೊಬ್ಬರು ಸಹಜವಾಗಿ ಅರ್ಥಮಾಡಿಕೊಳ್ಳುತ್ತೀರಿ.",
-    ],
-    attentionAreas: [
-      "ಇಬ್ಬರದೂ ಸ್ವತಂತ್ರ ಸ್ವಭಾವ → ಸ್ವಲ್ಪ ಸ್ಥಳ ನೀಡಿ, ಸಂಬಂಧ ಬಲಗೊಳ್ಳುತ್ತದೆ.",
-      "ವಾದದ ಸಮಯದಲ್ಲಿ ಸ್ವಲ್ಪ ತಾಳ್ಮೆ — ಪ್ರೀತಿ ಉಳಿಯುತ್ತದೆ.",
-      "ಆರ್ಥಿಕ ನಿರ್ಧಾರಗಳನ್ನು ಒಟ್ಟಿಗೆ ತೆಗೆದುಕೊಳ್ಳಿ — ನಂಬಿಕೆ ಹೆಚ್ಚುತ್ತದೆ.",
-    ],
-    practicalAdvice: [
-      "ಪ್ರತಿ ಸೋಮವಾರ ಒಟ್ಟಿಗೆ ಶಿವನಿಗೆ ನೀರು ಅರ್ಪಿಸಿ.",
-      "ತಿಂಗಳಿಗೊಮ್ಮೆ ಮುಖಾಮುಖಿ ಮನಬಿಚ್ಚಿ ಮಾತನಾಡಿ.",
-    ],
-    nextMuhurat: "ಶುಭ ವಿವಾಹ ದಿನಾಂಕ ನೋಡಿ",
-    nextDasha: "ಇಬ್ಬರ ಪ್ರಸ್ತುತ ದಶೆ ತಿಳಿಯಿರಿ",
-    nextChat: "ಜ್ಯೋತಿಷಿಯೊಂದಿಗೆ ಮಾತನಾಡಿ — ಮೊದಲ ಚಾಟ್ FREE",
-    nextPdf: "PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
-    disclaimer: "ಈ ವರದಿ ಸಾಂಪ್ರದಾಯಿಕ ವೈದಿಕ ಜ್ಯೋತಿಷ್ಯ ತತ್ವಗಳನ್ನು ಆಧರಿಸಿದೆ. ಇದು ವೈಯಕ್ತಿಕ ಮಾರ್ಗದರ್ಶನ ಮಾತ್ರ, ವೈದ್ಯಕೀಯ/ಕಾನೂನು/ವೃತ್ತಿಪರ ಸಲಹೆಯಲ್ಲ. ಅಂತಿಮ ನಿರ್ಧಾರವನ್ನು ನಿಮ್ಮ ತಿಳುವಳಿಕೆ ಮತ್ತು ಕುಟುಂಬದೊಂದಿಗೆ ತೆಗೆದುಕೊಳ್ಳಿ.",
-  },
-  bn: {
-    soulSummary: "{boy} ও {girl} — মনের বোঝাপড়া ভালো, অনুভূতি মেলে। যোগাযোগ একটু উন্নত করলে এই সম্পর্ক দীর্ঘকাল টিকে থাকবে।",
-    strengths: [
-      "চন্দ্রের অবস্থানের কারণে মনের বোঝাপড়া ভালো — সুখ-দুঃখ ভাগ করা সহজ।",
-      "গ্রহ মৈত্রী শক্তিশালী — চিন্তা ও মূল্যবোধে সামঞ্জস্য।",
-      "গণ মিলন শুভ — স্বভাবে মিল।",
-      "যোনি মিলন সহজ — শারীরিক ও মানসিক ছন্দ বজায় থাকে।",
-      "বশ্য ও তারা মিলন সুষম — একে অপরকে স্বাভাবিকভাবে বোঝেন।",
-    ],
-    attentionAreas: [
-      "দুজনেরই স্বাধীন স্বভাব → একটু জায়গা দিন, সম্পর্ক আরও মজবুত হবে।",
-      "তর্কের সময় একটু ধৈর্য — ভালোবাসা অটুট থাকবে।",
-      "আর্থিক সিদ্ধান্ত একসঙ্গে নিন — বিশ্বাস বাড়বে।",
-    ],
-    practicalAdvice: [
-      "প্রতি সোমবার একসঙ্গে শিবকে জল অর্পণ করুন।",
-      "মাসে একবার মুখোমুখি খোলাখুলি কথা বলুন।",
-    ],
-    nextMuhurat: "শুভ বিবাহ তিথি দেখুন",
-    nextDasha: "দুজনের বর্তমান দশা জানুন",
-    nextChat: "জ্যোতিষীর সঙ্গে কথা বলুন — প্রথম চ্যাট FREE",
-    nextPdf: "PDF ডাউনলোড করুন",
-    disclaimer: "এই রিপোর্ট ঐতিহ্যবাহী বৈদিক জ্যোতিষ নীতির উপর ভিত্তি করে তৈরি। এটি ব্যক্তিগত দিকনির্দেশনা মাত্র, চিকিৎসা/আইনি/পেশাদার পরামর্শ নয়। চূড়ান্ত সিদ্ধান্ত নিজের বোধ ও পরিবারের সঙ্গে নিন।",
-  },
-  mr: {
-    soulSummary: "{boy} आणि {girl} — मनाची समज चांगली आहे, भावना जुळतात. संवाद थोडा सुधारला तर हे नाते दीर्घकाळ टिकेल.",
-    strengths: [
-      "चंद्राच्या स्थितीमुळे मनाची समज चांगली आहे — सुख-दुःख वाटून घेणे सोपे.",
-      "ग्रह मैत्री मजबूत आहे — विचार आणि मूल्यांमध्ये सुसंवाद.",
-      "गण मिलन शुभ आहे — स्वभावात ताळमेळ.",
-      "योनी मिलन सहज आहे — शारीरिक आणि मानसिक लय टिकून राहते.",
-      "वश्य आणि तारा मिलन संतुलित — एकमेकांना सहज समजून घेता.",
-    ],
-    attentionAreas: [
-      "स्वभाव स्वतंत्र आहे → थोडी स्पेस द्या, नाते अधिक मजबूत राहील.",
-      "वादाच्या वेळी थोडा संयम — प्रेम टिकून राहील.",
-      "आर्थिक निर्णय एकत्र घ्या — विश्वास वाढेल.",
-    ],
-    practicalAdvice: [
-      "दर सोमवारी एकत्र शिवाला जल अर्पण करा.",
-      "महिन्यातून एकदा समोरासमोर मोकळेपणाने बोला.",
-    ],
-    nextMuhurat: "शुभ विवाह तिथी पहा",
-    nextDasha: "दोघांची सध्याची दशा जाणून घ्या",
-    nextChat: "ज्योतिषांशी बोला — पहिली चॅट FREE",
-    nextPdf: "PDF डाउनलोड करा",
-    disclaimer: "हा अहवाल पारंपरिक वैदिक ज्योतिष सिद्धांतांवर आधारित आहे. हे वैयक्तिक मार्गदर्शन आहे, वैद्यकीय/कायदेशीर/व्यावसायिक सल्ला नाही. अंतिम निर्णय स्वतःची समज आणि कुटुंबासोबत घ्या.",
-  },
-  gu: {
-    soulSummary: "{boy} અને {girl} — મનની સમજ સારી છે, લાગણીઓ મળે છે. સંવાદ થોડો સુધારો તો આ સંબંધ લાંબો સમય ટકશે.",
-    strengths: [
-      "ચંદ્રની સ્થિતિથી મનની સમજ સારી છે — સુખ-દુઃખ વહેંચવું સરળ.",
-      "ગ્રહ મૈત્રી મજબૂત છે — વિચાર અને મૂલ્યોમાં સુમેળ.",
-      "ગણ મિલાન શુભ છે — સ્વભાવમાં તાલમેલ.",
-      "યોનિ મિલાન સહજ છે — શારીરિક અને માનસિક લય જળવાય છે.",
-      "વશ્ય અને તારા મિલાન સંતુલિત — એકબીજાને સહજતાથી સમજી શકો છો.",
-    ],
-    attentionAreas: [
-      "સ્વભાવ સ્વતંત્ર છે → થોડી સ્પેસ આપો, સંબંધ વધુ મજબૂત રહેશે.",
-      "દલીલ વખતે થોડો ધીરજ — પ્રેમ જળવાઈ રહેશે.",
-      "આર્થિક નિર્ણયો સાથે લો — વિશ્વાસ વધશે.",
-    ],
-    practicalAdvice: [
-      "દર સોમવારે સાથે શિવજીને જળ અર્પણ કરો.",
-      "મહિનામાં એક વાર સામસામે ખુલ્લા મને વાત કરો.",
-    ],
-    nextMuhurat: "શુભ લગ્ન તિથિ જુઓ",
-    nextDasha: "બંનેની વર્તમાન દશા જાણો",
-    nextChat: "જ્યોતિષી સાથે વાત કરો — પહેલી ચેટ FREE",
-    nextPdf: "PDF ડાઉનલોડ કરો",
-    disclaimer: "આ રિપોર્ટ પરંપરાગત વૈદિક જ્યોતિષ સિદ્ધાંતો પર આધારિત છે. આ વ્યક્તિગત માર્ગદર્શન છે, તબીબી/કાનૂની/વ્યાવસાયિક સલાહ નથી. અંતિમ નિર્ણય પોતાની સમજ અને પરિવાર સાથે લો.",
-  },
-  ml: {
-    soulSummary: "{boy} ഉം {girl} ഉം — മനസ്സിന്റെ ധാരണ നല്ലതാണ്, വികാരങ്ങൾ പൊരുത്തപ്പെടുന്നു. ആശയവിനിമയം അൽപ്പം മെച്ചപ്പെടുത്തിയാൽ ഈ ബന്ധം ദീർഘകാലം നിലനിൽക്കും.",
-    strengths: [
-      "ചന്ദ്രസ്ഥിതി കാരണം മനസ്സിന്റെ ധാരണ നല്ലതാണ് — സുഖദുഃഖങ്ങൾ പങ്കിടാൻ എളുപ്പം.",
-      "ഗ്രഹമൈത്രി ശക്തമാണ് — ചിന്തയിലും മൂല്യങ്ങളിലും ഐക്യം.",
-      "ഗണ പൊരുത്തം ശുഭമാണ് — സ്വഭാവത്തിൽ ഇണക്കം.",
-      "യോനി പൊരുത്തം സുഗമമാണ് — ശാരീരിക-മാനസിക താളം നിലനിൽക്കും.",
-      "വശ്യ, താര പൊരുത്തങ്ങൾ സന്തുലിതമാണ് — പരസ്പരം സ്വാഭാവികമായി മനസ്സിലാക്കും.",
-    ],
-    attentionAreas: [
-      "ഇരുവർക്കും സ്വതന്ത്ര സ്വഭാവം → അൽപ്പം ഇടം നൽകൂ, ബന്ധം ശക്തമാകും.",
-      "തർക്ക സമയത്ത് അൽപ്പം ക്ഷമ — സ്നേഹം നിലനിൽക്കും.",
-      "സാമ്പത്തിക തീരുമാനങ്ങൾ ഒരുമിച്ച് എടുക്കൂ — വിശ്വാസം വളരും.",
-    ],
-    practicalAdvice: [
-      "എല്ലാ തിങ്കളാഴ്ചയും ഒരുമിച്ച് ശിവന് ജലം സമർപ്പിക്കുക.",
-      "മാസത്തിൽ ഒരിക്കൽ മുഖാമുഖം മനസ്സ് തുറന്ന് സംസാരിക്കുക.",
-    ],
-    nextMuhurat: "ശുഭ വിവാഹ തീയതി നോക്കുക",
-    nextDasha: "ഇരുവരുടെയും ഇപ്പോഴത്തെ ദശ അറിയുക",
-    nextChat: "ജ്യോതിഷിയോട് സംസാരിക്കുക — ആദ്യ ചാറ്റ് FREE",
-    nextPdf: "PDF ഡൗൺലോഡ് ചെയ്യുക",
-    disclaimer: "ഈ റിപ്പോർട്ട് പരമ്പരാഗത വൈദിക ജ്യോതിഷ തത്വങ്ങളെ അടിസ്ഥാനമാക്കിയുള്ളതാണ്. ഇത് വ്യക്തിപരമായ മാർഗനിർദേശം മാത്രമാണ്, വൈദ്യ/നിയമ/പ്രൊഫഷണൽ ഉപദേശമല്ല. അന്തിമ തീരുമാനം സ്വന്തം ധാരണയും കുടുംബവുമായി എടുക്കുക.",
+    login: "Please login first.",
+    invalid: "Please fill both names, birth dates, birth times and birth places correctly.",
+    future: "Birth date cannot be in the future. Please enter a valid birth date.",
+    balance: "Your free matchings are over. Please recharge your wallet to continue.",
+    calc: "There was a problem calculating the Kundli. Please try again.",
   },
 };
 
-function getGeneral(lang: LangKey): GeneralMessages {
-  return GENERAL_MSGS[lang] || GENERAL_MSGS.en;
+function errText(lang: string, key: string): string {
+  const d = ERR[lang] || ERR.en;
+  return d[key] || ERR.en[key];
+}
+
+const DOSHA_TXT: Record<string, Record<string, string>> = {
+  hi: { manglik: "मंगल दोष", nadi: "नाड़ी दोष", bhakoot: "भकूट दोष", present: "उपस्थित", cancelled: "निवारित (दोष भंग)", absent: "कोई दोष नहीं" },
+  hinglish: { manglik: "Manglik Dosh", nadi: "Nadi Dosh", bhakoot: "Bhakoot Dosh", present: "Upasthit", cancelled: "Nivarit", absent: "Koi dosh nahi" },
+  en: { manglik: "Manglik Dosha", nadi: "Nadi Dosha", bhakoot: "Bhakoot Dosha", present: "Present", cancelled: "Cancelled", absent: "No dosha" },
+};
+
+function buildDoshaNotes(lang: string, doshas: any): string[] {
+  const t = DOSHA_TXT[lang] || DOSHA_TXT.en;
+  return ["manglik", "nadi", "bhakoot"].map(function (k) {
+    const d = doshas[k];
+    const status = !d.present ? t.absent : d.cancelled ? t.cancelled : t.present;
+    let line = t[k] + ": " + status;
+    if (lang === "hi" && d.present && d.reason) line += " — " + d.reason;
+    return line;
+  });
+}
+
+function getLabel(score: number): string {
+  if (score >= 32) return "excellent";
+  if (score >= 25) return "very-good";
+  if (score >= 18) return "good";
+  if (score >= 12) return "average";
+  return "needs-improvement";
+}
+
+interface PersonInput {
+  name: string;
+  dob: string;
+  time: string;
+  lat: number;
+  lon: number;
+  tz?: string;
+}
+
+function readPerson(raw: any): PersonInput | null {
+  if (!raw || typeof raw !== "object") return null;
+  const name = String(raw.name || "").replace(/[<>]/g, "").trim().slice(0, 40);
+  const dob = String(raw.dob || "");
+  const time = String(raw.time || "").slice(0, 5);
+  const lat = Number(raw.lat);
+  const lon = Number(raw.lon);
+  if (!name) return null;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dob)) return null;
+  if (!/^\d{2}:\d{2}$/.test(time)) return null;
+  if (!isFinite(lat) || !isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return null;
+  const tz = typeof raw.tz === "string" ? raw.tz : undefined;
+  return { name: name, dob: dob, time: time, lat: lat, lon: lon, tz: tz };
+}
+
+function getOffsetMinutes(p: PersonInput, guessMs: number): number {
+  if (p.tz) {
+    try {
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: p.tz,
+        hourCycle: "h23",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+      }).formatToParts(new Date(guessMs));
+      const v: Record<string, number> = {};
+      parts.forEach(function (x) {
+        if (x.type !== "literal") v[x.type] = Number(x.value);
+      });
+      const asUtc = Date.UTC(v.year, v.month - 1, v.day, v.hour, v.minute);
+      return Math.round((asUtc - guessMs) / 60000);
+    } catch (e) {
+      // neeche fallback chalega
+    }
+  }
+  if (p.lat >= 6 && p.lat <= 38 && p.lon >= 68 && p.lon <= 98) return 330;
+  return Math.round(p.lon / 15) * 60;
+}
+
+function toUtcDate(p: PersonInput): Date | null {
+  const y = Number(p.dob.slice(0, 4));
+  const mo = Number(p.dob.slice(5, 7));
+  const d = Number(p.dob.slice(8, 10));
+  const hh = Number(p.time.slice(0, 2));
+  const mm = Number(p.time.slice(3, 5));
+  if (y < 1900 || mo < 1 || mo > 12 || d < 1 || d > 31 || hh > 23 || mm > 59) return null;
+  const guess = Date.UTC(y, mo - 1, d, hh, mm);
+  const chk = new Date(guess);
+  if (chk.getUTCMonth() !== mo - 1 || chk.getUTCDate() !== d) return null;
+  const offset = getOffsetMinutes(p, guess);
+  return new Date(guess - offset * 60000);
+}
+
+// Free count ya wallet se ek matching ka charge. Race-safe (compare-and-set).
+async function chargeOnce(userId: string): Promise<"free" | "paid" | "none"> {
+  for (let i = 0; i < 3; i++) {
+    const rows = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+    const row = rows[0];
+    if (!row) return "none";
+    const used = row.matchingCount || 0;
+    const wallet = row.walletBalancePaise || 0;
+    if (used < FREE_MATCHING_LIMIT) {
+      const upd = await db
+        .update(users)
+        .set({ matchingCount: used + 1 })
+        .where(and(eq(users.id, userId), eq(users.matchingCount, used)))
+        .returning({ id: users.id });
+      if (upd.length > 0) return "free";
+    } else if (wallet >= COST_PER_MATCHING_PAISE) {
+      const upd = await db
+        .update(users)
+        .set({ walletBalancePaise: wallet - COST_PER_MATCHING_PAISE })
+        .where(and(eq(users.id, userId), eq(users.walletBalancePaise, wallet)))
+        .returning({ id: users.id });
+      if (upd.length > 0) return "paid";
+    } else {
+      return "none";
+    }
+  }
+  return "none";
+}
+
+export async function POST(request: Request) {
+  let lang = "en";
+  try {
+    const user = await getUser();
+
+    let body: any = null;
+    try {
+      body = await request.json();
+    } catch (e) {
+      body = null;
+    }
+    const rawLang = body && typeof body.language === "string" ? body.language : "en";
+    lang = LANG_KEYS.indexOf(rawLang) >= 0 ? rawLang : "en";
+
+    if (!user || user.isGuest) {
+      return NextResponse.json({ code: "LOGIN_REQUIRED", error: errText(lang, "login") }, { status: 401 });
+    }
+
+    const boy = readPerson(body ? body.boy : null);
+    const girl = readPerson(body ? body.girl : null);
+    if (!boy || !girl) {
+      return NextResponse.json({ code: "INVALID_INPUT", error: errText(lang, "invalid") }, { status: 400 });
+    }
+
+    const boyDate = toUtcDate(boy);
+    const girlDate = toUtcDate(girl);
+    if (!boyDate || !girlDate) {
+      return NextResponse.json({ code: "INVALID_INPUT", error: errText(lang, "invalid") }, { status: 400 });
+    }
+    if (boyDate.getTime() > Date.now() || girlDate.getTime() > Date.now()) {
+      return NextResponse.json({ code: "FUTURE_DATE", error: errText(lang, "future") }, { status: 400 });
+    }
+
+    const rows = await db.select().from(users).where(eq(users.id, user.id)).limit(1);
+    const row = rows[0];
+    if (!row) {
+      return NextResponse.json({ code: "LOGIN_REQUIRED", error: errText(lang, "login") }, { status: 401 });
+    }
+    const isPremium = Boolean(row.premiumUntil && new Date(row.premiumUntil) > new Date());
+    const used = row.matchingCount || 0;
+    const wallet = row.walletBalancePaise || 0;
+    const freeLeft = Math.max(0, FREE_MATCHING_LIMIT - used);
+
+    if (!isPremium && freeLeft === 0 && wallet < COST_PER_MATCHING_PAISE) {
+      return NextResponse.json({ code: "INSUFFICIENT_BALANCE", error: errText(lang, "balance") }, { status: 402 });
+    }
+
+    let result: any;
+    try {
+      result = calculateVedicMatching(
+        boyDate,
+        girlDate,
+        { latitude: boy.lat, longitude: boy.lon },
+        { latitude: girl.lat, longitude: girl.lon },
+      );
+    } catch (calcError: any) {
+      console.error("Matching calculation failed:", calcError && calcError.message);
+      return NextResponse.json({ code: "CALC_ERROR", error: errText(lang, "calc") }, { status: 500 });
+    }
+
+    let charged: string = "premium";
+    if (!isPremium) {
+      charged = await chargeOnce(user.id);
+      if (charged === "none") {
+        return NextResponse.json({ code: "INSUFFICIENT_BALANCE", error: errText(lang, "balance") }, { status: 402 });
+      }
+    }
+
+    const g = getGeneral(lang as LangKey);
+    const soul = g.soulSummary.replace("{boy}", boy.name).replace("{girl}", girl.name);
+
+    return NextResponse.json({
+      success: true,
+      totalScore: result.totalScore,
+      label: getLabel(result.totalScore),
+      details: result.details,
+      doshas: result.doshas,
+      boy: result.boy,
+      girl: result.girl,
+      messages: {
+        soulSummary: soul,
+        strengths: g.strengths,
+        attentionAreas: g.attentionAreas,
+        practicalAdvice: g.practicalAdvice,
+        nextMuhurat: g.nextMuhurat,
+        nextDasha: g.nextDasha,
+        nextChat: g.nextChat,
+        nextPdf: g.nextPdf,
+        disclaimer: g.disclaimer,
+        doshaNotes: buildDoshaNotes(lang, result.doshas),
+      },
+      charged: charged,
+      freeLeft: isPremium ? "unlimited" : charged === "free" ? Math.max(0, freeLeft - 1) : 0,
+    });
+  } catch (error: any) {
+    console.error("Matching API error:", error);
+    return NextResponse.json({ code: "SERVER_ERROR", error: errText(lang, "calc") }, { status: 500 });
+  }
 }
