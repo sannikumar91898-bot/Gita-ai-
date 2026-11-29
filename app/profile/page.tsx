@@ -85,9 +85,9 @@ export default function ProfileDashboardPage() {
   const dividerClass = isDark ? "border-slate-800/50" : "border-orange-100/50";
 
   return (
-    <main className={`min-h-[100dvh] w-full font-sans pb-36 transition-colors duration-300 ${pageClass}`}>
+    <main className={`h-[100dvh] w-full overflow-hidden font-sans transition-colors duration-300 ${pageClass}`}>
       
-      <div className="w-full px-4 pt-4 space-y-5 max-w-2xl mx-auto">
+    <div className="h-full w-full overflow-y-auto overscroll-contain px-3 sm:px-5 pt-3 space-y-4 pb-36 max-w-none mx-auto">
         
         {/* HEADER */}
         <header className={`rounded-2xl flex items-center p-3 border ${cardClass}`}>
