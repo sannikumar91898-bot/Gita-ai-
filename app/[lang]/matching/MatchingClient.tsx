@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Sparkles, Heart, Loader2, Star } from "lucide-react";
 import { useApp } from "../../Providers";
+import CitySearchInput from "@/components/CitySearchInput";
 
 const getUIText = (lang: string, key: string) => {
   const ui: Record<string, Record<string, string>> = {
@@ -42,6 +43,10 @@ export default function MatchingClient() {
   const [girlDob, setGirlDob] = useState("");
   const [girlTime, setGirlTime] = useState("");
   const [girlPlace, setGirlPlace] = useState("");
+  
+  // Geo State (Added as per change 2)
+  const [boyGeo, setBoyGeo] = useState<any>(null);
+  const [girlGeo, setGirlGeo] = useState<any>(null);
 
   // 🔥 FIX 1: Login ke baad data wapas form mein bharna
   useEffect(() => {
@@ -75,7 +80,8 @@ export default function MatchingClient() {
   // Helper function to get Lat/Lon from Place
   const getCoordinates = async (place: string) => {
     try {
-      const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?count=1&format=json&name=${encodeURIComponent(place)}`);
+      // Change 3: Updated fetch URL
+      const res = await fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&format=json&name=" + encodeURIComponent(place.split(",")[0].trim()));
       const data = await res.json();
       if (data.results && data.results.length > 0) {
         return { lat: data.results[0].latitude, lon: data.results[0].longitude };
@@ -105,8 +111,9 @@ export default function MatchingClient() {
 
     try {
       // Step 1: Get Coordinates for both places
-      const boyCoords = await getCoordinates(boyPlace);
-      const girlCoords = await getCoordinates(girlPlace);
+      // Change 4: Use boyGeo and girlGeo states
+      const boyCoords = boyGeo ? { lat: boyGeo.lat, lon: boyGeo.lon } : await getCoordinates(boyPlace);
+      const girlCoords = girlGeo ? { lat: girlGeo.lat, lon: girlGeo.lon } : await getCoordinates(girlPlace);
 
       if (!boyCoords || !girlCoords) {
         throw new Error("Birth place not found. Please enter a valid city name.");
@@ -118,8 +125,9 @@ export default function MatchingClient() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           language: lang,
-          boy: { name: boyName, dob: boyDob, time: boyTime, lat: boyCoords.lat, lon: boyCoords.lon },
-          girl: { name: girlName, dob: girlDob, time: girlTime, lat: girlCoords.lat, lon: girlCoords.lon }
+          // Change 5: Added tz to payload
+          boy: { name: boyName, dob: boyDob, time: boyTime, lat: boyCoords.lat, lon: boyCoords.lon, tz: boyGeo ? boyGeo.tz : undefined },
+          girl: { name: girlName, dob: girlDob, time: girlTime, lat: girlCoords.lat, lon: girlCoords.lon, tz: girlGeo ? girlGeo.tz : undefined }
         }),
       });
 
@@ -157,8 +165,8 @@ export default function MatchingClient() {
 
   const resetForm = () => {
     setResult(null);
-    setBoyName(""); setBoyDob(""); setBoyTime(""); setBoyPlace("");
-    setGirlName(""); setGirlDob(""); setGirlTime(""); setGirlPlace("");
+    setBoyName(""); setBoyDob(""); setBoyTime(""); setBoyPlace(""); setBoyGeo(null);
+    setGirlName(""); setGirlDob(""); setGirlTime(""); setGirlPlace(""); setGirlGeo(null);
   };
 
   return (
@@ -188,7 +196,8 @@ export default function MatchingClient() {
                   <input required value={boyName} onChange={e => setBoyName(e.target.value)} className={inputClass} placeholder={t("name")} />
                   <input required type="date" value={boyDob} onChange={e => setBoyDob(e.target.value)} className={inputClass} />
                   <input required type="time" value={boyTime} onChange={e => setBoyTime(e.target.value)} className={inputClass} />
-                  <input required value={boyPlace} onChange={e => setBoyPlace(e.target.value)} className={inputClass} placeholder={t("place")} />
+                  {/* Change 6: Replaced input with CitySearchInput */}
+                  <CitySearchInput value={boyPlace} onChange={(v: string) => { setBoyPlace(v); setBoyGeo(null); }} onSelect={(g: any) => setBoyGeo(g)} placeholder={t("place")} className={inputClass} />
                 </div>
               </div>
 
@@ -199,7 +208,8 @@ export default function MatchingClient() {
                   <input required value={girlName} onChange={e => setGirlName(e.target.value)} className={inputClass} placeholder={t("name")} />
                   <input required type="date" value={girlDob} onChange={e => setGirlDob(e.target.value)} className={inputClass} />
                   <input required type="time" value={girlTime} onChange={e => setGirlTime(e.target.value)} className={inputClass} />
-                  <input required value={girlPlace} onChange={e => setGirlPlace(e.target.value)} className={inputClass} placeholder={t("place")} />
+                  {/* Change 6: Replaced input with CitySearchInput */}
+                  <CitySearchInput value={girlPlace} onChange={(v: string) => { setGirlPlace(v); setGirlGeo(null); }} onSelect={(g: any) => setGirlGeo(g)} placeholder={t("place")} className={inputClass} />
                 </div>
               </div>
 
