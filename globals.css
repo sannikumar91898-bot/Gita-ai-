@@ -182,3 +182,27 @@ select {
     transform: none;
   }
 }
+/* Long message lines should wrap inside the message container */
+.message,
+.message-bubble,
+.chat-message,
+.msg,
+[class*="message"],
+[class*="bubble"] {
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: pre-wrap; /* newlines बने रहेंगे, लंबी लाइनें रैप होंगी */
+}
+
+/* Code या लंबे URL वाले मैसेज के लिए */
+.message pre,
+.message code,
+[class*="message"] pre,
+[class*="message"] code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 100%;
+}
