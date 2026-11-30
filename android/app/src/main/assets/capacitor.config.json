@@ -1,0 +1,9 @@
+{
+	"appId": "in.gitatalk.app",
+	"appName": "GitaTalk",
+	"webDir": "public",
+	"server": {
+		"url": "https://gitatalk.in",
+		"cleartext": true
+	}
+}
