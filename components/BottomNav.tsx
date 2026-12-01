@@ -1,19 +1,38 @@
-
 "use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
-const items = [
-  { href: "/", label: "Home", emoji: "🏠" },
-  { href: "/#astrologers", label: "Chat", emoji: "💬" },
-  { href: "/daily", label: "Daily", emoji: "🌟" },
-  { href: "/kundli", label: "Kundli", emoji: "📜" },
-  { href: "/profile", label: "Profile", emoji: "👤" },
-];
+import { useApp } from "@/app/Providers"; // 🔥 Context इम्पोर्ट किया
 
 export default function BottomNav() {
   const pathname = usePathname();
+  const { lang } = useApp(); // 🔥 ग्लोबल स्टेट से भाषा ली
+
+  // 🔥 भाषा के हिसाब से लेबल्स का डिक्शनरी
+  const labels: Record<string, Record<string, string>> = {
+    hi: { home: "होम", chat: "चैट", daily: "राशिफल", kundli: "कुंडली", profile: "प्रोफाइल" },
+    hinglish: { home: "Home", chat: "Chat", daily: "Daily", kundli: "Kundli", profile: "Profile" },
+    en: { home: "Home", chat: "Chat", daily: "Daily", kundli: "Kundli", profile: "Profile" },
+    te: { home: "హోమ్", chat: "చాట్", daily: "డైలీ", kundli: "కుండలి", profile: "ప్రొఫైల్" },
+    ta: { home: "முகப்பு", chat: "அரட்டை", daily: "தினசரி", kundli: "ஜாதகம்", profile: "சுயவிவரம்" },
+    kn: { home: "ಮುಖಪುಟ", chat: "ಚಾಟ್", daily: "ದೈನಂದಿನ", kundli: "ಕುಂಡಲಿ", profile: "ಪ್ರೊಫೈಲ್" },
+    bn: { home: "হোম", chat: "চ্যাট", daily: "দৈনিক", kundli: "কুণ্ডলী", profile: "প্রোফাইল" },
+    mr: { home: "होम", chat: "चॅट", daily: "दैनिक", kundli: "कुंडली", profile: "प्रोफाइल" },
+    gu: { home: "હોમ", chat: "ચેટ", daily: "દૈનિક", kundli: "કુંડળી", profile: "પ્રોફાઇલ" },
+    ml: { home: "ഹോം", chat: "ചാറ്റ്", daily: "ദൈനംദിനം", kundli: "കുണ്ഡലി", profile: "പ്രൊഫൈൽ" },
+  };
+
+  // फॉलबैक के साथ ट्रांसलेशन फंक्शन
+  const t = (key: string) => labels[lang || "hi"]?.[key] || labels["en"][key];
+
+  // 🔥 अब लेबल्स डायनामिक हैं
+  const items = [
+    { href: "/", label: t("home"), emoji: "🏠" },
+    { href: "/#astrologers", label: t("chat"), emoji: "💬" },
+    { href: "/daily", label: t("daily"), emoji: "🌟" },
+    { href: "/kundli", label: t("kundli"), emoji: "📜" },
+    { href: "/profile", label: t("profile"), emoji: "👤" },
+  ];
 
   return (
     <nav
