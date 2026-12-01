@@ -5,12 +5,21 @@ import { useRef, useState, ChangeEvent } from "react";
 import { useRouter } from "next/navigation";
 import {
   ArrowLeft, Hand, MessageCircle, Upload, X, Lock, Wallet,
-  Sun, Home, User, AlertCircle, CheckCircle, Sparkles,
+  Sun, Home, User, AlertCircle, CheckCircle, Sparkles, ShieldCheck,
 } from "lucide-react";
 import Link from "next/link";
 import { useApp } from "../Providers";
 
-type PalmResult = { title: string; insight: string; hook: string };
+type PalmApiResult = {
+  barnumLines?: string[];
+  scores?: Record<string, number | string>;
+  lines?: Record<string, string>;
+  mounts?: Record<string, string>;
+  physical?: string;
+  freeUpay?: string;
+  mantra?: string;
+  suspenseHook?: string;
+};
 
 // 🔥 Loading Text — 10 languages
 const getLoadingSteps = (lang: string) => {
@@ -38,7 +47,8 @@ const getUIText = (lang: string, key: string): string => {
       handTitle: "कौन सा हाथ?", left: "बायां", right: "दायां", handDesc: "सामान्यतः पुरुष का दायां, महिला का बायां हाथ मुख्य माना जाता है।",
       uploadTitle: "अपनी हथेली की फोटो अपलोड करें", uploadDesc: "हथेली की रेखाएँ आपके भाग्य की दिशा बताती हैं। (Max 10MB)",
       chooseBtn: "फोटो चुनें", errorTitle: "त्रुटि", errSize: "फोटो 10MB से छोटी होनी चाहिए।",
-      errType: "सिर्फ JPG, PNG या WEBP फोटो अपलोड करें।", errNotPalm: "ये हथेली की फोटो नहीं लग रही। कृपया साफ फोटो डालें।",
+      errType: "सिर्फ JPG, PNG या WEBP फोटो अपलोड करें।", errNotPalm: "हथेली की साफ फोटो डालें जिसमें रेखाएं स्पष्ट दिखें।",
+      errNetwork: "इंटरनेट या सर्वर से संपर्क नहीं हो पाया। कृपया पुनः प्रयास करें।",
       complete: "विश्लेषण पूरा हुआ", tryAnother: "दूसरी फोटो अपलोड करें", chatNow: "इस रिपोर्ट पर ज्योतिषी से बात करें",
       bannerTitle: "ज्योतिषी - 24x7 उपलब्ध", bannerSub: "अपनी समस्या का समाधान पाएं - पहली चैट FREE",
       home: "होम", chat: "चैट", daily: "राशिफल", profile: "प्रोफाइल",
@@ -47,15 +57,18 @@ const getUIText = (lang: string, key: string): string => {
       qTitle: "Frequently Asked Questions (FAQs)",
       q1: "क्या AI हस्तरेखा विश्लेषण सही है?", a1: "हाँ, हमारा AI पारंपरिक सामुद्रिक शास्त्र के नियमों का उपयोग करके आपकी हथेली का विश्लेषण करता है।",
       q2: "क्या हथेली की रेखाएं बदल सकती हैं?", a2: "जी हाँ, कर्म और उपायों के प्रभाव से हर 3-6 महीने में हथेली की छोटी रेखाएं बदल सकती हैं।",
-      limitTitle: "आपकी फ्री लिमिट खत्म हो गई है!", limitSub: "आगे की रीडिंग के लिए वॉलेट रिचार्ज करें या ज्योतिषी से बात करें।", chatFree: "ज्योतिषी से फ्री बात करें", recharge: "वॉलेट रिचार्ज करें", close: "बंद करें"
+      limitTitle: "आपकी फ्री लिमिट खत्म हो गई है!", limitSub: "आगे की रीडिंग के लिए वॉलेट रिचार्ज करें (₹2/स्कैन) या ज्योतिषी से बात करें।", chatFree: "ज्योतिषी से फ्री बात करें", recharge: "वॉलेट रिचार्ज करें", close: "बंद करें",
+      secInsights: "मुख्य संकेत", secScores: "जीवन स्कोर", secLines: "प्रमुख रेखाएं", secMounts: "पर्वत एवं ग्रह",
+      secPhysical: "शारीरिक एवं स्वभाव विश्लेषण", secUpay: "निःशुल्क वैदिक उपाय", secMantra: "लाभकारी मंत्र", scansLeft: "बचे हुए फ्री स्कैन"
     },
     hinglish: {
       title: "PALMISTRY", subtitle: "Palm Analysis", free: "FREE",
       genderTitle: "AAPKA GENDER", male: "Male", female: "Female", other: "Other",
-      handTitle: "KAUN SA HAATH?", left: "Left", right: "Right", handDesc: "Samanya maanyata ke anusaar male ka right, female ka left haath primary hai.",
+      handTitle: "KAUN SA HAATH?", left: "Baayan (Left)", right: "Daayan (Right)", handDesc: "Samanya maanyata ke anusaar male ka right, female ka left haath primary hai.",
       uploadTitle: "Apni hatheli ki photo upload karein", uploadDesc: "Hatheli ki rekhaayein aapke bhavishya ka raaj batati hain.",
       chooseBtn: "Choose Photo", errorTitle: "Error", errSize: "Photo 10MB se chhoti honi chahiye.",
-      errType: "Sirf JPG, PNG ya WEBP upload karein.", errNotPalm: "Ye hatheli ki photo nahi lag rahi.",
+      errType: "Sirf JPG, PNG ya WEBP upload karein.", errNotPalm: "Hatheli ki saaf aur seedhi photo upload karein jisme rekhaayein dikhein.",
+      errNetwork: "Network ya server error. Kripya dobara try karein.",
       complete: "Analysis Complete", tryAnother: "Doosri photo upload karein", chatNow: "Is report par jyotishi se baat karein",
       bannerTitle: "Astrologer - 24x7 Available", bannerSub: "Apni samasya ka samadhan paayein - Pehli chat FREE",
       home: "Home", chat: "Chat", daily: "Rashifal", profile: "Profile",
@@ -64,7 +77,9 @@ const getUIText = (lang: string, key: string): string => {
       qTitle: "Frequently Asked Questions (FAQs)",
       q1: "क्या AI हस्तरेखा विश्लेषण सटीक है?", a1: "हाँ, हमारा AI पारंपरिक सामुद्रिक शास्त्र के नियमों और आधुनिक विज़न मॉडल का उपयोग करके आपकी हथेली का विश्लेषण करता है। यह मार्गदर्शन के लिए एक बहुत ही सटीक टूल है।",
       q2: "क्या हथेली की रेखाएं बदल सकती हैं?", a2: "जी हाँ, हस्तरेखा शास्त्र कहता है कि कर्म और उपायों के प्रभाव से हर 3-6 महीने में हथेली की छोटी रेखाएं बदल सकती हैं।",
-      limitTitle: "Aapki Free Limit Khatam Ho Gayi Hai!", limitSub: "Aage ki reading ke liye wallet recharge karein.", chatFree: "Jyotishi se Free baat karein", recharge: "Wallet Recharge", close: "Band karein"
+      limitTitle: "Aapki Free Limit Khatam Ho Gayi Hai!", limitSub: "Aage ki reading ke liye wallet recharge karein (₹2/scan) ya jyotishi se baat karein.", chatFree: "Jyotishi se Free baat karein", recharge: "Wallet Recharge", close: "Band karein",
+      secInsights: "Mukhya Sanket", secScores: "Life Scores", secLines: "Pramukh Rekhaayein", secMounts: "Parvat aur Grah (Mounts)",
+      secPhysical: "Swabhav aur Physical Analysis", secUpay: "Free Vedic Upay", secMantra: "Shubh Mantra", scansLeft: "Free Scans Bache Hain"
     },
     en: {
       title: "PALMISTRY", subtitle: "Palm Analysis", free: "FREE",
@@ -72,7 +87,8 @@ const getUIText = (lang: string, key: string): string => {
       handTitle: "WHICH HAND?", left: "Left", right: "Right", handDesc: "Generally, right hand for men and left hand for women is considered primary.",
       uploadTitle: "Upload your palm photo", uploadDesc: "Your palm lines reveal your destiny.",
       chooseBtn: "Choose Photo", errorTitle: "Error", errSize: "Photo must be under 10MB.",
-      errType: "Only JPG, PNG or WEBP are supported.", errNotPalm: "This doesn't look like a palm photo.",
+      errType: "Only JPG, PNG or WEBP are supported.", errNotPalm: "Please upload a clear, well-lit photo of your open palm.",
+      errNetwork: "Network or server connection failed. Please try again.",
       complete: "Analysis Complete", tryAnother: "Try another photo", chatNow: "Talk to Astrologer about this",
       bannerTitle: "Astrologer - 24x7 Available", bannerSub: "Get your problems solved - First chat FREE",
       home: "Home", chat: "Chat", daily: "Daily", profile: "Profile",
@@ -81,15 +97,17 @@ const getUIText = (lang: string, key: string): string => {
       qTitle: "Frequently Asked Questions (FAQs)",
       q1: "Is AI palm analysis accurate?", a1: "Yes, our AI uses traditional rules and modern vision models.",
       q2: "Can palm lines change?", a2: "Yes, due to karma and remedies, minor lines can change every 3-6 months.",
-      limitTitle: "Your Free Limit is Exhausted!", limitSub: "Recharge your wallet or talk to an astrologer.", chatFree: "Chat with Astrologer FREE", recharge: "Recharge Wallet", close: "Close"
+      limitTitle: "Your Free Limit is Exhausted!", limitSub: "Recharge your wallet (₹2/scan) or talk to an astrologer.", chatFree: "Chat with Astrologer FREE", recharge: "Recharge Wallet", close: "Close",
+      secInsights: "Key Highlights", secScores: "Life Scores", secLines: "Major Palm Lines", secMounts: "Planetary Mounts",
+      secPhysical: "Palm Structure & Nature", secUpay: "Free Vedic Remedy", secMantra: "Recommended Mantra", scansLeft: "Free Scans Left"
     },
-    te: { title: "హస్త రేఖా పఠనం", subtitle: "వేద విశ్లేషణ", free: "ఉచితం", genderTitle: "మీ లింగం", male: "పురుషుడు", female: "స్త్రీ", other: "ఇతర", handTitle: "ఏ చేయి?", left: "ఎడమ", right: "కుడి", handDesc: "సాధారణంగా పురుషులకు కుడి చేయి, మహిళలకు ఎడమ చేయి ప్రధానం.", uploadTitle: "ఫోటో అప్లోడ్ చేయండి", uploadDesc: "మీ విధిని తెలుసుకోండి", chooseBtn: "ఫోటో ఎంచుకోండి", errorTitle: "లోపం", errSize: "10MB కంటే తక్కువ ఉండాలి.", errType: "JPG, PNG లేదా WEBP మాత్రమే.", errNotPalm: "అరచేయి ఫోటో కాదు.", complete: "పూర్తయింది", tryAnother: "మరో ఫోటో", chatNow: "జ్యోతిష్యుడితో మాట్లాడండి", bannerTitle: "జ్యోతిష్యుడు - 24x7", bannerSub: "మొదటి చాట్ ఉచితం", home: "హోమ్", chat: "చాట్", daily: "డైలీ", profile: "ప్రొఫైల్", faqTitle: "Free AI Palmistry Reading Online", faqDesc: "సాముద్రిక శాస్త్రం ప్రకారం...", qTitle: "FAQs", q1: "AI సరైనదా?", a1: "అవును.", q2: "రేఖలు మారవచ్చా?", a2: "అవును.", limitTitle: "పరిమితి ముగిసింది!", limitSub: "రీఛార్జ్ చేయండి.", chatFree: "ఉచిత చాట్", recharge: "రీఛార్జ్", close: "మూసివేయి" },
-    ta: { title: "கைரேகை படிப்பு", subtitle: "வேத பகுப்பாய்வு", free: "இலவசம்", genderTitle: "உங்கள் பாலினம்", male: "ஆண்", female: "பெண்", other: "மற்றவை", handTitle: "எந்த கை?", left: "இடது", right: "வலது", handDesc: "ஆண்களுக்கு வலது கை, பெண்களுக்கு இடது கை முதன்மையானது.", uploadTitle: "புகைப்படத்தை பதிவேற்றவும்", uploadDesc: "உங்கள் விதியை அறியுங்கள்", chooseBtn: "தேர்ந்தெடு", errorTitle: "பிழை", errSize: "10MB க்குள் இருக்க வேண்டும்.", errType: "JPG, PNG மட்டும்.", errNotPalm: "உள்ளங்கை படம் இல்லை.", complete: "முடிந்தது", tryAnother: "மற்றொரு படம்", chatNow: "ஜோதிடரிடம் பேசுங்கள்", bannerTitle: "ஜோதிடர் - 24x7", bannerSub: "முதல் அரட்டை இலவசம்", home: "முகப்பு", chat: "அரட்டை", daily: "தினசரி", profile: "சுயவிவரம்", faqTitle: "Free AI Palmistry Reading Online", faqDesc: "கைரேகை சாஸ்திரத்தின் படி...", qTitle: "FAQs", q1: "AI சரியானதா?", a1: "ஆம்.", q2: "கைரேகைகள் மாறுமா?", a2: "ஆம்.", limitTitle: "வரம்பு முடிந்தது!", limitSub: "ரீசார்ஜ் செய்யுங்கள்.", chatFree: "இலவச அரட்டை", recharge: "ரீசார்ஜ்", close: "மூடு" },
-    kn: { title: "ಕರನ್ಯಾಸ ಓದುವಿಕೆ", subtitle: "ವೈದಿಕ ವಿಶ್ಲೇಷಣೆ", free: "ಉಚಿತ", genderTitle: "ನಿಮ್ಮ ಲಿಂಗ", male: "ಪುರುಷ", female: "ಮಹಿಳೆ", other: "ಇತರೆ", handTitle: "ಯಾವ ಕೈ?", left: "ಎಡ", right: "ಬಲ", handDesc: "ಪುರುಷರಿಗೆ ಬಲ ಕೈ, ಮಹಿಳೆಯರಿಗೆ ಎಡ ಕೈ ಪ್ರಧಾನ.", uploadTitle: "ಫೋಟೋ ಅಪ್ಲೋಡ್ ಮಾಡಿ", uploadDesc: "ನಿಮ್ಮ ಭವಿಷ್ಯ ತಿಳಿಯಿರಿ", chooseBtn: "ಆಯ್ಕೆಮಾಡಿ", errorTitle: "ದೋಷ", errSize: "10MB ಗಿಂತ ಕಡಿಮೆ ಇರಬೇಕು.", errType: "JPG, PNG ಮಾತ್ರ.", errNotPalm: "ಅಂಗೈ ಫೋಟೋ ಅಲ್ಲ.", complete: "ಪೂರ್ಣಗೊಂಡಿದೆ", tryAnother: "ಇನ್ನೊಂದು ಫೋಟೋ", chatNow: "ಜ್ಯೋತಿಷಿಯೊಂದಿಗೆ ಮಾತನಾಡಿ", bannerTitle: "ಜ್ಯೋತಿಷಿ - 24x7", bannerSub: "ಮೊದಲ ಚಾಟ್ ಉಚಿತ", home: "ಮುಖಪುಟ", chat: "ಚಾಟ್", daily: "ದೈನಂದಿನ", profile: "ಪ್ರೊಫೈಲ್", faqTitle: "Free AI Palmistry Reading Online", faqDesc: "ಕರನ್ಯಾಸ ಶಾಸ್ತ್ರದ ಪ್ರಕಾರ...", qTitle: "FAQs", q1: "AI ನಿಖರವೇ?", a1: "ಹೌದು.", q2: "ರೇಖೆಗಳು ಬದಲಾಗಬಹುದೇ?", a2: "ಹೌದು.", limitTitle: "ಮಿತಿ ಮುಗಿದಿದೆ!", limitSub: "ರೀಚಾರ್ಜ್ ಮಾಡಿ.", chatFree: "ಉಚಿತ ಚಾಟ್", recharge: "ರೀಚಾರ್ಜ್", close: "ಮುಚ್ಚಿ" },
-    bn: { title: "হস্তরেখা পাঠ", subtitle: "বৈদিক বিশ্লেষণ", free: "ফ্রি", genderTitle: "আপনার লিঙ্গ", male: "পুরুষ", female: "মহিলা", other: "অন্যান্য", handTitle: "কোন হাত?", left: "বাম", right: "ডান", handDesc: "পুরুষের ডান হাত, মহিলার বাম হাত প্রধান।", uploadTitle: "ছবি আপলোড করুন", uploadDesc: "আপনার ভাগ্য জানুন", chooseBtn: "ছবি চয়ন করুন", errorTitle: "ত্রুটি", errSize: "10MB এর কম হতে হবে।", errType: "JPG, PNG শুধুমাত্র।", errNotPalm: "হাতের তালুর ছবি নয়।", complete: "সম্পন্ন", tryAnother: "অন্য ছবি", chatNow: "জ্যোতিষীর সাথে কথা বলুন", bannerTitle: "জ্যোতিষী - 24x7", bannerSub: "প্রথম চ্যাট ফ্রি", home: "হোম", chat: "চ্যাট", daily: "দৈনিক", profile: "প্রোফাইল", faqTitle: "Free AI Palmistry Reading Online", faqDesc: "হস্তরেখা শাস্ত্র অনুসারে...", qTitle: "FAQs", q1: "AI কি সঠিক?", a1: "হ্যাঁ।", q2: "রেখা পরিবর্তন হতে পারে?", a2: "হ্যাঁ।", limitTitle: "সীমা শেষ!", limitSub: "রিচার্জ করুন।", chatFree: "ফ্রি চ্যাট", recharge: "রিচার্জ", close: "বন্ধ" },
-    mr: { title: "हस्तरेषा वाचन", subtitle: "वैदिक विश्लेषण", free: "मोफत", genderTitle: "तुमचे लिंग", male: "पुरुष", female: "स्त्री", other: "इतर", handTitle: "कोणता हात?", left: "डावा", right: "उजवा", handDesc: "पुरुषांचा उजवा, स्त्रियांचा डावा हात मुख्य.", uploadTitle: "फोटो अपलोड करा", uploadDesc: "तुमचे भविष्य जाणून घ्या", chooseBtn: "फोटो निवडा", errorTitle: "त्रुटी", errSize: "10MB पेक्षा लहान असावा.", errType: "फक्त JPG, PNG.", errNotPalm: "हाताच्या तळव्याचा फोटो नाही.", complete: "पूर्ण", tryAnother: "दुसरा फोटो", chatNow: "ज्योतिषाशी बोला", bannerTitle: "ज्योतिषी - 24x7", bannerSub: "पहिली चॅट मोफत", home: "होम", chat: "चॅट", daily: "दैनिक", profile: "प्रोफाइल", faqTitle: "Free AI Palmistry Reading Online", faqDesc: "हस्तरेषा शास्त्रानुसार...", qTitle: "FAQs", q1: "AI बरोबर आहे का?", a1: "होय.", q2: "रेषा बदलू शकतात का?", a2: "होय.", limitTitle: "मर्यादा संपली!", limitSub: "रिचार्ज करा.", chatFree: "मोफत चॅट", recharge: "रिचार्ज", close: "बंद" },
-    gu: { title: "હસ્તરેખા વાંચન", subtitle: "વૈદિક વિશ્લેષણ", free: "મફત", genderTitle: "તમારું લિંગ", male: "પુરુષ", female: "સ્ત્રી", other: "અન્ય", handTitle: "કયો હાથ?", left: "ડાબો", right: "જમણો", handDesc: "પુરુષોનો જમણો, સ્ત્રીઓનો ડાબો હાથ મુખ્ય.", uploadTitle: "ફોટો અપલોડ કરો", uploadDesc: "તમારું ભાગ્ય જાણો", chooseBtn: "ફોટો પસંદ કરો", errorTitle: "ભૂલ", errSize: "10MB થી ઓછો હોવો જોઈએ.", errType: "ફક્ત JPG, PNG.", errNotPalm: "હથેળીનો ફોટો નથી.", complete: "પૂર્ણ", tryAnother: "બીજો ફોટો", chatNow: "જ્યોતિષી સાથે વાત કરો", bannerTitle: "જ્યોતિષી - 24x7", bannerSub: "પ્રથમ ચેટ મફત", home: "હોમ", chat: "ચેટ", daily: "દૈનિક", profile: "પ્રોફાઇલ", faqTitle: "Free AI Palmistry Reading Online", faqDesc: "હસ્તરેખા શાસ્ત્ર અનુસાર...", qTitle: "FAQs", q1: "AI સાચું છે?", a1: "હા.", q2: "રેખાઓ બદલાઈ શકે?", a2: "હા.", limitTitle: "મર્યાદા પૂરી!", limitSub: "રિચાર્જ કરો.", chatFree: "મફત ચેટ", recharge: "રિચાર્જ", close: "બંધ" },
-    ml: { title: "ഹസ്തരേഖാ ശാസ്ത്രം", subtitle: "വേദ വിശകലനം", free: "സൗജന്യം", genderTitle: "നിങ്ങളുടെ ലിംഗഭേദം", male: "പുരുഷൻ", female: "സ്ത്രീ", other: "മറ്റുള്ളവ", handTitle: "ഏത് കൈ?", left: "ഇടത്", right: "വലത്", handDesc: "പുരുഷന്മാർക്ക് വലത് കൈ, സ്ത്രീകൾക്ക് ഇടത് കൈ പ്രധാനം.", uploadTitle: "ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക", uploadDesc: "നിങ്ങളുടെ വിധി അറിയുക", chooseBtn: "തിരഞ്ഞെടുക്കുക", errorTitle: "പിശക്", errSize: "10MB-ൽ കുറവായിരിക്കണം.", errType: "JPG, PNG മാത്രം.", errNotPalm: "കൈപ്പത്തിയുടെ ഫോട്ടോയല്ല.", complete: "പൂർത്തിയായി", tryAnother: "മറ്റൊരു ഫോട്ടോ", chatNow: "ജ്യോതിഷിയുമായി സംസാരിക്കുക", bannerTitle: "ജ്യോതിഷി - 24x7", bannerSub: "ആദ്യ ചാറ്റ് സൗജന്യം", home: "ഹോം", chat: "ചാറ്റ്", daily: "ദിവസേന", profile: "പ്രൊഫൈൽ", faqTitle: "Free AI Palmistry Reading Online", faqDesc: "ഹസ്തരേഖാ ശാസ്ത്ര പ്രകാരം...", qTitle: "FAQs", q1: "AI കൃത്യമാണോ?", a1: "അതെ.", q2: "രേഖകൾ മാറുമോ?", a2: "അതെ.", limitTitle: "പരിധി കഴിഞ്ഞു!", limitSub: "റീചാർജ് ചെയ്യുക.", chatFree: "സൗജന്യ ചാറ്റ്", recharge: "റീചാർജ്", close: "അടയ്ക്കുക" },
+    te: { title: "హస్త రేఖా పఠనం", subtitle: "వేద విశ్లేషణ", free: "ఉచితం", genderTitle: "మీ లింగం", male: "పురుషుడు", female: "స్త్రీ", other: "ఇతర", handTitle: "ఏ చేయి?", left: "ఎడమ", right: "కుడి", handDesc: "సాధారణంగా పురుషులకు కుడి చేయి, మహిళలకు ఎడమ చేయి ప్రధానం.", uploadTitle: "ఫోటో అప్లోడ్ చేయండి", uploadDesc: "మీ విధిని తెలుసుకోండి", chooseBtn: "ఫోటో ఎంచుకోండి", errorTitle: "లోపం", errSize: "10MB కంటే తక్కువ ఉండాలి.", errType: "JPG, PNG లేదా WEBP మాత్రమే.", errNotPalm: "అరచేయి స్పష్టమైన ఫోటో అప్‌లోడ్ చేయండి.", errNetwork: "నెట్‌వర్క్ లోపం. మళ్లీ ప్రయత్నించండి.", complete: "పూర్తయింది", tryAnother: "మరో ఫోటో", chatNow: "జ్యోతిష్యుడితో మాట్లాడండి", bannerTitle: "జ్యోతిష్యుడు - 24x7", bannerSub: "మొదటి చాట్ ఉచితం", home: "హోమ్", chat: "చాట్", daily: "డైలీ", profile: "ప్రొఫైల్", faqTitle: "Free AI Palmistry Reading Online", faqDesc: "సాముద్రిక శాస్త్రం ప్రకారం...", qTitle: "FAQs", q1: "AI సరైనదా?", a1: "అవును.", q2: "రేఖలు మారవచ్చా?", a2: "అవును.", limitTitle: "పరిమితి ముగిసింది!", limitSub: "రీఛార్జ్ చేయండి.", chatFree: "ఉచిత చాట్", recharge: "రీఛార్జ్", close: "మూసివేయి", secInsights: "ముఖ్య అంశాలు", secScores: "స్కోర్లు", secLines: "ప్రధాన రేఖలు", secMounts: "గ్రహ పర్వతాలు", secPhysical: "విశ్లేషణ", secUpay: "ఉచిత పరిహారం", secMantra: "మంత్రం", scansLeft: "మిగిలిన ఉచిత స్కాన్‌లు" },
+    ta: { title: "கைரேகை படிப்பு", subtitle: "வேத பகுப்பாய்வு", free: "இலவசம்", genderTitle: "உங்கள் பாலினம்", male: "ஆண்", female: "பெண்", other: "மற்றவை", handTitle: "எந்த கை?", left: "இடது", right: "வலது", handDesc: "ஆண்களுக்கு வலது கை, பெண்களுக்கு இடது கை முதன்மையானது.", uploadTitle: "புகைப்படத்தை பதிவேற்றவும்", uploadDesc: "உங்கள் விதியை அறியுங்கள்", chooseBtn: "தேர்ந்தெடு", errorTitle: "பிழை", errSize: "10MB க்குள் இருக்க வேண்டும்.", errType: "JPG, PNG மட்டும்.", errNotPalm: "தெளிவான உள்ளங்கை படத்தை பதிவேற்றவும்.", errNetwork: "நெட்வொர்க் பிழை. மீண்டும் முயற்சிக்கவும்.", complete: "முடிந்தது", tryAnother: "மற்றொரு படம்", chatNow: "ஜோதிடரிடம் பேசுங்கள்", bannerTitle: "ஜோதிடர் - 24x7", bannerSub: "முதல் அரட்டை இலவசம்", home: "முகப்பு", chat: "அரட்டை", daily: "தினசரி", profile: "சுயவிவரம்", faqTitle: "Free AI Palmistry Reading Online", faqDesc: "கைரேகை சாஸ்திரத்தின் படி...", qTitle: "FAQs", q1: "AI சரியானதா?", a1: "ஆம்.", q2: "கைரேகைகள் மாறுமா?", a2: "ஆம்.", limitTitle: "வரம்பு முடிந்தது!", limitSub: "ரீசார்ஜ் செய்யுங்கள்.", chatFree: "இலவச அரட்டை", recharge: "ரீசார்ஜ்", close: "மூடு", secInsights: "முக்கிய குறிப்புகள்", secScores: "மதிப்பெண்கள்", secLines: "முக்கிய ரேகைகள்", secMounts: "மேடுகள்", secPhysical: "அமைப்பு", secUpay: "இலவச பரிகாரம்", secMantra: "மந்திரம்", scansLeft: "மீதமுள்ள இலவச ஸ்கேன்கள்" },
+    kn: { title: "ಕರನ್ಯಾಸ ಓದುವಿಕೆ", subtitle: "ವೈದಿಕ ವಿಶ್ಲೇಷಣೆ", free: "ಉಚಿತ", genderTitle: "ನಿಮ್ಮ ಲಿಂಗ", male: "ಪುರುಷ", female: "ಮಹಿಳೆ", other: "ಇತರೆ", handTitle: "ಯಾವ ಕೈ?", left: "ಎಡ", right: "ಬಲ", handDesc: "ಪುರುಷರಿಗೆ ಬಲ ಕೈ, ಮಹಿಳೆಯರಿಗೆ ಎಡ ಕೈ ಪ್ರಧಾನ.", uploadTitle: "ಫೋಟೋ ಅಪ್ಲೋಡ್ ಮಾಡಿ", uploadDesc: "ನಿಮ್ಮ ಭವಿಷ್ಯ ತಿಳಿಯಿರಿ", chooseBtn: "ಆಯ್ಕೆಮಾಡಿ", errorTitle: "ದೋಷ", errSize: "10MB ಗಿಂತ ಕಡಿಮೆ ಇರಬೇಕು.", errType: "JPG, PNG ಮಾತ್ರ.", errNotPalm: "ಸ್ಪಷ್ಟವಾದ ಅಂಗೈ ಫೋಟೋ ಅಪ್ಲೋಡ್ ಮಾಡಿ.", errNetwork: "ನೆಟ್‌ವರ್ಕ್ ದೋಷ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.", complete: "ಪೂರ್ಣಗೊಂಡಿದೆ", tryAnother: "ಇನ್ನೊಂದು ಫೋಟೋ", chatNow: "ಜ್ಯೋತಿಷಿಯೊಂದಿಗೆ ಮಾತನಾಡಿ", bannerTitle: "ಜ್ಯೋತಿಷಿ - 24x7", bannerSub: "ಮೊದಲ ಚಾಟ್ ಉಚಿತ", home: "ಮುಖಪುಟ", chat: "ಚಾಟ್", daily: "ದೈನಂದಿನ", profile: "ಪ್ರೊಫೈಲ್", faqTitle: "Free AI Palmistry Reading Online", faqDesc: "ಕರನ್ಯಾಸ ಶಾಸ್ತ್ರದ ಪ್ರಕಾರ...", qTitle: "FAQs", q1: "AI ನಿಖರವೇ?", a1: "ಹೌದು.", q2: "ರೇಖೆಗಳು ಬದಲಾಗಬಹುದೇ?", a2: "ಹೌದು.", limitTitle: "ಮಿತಿ ಮುಗಿದಿದೆ!", limitSub: "ರೀಚಾರ್ಜ್ ಮಾಡಿ.", chatFree: "ಉಚಿತ ಚಾಟ್", recharge: "ರೀಚಾರ್ಜ್", close: "ಮುಚ್ಚಿ", secInsights: "ಮುಖ್ಯ ಅಂಶಗಳು", secScores: "ಅಂಕಗಳು", secLines: "ಪ್ರಮುಖ ರೇಖೆಗಳು", secMounts: "ಪರ್ವತಗಳು", secPhysical: "ವಿಶ್ಲೇಷಣೆ", secUpay: "ಉಚಿತ ಪರಿಹಾರ", secMantra: "ಮಂತ್ರ", scansLeft: "ಉಳಿದ ಉಚಿತ ಸ್ಕ್ಯಾನ್‌ಗಳು" },
+    bn: { title: "হস্তরেখা পাঠ", subtitle: "বৈদিক বিশ্লেষণ", free: "ফ্রি", genderTitle: "আপনার লিঙ্গ", male: "পুরুষ", female: "মহিলা", other: "অন্যান্য", handTitle: "কোন হাত?", left: "বাম", right: "ডান", handDesc: "পুরুষের ডান হাত, মহিলার বাম হাত প্রধান।", uploadTitle: "ছবি আপলোড করুন", uploadDesc: "আপনার ভাগ্য জানুন", chooseBtn: "ছবি চয়ন করুন", errorTitle: "ত্রুটি", errSize: "10MB এর কম হতে হবে।", errType: "JPG, PNG শুধুমাত্র।", errNotPalm: "হাতের তালুর পরিষ্কার ছবি আপলোড করুন।", errNetwork: "নেটওয়ার্ক ত্রুটি। আবার চেষ্টা করুন।", complete: "সম্পন্ন", tryAnother: "অন্য ছবি", chatNow: "জ্যোতিষীর সাথে কথা বলুন", bannerTitle: "জ্যোতিষী - 24x7", bannerSub: "প্রথম চ্যাট ফ্রি", home: "হোম", chat: "চ্যাট", daily: "দৈনিক", profile: "প্রোফাইল", faqTitle: "Free AI Palmistry Reading Online", faqDesc: "হস্তরেখা শাস্ত্র অনুসারে...", qTitle: "FAQs", q1: "AI কি সঠিক?", a1: "হ্যাঁ।", q2: "রেখা পরিবর্তন হতে পারে?", a2: "হ্যাঁ।", limitTitle: "সীমা শেষ!", limitSub: "রিচার্জ করুন।", chatFree: "ফ্রি চ্যাট", recharge: "রিচার্জ", close: "বন্ধ", secInsights: "মূল ইঙ্গিত", secScores: "স্কোর", secLines: "প্রধান রেখা", secMounts: "পর্বত ও গ্রহ", secPhysical: "বিশ্লেষণ", secUpay: "বিনামূল্যে প্রতিকার", secMantra: "মন্ত্র", scansLeft: "বাকি ফ্রি স্ক্যান" },
+    mr: { title: "हस्तरेषा वाचन", subtitle: "वैदिक विश्लेषण", free: "मोफत", genderTitle: "तुमचे लिंग", male: "पुरुष", female: "स्त्री", other: "इतर", handTitle: "कोणता हात?", left: "डावा", right: "उजवा", handDesc: "पुरुषांचा उजवा, स्त्रियांचा डावा हात मुख्य.", uploadTitle: "फोटो अपलोड करा", uploadDesc: "तुमचे भविष्य जाणून घ्या", chooseBtn: "फोटो निवडा", errorTitle: "त्रुटी", errSize: "10MB पेक्षा लहान असावा.", errType: "फक्त JPG, PNG.", errNotPalm: "हाताच्या तळव्याचा स्पष्ट फोटो अपलोड करा.", errNetwork: "नेटवर्क त्रुटी. पुन्हा प्रयत्न करा.", complete: "पूर्ण", tryAnother: "दुसरा फोटो", chatNow: "ज्योतिषाशी बोला", bannerTitle: "ज्योतिषी - 24x7", bannerSub: "पहिली चॅट मोफत", home: "होम", chat: "चॅट", daily: "दैनिक", profile: "प्रोफाइल", faqTitle: "Free AI Palmistry Reading Online", faqDesc: "हस्तरेषा शास्त्रानुसार...", qTitle: "FAQs", q1: "AI बरोबर आहे का?", a1: "होय.", q2: "रेषा बदलू शकतात का?", a2: "होय.", limitTitle: "मर्यादा संपली!", limitSub: "रिचार्ज करा.", chatFree: "मोफत चॅट", recharge: "रिचार्ज", close: "बंद", secInsights: "मुख्य संकेत", secScores: "गुण", secLines: "प्रमुख रेषा", secMounts: "पर्वत आणि ग्रह", secPhysical: "विश्लेषण", secUpay: "मोफत उपाय", secMantra: "मंत्र", scansLeft: "उरलेले मोफत स्कॅन" },
+    gu: { title: "હસ્તરેખા વાંચન", subtitle: "વૈદિક વિશ્લેષણ", free: "મફત", genderTitle: "તમારું લિંગ", male: "પુરુષ", female: "સ્ત્રી", other: "અન્ય", handTitle: "કયો હાથ?", left: "ડાબો", right: "જમણો", handDesc: "પુરુષોનો જમણો, સ્ત્રીઓનો ડાબો હાથ મુખ્ય.", uploadTitle: "ફોટો અપલોડ કરો", uploadDesc: "તમારું ભાગ્ય જાણો", chooseBtn: "ફોટો પસંદ કરો", errorTitle: "ભૂલ", errSize: "10MB થી ઓછો હોવો જોઈએ.", errType: "ફક્ત JPG, PNG.", errNotPalm: "હથેળીનો સ્પષ્ટ ફોટો અપલોડ કરો.", errNetwork: "નેટવર્ક ભૂલ. ફરી પ્રયાસ કરો.", complete: "પૂર્ણ", tryAnother: "બીજો ફોટો", chatNow: "જ્યોતિષી સાથે વાત કરો", bannerTitle: "જ્યોતિષી - 24x7", bannerSub: "પ્રથમ ચેટ મફત", home: "હોમ", chat: "ચેટ", daily: "દૈનિક", profile: "પ્રોફાઇલ", faqTitle: "Free AI Palmistry Reading Online", faqDesc: "હસ્તરેખા શાસ્ત્ર અનુસાર...", qTitle: "FAQs", q1: "AI સાચું છે?", a1: "હા.", q2: "રેખાઓ બદલાઈ શકે?", a2: "હા.", limitTitle: "મર્યાદા પૂરી!", limitSub: "રિચાર્જ કરો.", chatFree: "મફત ચેટ", recharge: "રિચાર્જ", close: "બંધ", secInsights: "મુખ્ય સંકેતો", secScores: "સ્કોર", secLines: "મુખ્ય રેખાઓ", secMounts: "પર્વતો અને ગ્રહો", secPhysical: "વિશ્લેષણ", secUpay: "મફત ઉપાય", secMantra: "મંત્ર", scansLeft: "બાકી મફત સ્કેન" },
+    ml: { title: "ഹസ്തരേഖാ ശാസ്ത്രം", subtitle: "വേദ വിശകലനം", free: "സൗജന്യം", genderTitle: "നിങ്ങളുടെ ലിംഗഭേദം", male: "പുരുഷൻ", female: "സ്ത്രീ", other: "മറ്റുള്ളവ", handTitle: "ഏത് കൈ?", left: "ഇടത്", right: "വലത്", handDesc: "പുരുഷന്മാർക്ക് വലത് കൈ, സ്ത്രീകൾക്ക് ഇടത് കൈ പ്രധാനം.", uploadTitle: "ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക", uploadDesc: "നിങ്ങളുടെ വിധി അറിയുക", chooseBtn: "തിരഞ്ഞെടുക്കുക", errorTitle: "പിശക്", errSize: "10MB-ൽ കുറവായിരിക്കണം.", errType: "JPG, PNG മാത്രം.", errNotPalm: "കൈപ്പത്തിയുടെ വ്യക്തമായ ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക.", errNetwork: "നെറ്റ്‌വർക്ക് പിശക്. വീണ്ടും ശ്രമിക്കുക.", complete: "പൂർത്തിയായി", tryAnother: "മറ്റൊരു ഫോട്ടോ", chatNow: "ജ്യോതിഷിയുമായി സംസാരിക്കുക", bannerTitle: "ജ്യോതിഷി - 24x7", bannerSub: "ആദ്യ ചാറ്റ് സൗജന്യം", home: "ഹോം", chat: "ചാറ്റ്", daily: "ദിവസേന", profile: "പ്രൊഫൈൽ", faqTitle: "Free AI Palmistry Reading Online", faqDesc: "ഹസ്തരേഖാ ശാസ്ത്ര പ്രകാരം...", qTitle: "FAQs", q1: "AI കൃത്യമാണോ?", a1: "അതെ.", q2: "രേഖകൾ മാറുമോ?", a2: "അതെ.", limitTitle: "പരിധി കഴിഞ്ഞു!", limitSub: "റീചാർജ് ചെയ്യുക.", chatFree: "സൗജന്യ ചാറ്റ്", recharge: "റീചാർജ്", close: "അടയ്ക്കുക", secInsights: "പ്രധാന സൂചനകൾ", secScores: "സ്കോറുകൾ", secLines: "പ്രധാന രേഖകൾ", secMounts: "പർവ്വതങ്ങൾ", secPhysical: "വിശകലനം", secUpay: "സൗജന്യ പരിഹാരം", secMantra: "മന്ത്രം", scansLeft: "ബാക്കിയുള്ള സൗജന്യ സ്കാനുകൾ" },
   };
   return ui[lang]?.[key] || ui["hinglish"][key] || key;
 };
@@ -106,7 +124,8 @@ export default function PalmistryPage() {
   const [loading, setLoading] = useState(false);
   const [stepIdx, setStepIdx] = useState(0);
   const [error, setError] = useState<string | null>(null);
-  const [results, setResults] = useState<PalmResult[] | null>(null);
+  const [palmData, setPalmData] = useState<PalmApiResult | null>(null);
+  const [scansLeft, setScansLeft] = useState<number | null>(null);
   const [showLimitModal, setShowLimitModal] = useState(false);
 
   const handleGenderChange = (val: "male" | "female" | "other") => {
@@ -120,7 +139,7 @@ export default function PalmistryPage() {
     if (!file) return;
 
     setError(null);
-    setResults(null);
+    setPalmData(null);
 
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
       setError(getUIText(lang, "errType"));
@@ -131,16 +150,13 @@ export default function PalmistryPage() {
       return;
     }
 
-    const reader = new FileReader();
-    reader.onload = async () => {
-      const base64 = reader.result as string;
-      setImagePreview(base64);
-      await analyzePalm(base64);
-    };
-    reader.readAsDataURL(file);
+    const previewUrl = URL.createObjectURL(file);
+    setImagePreview(previewUrl);
+    await analyzePalm(file);
   };
 
-  const analyzePalm = async (imageBase64: string) => {
+  // ✅ Fixed: Connects to actual `/api/palm` with `FormData` & handles real response/errors
+  const analyzePalm = async (file: File) => {
     setLoading(true);
     setStepIdx(0);
 
@@ -149,47 +165,63 @@ export default function PalmistryPage() {
     }, 1500);
 
     try {
-      const res = await fetch("/api/palmistry", {
+      const formData = new FormData();
+      formData.append("image", file);
+      formData.append("gender", gender);
+      formData.append("hand", hand);
+      formData.append("language", lang);
+
+      const res = await fetch("/api/palm", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ image: imageBase64, gender, hand, language: lang }),
+        body: formData,
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       clearInterval(interval);
 
-      if (res.status === 402 || data?.limitReached) {
+      // 401: Guest / Login required
+      if (res.status === 401 || data?.code === "LOGIN_REQUIRED") {
+        router.push("/login?redirect=/palmistry");
+        return;
+      }
+
+      // 402: Free limit exhausted / Insufficient wallet balance
+      if (res.status === 402 || data?.limitReached || data?.code === "INSUFFICIENT_BALANCE") {
         setShowLimitModal(true);
         setLoading(false);
         return;
       }
 
-      if (!res.ok || data?.error) {
-        setError(data?.error || getUIText(lang, "errNotPalm"));
+      // 422: Invalid / non-palm image
+      if (res.status === 422 || data?.code === "INVALID_IMAGE") {
+        setError(data?.error || data?.message || getUIText(lang, "errNotPalm"));
         setLoading(false);
         return;
       }
 
-      setResults(
-        data.results || [
-          {
-            title: "Life & Vitality",
-            insight: data.analysis || "Your palm lines show strong resilience and steady progress.",
-            hook: "Consult an astrologer for personalized remedies.",
-          },
-        ]
-      );
+      // 500 or other API errors
+      if (!res.ok || !data?.success || !data?.result) {
+        setError(data?.error || data?.message || getUIText(lang, "errNetwork"));
+        setLoading(false);
+        return;
+      }
+
+      setPalmData(data.result as PalmApiResult);
+      if (typeof data.scansLeft === "number") {
+        setScansLeft(data.scansLeft);
+      }
     } catch {
       clearInterval(interval);
-      setError(getUIText(lang, "errNotPalm"));
+      setError(getUIText(lang, "errNetwork"));
     } finally {
       setLoading(false);
     }
   };
 
   const resetAll = () => {
+    if (imagePreview) URL.revokeObjectURL(imagePreview);
     setImagePreview(null);
-    setResults(null);
+    setPalmData(null);
     setError(null);
     if (fileInputRef.current) fileInputRef.current.value = "";
   };
@@ -197,37 +229,38 @@ export default function PalmistryPage() {
   const loadingSteps = getLoadingSteps(lang);
 
   return (
-    <div className="min-h-screen w-full bg-[#070b14] text-white flex flex-col pb-32">
+    <div className="min-h-screen w-full bg-[#080A16] text-[#E8EAF2] flex flex-col pb-32">
       {/* FULL-WIDTH MAIN CONTAINER */}
       <main className="w-full px-3 sm:px-5 pt-3 space-y-3.5">
         {/* TOP HEADER CARD */}
-        <div className="w-full bg-[#111827] border border-slate-800/90 rounded-2xl px-4 py-3.5 flex items-center justify-between shadow-md">
+        <div className="w-full bg-[#121A2B] border border-[#302741] rounded-2xl px-4 py-3.5 flex items-center justify-between shadow-md">
           <div className="flex items-center gap-3">
             <button
               onClick={() => router.back()}
               aria-label="Go Back"
-              className="w-9 h-9 rounded-full bg-[#1e293b] hover:bg-slate-700 flex items-center justify-center text-slate-300 transition"
+              className="w-9 h-9 rounded-full bg-[#1D273A] hover:bg-[#302741] flex items-center justify-center text-[#E8EAF2] transition"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
             <div>
-              <h1 className="text-sm sm:text-base font-bold tracking-wider text-amber-500 uppercase leading-tight">
+              <h1 className="text-sm sm:text-base font-bold tracking-wider text-[#E4B15A] uppercase leading-tight">
                 {getUIText(lang, "title")}
               </h1>
-              <p className="text-xs text-slate-400">{getUIText(lang, "subtitle")}</p>
+              <p className="text-xs text-[#AFA5BF]">{getUIText(lang, "subtitle")}</p>
             </div>
           </div>
 
-          <span className="px-3 py-1 rounded-full text-[11px] font-bold tracking-wider bg-emerald-950/90 text-emerald-400 border border-emerald-600/40">
-            {getUIText(lang, "free")}
+          {/* Brand-Compatible Gold FREE Badge */}
+          <span className="px-3 py-1 rounded-full text-[11px] font-bold tracking-wider bg-[#332817] text-[#E4B15A] border border-[#E4B15A]/40">
+            {scansLeft !== null ? `${scansLeft} ${getUIText(lang, "free")}` : getUIText(lang, "free")}
           </span>
         </div>
 
-        {/* MAIN SELECTION & UPLOAD CARD (WIDE SPREAD) */}
-        <div className="w-full bg-[#111827] border border-slate-800/90 rounded-2xl p-4 sm:p-6 space-y-5 shadow-lg">
+        {/* MAIN SELECTION & UPLOAD CARD */}
+        <div className="w-full bg-[#121A2B] border border-[#302741] rounded-2xl p-4 sm:p-6 space-y-5 shadow-lg">
           {/* Gender Selection */}
           <div className="w-full space-y-2">
-            <label className="block text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+            <label className="block text-[11px] font-semibold tracking-wider text-[#AFA5BF] uppercase">
               {getUIText(lang, "genderTitle")}
             </label>
             <div className="grid grid-cols-3 gap-2.5 w-full">
@@ -238,8 +271,8 @@ export default function PalmistryPage() {
                   onClick={() => handleGenderChange(item)}
                   className={`w-full py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium border transition ${
                     gender === item
-                      ? "bg-[#1e293b] border-amber-500/80 text-amber-400 shadow-sm"
-                      : "bg-[#192234] border-slate-700/70 text-slate-300 hover:border-slate-600"
+                      ? "bg-[#211A32] border-[#E4B15A] text-[#F0C75E] shadow-[0_0_12px_rgba(228,177,90,0.18)]"
+                      : "bg-[#1D273A] border-slate-700/70 text-[#E8EAF2] hover:border-slate-500"
                   }`}
                 >
                   {getUIText(lang, item)}
@@ -250,7 +283,7 @@ export default function PalmistryPage() {
 
           {/* Hand Selection */}
           <div className="w-full space-y-2">
-            <label className="block text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+            <label className="block text-[11px] font-semibold tracking-wider text-[#AFA5BF] uppercase">
               {getUIText(lang, "handTitle")}
             </label>
             <div className="grid grid-cols-2 gap-2.5 w-full">
@@ -261,41 +294,41 @@ export default function PalmistryPage() {
                   onClick={() => setHand(side)}
                   className={`w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium border transition ${
                     hand === side
-                      ? "bg-[#1e293b] border-amber-500/80 text-amber-400 shadow-sm"
-                      : "bg-[#192234] border-slate-700/70 text-slate-300 hover:border-slate-600"
+                      ? "bg-[#211A32] border-[#E4B15A] text-[#F0C75E] shadow-[0_0_12px_rgba(228,177,90,0.18)]"
+                      : "bg-[#1D273A] border-slate-700/70 text-[#E8EAF2] hover:border-slate-500"
                   }`}
                 >
                   {getUIText(lang, side)}
                 </button>
               ))}
             </div>
-            <p className="text-[11px] text-slate-400 pt-0.5">
+            <p className="text-[11px] text-[#AFA5BF] pt-0.5">
               {getUIText(lang, "handDesc")}
             </p>
           </div>
 
           {/* Divider */}
-          <div className="w-full border-t border-slate-800/90" />
+          <div className="w-full border-t border-[#302741]" />
 
           {/* Upload / Preview / Analysis Area */}
           {!imagePreview ? (
             <div className="w-full pt-3 pb-2 flex flex-col items-center text-center space-y-4">
-              {/* Glowing Orange Circle Palm Icon */}
-              <div className="w-16 h-16 rounded-full bg-gradient-to-b from-amber-500 to-orange-600 flex items-center justify-center shadow-[0_0_25px_rgba(245,158,11,0.35)]">
-                <Hand className="w-8 h-8 text-white" />
+              {/* Champagne Gold Circle Palm Icon */}
+              <div className="w-16 h-16 rounded-full bg-gradient-to-b from-[#F0C75E] to-[#D9A52A] flex items-center justify-center shadow-[0_0_24px_rgba(228,177,90,0.3)]">
+                <Hand className="w-8 h-8 text-[#080A16]" />
               </div>
 
               <div className="space-y-1">
-                <h2 className="text-base sm:text-lg font-bold text-white">
+                <h2 className="text-base sm:text-lg font-bold text-[#F4EAD7]">
                   {getUIText(lang, "uploadTitle")}
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-400">
+                <p className="text-xs sm:text-sm text-[#AFA5BF]">
                   {getUIText(lang, "uploadDesc")}
                 </p>
               </div>
 
               {error && (
-                <div className="w-full bg-red-950/60 border border-red-500/40 rounded-xl px-4 py-3 flex items-center gap-2.5 text-left text-xs text-red-300">
+                <div className="w-full bg-[#2A121B] border border-red-400/40 rounded-xl px-4 py-3 flex items-center gap-2.5 text-left text-xs text-red-200">
                   <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
                   <span>{error}</span>
                 </div>
@@ -309,10 +342,11 @@ export default function PalmistryPage() {
                 className="hidden"
               />
 
+              {/* Option B Primary CTA: Gold Background + Dark Navy Text */}
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#b4690e] to-[#d97706] hover:from-[#c77410] hover:to-[#e0820b] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md transition active:scale-[0.99]"
+                className="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#E4B15A] to-[#D9A52A] hover:from-[#F0C75E] hover:to-[#E4B15A] text-[#080A16] font-bold text-sm flex items-center justify-center gap-2 shadow-[0_4px_20px_rgba(228,177,90,0.25)] transition active:scale-[0.99]"
               >
                 <Upload className="w-4 h-4" />
                 <span>{getUIText(lang, "chooseBtn")}</span>
@@ -321,7 +355,7 @@ export default function PalmistryPage() {
           ) : (
             <div className="w-full space-y-4">
               {/* Square/Contained Image Preview */}
-              <div className="relative w-full h-64 sm:h-80 rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
+              <div className="relative w-full h-64 sm:h-80 rounded-xl overflow-hidden bg-[#080A16] border border-[#302741]">
                 <img
                   src={imagePreview}
                   alt="Uploaded Palm"
@@ -337,63 +371,174 @@ export default function PalmistryPage() {
               </div>
 
               {loading && (
-                <div className="w-full bg-[#192234] border border-amber-500/30 rounded-xl p-5 flex flex-col items-center text-center space-y-3">
-                  <Sparkles className="w-7 h-7 text-amber-400 animate-spin" />
-                  <p className="text-sm font-medium text-amber-300">
+                <div className="w-full bg-[#211A32] border border-[#E4B15A]/40 rounded-xl p-5 flex flex-col items-center text-center space-y-3">
+                  <Sparkles className="w-7 h-7 text-[#E4B15A] animate-spin" />
+                  <p className="text-sm font-medium text-[#F0C75E]">
                     {loadingSteps[stepIdx]}
                   </p>
                 </div>
               )}
 
               {error && !loading && (
-                <div className="w-full bg-red-950/60 border border-red-500/40 rounded-xl p-4 space-y-3">
-                  <div className="flex items-center gap-2 text-red-300 text-xs sm:text-sm">
+                <div className="w-full bg-[#2A121B] border border-red-400/40 rounded-xl p-4 space-y-3">
+                  <div className="flex items-center gap-2 text-red-200 text-xs sm:text-sm">
                     <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
                     <span>{error}</span>
                   </div>
                   <button
                     type="button"
                     onClick={resetAll}
-                    className="w-full py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white"
+                    className="w-full py-2.5 rounded-lg bg-[#1D273A] hover:bg-[#302741] text-xs font-semibold text-[#E8EAF2]"
                   >
                     {getUIText(lang, "tryAnother")}
                   </button>
                 </div>
               )}
 
-              {results && !loading && (
-                <div className="w-full space-y-3">
-                  <div className="flex items-center gap-2 text-emerald-400 text-xs sm:text-sm font-semibold">
-                    <CheckCircle className="w-4 h-4" />
-                    <span>{getUIText(lang, "complete")}</span>
+              {/* ✅ REAL BACKEND RESULT MAPPING */}
+              {palmData && !loading && (
+                <div className="w-full space-y-3.5">
+                  <div className="flex items-center justify-between text-xs sm:text-sm font-semibold">
+                    <div className="flex items-center gap-2 text-[#E4B15A]">
+                      <CheckCircle className="w-4 h-4" />
+                      <span>{getUIText(lang, "complete")}</span>
+                    </div>
+                    {scansLeft !== null && (
+                      <span className="text-[11px] text-[#AFA5BF]">
+                        {getUIText(lang, "scansLeft")}: {scansLeft}
+                      </span>
+                    )}
                   </div>
 
-                  {results.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="w-full bg-[#192234] border border-slate-700/80 rounded-xl p-4 space-y-1.5"
-                    >
-                      <h3 className="text-sm font-bold text-amber-400">{item.title}</h3>
-                      <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                        {item.insight}
+                  {/* 1. Barnum Lines / Key Highlights */}
+                  {Array.isArray(palmData.barnumLines) && palmData.barnumLines.length > 0 && (
+                    <div className="w-full bg-[#211A32] border border-[#E4B15A]/30 rounded-xl p-4 space-y-2">
+                      <h3 className="text-sm font-bold text-[#E4B15A]">
+                        {getUIText(lang, "secInsights")}
+                      </h3>
+                      <ul className="space-y-1.5 text-xs sm:text-sm text-[#F4EAD7]">
+                        {palmData.barnumLines.map((line, i) => (
+                          <li key={i} className="flex items-start gap-2">
+                            <span className="text-[#E4B15A] mt-0.5">✦</span>
+                            <span>{line}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {/* 2. Life Scores */}
+                  {palmData.scores && Object.keys(palmData.scores).length > 0 && (
+                    <div className="w-full bg-[#1D273A] border border-[#302741] rounded-xl p-4 space-y-2.5">
+                      <h3 className="text-sm font-bold text-[#E4B15A]">
+                        {getUIText(lang, "secScores")}
+                      </h3>
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        {Object.entries(palmData.scores).map(([key, val]) => (
+                          <div
+                            key={key}
+                            className="bg-[#121A2B] border border-[#302741] rounded-lg p-2.5 text-center"
+                          >
+                            <p className="text-[11px] uppercase text-[#AFA5BF]">{key}</p>
+                            <p className="text-sm font-bold text-[#F0C75E] mt-0.5">{String(val)}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* 3. Major Lines (Life, Head, Heart, Fate) */}
+                  {palmData.lines && Object.keys(palmData.lines).length > 0 && (
+                    <div className="w-full bg-[#1D273A] border border-[#302741] rounded-xl p-4 space-y-3">
+                      <h3 className="text-sm font-bold text-[#E4B15A]">
+                        {getUIText(lang, "secLines")}
+                      </h3>
+                      <div className="space-y-2.5">
+                        {Object.entries(palmData.lines).map(([lineName, desc]) => (
+                          <div key={lineName} className="bg-[#121A2B] rounded-lg p-3 space-y-1">
+                            <p className="text-xs font-bold uppercase text-[#F0C75E]">{lineName}</p>
+                            <p className="text-xs sm:text-sm text-[#E8EAF2] leading-relaxed">{desc}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* 4. Planetary Mounts */}
+                  {palmData.mounts && Object.keys(palmData.mounts).length > 0 && (
+                    <div className="w-full bg-[#1D273A] border border-[#302741] rounded-xl p-4 space-y-3">
+                      <h3 className="text-sm font-bold text-[#E4B15A]">
+                        {getUIText(lang, "secMounts")}
+                      </h3>
+                      <div className="space-y-2.5">
+                        {Object.entries(palmData.mounts).map(([mountName, desc]) => (
+                          <div key={mountName} className="bg-[#121A2B] rounded-lg p-3 space-y-1">
+                            <p className="text-xs font-bold uppercase text-[#F0C75E]">{mountName}</p>
+                            <p className="text-xs sm:text-sm text-[#E8EAF2] leading-relaxed">{desc}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* 5. Physical / Hand Structure */}
+                  {palmData.physical && (
+                    <div className="w-full bg-[#1D273A] border border-[#302741] rounded-xl p-4 space-y-1.5">
+                      <h3 className="text-sm font-bold text-[#E4B15A]">
+                        {getUIText(lang, "secPhysical")}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#E8EAF2] leading-relaxed">
+                        {palmData.physical}
                       </p>
-                      {item.hook && (
-                        <p className="text-xs text-amber-300/90 pt-1">{item.hook}</p>
+                    </div>
+                  )}
+
+                  {/* 6. Free Vedic Upay & Mantra */}
+                  {(palmData.freeUpay || palmData.mantra) && (
+                    <div className="w-full bg-[#211A32] border border-[#E4B15A]/40 rounded-xl p-4 space-y-3">
+                      {palmData.freeUpay && (
+                        <div className="space-y-1">
+                          <h3 className="text-sm font-bold text-[#E4B15A] flex items-center gap-1.5">
+                            <ShieldCheck className="w-4 h-4" />
+                            <span>{getUIText(lang, "secUpay")}</span>
+                          </h3>
+                          <p className="text-xs sm:text-sm text-[#F4EAD7] leading-relaxed">
+                            {palmData.freeUpay}
+                          </p>
+                        </div>
+                      )}
+                      {palmData.mantra && (
+                        <div className="bg-[#121A2B] border border-[#E4B15A]/30 rounded-lg p-3 space-y-1">
+                          <p className="text-[11px] font-semibold uppercase text-[#AFA5BF]">
+                            {getUIText(lang, "secMantra")}
+                          </p>
+                          <p className="text-xs sm:text-sm font-semibold text-[#F0C75E]">
+                            {palmData.mantra}
+                          </p>
+                        </div>
                       )}
                     </div>
-                  ))}
+                  )}
 
+                  {/* 7. Suspense Hook */}
+                  {palmData.suspenseHook && (
+                    <div className="w-full bg-[#332817]/70 border border-[#E4B15A]/40 rounded-xl p-3.5 text-xs sm:text-sm text-[#F4EAD7]">
+                      {palmData.suspenseHook}
+                    </div>
+                  )}
+
+                  {/* Action Buttons */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
                     <button
                       type="button"
                       onClick={resetAll}
-                      className="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-200"
+                      className="w-full py-3 rounded-xl bg-[#1D273A] hover:bg-[#302741] text-xs sm:text-sm font-semibold text-[#E8EAF2]"
                     >
                       {getUIText(lang, "tryAnother")}
                     </button>
                     <Link
                       href="/chat"
-                      className="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2"
+                      className="w-full py-3 rounded-xl bg-gradient-to-r from-[#E4B15A] to-[#D9A52A] text-[#080A16] text-xs sm:text-sm font-bold flex items-center justify-center gap-2"
                     >
                       <MessageCircle className="w-4 h-4" />
                       <span>{getUIText(lang, "chatNow")}</span>
@@ -406,33 +551,33 @@ export default function PalmistryPage() {
         </div>
 
         {/* FULL-WIDTH SEO & FAQ CARD */}
-        <section className="w-full bg-[#111827] border border-slate-800/90 rounded-2xl p-4 sm:p-6 space-y-4 shadow-md">
-          <h2 className="text-sm sm:text-base font-bold text-white">
+        <section className="w-full bg-[#121A2B] border border-[#302741] rounded-2xl p-4 sm:p-6 space-y-4 shadow-md">
+          <h2 className="text-sm sm:text-base font-bold text-[#F4EAD7]">
             {getUIText(lang, "faqTitle")}
           </h2>
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#E8EAF2]/90 leading-relaxed">
             {getUIText(lang, "faqDesc")}
           </p>
 
           <div className="space-y-3 pt-1">
-            <h3 className="text-xs sm:text-sm font-bold text-amber-400">
+            <h3 className="text-xs sm:text-sm font-bold text-[#E4B15A]">
               {getUIText(lang, "qTitle")}
             </h3>
 
             <div className="space-y-1">
-              <p className="text-xs sm:text-sm font-semibold text-white">
+              <p className="text-xs sm:text-sm font-semibold text-[#F4EAD7]">
                 Q: {getUIText(lang, "q1")}
               </p>
-              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#AFA5BF] leading-relaxed">
                 A: {getUIText(lang, "a1")}
               </p>
             </div>
 
             <div className="space-y-1">
-              <p className="text-xs sm:text-sm font-semibold text-white">
+              <p className="text-xs sm:text-sm font-semibold text-[#F4EAD7]">
                 Q: {getUIText(lang, "q2")}
               </p>
-              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#AFA5BF] leading-relaxed">
                 A: {getUIText(lang, "a2")}
               </p>
             </div>
@@ -440,65 +585,64 @@ export default function PalmistryPage() {
         </section>
 
         {/* FOOTER LINKS */}
-        <footer className="w-full pt-3 pb-4 text-center space-y-2 text-[11px] text-slate-400">
-          <div className="flex items-center justify-center gap-4 text-slate-300 font-medium">
-            <Link href="/privacy-policy" className="hover:text-amber-400">
+        <footer className="w-full pt-3 pb-4 text-center space-y-2 text-[11px] text-[#AFA5BF]">
+          <div className="flex items-center justify-center gap-4 text-[#E8EAF2] font-medium">
+            <Link href="/privacy-policy" className="hover:text-[#E4B15A]">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="hover:text-amber-400">
+            <Link href="/terms" className="hover:text-[#E4B15A]">
               Terms &amp; Refund Policy
             </Link>
-            <Link href="/contact" className="hover:text-amber-400">
+            <Link href="/contact" className="hover:text-[#E4B15A]">
               Contact Us
             </Link>
           </div>
           <p>© 2026 GitaTalk (gitatalk.in). All rights reserved.</p>
-          <p className="text-[10px] text-slate-500">
+          <p className="text-[10px] text-[#969FB2]">
             Astrology is for guidance purposes only, not a substitute for professional advice.
           </p>
         </footer>
       </main>
 
-      {/* BOTTOM STICKY ASTROLOGER BANNER + NAVIGATION */}
+      {/* BOTTOM STICKY ASTROLOGER BANNER (Deep Burgundy / Night Indigo + Gold Glow) */}
       <div className="fixed bottom-0 left-0 right-0 z-40 w-full">
-        {/* Red Astrologer Promo Strip */}
         <Link
           href="/chat"
-          className="w-full bg-gradient-to-r from-[#881337] via-[#9f1239] to-[#881337] px-4 py-2.5 flex items-center justify-between border-t border-rose-500/30"
+          className="w-full bg-gradient-to-r from-[#140E22] via-[#2B1528] to-[#140E22] px-4 py-2.5 flex items-center justify-between border-t border-[#E4B15A]/40 shadow-[0_-4px_18px_rgba(228,177,90,0.12)]"
         >
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-rose-950/80 border border-rose-400/40 flex items-center justify-center shrink-0">
-              <Sparkles className="w-4 h-4 text-amber-300" />
+            <div className="w-8 h-8 rounded-full bg-[#211A32] border border-[#E4B15A]/50 flex items-center justify-center shrink-0">
+              <Sparkles className="w-4 h-4 text-[#E4B15A]" />
             </div>
             <div>
-              <p className="text-xs font-bold text-white leading-tight">
+              <p className="text-xs font-bold text-[#F4EAD7] leading-tight">
                 {getUIText(lang, "bannerTitle")}
               </p>
-              <p className="text-[11px] text-rose-100 leading-tight">
+              <p className="text-[11px] text-[#AFA5BF] leading-tight">
                 {getUIText(lang, "bannerSub")}
               </p>
             </div>
           </div>
-          <span className="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold uppercase shrink-0">
+          <span className="px-2.5 py-1 rounded-full bg-[#332817] text-[#E4B15A] border border-[#E4B15A]/50 text-[10px] font-extrabold uppercase shrink-0">
             FREE
           </span>
         </Link>
 
         {/* Bottom Tab Bar */}
-        <nav className="w-full bg-[#0b1120] border-t border-slate-800 grid grid-cols-4 py-2 text-[11px] text-slate-400">
-          <Link href="/" className="flex flex-col items-center gap-1 hover:text-amber-400">
+        <nav className="w-full bg-[#080A16] border-t border-[#302741] grid grid-cols-4 py-2 text-[11px] text-[#AFA5BF]">
+          <Link href="/" className="flex flex-col items-center gap-1 hover:text-[#E4B15A]">
             <Home className="w-4 h-4" />
             <span>{getUIText(lang, "home")}</span>
           </Link>
-          <Link href="/chat" className="flex flex-col items-center gap-1 hover:text-amber-400">
+          <Link href="/chat" className="flex flex-col items-center gap-1 hover:text-[#E4B15A]">
             <MessageCircle className="w-4 h-4" />
             <span>{getUIText(lang, "chat")}</span>
           </Link>
-          <Link href="/horoscope" className="flex flex-col items-center gap-1 hover:text-amber-400">
+          <Link href="/horoscope" className="flex flex-col items-center gap-1 hover:text-[#E4B15A]">
             <Sun className="w-4 h-4" />
             <span>{getUIText(lang, "daily")}</span>
           </Link>
-          <Link href="/profile" className="flex flex-col items-center gap-1 hover:text-amber-400">
+          <Link href="/profile" className="flex flex-col items-center gap-1 hover:text-[#E4B15A]">
             <User className="w-4 h-4" />
             <span>{getUIText(lang, "profile")}</span>
           </Link>
@@ -508,37 +652,37 @@ export default function PalmistryPage() {
       {/* LIMIT EXHAUSTED BOTTOM-SHEET MODAL */}
       {showLimitModal && (
         <div className="fixed inset-0 z-50 bg-black/75 flex items-end justify-center">
-          <div className="w-full bg-[#111827] border-t border-slate-700 rounded-t-3xl p-6 space-y-4">
-            <div className="w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center mx-auto">
+          <div className="w-full bg-[#121A2B] border-t border-[#E4B15A]/40 rounded-t-3xl p-6 space-y-4">
+            <div className="w-12 h-12 rounded-full bg-[#332817] text-[#E4B15A] flex items-center justify-center mx-auto">
               <Lock className="w-6 h-6" />
             </div>
             <div className="text-center space-y-1">
-              <h3 className="text-base font-bold text-white">
+              <h3 className="text-base font-bold text-[#F4EAD7]">
                 {getUIText(lang, "limitTitle")}
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[#AFA5BF]">
                 {getUIText(lang, "limitSub")}
               </p>
             </div>
             <div className="space-y-2.5">
               <Link
                 href="/chat"
-                className="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white text-sm font-semibold flex items-center justify-center gap-2"
+                className="w-full py-3 rounded-xl bg-gradient-to-r from-[#E4B15A] to-[#D9A52A] text-[#080A16] text-sm font-bold flex items-center justify-center gap-2"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>{getUIText(lang, "chatFree")}</span>
               </Link>
               <Link
                 href="/wallet"
-                className="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold flex items-center justify-center gap-2"
+                className="w-full py-3 rounded-xl bg-[#1D273A] hover:bg-[#302741] text-[#E8EAF2] text-sm font-semibold flex items-center justify-center gap-2"
               >
-                <Wallet className="w-4 h-4" />
+                <Wallet className="w-4 h-4 text-[#E4B15A]" />
                 <span>{getUIText(lang, "recharge")}</span>
               </Link>
               <button
                 type="button"
                 onClick={() => setShowLimitModal(false)}
-                className="w-full py-2.5 text-xs text-slate-400 hover:text-white"
+                className="w-full py-2.5 text-xs text-[#AFA5BF] hover:text-white"
               >
                 {getUIText(lang, "close")}
               </button>
