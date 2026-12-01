@@ -1,16 +1,12 @@
-// app/sitemap.ts
 import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://www.gitatalk.in'; // 🔥 www जोड़ दिया (क्योंकि आपकी साइट www पर है)
-  const currentDate = new Date(); 
+  const baseUrl = 'https://www.gitatalk.in';
+  const currentDate = new Date();
 
   const locales = ['en', 'hi', 'hinglish', 'te', 'ta', 'kn', 'bn', 'mr', 'gu', 'ml'];
-  
-  // Google Hreflang के लिए (hinglish हटा हुआ है)
   const hreflangLocales = ['en', 'hi', 'te', 'ta', 'kn', 'bn', 'mr', 'gu', 'ml'];
 
-  // मुख्य पेज (जो हर भाषा में अलग-अलग खुलते हैं)
   const mainRoutes = [
     { path: '', changeFreq: 'daily' as const, priority: 1.0 },
     { path: '/chat', changeFreq: 'always' as const, priority: 0.95 },
@@ -23,11 +19,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const sitemapEntries: MetadataRoute.Sitemap = [];
 
-  // 1. Main Routes जो Localized हैं (सभी 10 भाषाएं)
+  // 1. Main Routes (सभी 10 भाषाओं में)
   mainRoutes.forEach((route) => {
     locales.forEach((locale) => {
       const languages: Record<string, string> = {};
-      
+
       hreflangLocales.forEach((l) => {
         languages[l] = `${baseUrl}/${l}${route.path}`;
       });
@@ -45,14 +41,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
-  // 2. Daily (राशिफल) - यह हर भाषा में नहीं है, सिर्फ 1 है
-  sitemapEntries.push({
-    url: `${baseUrl}/daily`,
-  sitemapEntries.push({ url: `${baseUrl}/remedies`, lastModified: currentDate, changeFrequency: 'weekly', priority: 0.9 });
-    lastModified: currentDate,
-    changeFrequency: 'daily',
-    priority: 0.9,
-  });
+  // 2. Daily Horoscope & AI Gemstone Recommendation
+  sitemapEntries.push(
+    {
+      url: `${baseUrl}/daily`,
+      lastModified: currentDate,
+      changeFrequency: 'daily',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/remedies`,
+      lastModified: currentDate,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    }
+  );
 
   // 3. कानूनी पेज (सिर्फ English में)
   sitemapEntries.push(
