@@ -2,7 +2,7 @@
 import { MetadataRoute } from 'next';
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = "https://gitatalk.in"; 
+  const baseUrl = "https://www.gitatalk.in"; // 🔥 यहाँ www जोड़ दिया है
 
   return {
     rules: {
