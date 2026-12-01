@@ -2,16 +2,15 @@
 import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://gitatalk.in'; // 🔥 Fix 1: www हटा दिया
-  const currentDate = new Date(); // 🔥 Fix 2: आज की तारीख (Future date की गलती सुधरी)
+  const baseUrl = 'https://www.gitatalk.in'; // 🔥 www जोड़ दिया (क्योंकि आपकी साइट www पर है)
+  const currentDate = new Date(); 
 
-  // सभी 10 भाषाएं (URL बनाने के लिए)
   const locales = ['en', 'hi', 'hinglish', 'te', 'ta', 'kn', 'bn', 'mr', 'gu', 'ml'];
   
-  // 🔥 Fix 3: Google Hreflang के लिए सिर्फ वैध भाषाएं (hinglish हटा दिया)
+  // Google Hreflang के लिए (hinglish हटा हुआ है)
   const hreflangLocales = ['en', 'hi', 'te', 'ta', 'kn', 'bn', 'mr', 'gu', 'ml'];
 
-  // मुख्य पेज (सभी 10 भाषाओं में)
+  // मुख्य पेज (जो हर भाषा में अलग-अलग खुलते हैं)
   const mainRoutes = [
     { path: '', changeFreq: 'daily' as const, priority: 1.0 },
     { path: '/chat', changeFreq: 'always' as const, priority: 0.95 },
@@ -20,30 +19,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/palmistry', changeFreq: 'monthly' as const, priority: 0.8 },
     { path: '/face-reading', changeFreq: 'monthly' as const, priority: 0.8 },
     { path: '/panchang', changeFreq: 'daily' as const, priority: 0.8 },
-    { path: '/daily', changeFreq: 'daily' as const, priority: 0.8 }, // 🔥 Fix 4: राशिफल (Horoscope) जोड़ दिया
-  ];
-
-  // कानूनी पेज (सिर्फ English में, ताकि Crawl Budget बचे)
-  const legalRoutes = [
-    { path: '/privacy', changeFreq: 'yearly' as const, priority: 0.3 },
-    { path: '/terms', changeFreq: 'yearly' as const, priority: 0.3 },
   ];
 
   const sitemapEntries: MetadataRoute.Sitemap = [];
 
-  // 1. Main Routes के लिए (सभी भाषाएं + Hreflang)
+  // 1. Main Routes जो Localized हैं (सभी 10 भाषाएं)
   mainRoutes.forEach((route) => {
     locales.forEach((locale) => {
       const languages: Record<string, string> = {};
       
-      // Hreflang में सिर्फ valid भाषाएं डालेंगे
       hreflangLocales.forEach((l) => {
         languages[l] = `${baseUrl}/${l}${route.path}`;
       });
       languages['x-default'] = `${baseUrl}/en${route.path}`;
 
       sitemapEntries.push({
-        url: `${baseUrl}/${locale}${route.path}`, // URL में hinglish भी शामिल रहेगा
+        url: `${baseUrl}/${locale}${route.path}`,
         lastModified: currentDate,
         changeFrequency: route.changeFreq,
         priority: route.priority,
@@ -54,15 +45,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
-  // 2. Legal Routes के लिए (सिर्फ English में)
-  legalRoutes.forEach((route) => {
-    sitemapEntries.push({
-      url: `${baseUrl}/en${route.path}`,
-      lastModified: currentDate,
-      changeFrequency: route.changeFreq,
-      priority: route.priority,
-    });
+  // 2. Daily (राशिफल) - यह हर भाषा में नहीं है, सिर्फ 1 है
+  sitemapEntries.push({
+    url: `${baseUrl}/daily`,
+    lastModified: currentDate,
+    changeFrequency: 'daily',
+    priority: 0.9,
   });
+
+  // 3. कानूनी पेज (सिर्फ English में)
+  sitemapEntries.push(
+    { url: `${baseUrl}/en/privacy`, lastModified: currentDate, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${baseUrl}/en/terms`, lastModified: currentDate, changeFrequency: 'yearly', priority: 0.3 }
+  );
 
   return sitemapEntries;
 }
