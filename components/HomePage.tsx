@@ -138,12 +138,15 @@ export default function HomePage({ lang: langProp }: { lang?: string } = {}) {
           <img src="/icon-192.png" alt="Logo" className="h-[38px] w-[38px] rounded-full object-cover border border-orange-500/50" onError={(e) => { (e.target as HTMLImageElement).src = 'https://ui-avatars.com/api/?name=G&background=ff6b00&color=fff'; }} />
           <span className="text-[20px] font-bold tracking-tight text-white">{t("appName")}</span>
         </div>
-        <div className="flex items-center gap-2.5">
-          <Link href="/settings" <Link href="/settings" className="rounded-full p-2.5 ...">
-  <Settings size={20} />
-</Link> className="rounded-full p-2.5 bg-[#151d2c] text-slate-300 border border-slate-700 hover:bg-[#1f2937]">
-            <Settings size={20} />
-          </Link>
+  <div className="flex items-center gap-2.5">
+  <Link
+    href="/settings"
+    aria-label="Settings"
+    title="Settings"
+    className="rounded-full p-2.5 bg-[#151d2c] text-slate-300 border border-slate-700 hover:bg-[#1f2937]"
+  >
+    <Settings size={20} aria-hidden="true" />
+  </Link>
           
           <Link 
             href="/wallet" 
