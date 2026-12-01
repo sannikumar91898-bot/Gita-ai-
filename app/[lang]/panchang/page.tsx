@@ -13,7 +13,7 @@ export async function generateMetadata({
   return {
     title: isHindi ? 'आज का पंचांग - GitaTalk' : 'Today Panchang - GitaTalk',
     description: isHindi ? 'आज का पंचांग, तिथि, नक्षत्र और सूर्योदय का समय देखें।' : 'Check today Panchang, tithi, nakshatra, and sunrise timings.',
-    alternates: { canonical: `https://gitatalk.in/${resolvedParams.lang}/panchang` },
+    alternates: { canonical: `https://www.gitatalk.in/${resolvedParams.lang}/panchang` },
   };
 }
 

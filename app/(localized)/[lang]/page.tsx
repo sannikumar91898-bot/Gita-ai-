@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import HomePage from "@/components/HomePage"; // 🔥 असली होमपेज इम्पोर्ट किया
 
 const locales = ['en', 'hi', 'hinglish', 'te', 'ta', 'kn', 'bn', 'mr', 'gu', 'ml'];
-const BASE_URL = "https://gitatalk.in";
+const BASE_URL = "https://www.gitatalk.in";
 
 export async function generateStaticParams() {
   return locales.map((lang) => ({ lang }));

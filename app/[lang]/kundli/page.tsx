@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: { lang: string } })
       : 'Generate your birth chart online and get accurate predictions from AI Astrologer.',
     // 2. Canonical URL
     alternates: {
-      canonical: `https://gitatalk.in/${params.lang}/kundli`,
+      canonical: `https://www.gitatalk.in/${params.lang}/kundli`,
     },
   };
 }
@@ -24,7 +24,7 @@ export default function KundliPage({ params }: { params: { lang: string } }) {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Free Online Kundli",
-    "url": `https://gitatalk.in/${params.lang}/kundli`,
+    "url": `https://www.gitatalk.in/${params.lang}/kundli`,
     "applicationCategory": "AstrologyApplication",
     "operatingSystem": "Web",
     "description": "Generate your Vedic birth chart online."

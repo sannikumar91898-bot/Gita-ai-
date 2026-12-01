@@ -48,6 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 2. Daily (राशिफल) - यह हर भाषा में नहीं है, सिर्फ 1 है
   sitemapEntries.push({
     url: `${baseUrl}/daily`,
+  sitemapEntries.push({ url: `${baseUrl}/remedies`, lastModified: currentDate, changeFrequency: 'weekly', priority: 0.9 });
     lastModified: currentDate,
     changeFrequency: 'daily',
     priority: 0.9,
