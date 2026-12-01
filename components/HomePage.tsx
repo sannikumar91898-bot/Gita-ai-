@@ -139,7 +139,9 @@ export default function HomePage({ lang: langProp }: { lang?: string } = {}) {
           <span className="text-[20px] font-bold tracking-tight text-white">{t("appName")}</span>
         </div>
         <div className="flex items-center gap-2.5">
-          <Link href="/settings" className="rounded-full p-2.5 bg-[#151d2c] text-slate-300 border border-slate-700 hover:bg-[#1f2937]">
+          <Link href="/settings" <Link href="/settings" className="rounded-full p-2.5 ...">
+  <Settings size={20} />
+</Link> className="rounded-full p-2.5 bg-[#151d2c] text-slate-300 border border-slate-700 hover:bg-[#1f2937]">
             <Settings size={20} />
           </Link>
           
