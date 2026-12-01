@@ -5,32 +5,21 @@ export default function robots(): MetadataRoute.Robots {
   const baseUrl = "https://gitatalk.in"; 
 
   return {
-    rules: [
-      {
-        userAgent: '*',
-        allow: [
-          '/',                // Homepage
-          '/chat',            // Chat page
-          '/kundli',          // Kundli
-          '/matching',        // Kundli Milan
-          '/palmistry',       // Hast Rekha
-          '/face-reading',    // Face Reading
-          '/panchang',        // Panchang
-          // 10 Languages ke routes allow karne ke liye:
-          '/en/', '/hi/', '/te/', '/ta/', '/kn/', '/bn/', '/mr/', '/gu/', '/ml/', '/pa/'
-        ],
-        disallow: [
-          '/api/',            // Backend API (Cost & Security)
-          '/settings/',       // Private Settings
-          '/wallet/',         // Private Wallet
-          '/admin/',          // Admin Panel
-          '/daily',           // Duplicate route (Audit report ke hisaab se hatao)
-          '/horoscope',       // Duplicate route
-          '/search',          // Broken search action
-        ],
-      }
-    ],
+    rules: {
+      userAgent: '*',
+      // '/' डालने से आपकी सभी 10 भाषाएं और सारे पब्लिक पेज (daily, horoscope, panchang) अपने आप Allow हो जाते हैं
+      allow: '/', 
+      disallow: [
+        '/api/',       // बैकएंड API (सुरक्षा के लिए)
+        '/settings/',  // प्राइवेट सेटिंग्स
+        '/wallet/',    // वॉलेट (प्राइवेट)
+        '/admin/',     // एडमिन पैनल
+        '/orders/',    // ऑर्डर्स (प्राइवेट)
+        '/profile/',   // प्रोफाइल (प्राइवेट)
+        '/login/',     // लॉगिन पेज
+        '/search',     // सर्च पेज (जो बेकार है)
+      ],
+    },
     sitemap: `${baseUrl}/sitemap.xml`,
-    host: baseUrl,
   };
 }
