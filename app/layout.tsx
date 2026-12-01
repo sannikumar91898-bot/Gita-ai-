@@ -5,7 +5,7 @@ import ServiceWorkerRegister from "./ServiceWorkerRegister";
 import type { Metadata, Viewport } from "next";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://gitatalk.in"),
+  metadataBase: new URL("https://www.gitatalk.in"),
   title: {
     default: "GitaTalk – Best AI Astrologer & Free Online Kundli",
     template: "%s | GitaTalk",
