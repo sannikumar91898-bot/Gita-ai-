@@ -1,6 +1,7 @@
 // components/CitySearchInput.tsx
 "use client";
 import { useState, useEffect } from "react";
+import { searchIndianCities } from "@/lib/indian-cities";
 
 interface City {
   name: string;
@@ -28,20 +29,35 @@ export default function CitySearchInput({ value, onChange, onSelect, placeholder
 
   useEffect(() => {
     const term = query.split(",")[0].trim();
+    if (term.length < 3) {
+      setCities([]);
+      return;
+    }
+    // Local fallback TURANT dikhao — slow network par "No city found" flash nahi hoga.
+    // Delhi/Mumbai jaise bade sheher bina internet wait ke mil jaate hain.
+    const local = searchIndianCities(term, 5).map((c) => ({
+      name: c.display,
+      admin1: undefined as string | undefined,
+      country: "India",
+      latitude: c.lat,
+      longitude: c.lng,
+      timezone: c.timeZone,
+    }));
+    setCities(local);
+
     const timer = setTimeout(async () => {
-      if (term.length < 3) {
-        setCities([]);
-        return;
-      }
-      setIsLoading(true);
+      setIsLoading(local.length === 0);
       try {
         const res = await fetch(
           "https://geocoding-api.open-meteo.com/v1/search?count=5&format=json&name=" + encodeURIComponent(term)
         );
         const data = await res.json();
-        setCities(data.results || []);
+        if (data.results && data.results.length > 0) {
+          setCities(data.results);
+        }
+        // Open-Meteo khaali/fail ho to local fallback hi rehne do — list khaali nahi hoti.
       } catch {
-        setCities([]);
+        // Local fallback hi rehne do.
       }
       setIsLoading(false);
     }, 500);

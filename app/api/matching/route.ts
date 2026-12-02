@@ -12,7 +12,6 @@ export const dynamic = "force-dynamic";
 const FREE_MATCHING_LIMIT = 2;
 const COST_PER_MATCHING_PAISE = TOOL_PRICE_PAISE.matching; // ₹2, unchanged — see lib/tool-pricing.ts
 
-type LangKey = "hi" | "hinglish" | "en" | "te" | "ta" | "kn" | "bn" | "mr" | "gu" | "ml";
 const LANG_KEYS: string[] = ["hi", "hinglish", "en", "te", "ta", "kn", "bn", "mr", "gu", "ml"];
 
 interface GeneralMessages {
@@ -60,6 +59,13 @@ const DOSHA_TXT: Record<string, Record<string, string>> = {
   hi: { manglik: "मंगल दोष", nadi: "नाड़ी दोष", bhakoot: "भकूट दोष", present: "उपस्थित", cancelled: "निवारित (दोष भंग)", absent: "कोई दोष नहीं" },
   hinglish: { manglik: "Manglik Dosh", nadi: "Nadi Dosh", bhakoot: "Bhakoot Dosh", present: "Upasthit", cancelled: "Nivarit", absent: "Koi dosh nahi" },
   en: { manglik: "Manglik Dosha", nadi: "Nadi Dosha", bhakoot: "Bhakoot Dosha", present: "Present", cancelled: "Cancelled", absent: "No dosha" },
+  te: { manglik: "కుజ దోషం", nadi: "నాడి దోషం", bhakoot: "భకూట దోషం", present: "ఉంది", cancelled: "నివారణ అయ్యింది", absent: "దోషం లేదు" },
+  ta: { manglik: "செவ்வாய் தோஷம்", nadi: "நாடி தோஷம்", bhakoot: "பகூட தோஷம்", present: "உள்ளது", cancelled: "நீங்கியது", absent: "தோஷம் இல்லை" },
+  kn: { manglik: "ಮಂಗಳ ದೋಷ", nadi: "ನಾಡಿ ದೋಷ", bhakoot: "ಭಕೂಟ ದೋಷ", present: "ಇದೆ", cancelled: "ನಿವಾರಣೆಯಾಗಿದೆ", absent: "ದೋಷ ಇಲ್ಲ" },
+  bn: { manglik: "মঙ্গল দোষ", nadi: "নাড়ী দোষ", bhakoot: "ভকূট দোষ", present: "আছে", cancelled: "নিবারিত", absent: "কোনো দোষ নেই" },
+  mr: { manglik: "मंगळ दोष", nadi: "नाडी दोष", bhakoot: "भकूट दोष", present: "आहे", cancelled: "निवारण झाले", absent: "कोणताही दोष नाही" },
+  gu: { manglik: "મંગળ દોષ", nadi: "નાડી દોષ", bhakoot: "ભકૂટ દોષ", present: "છે", cancelled: "નિવારણ થયું", absent: "કોઈ દોષ નથી" },
+  ml: { manglik: "ചൊവ്വാ ദോഷം", nadi: "നാടി ദോഷം", bhakoot: "ഭകൂട ദോഷം", present: "ഉണ്ട്", cancelled: "പരിഹരിച്ചു", absent: "ദോഷമില്ല" },
 };
 
 function buildDoshaNotes(lang: string, doshas: any): string[] {
@@ -71,6 +77,147 @@ function buildDoshaNotes(lang: string, doshas: any): string[] {
     if (lang === "hi" && d.present && d.reason) line += " — " + d.reason;
     return line;
   });
+}
+
+// Har koota ka seedha, real-life matlab — hi / hinglish / en.
+// Baaki 7 bhashaon me English fallback (note: poora 10-language copy abhi nahi hai).
+const KOOTA_PLAIN: Record<string, Record<string, string>> = {
+  hi: {
+    Varna: "सामाजिक तालमेल — आप दोनों एक-दूसरे के साथ सहज रहते हैं",
+    Vashya: "एक-दूसरे को समझना और साथ चलना",
+    Tara: "भाग्य का साथ — अच्छे समय में एक-दूसरे का सहारा",
+    Yoni: "आपसी आकर्षण और रोज़ की लय",
+    "Graha Maitri": "सोच और मन का मेल — mental compatibility",
+    Gana: "स्वभाव का तालमेल — आदतें एक-दूसरे से मिलती हैं",
+    Bhakoot: "भावनात्मक स्थिरता — मुश्किल समय में साथ खड़े रहना",
+    Nadi: "स्वास्थ्य और संतान सुख का संकेत",
+  },
+  hinglish: {
+    Varna: "Social taal-mel — aap dono ek-doosre ke saath sahaj rehte hain",
+    Vashya: "Ek-doosre ko samajhna aur saath chalna",
+    Tara: "Bhagya ka saath — achhe samay me ek-doosre ka sahara",
+    Yoni: "Aapsi aakarshan aur roz ki lay",
+    "Graha Maitri": "Soch aur mann ka mel — mental compatibility",
+    Gana: "Swabhav ka taal-mel — aadatein ek-doosre se milti hain",
+    Bhakoot: "Bhavnatmak sthirta — mushkil samay me saath khade rehna",
+    Nadi: "Swasthya aur santan sukh ka sanket",
+  },
+  en: {
+    Varna: "Social harmony — you both feel at ease with each other",
+    Vashya: "Understanding each other and moving together",
+    Tara: "Fortune's support — standing by each other in good times",
+    Yoni: "Mutual attraction and everyday rhythm",
+    "Graha Maitri": "Meeting of minds — mental compatibility",
+    Gana: "Matching temperaments — habits that go together",
+    Bhakoot: "Emotional stability — standing together in hard times",
+    Nadi: "A sign of health and happiness with children",
+  },
+};
+
+const BAND_WORD: Record<string, Record<string, string>> = {
+  hi: { excellent: "बहुत ही अच्छा", "very-good": "बहुत अच्छा", good: "अच्छा", average: "ठीक-ठाक", "needs-improvement": "ध्यान देने लायक" },
+  hinglish: { excellent: "bahut hi achha", "very-good": "bahut achha", good: "achha", average: "theek-thaak", "needs-improvement": "dhyaan dene layak" },
+  en: { excellent: "excellent", "very-good": "very good", good: "good", average: "average", "needs-improvement": "needs some care" },
+};
+
+const MSG_TXT: Record<string, Record<string, string>> = {
+  hi: {
+    soulPrefix: "{boy} और {girl} का मिलान",
+    soulSuffix: "है। हर रिश्ते में कुछ बातें अच्छी होती हैं, कुछ पर थोड़ा ध्यान देना होता है — नीचे दोनों साफ-साफ बताई गई हैं।",
+    attentionPrefix: "ध्यान देने वाली बात: ",
+    noAttention: "कोई खास चिंता की बात नहीं दिख रही — सब कुछ संतुलित है।",
+    adviceDosha: "मांगलिक दोष के बारे में शांति से समझने के लिए गीता जी से एक बार बात करें — पहली चैट FREE है।",
+    adviceCare: "जिन बातों पर ध्यान देना है, उन पर रोज़ थोड़ी बातचीत और एक-दूसरे को सुनना ही सबसे अच्छा उपाय है।",
+    adviceGood: "परिणाम को साथ बैठकर देखें, और आगे की बात परिवार से आराम से करें।",
+    nextMuhurat: "शुभ मुहूर्त के लिए गीता जी से चैट करें — कुंडली देखकर बताएँगी।",
+    nextDasha: "दशा की detail के लिए गीता जी से बात करें।",
+    nextChat: "ज्योतिषी से बात करें — पहली चैट FREE",
+    nextPdf: "PDF डाउनलोड करें",
+    disclaimer: "यह मिलान एक मार्गदर्शक है, अंतिम फैसला नहीं।",
+  },
+  hinglish: {
+    soulPrefix: "{boy} aur {girl} ka milan",
+    soulSuffix: "hai. Har rishte me kuch baatein achhi hoti hain, kuch par thoda dhyaan dena hota hai — neeche dono saaf-saaf batayi gayi hain.",
+    attentionPrefix: "Dhyaan dene wali baat: ",
+    noAttention: "Koi khaas chinta ki baat nahi dikh rahi — sab kuch santulit hai.",
+    adviceDosha: "Manglik dosh ke baare me shaanti se samajhne ke liye Gita ji se ek baar baat karein — pehli chat FREE hai.",
+    adviceCare: "Jin baaton par dhyaan dena hai, un par roz thodi baat-cheet aur ek-doosre ko sunna hi sabse achha upaay hai.",
+    adviceGood: "Result ko saath baith kar dekhein, aur aage ki baat parivaar se aaram se karein.",
+    nextMuhurat: "Shubh muhurat ke liye Gita ji se chat karein — kundli dekh kar batayengi.",
+    nextDasha: "Dasha ki detail ke liye Gita ji se baat karein.",
+    nextChat: "Jyotishi se baat karein — First Chat FREE",
+    nextPdf: "Download PDF",
+    disclaimer: "Ye milan ek guide hai, final faisla nahi.",
+  },
+  en: {
+    soulPrefix: "The match of {boy} and {girl}",
+    soulSuffix: "is. Every relationship has some strong points and some things that need a little care — both are listed clearly below.",
+    attentionPrefix: "Something to be mindful of: ",
+    noAttention: "Nothing worrying stands out — everything looks balanced.",
+    adviceDosha: "To understand the Manglik dosha calmly, talk to Gita ji once — the first chat is FREE.",
+    adviceCare: "For the points that need care, a little daily conversation and listening to each other is the best remedy.",
+    adviceGood: "Go through the result together, and discuss the next steps with the family calmly.",
+    nextMuhurat: "For an auspicious muhurat, chat with Gita ji — she will check the Kundli and tell you.",
+    nextDasha: "For dasha details, talk to Gita ji.",
+    nextChat: "Talk to the astrologer — First Chat FREE",
+    nextPdf: "Download PDF",
+    disclaimer: "This match is a guide, not a final decision.",
+  },
+};
+
+// getGeneral: computed result se messages banao — koi date/dasha/muhurat invent NAHI karte.
+// Pehle yeh function thi hi nahi (undefined call -> 500, charge ke BAAD), isliye user
+// paise dekar bhi result nahi paata tha. Ab yeh charge se PEHLE chalta hai.
+function getGeneral(lang: string, result: any): GeneralMessages {
+  const plain = KOOTA_PLAIN[lang] || KOOTA_PLAIN.en;
+  const txt = MSG_TXT[lang] || MSG_TXT.en;
+  const band = BAND_WORD[lang] || BAND_WORD.en;
+  const label = getLabel(result.totalScore);
+  const bandWord = band[label] || band.good;
+
+  const details = Array.isArray(result.details) ? result.details : [];
+  const byFractionDesc = [...details].sort(function (a, b) {
+    return b.score / b.max - a.score / a.max;
+  });
+  const byFractionAsc = [...details].sort(function (a, b) {
+    return a.score / a.max - b.score / b.max;
+  });
+
+  // GOOD: sabse strong 2-3 koota (score > 0 wale)
+  const strengths = byFractionDesc
+    .filter(function (d) { return d.score > 0; })
+    .slice(0, 3)
+    .map(function (d) { return d.name + " — " + (plain[d.name] || d.meaning || ""); });
+  if (strengths.length === 0) {
+    strengths.push(txt.noAttention);
+  }
+
+  // CARE: sabse kamzor 1-2 koota (full score nahi mila), narmi se
+  let attentionAreas = byFractionAsc
+    .filter(function (d) { return d.score < d.max; })
+    .slice(0, 2)
+    .map(function (d) { return txt.attentionPrefix + d.name + " — " + (plain[d.name] || d.meaning || ""); });
+  if (attentionAreas.length === 0) {
+    attentionAreas = [txt.noAttention];
+  }
+
+  // Sirf EK clear next step — dosha ho to usi par, warna kamzor koota par, warna aage ki baat par
+  const manglikOpen = result.doshas && result.doshas.manglik && result.doshas.manglik.present && !result.doshas.manglik.cancelled;
+  const practicalAdvice = [manglikOpen ? txt.adviceDosha : attentionAreas.length > 0 && byFractionAsc[0] && byFractionAsc[0].score < byFractionAsc[0].max ? txt.adviceCare : txt.adviceGood];
+
+  const soulSummary = txt.soulPrefix + " " + result.totalScore + "/36 (" + bandWord + ") " + txt.soulSuffix;
+
+  return {
+    soulSummary: soulSummary,
+    strengths: strengths,
+    attentionAreas: attentionAreas,
+    practicalAdvice: practicalAdvice,
+    nextMuhurat: txt.nextMuhurat,
+    nextDasha: txt.nextDasha,
+    nextChat: txt.nextChat,
+    nextPdf: txt.nextPdf,
+    disclaimer: txt.disclaimer,
+  };
 }
 
 function getLabel(score: number): string {
@@ -234,6 +381,16 @@ export async function POST(request: Request) {
       return NextResponse.json({ code: "CALC_ERROR", error: errText(lang, "calc") }, { status: 500 });
     }
 
+    // Pehle saare messages banao — agar yahan kuch gadbad ho to charge NAHI hoga.
+    // (Pehle charge pehle hota tha, phir undefined getGeneral() 500 deta tha — user paise dekar bhi result nahi paata tha.)
+    let g: GeneralMessages;
+    try {
+      g = getGeneral(lang, result);
+    } catch (msgError: any) {
+      console.error("Matching messages failed:", msgError && msgError.message);
+      return NextResponse.json({ code: "CALC_ERROR", error: errText(lang, "calc") }, { status: 500 });
+    }
+
     let charged: string = "premium";
     if (!isPremium) {
       charged = await chargeOnce(user.id);
@@ -242,7 +399,6 @@ export async function POST(request: Request) {
       }
     }
 
-    const g = getGeneral(lang as LangKey);
     const soul = g.soulSummary.replace("{boy}", boy.name).replace("{girl}", girl.name);
 
     return NextResponse.json({

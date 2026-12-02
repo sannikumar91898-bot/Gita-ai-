@@ -10,6 +10,12 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useApp } from "../Providers";
+import {
+  buildChatSummary,
+  saveChatContext,
+  CHAT_GITA_ROUTE,
+} from "@/lib/chat-context";
+import { displayRashi, resolveKundliLang } from "@/lib/kundli-i18n";
 
 type DailyReading = {
   signName: string;
@@ -165,20 +171,26 @@ export default function DailyPage() {
   const selectedSign = SIGNS.find((item) => item.id === sign);
   const signLabel = selectedSign ? ((selectedSign as any)[lang] || selectedSign.en) : sign;
 
-  // 🔥 NEW LOGIC: Chat Pre-fill
+  // 🔥 Chat handoff (lib/chat-context.ts): today's Rashifal goes to
+  // Gita ji's chat as an editable draft in the user's language.
+  // Never auto-sent.
   const handleChatNow = () => {
     if (!reading) return;
 
-    const summaryText = `Namaste, maine aaj ka apna rashifal (${signLabel}) dekha hai.
-    
-Aaj ka focus: ${reading.focus}
-${reading.luckyColour ? `Lucky Colour: ${reading.luckyColour.name}` : ""}
-${reading.luckyNumber ? `Lucky Number: ${reading.luckyNumber}` : ""}
-
-Mujhe iske baare mein thoda aur detail mein margdarshan chahiye.`;
-
-    const encodedPrompt = encodeURIComponent(summaryText);
-    router.push(`/chat/gita?prefill=${encodedPrompt}`);
+    const summaryText = buildChatSummary(
+      "horoscope",
+      {
+        sign: displayRashi(reading.signName, resolveKundliLang(lang)),
+        date: today,
+        focus: reading.focus,
+        luckyColour: reading.luckyColour?.name,
+        luckyNumber: reading.luckyNumber,
+        affirmation: reading.affirmation,
+      },
+      lang,
+    );
+    if (summaryText) saveChatContext("horoscope", summaryText, lang);
+    router.push(CHAT_GITA_ROUTE);
   };
 
   const handleShare = async () => {

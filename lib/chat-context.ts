@@ -138,6 +138,8 @@ export interface MatchingSummaryInput {
   girlName?: string;
   boyDob?: string;
   girlDob?: string;
+  /** User's worry picked on the Matching page, already localised label, e.g. "Shaadi me deri". */
+  worry?: string;
   /** 36-gun score, e.g. 28.5. */
   totalScore?: number;
   label?: string;
@@ -218,6 +220,7 @@ type Labels = {
   retrograde: string;
   boy: string;
   girl: string;
+  worry: string;
   score: string;
   doshas: string;
   guna: string;
@@ -264,7 +267,7 @@ const LABELS: Record<ChatLang, Labels> = {
     lagna: "लग्न", moonSign: "चंद्र राशि", nakshatra: "नक्षत्र", pada: "पद",
     dasha: "वर्तमान दशा", dashaAntar: "अंतरदशा", planets: "ग्रह स्थिति",
     house: "भाव", retrograde: "वक्री",
-    boy: "वर", girl: "वधू", score: "मिलान अंक", doshas: "दोष",
+    boy: "वर", girl: "वधू", worry: "मेरी चिंता", score: "मिलान अंक", doshas: "दोष",
     guna: "गुण मिलान",
     sign: "राशि", date: "तारीख", focus: "आज का मार्गदर्शन",
     luckyColour: "शुभ रंग", luckyNumber: "शुभ अंक", affirmation: "आज का सकारात्मक विचार",
@@ -291,7 +294,7 @@ const LABELS: Record<ChatLang, Labels> = {
     lagna: "Lagna", moonSign: "Chandra Rashi", nakshatra: "Nakshatra", pada: "Pada",
     dasha: "Vartaman Dasha", dashaAntar: "Antardasha", planets: "Grah Sthiti",
     house: "Bhav", retrograde: "Vakri",
-    boy: "Boy", girl: "Girl", score: "Milan Score", doshas: "Dosha",
+    boy: "Boy", girl: "Girl", worry: "Meri chinta", score: "Milan Score", doshas: "Dosha",
     guna: "Guna Milan",
     sign: "Rashi", date: "Date", focus: "Aaj ka Guidance",
     luckyColour: "Lucky Colour", luckyNumber: "Lucky Number", affirmation: "Aaj ka Positive Thought",
@@ -316,7 +319,7 @@ const LABELS: Record<ChatLang, Labels> = {
     lagna: "Lagna", moonSign: "Moon Sign", nakshatra: "Nakshatra", pada: "Pada",
     dasha: "Current Dasha", dashaAntar: "Antardasha", planets: "Planetary Positions",
     house: "House", retrograde: "Retrograde",
-    boy: "Boy", girl: "Girl", score: "Match Score", doshas: "Dosha",
+    boy: "Boy", girl: "Girl", worry: "My worry", score: "Match Score", doshas: "Dosha",
     guna: "Guna Milan",
     sign: "Sign", date: "Date", focus: "Today's Guidance",
     luckyColour: "Lucky Colour", luckyNumber: "Lucky Number", affirmation: "Daily Affirmation",
@@ -343,7 +346,7 @@ const LABELS: Record<ChatLang, Labels> = {
     lagna: "లగ్నం", moonSign: "చంద్ర రాశి", nakshatra: "నక్షత్రం", pada: "పాదం",
     dasha: "ప్రస్తుత దశ", dashaAntar: "అంతర్దశ", planets: "గ్రహ స్థితి",
     house: "భావం", retrograde: "వక్ర",
-    boy: "వరుడు", girl: "వధువు", score: "మిలనం స్కోరు", doshas: "దోషాలు",
+    boy: "వరుడు", girl: "వధువు", worry: "నా ఆందోళన", score: "మిలనం స్కోరు", doshas: "దోషాలు",
     guna: "గుణ మిలనం",
     sign: "రాశి", date: "తేదీ", focus: "ఈరోజు మార్గదర్శకత్వం",
     luckyColour: "అదృష్ట రంగు", luckyNumber: "అదృష్ట సంఖ్య", affirmation: "ఈరోజు సానుకూల ఆలోచన",
@@ -370,7 +373,7 @@ const LABELS: Record<ChatLang, Labels> = {
     lagna: "லக்னம்", moonSign: "சந்திர ராசி", nakshatra: "நட்சத்திரம்", pada: "பாதம்",
     dasha: "தற்போதைய தசை", dashaAntar: "அந்தர்தசை", planets: "கிரக நிலைகள்",
     house: "பாவம்", retrograde: "வக்ரம்",
-    boy: "மணமகன்", girl: "மணமகள்", score: "பொருத்த மதிப்பெண்", doshas: "தோஷங்கள்",
+    boy: "மணமகன்", girl: "மணமகள்", worry: "என் கவலை", score: "பொருத்த மதிப்பெண்", doshas: "தோஷங்கள்",
     guna: "குணப் பொருத்தம்",
     sign: "ராசி", date: "தேதி", focus: "இன்றைய வழிகாட்டுதல்",
     luckyColour: "அதிர்ஷ்ட நிறம்", luckyNumber: "அதிர்ஷ்ட எண்", affirmation: "இன்றைய நேர்மறை எண்ணம்",
@@ -397,7 +400,7 @@ const LABELS: Record<ChatLang, Labels> = {
     lagna: "ಲಗ್ನ", moonSign: "ಚಂದ್ರ ರಾಶಿ", nakshatra: "ನಕ್ಷತ್ರ", pada: "ಪಾದ",
     dasha: "ಪ್ರಸ್ತುತ ದಶಾ", dashaAntar: "ಅಂತರ್ದಶಾ", planets: "ಗ್ರಹ ಸ್ಥಿತಿ",
     house: "ಭಾವ", retrograde: "ವಕ್ರಿ",
-    boy: "ವರ", girl: "ವಧು", score: "ಹೊಂದಾಣಿಕೆ ಅಂಕ", doshas: "ದೋಷಗಳು",
+    boy: "ವರ", girl: "ವಧು", worry: "ನನ್ನ ಚಿಂತೆ", score: "ಹೊಂದಾಣಿಕೆ ಅಂಕ", doshas: "ದೋಷಗಳು",
     guna: "ಗುಣ ಹೊಂದಾಣಿಕೆ",
     sign: "ರಾಶಿ", date: "ದಿನಾಂಕ", focus: "ಇಂದಿನ ಮಾರ್ಗದರ್ಶನ",
     luckyColour: "ಅದೃಷ್ಟದ ಬಣ್ಣ", luckyNumber: "ಅದೃಷ್ಟದ ಸಂಖ್ಯೆ", affirmation: "ಇಂದಿನ ಸಕಾರಾತ್ಮಕ ಚಿಂತನೆ",
@@ -424,7 +427,7 @@ const LABELS: Record<ChatLang, Labels> = {
     lagna: "লগ্ন", moonSign: "চন্দ্র রাশি", nakshatra: "নক্ষত্র", pada: "পদ",
     dasha: "বর্তমান দশা", dashaAntar: "অন্তর্দশা", planets: "গ্রহের অবস্থান",
     house: "ভাব", retrograde: "বক্রী",
-    boy: "বর", girl: "কনে", score: "মিলন নম্বর", doshas: "দোষ",
+    boy: "বর", girl: "কনে", worry: "আমার চিন্তা", score: "মিলন নম্বর", doshas: "দোষ",
     guna: "গুণ মিলন",
     sign: "রাশি", date: "তারিখ", focus: "আজকের নির্দেশনা",
     luckyColour: "শুভ রং", luckyNumber: "শুভ সংখ্যা", affirmation: "আজকের ইতিবাচক চিন্তা",
@@ -451,7 +454,7 @@ const LABELS: Record<ChatLang, Labels> = {
     lagna: "लग्न", moonSign: "चंद्र रास", nakshatra: "नक्षत्र", pada: "पद",
     dasha: "सध्याची दशा", dashaAntar: "अंतरदशा", planets: "ग्रह स्थिती",
     house: "भाव", retrograde: "वक्री",
-    boy: "वर", girl: "वधू", score: "मिलन गुण", doshas: "दोष",
+    boy: "वर", girl: "वधू", worry: "माझी चिंता", score: "मिलन गुण", doshas: "दोष",
     guna: "गुण मिलन",
     sign: "रास", date: "तारीख", focus: "आजचे मार्गदर्शन",
     luckyColour: "शुभ रंग", luckyNumber: "शुभ अंक", affirmation: "आजचा सकारात्मक विचार",
@@ -478,7 +481,7 @@ const LABELS: Record<ChatLang, Labels> = {
     lagna: "લગ્ન", moonSign: "ચંદ્ર રાશિ", nakshatra: "નક્ષત્ર", pada: "પદ",
     dasha: "વર્તમાન દશા", dashaAntar: "અંતર્દશા", planets: "ગ્રહ સ્થિતિ",
     house: "ભાવ", retrograde: "વક્રી",
-    boy: "વર", girl: "વધૂ", score: "મિલન સ્કોર", doshas: "દોષ",
+    boy: "વર", girl: "વધૂ", worry: "મારી ચિંતા", score: "મિલન સ્કોર", doshas: "દોષ",
     guna: "ગુણ મિલન",
     sign: "રાશિ", date: "તારીખ", focus: "આજનું માર્ગદર્શન",
     luckyColour: "શુભ રંગ", luckyNumber: "શુભ અંક", affirmation: "આજનો સકારાત્મક વિચાર",
@@ -505,7 +508,7 @@ const LABELS: Record<ChatLang, Labels> = {
     lagna: "ലഗ്നം", moonSign: "ചന്ദ്ര രാശി", nakshatra: "നക്ഷത്രം", pada: "പാദം",
     dasha: "നിലവിലെ ദശ", dashaAntar: "അന്തർദശ", planets: "ഗ്രഹ സ്ഥിതി",
     house: "ഭാവം", retrograde: "വക്രം",
-    boy: "വരൻ", girl: "വധു", score: "പൊരുത്ത സ്കോർ", doshas: "ദോഷങ്ങൾ",
+    boy: "വരൻ", girl: "വധു", worry: "എന്റെ ആശങ്ക", score: "പൊരുത്ത സ്കോർ", doshas: "ദോഷങ്ങൾ",
     guna: "ഗുണ പൊരുത്തം",
     sign: "രാശി", date: "തീയതി", focus: "ഇന്നത്തെ മാർഗനിർദ്ദേശം",
     luckyColour: "ഭാഗ്യ നിറം", luckyNumber: "ഭാഗ്യ സംഖ്യ", affirmation: "ഇന്നത്തെ പോസിറ്റീവ് ചിന്ത",
@@ -728,6 +731,9 @@ function buildKundliSummary(data: KundliSummaryInput, l: Labels): string {
 
 function buildMatchingSummary(data: MatchingSummaryInput, l: Labels): string {
   const lines: string[] = [l.intro.matching, ""];
+  // Worry pehle — user ki chinta hi chat ka context hai, score baad me.
+  const worry = text(data.worry);
+  if (worry) lines.push(`${l.worry}: ${worry}`);
   const people: string[] = [];
   const boy = text(data.boyName);
   if (boy) {

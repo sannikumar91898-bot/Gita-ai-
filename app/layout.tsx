@@ -11,6 +11,23 @@ export const metadata: Metadata = {
     template: "%s | GitaTalk",
   },
   description: "AI-powered Vedic astrology, kundli, tarot and matching.",
+  openGraph: {
+    title: "GitaTalk – Best AI Astrologer & Free Online Kundli",
+    description:
+      "AI-powered Vedic astrology, kundli, tarot and matching. First chat free.",
+    url: "https://www.gitatalk.in",
+    siteName: "GitaTalk",
+    type: "website",
+    locale: "en_IN",
+    images: ["/gita-portrait.jpg"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "GitaTalk – Best AI Astrologer & Free Online Kundli",
+    description:
+      "AI-powered Vedic astrology, kundli, tarot and matching. First chat free.",
+    images: ["/gita-portrait.jpg"],
+  },
 };
 
 export const viewport: Viewport = {

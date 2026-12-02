@@ -5,6 +5,11 @@ import { ArrowLeft, CalendarDays, Sun, Moon, Flame, MessageCircle, AlertCircle }
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useApp } from "../../Providers"; 
+import {
+  buildChatSummary,
+  saveChatContext,
+  CHAT_GITA_ROUTE,
+} from "@/lib/chat-context";
 
 // 🔥 10 Language Translation Helper
 const getUIText = (lang: string, key: string) => {
@@ -167,10 +172,23 @@ export default function PanchangClient() {
   const cardClass = isDark ? "border-slate-800 bg-[#151d2c] shadow-lg" : "border-orange-100 bg-white shadow-xl";
   const innerCardClass = isDark ? "border-slate-800 bg-[#0A0F19]" : "border-orange-100 bg-orange-50";
 
+  // 🔥 Chat handoff (lib/chat-context.ts): the values the Panchang page
+  // displays go to Gita ji's chat as an editable draft. The page shows
+  // static values (no date, no Nakshatra) — the summary repeats exactly
+  // what is displayed, nothing invented. Never auto-sent.
   const handleChatNow = () => {
-    const summaryText = `Namaste, maine aaj ka panchang dekha hai.\n\nTithi: Shukla Paksha\nRahu Kaal: 12:00 PM - 1:30 PM\nShubh Muhurat: 10:15 AM - 11:45 AM\nSunset: 06:15 PM\n\nMujhe aaj ke shubh muhurat aur kisi bhi shubh kaam ke baare mein aur detail mein margdarshan chahiye.`;
-    const encodedPrompt = encodeURIComponent(summaryText);
-    router.push(`/chat/gita?prefill=${encodedPrompt}`);
+    const summaryText = buildChatSummary(
+      "panchang",
+      {
+        tithi: t("shukla"),
+        rahuKaal: "12:00 PM - 1:30 PM",
+        shubhMuhurat: "10:15 AM - 11:45 AM",
+        sunset: "06:15 PM",
+      },
+      lang || "hi",
+    );
+    if (summaryText) saveChatContext("panchang", summaryText, lang || "hi");
+    router.push(CHAT_GITA_ROUTE);
   };
 
   const faqSchema = {

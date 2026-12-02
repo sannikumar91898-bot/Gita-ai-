@@ -9,6 +9,11 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useApp } from "../Providers";
+import {
+  buildChatSummary,
+  saveChatContext,
+  CHAT_GITA_ROUTE,
+} from "@/lib/chat-context";
 
 type PalmApiResult = {
   barnumLines?: string[];
@@ -227,6 +232,36 @@ export default function PalmistryPage() {
   };
 
   const loadingSteps = getLoadingSteps(lang);
+
+  // 🔥 Chat handoff (lib/chat-context.ts): the palm-reading result goes
+  // to Gita ji's chat as an editable draft in the user's language.
+  // Never auto-sent.
+  const handleChatNow = () => {
+    if (!palmData) return;
+    const summaryText = buildChatSummary(
+      "palmistry",
+      {
+        hand: getUIText(lang, hand),
+        gender: getUIText(lang, gender),
+        scores: {
+          career: palmData.scores?.career,
+          love: palmData.scores?.love,
+          health: palmData.scores?.health,
+          luck: palmData.scores?.luck,
+        },
+        lines: {
+          life: palmData.lines?.life,
+          head: palmData.lines?.head,
+          heart: palmData.lines?.heart,
+          fate: palmData.lines?.fate,
+        },
+        freeUpay: palmData.freeUpay,
+      },
+      lang,
+    );
+    if (summaryText) saveChatContext("palmistry", summaryText, lang);
+    router.push(CHAT_GITA_ROUTE);
+  };
 
   return (
     <div className="min-h-screen w-full bg-[#080A16] text-[#E8EAF2] flex flex-col pb-32">
@@ -536,13 +571,14 @@ export default function PalmistryPage() {
                     >
                       {getUIText(lang, "tryAnother")}
                     </button>
-                    <Link
-                      href="/chat"
+                    <button
+                      type="button"
+                      onClick={handleChatNow}
                       className="w-full py-3 rounded-xl bg-gradient-to-r from-[#E4B15A] to-[#D9A52A] text-[#080A16] text-xs sm:text-sm font-bold flex items-center justify-center gap-2"
                     >
                       <MessageCircle className="w-4 h-4" />
                       <span>{getUIText(lang, "chatNow")}</span>
-                    </Link>
+                    </button>
                   </div>
                 </div>
               )}

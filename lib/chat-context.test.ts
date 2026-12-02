@@ -100,6 +100,25 @@ test("matching: 36-gun score, label, dosha notes and guna details", () => {
   assert.ok(text.includes("Manglik Dosh: Koi dosh nahi"), text);
 });
 
+test("matching: worry goes first in the chat draft, before the score", () => {
+  const text = buildChatSummary(
+    "matching",
+    {
+      boyName: "Rahul",
+      girlName: "Priya",
+      totalScore: 27,
+      label: "very-good",
+      worry: "Shaadi me deri",
+    },
+    "hinglish",
+  );
+  assert.ok(text.includes("Meri chinta: Shaadi me deri"), text);
+  assert.ok(
+    text.indexOf("Meri chinta: Shaadi me deri") < text.indexOf("Milan Score: 27/36"),
+    "worry must come before the score: " + text,
+  );
+});
+
 test("matching: score without label, and no dosha notes, still builds", () => {
   const text = buildChatSummary("matching", { totalScore: 18 }, "en");
   assert.ok(text.includes("Match Score: 18/36"), text);

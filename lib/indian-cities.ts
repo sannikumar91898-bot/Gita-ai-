@@ -149,3 +149,26 @@ export function findIndianCity(place: string): IndianCity | null {
   const key = ALIASES[firstPart] ?? firstPart;
   return CITIES.find((c) => c.name === key) ?? null;
 }
+
+/**
+ * Prefix/substring search over the fallback list — CitySearchInput ke liye.
+ * "Del" -> Delhi, "Bom" -> Mumbai (Bombay alias se), "pur" -> Jaipur, Kanpur, Nagpur...
+ * Prefix match pehle, phir substring match. Slow/no network par bhi suggestions milte hain.
+ */
+export function searchIndianCities(term: string, limit = 5): IndianCity[] {
+  if (!term || typeof term !== "string") return [];
+  const q = term.split(",")[0].trim().toLowerCase();
+  if (q.length < 3) return [];
+  const aliased = ALIASES[q] ?? q;
+  const prefix: IndianCity[] = [];
+  const contains: IndianCity[] = [];
+  for (const c of CITIES) {
+    if (c.name === aliased) {
+      if (!prefix.includes(c)) prefix.unshift(c);
+      continue;
+    }
+    if (c.name.startsWith(q)) prefix.push(c);
+    else if (c.name.includes(q)) contains.push(c);
+  }
+  return [...prefix, ...contains].slice(0, limit);
+}

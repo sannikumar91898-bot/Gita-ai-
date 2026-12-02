@@ -10,6 +10,11 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useApp } from "../Providers";
+import {
+  buildChatSummary,
+  saveChatContext,
+  CHAT_GITA_ROUTE,
+} from "@/lib/chat-context";
 
 type FaceResult = { title: string; insight: string; hook: string; };
 
@@ -256,18 +261,19 @@ export default function FaceReadingPage() {
     fileInputRef.current?.click();
   };
 
+  // 🔥 Chat handoff (lib/chat-context.ts): the face-reading result goes
+  // to Gita ji's chat as an editable draft in the user's language.
+  // Never auto-sent.
   const handleChatNow = () => {
     if (!result) return;
 
-    const summaryText = `Namaste, maine apna Face Reading (Chehra vachan) karwaya hai. Kripya iska vishleshan karein:
-
-Title: ${result.title}
-Insight: ${result.insight}
-Hook: ${result.hook}
-
-Mujhe apne jeevan ke baare mein aur margdarshan chahiye.`;
-
-    router.push(`/chat/gita?prefill=${encodeURIComponent(summaryText)}`);
+    const summaryText = buildChatSummary(
+      "face-reading",
+      { title: result.title, insight: result.insight, hook: result.hook },
+      lang,
+    );
+    if (summaryText) saveChatContext("face-reading", summaryText, lang);
+    router.push(CHAT_GITA_ROUTE);
   };
 
   const handleRecharge = () => {

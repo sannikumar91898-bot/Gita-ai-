@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { findIndianCity } from "./indian-cities";
+import { findIndianCity, searchIndianCities } from "./indian-cities";
 
 // Chat onboarding step 6 fallback: Delhi / Mumbai must resolve even
 // when the Open-Meteo geocoding API is unreachable.
@@ -33,4 +33,29 @@ test("unknown places return null (caller keeps previous behaviour)", () => {
   assert.equal(findIndianCity(""), null);
   assert.equal(findIndianCity("Somewhere Unknown") , null);
   assert.equal(findIndianCity("London, England") , null);
+});
+
+// CitySearchInput local fallback: partial typing must suggest instantly,
+// even before/slow Open-Meteo — so "No city found" never flashes for big cities.
+test("searchIndianCities: prefix matches first (Del -> Delhi)", () => {
+  const hits = searchIndianCities("Del");
+  assert.ok(hits.length > 0);
+  assert.equal(hits[0].name, "delhi");
+  assert.ok(hits.every((c) => c.timeZone === "Asia/Kolkata"));
+});
+
+test("searchIndianCities: Mumbai via Bombay alias, substring matches included", () => {
+  const bom = searchIndianCities("Bombay");
+  assert.ok(bom.length > 0);
+  assert.equal(bom[0].name, "mumbai");
+  const pur = searchIndianCities("pur");
+  assert.ok(pur.length >= 2);
+  assert.ok(pur.map((c) => c.name).includes("jaipur"));
+  assert.ok(pur.map((c) => c.name).includes("kanpur"));
+});
+
+test("searchIndianCities: short/unknown terms return nothing", () => {
+  assert.deepEqual(searchIndianCities("De"), []);
+  assert.deepEqual(searchIndianCities(""), []);
+  assert.deepEqual(searchIndianCities("Xyzabc"), []);
 });
