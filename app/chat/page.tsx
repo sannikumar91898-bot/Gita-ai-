@@ -9,6 +9,7 @@ import { Send, Sparkles, Plus, Wallet, X, Copy, Check, Menu, Heart, ImageIcon, L
 
 import { useApp } from "../Providers";
 import HistorySidebar from "../components/HistorySidebar";
+import CitySearchInput from "@/components/CitySearchInput";
 import { LANGUAGES, type Lang } from "../../i18n"; 
 
 type Message = { id: string; role: "user" | "assistant"; content: string; image?: string };
@@ -158,39 +159,53 @@ function ChatPageContent() {
 
   const finishOnboarding = async (isRegistering: boolean) => {
     if (draft.place.length < 2 || !hasConsent) return;
-    
+
+    // NOTE: `me` here is the value from before refresh() — it is stale
+    // after the save, so decide guest/logged-in BEFORE the request.
+    const wasGuest = !me?.user || me.user.isGuest;
+
     setIsLoading(true);
     try {
-      const response = await fetch("/api/kundli", { 
-        method: "POST", 
-        headers: { "Content-Type": "application/json" }, 
-        body: JSON.stringify({ 
-          name: draft.name, 
+      // saveOnly: only STORE the birth details so the user can proceed.
+      // It generates no Kundli, consumes no free generation and charges
+      // nothing — that is why guests are allowed to call it. Generating
+      // a Kundli / chatting still needs login (unchanged funnel).
+      const response = await fetch("/api/kundli", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: draft.name,
           gender: draft.gender,
-          dateOfBirth: draft.dob, 
-          timeOfBirth: notSureTime ? "12:00" : draft.time, 
-          isTimeUnknown: notSureTime, 
+          dateOfBirth: draft.dob,
+          timeOfBirth: notSureTime ? "12:00" : draft.time,
+          isTimeUnknown: notSureTime,
           placeOfBirth: draft.place,
           consent: hasConsent,
-          isRegistering: isRegistering 
-        }) 
+          isRegistering: isRegistering,
+          saveOnly: true
+        })
       });
-      
+
+      // Session gone (e.g. expired): send the user to login instead of
+      // leaving them stuck on this step with an alert.
+      if (response.status === 401) {
+        router.push("/login?redirect=/chat");
+        return;
+      }
+
       if (!response.ok) throw new Error("Failed");
-      await refresh(); 
-      
-      const isActuallyRegistered = me?.user && !me?.user?.isGuest;
+      await refresh();
 
       if (isRegistering) {
         localStorage.removeItem("is_guest_user");
-        if (!isActuallyRegistered) {
-            router.push("/login?redirect=/chat"); 
+        if (wasGuest) {
+            router.push("/login?redirect=/chat");
         } else {
             setShowOnboarding(false);
         }
       } else {
         localStorage.setItem("is_guest_user", "true");
-        setShowOnboarding(false); 
+        setShowOnboarding(false);
       }
 
     } catch (error) {
@@ -393,11 +408,16 @@ function ChatPageContent() {
             <div className="animate-in fade-in slide-in-from-right-4 duration-500">
               <h2 className="text-3xl font-black mb-6">{t("birthPlace") || "Where were you born?"}</h2>
               <div className="relative mb-6">
-                <input autoFocus value={draft.place} onChange={e => setDraft({...draft, place: e.target.value})} placeholder={t("searchPlace") || "Search city (e.g. Patna, Bihar)"} 
+                <CitySearchInput
+                  autoFocus
+                  value={draft.place}
+                  onChange={(v: string) => setDraft({...draft, place: v})}
+                  placeholder={t("searchPlace") || "Search city (e.g. Patna, Bihar)"}
                   className={`w-full p-5 pl-12 rounded-2xl border-2 outline-none text-[16px] transition-colors ${
                     isDark ? "bg-slate-800 border-slate-700 text-white focus:border-yellow-400" : "bg-white border-gray-200 text-black focus:border-yellow-400 shadow-sm"
-                  }`} />
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={22} />
+                  }`}
+                />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" size={22} />
               </div>
               
               <label className={`flex items-start gap-3 mb-8 cursor-pointer p-4 rounded-2xl border ${isDark ? "border-slate-700 bg-slate-800/50" : "border-gray-200 bg-white shadow-sm"}`}>
@@ -418,6 +438,14 @@ function ChatPageContent() {
                   Save Details (Continue as Admin/Guest)
                 </button>
               </div>
+
+              {(draft.place.length < 2 || !hasConsent) && (
+                <p className={`mt-4 text-center text-[13px] font-medium ${isDark ? "text-slate-400" : "text-gray-500"}`}>
+                  {draft.place.length < 2
+                    ? "↑ Upar apna sheher likhein — jaise Delhi, Mumbai — aur suggestion chunein"
+                    : "↑ Aage badhne ke liye upar consent wale box par tick karein"}
+                </p>
+              )}
             </div>
           )}
         </div>

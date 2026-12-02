@@ -9,6 +9,7 @@ import {
   ShieldCheck, Home, MessageCircle, Sun, User, Loader2, FileText
 } from "lucide-react";
 import { useApp } from "../../Providers";
+import { paywallCopy } from "@/lib/caring-copy";
 
 // ============================================================
 // 10 Language Translation Helper
@@ -47,9 +48,15 @@ export default function KundliClient() {
   const [isDownloading, setIsDownloading] = useState(false);
   const [consent, setConsent] = useState(false);
   const [notSureTime, setNotSureTime] = useState(false);
+  // Paywall badge (server is the source of truth — see /api/kundli GET/POST):
+  // "Free 2/2" before the 1st free Kundli, "Free 1/2" after it,
+  // "Premium: Unlimited" for premium users, "" once free quota is used.
+  const [freeLeft, setFreeLeft] = useState<number | "unlimited" | null>(null);
 
   const pdfRef = useRef<HTMLDivElement>(null);
   const t = (key: string) => getUIText(lang, key);
+  // Caring paywall copy (lib/caring-copy.ts): warm, no pressure/guilt.
+  const pc = paywallCopy("kundli", lang);
 
   // 🔥 PAGE PROTECTION: Check authentication on load
   useEffect(() => {
@@ -69,6 +76,7 @@ export default function KundliClient() {
         if (cancelled || !data) return;
         
         if (data.chart) setChart(data.chart);
+        if (typeof data.freeLeft === "number" || data.freeLeft === "unlimited") setFreeLeft(data.freeLeft);
         if (data.interpretation && typeof data.interpretation === "string") setInterpretation(data.interpretation);
         if (data.suggestedChatPrompt && typeof data.suggestedChatPrompt === "string") setSuggestedChatPrompt(data.suggestedChatPrompt);
         
@@ -145,6 +153,7 @@ export default function KundliClient() {
       }
       
       if (data?.chart) setChart(data.chart);
+      if (typeof data?.freeLeft === "number" || data?.freeLeft === "unlimited") setFreeLeft(data.freeLeft);
       if (data?.interpretation && typeof data.interpretation === "string") setInterpretation(data.interpretation);
       if (data?.suggestedChatPrompt && typeof data.suggestedChatPrompt === "string") setSuggestedChatPrompt(data.suggestedChatPrompt);
 
@@ -271,6 +280,25 @@ Mujhe apne career, marriage aur health ke baare mein margdarshan chahiye.`;
             </div>
 
             {error && <p className="text-red-500 text-[13px] font-bold text-center">{error}</p>}
+
+            {/* Paywall: 2 free Kundli per user, 3rd onwards ₹2 (wallet). */}
+            {freeLeft !== null && freeLeft !== 0 && (
+              <p className="text-center text-[13px] font-bold text-emerald-500">
+                {freeLeft === "unlimited" ? "Premium: Unlimited" : `Free ${freeLeft}/2`}
+              </p>
+            )}
+            {freeLeft === 0 && (
+              <div className={`rounded-xl border p-4 text-center space-y-2 ${isDark ? "border-orange-500/40 bg-orange-500/10" : "border-orange-200 bg-orange-50"}`}>
+                <p className="text-[14px] font-black text-[#ff6b00]">{pc.title}</p>
+                <p className={`text-[13px] font-medium ${isDark ? "text-slate-300" : "text-gray-700"}`}>{pc.sub}</p>
+                <ul className={`text-left text-[13px] font-medium space-y-1 ${isDark ? "text-slate-300" : "text-gray-700"}`}>
+                  {pc.whatYouGet.map((item) => (
+                    <li key={item}>✓ {item}</li>
+                  ))}
+                </ul>
+                <p className="text-[12px] font-bold text-emerald-500">{pc.trust}</p>
+              </div>
+            )}
 
             <button type="submit" disabled={loading} className="w-full bg-[#ff6b00] hover:bg-[#e65c00] text-white font-black text-[16px] uppercase tracking-wider py-4 rounded-xl shadow-lg transition-all flex justify-center items-center gap-2">
               {loading ? <><Loader2 className="animate-spin" size={20} /> {t("calc")}</> : <><Sparkles size={20} /> {t("generate")}</>}

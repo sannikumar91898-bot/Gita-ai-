@@ -15,7 +15,7 @@ function labelOf(city: City): string {
   return city.name + ", " + (city.admin1 ? city.admin1 + ", " : "") + city.country;
 }
 
-export default function CitySearchInput({ value, onChange, onSelect, placeholder, className }: any) {
+export default function CitySearchInput({ value, onChange, onSelect, placeholder, className, autoFocus }: any) {
   const [query, setQuery] = useState(value || "");
   const [cities, setCities] = useState<City[]>([]);
   const [showDropdown, setShowDropdown] = useState(false);
@@ -54,6 +54,7 @@ export default function CitySearchInput({ value, onChange, onSelect, placeholder
       <input
         type="text"
         value={query}
+        autoFocus={autoFocus}
         onChange={(e) => {
           setQuery(e.target.value);
           onChange(e.target.value);

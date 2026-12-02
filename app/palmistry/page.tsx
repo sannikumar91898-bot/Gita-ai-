@@ -57,7 +57,7 @@ const getUIText = (lang: string, key: string): string => {
       qTitle: "Frequently Asked Questions (FAQs)",
       q1: "क्या AI हस्तरेखा विश्लेषण सही है?", a1: "हाँ, हमारा AI पारंपरिक सामुद्रिक शास्त्र के नियमों का उपयोग करके आपकी हथेली का विश्लेषण करता है।",
       q2: "क्या हथेली की रेखाएं बदल सकती हैं?", a2: "जी हाँ, कर्म और उपायों के प्रभाव से हर 3-6 महीने में हथेली की छोटी रेखाएं बदल सकती हैं।",
-      limitTitle: "आपकी फ्री लिमिट खत्म हो गई है!", limitSub: "आगे की रीडिंग के लिए वॉलेट रिचार्ज करें (₹2/स्कैन) या ज्योतिषी से बात करें।", chatFree: "ज्योतिषी से फ्री बात करें", recharge: "वॉलेट रिचार्ज करें", close: "बंद करें",
+      limitTitle: "आपकी 2 free reading पूरी हो गई है!", limitSub: "कोई जल्दी नहीं है — जब मन करे, ₹2/स्कैन से आगे बढ़ सकते हैं।", chatFree: "ज्योतिषी से फ्री बात करें", recharge: "वॉलेट रिचार्ज करें", close: "बंद करें",
       secInsights: "मुख्य संकेत", secScores: "जीवन स्कोर", secLines: "प्रमुख रेखाएं", secMounts: "पर्वत एवं ग्रह",
       secPhysical: "शारीरिक एवं स्वभाव विश्लेषण", secUpay: "निःशुल्क वैदिक उपाय", secMantra: "लाभकारी मंत्र", scansLeft: "बचे हुए फ्री स्कैन"
     },
@@ -77,7 +77,7 @@ const getUIText = (lang: string, key: string): string => {
       qTitle: "Frequently Asked Questions (FAQs)",
       q1: "क्या AI हस्तरेखा विश्लेषण सटीक है?", a1: "हाँ, हमारा AI पारंपरिक सामुद्रिक शास्त्र के नियमों और आधुनिक विज़न मॉडल का उपयोग करके आपकी हथेली का विश्लेषण करता है। यह मार्गदर्शन के लिए एक बहुत ही सटीक टूल है।",
       q2: "क्या हथेली की रेखाएं बदल सकती हैं?", a2: "जी हाँ, हस्तरेखा शास्त्र कहता है कि कर्म और उपायों के प्रभाव से हर 3-6 महीने में हथेली की छोटी रेखाएं बदल सकती हैं।",
-      limitTitle: "Aapki Free Limit Khatam Ho Gayi Hai!", limitSub: "Aage ki reading ke liye wallet recharge karein (₹2/scan) ya jyotishi se baat karein.", chatFree: "Jyotishi se Free baat karein", recharge: "Wallet Recharge", close: "Band karein",
+      limitTitle: "Aapki 2 free reading poori ho gayi hai!", limitSub: "Koi jaldi nahi hai — jab mann kare, ₹2/scan se aage badh sakte hain.", chatFree: "Jyotishi se Free baat karein", recharge: "Wallet Recharge", close: "Band karein",
       secInsights: "Mukhya Sanket", secScores: "Life Scores", secLines: "Pramukh Rekhaayein", secMounts: "Parvat aur Grah (Mounts)",
       secPhysical: "Swabhav aur Physical Analysis", secUpay: "Free Vedic Upay", secMantra: "Shubh Mantra", scansLeft: "Free Scans Bache Hain"
     },
@@ -97,7 +97,7 @@ const getUIText = (lang: string, key: string): string => {
       qTitle: "Frequently Asked Questions (FAQs)",
       q1: "Is AI palm analysis accurate?", a1: "Yes, our AI uses traditional rules and modern vision models.",
       q2: "Can palm lines change?", a2: "Yes, due to karma and remedies, minor lines can change every 3-6 months.",
-      limitTitle: "Your Free Limit is Exhausted!", limitSub: "Recharge your wallet (₹2/scan) or talk to an astrologer.", chatFree: "Chat with Astrologer FREE", recharge: "Recharge Wallet", close: "Close",
+      limitTitle: "Your 2 free readings are complete!", limitSub: "There is no rush — continue whenever you like, at ₹2/scan.", chatFree: "Chat with Astrologer FREE", recharge: "Recharge Wallet", close: "Close",
       secInsights: "Key Highlights", secScores: "Life Scores", secLines: "Major Palm Lines", secMounts: "Planetary Mounts",
       secPhysical: "Palm Structure & Nature", secUpay: "Free Vedic Remedy", secMantra: "Recommended Mantra", scansLeft: "Free Scans Left"
     },

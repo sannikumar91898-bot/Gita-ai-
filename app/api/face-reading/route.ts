@@ -1,10 +1,11 @@
 // app/api/face-reading/route.ts
 import { NextResponse } from "next/server";
 import OpenAI from "openai";
-import { eq, sql } from "drizzle-orm";
+import { eq, sql, and, lt, gte } from "drizzle-orm";
 import { getUser } from "@/auth";
 import { db } from "@/index";
-import { users } from "@/schema"; 
+import { users } from "@/schema";
+import { TOOL_PRICE_PAISE, TOOL_PRICE_RUPEES } from "@/lib/tool-pricing";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -20,7 +21,7 @@ const groqVisionModel = process.env.GROQ_VISION_MODEL || "qwen/qwen3.8-27b";
 const groqClient = groqApiKey ? new OpenAI({ baseURL: "https://api.groq.com/openai/v1", apiKey: groqApiKey, timeout: 15_000, maxRetries: 0 }) : null;
 
 const FREE_FACE_SCAN_LIMIT = 2;
-const COST_PER_FACE_SCAN_PAISE = 200; 
+const COST_PER_FACE_SCAN_PAISE = TOOL_PRICE_PAISE["face-reading"]; // ₹2, unchanged — see lib/tool-pricing.ts
 
 function getLanguageInstruction(lang: string): string { /* आपका पुराना कोड */ return "Reply strictly in Hinglish."; }
 function getPsychologicalUnauthorizedMessage(lang: string): string { return "Please login."; }
@@ -71,7 +72,7 @@ export async function POST(request: Request) {
     const freeScansLeft = Math.max(0, FREE_FACE_SCAN_LIMIT - freeScansUsed);
 
     if (!isPremium && freeScansLeft === 0 && walletBalance < COST_PER_FACE_SCAN_PAISE) {
-      return NextResponse.json({ code: "WALLET_RECHARGE_REQUIRED", error: "Free scans exhausted." }, { status: 402 }); 
+      return NextResponse.json({ code: "WALLET_RECHARGE_REQUIRED", error: "Free scans exhausted.", freeLeft: 0, pricePaise: COST_PER_FACE_SCAN_PAISE, priceRupees: TOOL_PRICE_RUPEES["face-reading"] }, { status: 402 }); 
     }
 
     const imageFile = formData.get("image") as File | null;
@@ -80,7 +81,7 @@ export async function POST(request: Request) {
 
     const bytes = await imageFile.arrayBuffer();
     const base64Image = Buffer.from(bytes).toString("base64");
-    const prompt = `You are an expert Vedic Face Reader. Reply in ${language}. Return JSON with title, insight, hook, suggestedChatPrompt.`;
+    const prompt = `You are a warm, empathetic Vedic Face Reader who listens first. Begin in your mind by acknowledging what this person may be feeling right now, then share the reading gently, in simple everyday words — no heavy jargon, no scary predictions, no fear. Phrase insights as tendencies and phases, not guaranteed events. Never mention death, serious illness, or say a feature will cause harm. If something looks difficult, frame it softly as "ek cheez par dhyan dein" with one simple, free, practical step. Reply in ${language}. Return JSON with title, insight, hook, suggestedChatPrompt.`;
 
     let aiText: string;
     try {
@@ -95,11 +96,13 @@ export async function POST(request: Request) {
     if (result.error === "INVALID_IMAGE") return NextResponse.json(result, { status: 422 });
 
     if (!isPremium) {
+      // Guarded updates (like Kundli): a concurrent request cannot
+      // spend the same free scan or wallet balance twice.
       if (freeScansLeft > 0) {
         // 🔥 अब सीधा sql कमांड चलेगा
-        await db.update(users).set({ freeFaceScansUsed: sql`${users.freeFaceScansUsed} + 1` }).where(eq(users.id, user.id));
+        await db.update(users).set({ freeFaceScansUsed: sql`${users.freeFaceScansUsed} + 1` }).where(and(eq(users.id, user.id), lt(users.freeFaceScansUsed, FREE_FACE_SCAN_LIMIT)));
       } else if (walletBalance >= COST_PER_FACE_SCAN_PAISE) {
-        await db.update(users).set({ walletBalancePaise: sql`${users.walletBalancePaise} - ${COST_PER_FACE_SCAN_PAISE}` }).where(eq(users.id, user.id));
+        await db.update(users).set({ walletBalancePaise: sql`${users.walletBalancePaise} - ${COST_PER_FACE_SCAN_PAISE}` }).where(and(eq(users.id, user.id), gte(users.walletBalancePaise, COST_PER_FACE_SCAN_PAISE)));
       }
     }
 
@@ -107,6 +110,8 @@ export async function POST(request: Request) {
       success: true,
       result: { title: result.title || "Face Reading", insight: result.insight || "...", hook: result.hook || "...", suggestedChatPrompt: result.suggestedChatPrompt || "..." },
       scansLeft: isPremium ? "Unlimited" : Math.max(0, freeScansLeft - 1),
+      pricePaise: COST_PER_FACE_SCAN_PAISE,
+      priceRupees: TOOL_PRICE_RUPEES["face-reading"],
     });
   } catch (error: any) {
     return NextResponse.json({ error: "AI_ERROR" }, { status: 500 });

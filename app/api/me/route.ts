@@ -137,6 +137,15 @@ export async function GET() {
         walletBalancePaise: userRow.walletBalancePaise,
         freeMessagesUsed: userRow.freeMessagesUsed,
         premiumUntil: userRow.premiumUntil,
+        // Paywall: free generations left per paid tool (2 free each,
+        // see lib/tool-pricing.ts). Server is the source of truth;
+        // clients must not compute this from localStorage.
+        freeLeft: {
+          kundli: Math.max(0, 2 - (userRow.freeKundliUsed ?? 0)),
+          matching: Math.max(0, 2 - (userRow.matchingCount ?? 0)),
+          palmistry: Math.max(0, 2 - (userRow.freePalmScansUsed ?? 0)),
+          faceReading: Math.max(0, 2 - (userRow.freeFaceScansUsed ?? 0)),
+        },
       },
       birth,
       hasChart: !!chartRow,

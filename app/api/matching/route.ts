@@ -4,12 +4,13 @@ import { getUser } from "@/auth";
 import { db } from "@/index";
 import { users } from "@/schema";
 import { calculateVedicMatching } from "@/lib/vedic-matching";
+import { TOOL_PRICE_PAISE, TOOL_PRICE_RUPEES } from "@/lib/tool-pricing";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const FREE_MATCHING_LIMIT = 2;
-const COST_PER_MATCHING_PAISE = 200;
+const COST_PER_MATCHING_PAISE = TOOL_PRICE_PAISE.matching; // ₹2, unchanged — see lib/tool-pricing.ts
 
 type LangKey = "hi" | "hinglish" | "en" | "te" | "ta" | "kn" | "bn" | "mr" | "gu" | "ml";
 const LANG_KEYS: string[] = ["hi", "hinglish", "en", "te", "ta", "kn", "bn", "mr", "gu", "ml"];
@@ -217,7 +218,7 @@ export async function POST(request: Request) {
     const freeLeft = Math.max(0, FREE_MATCHING_LIMIT - used);
 
     if (!isPremium && freeLeft === 0 && wallet < COST_PER_MATCHING_PAISE) {
-      return NextResponse.json({ code: "INSUFFICIENT_BALANCE", error: errText(lang, "balance") }, { status: 402 });
+      return NextResponse.json({ code: "INSUFFICIENT_BALANCE", error: errText(lang, "balance"), pricePaise: COST_PER_MATCHING_PAISE, priceRupees: TOOL_PRICE_RUPEES.matching, freeLeft: 0 }, { status: 402 });
     }
 
     let result: any;
@@ -237,7 +238,7 @@ export async function POST(request: Request) {
     if (!isPremium) {
       charged = await chargeOnce(user.id);
       if (charged === "none") {
-        return NextResponse.json({ code: "INSUFFICIENT_BALANCE", error: errText(lang, "balance") }, { status: 402 });
+        return NextResponse.json({ code: "INSUFFICIENT_BALANCE", error: errText(lang, "balance"), pricePaise: COST_PER_MATCHING_PAISE, priceRupees: TOOL_PRICE_RUPEES.matching, freeLeft: 0 }, { status: 402 });
       }
     }
 

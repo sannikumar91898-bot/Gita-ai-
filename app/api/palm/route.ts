@@ -1,10 +1,11 @@
 // app/api/palm/route.ts
 import { NextResponse } from "next/server";
 import OpenAI from "openai";
-import { sql, eq } from "drizzle-orm";
+import { sql, eq, and, lt, gte } from "drizzle-orm";
 import { getUser } from "@/auth";
 import { db } from "@/index";
 import { users } from "@/schema";
+import { TOOL_PRICE_PAISE, TOOL_PRICE_RUPEES } from "@/lib/tool-pricing";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -39,9 +40,10 @@ const groqClient = groqApiKey
     })
   : null;
 
-// Billing
-const FREE_PALM_SCAN_LIMIT = 5;
-const COST_PER_PALM_SCAN_PAISE = 200;
+// Billing — 2 free scans per tool, then ₹2 per scan (see lib/tool-pricing.ts).
+// Was 5 free / ₹2 before the agreed paywall; price unchanged.
+const FREE_PALM_SCAN_LIMIT = 2;
+const COST_PER_PALM_SCAN_PAISE = TOOL_PRICE_PAISE.palmistry; // ₹2
 
 /* -------------------------------------------------------------------------- */
 /*                              HELPERS                                       */
@@ -214,6 +216,9 @@ export async function POST(request: Request) {
         {
           code: "WALLET_RECHARGE_REQUIRED",
           error: "Free scans exhausted. Please recharge your wallet to continue.",
+          freeLeft: 0,
+          pricePaise: COST_PER_PALM_SCAN_PAISE,
+          priceRupees: TOOL_PRICE_RUPEES.palmistry,
         },
         { status: 402 }
       );
@@ -339,20 +344,23 @@ CRITICAL RULES:
       );
     }
 
-    // 🔥 SUCCESS → deduct count/wallet
+    // 🔥 SUCCESS → deduct count/wallet (only on success, never on
+    // invalid image / AI failure). Guarded updates, like Kundli's
+    // chargeForKundli: a concurrent request cannot spend the same
+    // free scan or the same wallet balance twice.
     if (!isPremium) {
       if (freeScansLeft > 0) {
         await db
           .update(users)
           .set({ freePalmScansUsed: sql`${users.freePalmScansUsed} + 1` })
-          .where(eq(users.id, user.id));
+          .where(and(eq(users.id, user.id), lt(users.freePalmScansUsed, FREE_PALM_SCAN_LIMIT)));
       } else if (walletBalance >= COST_PER_PALM_SCAN_PAISE) {
         await db
           .update(users)
           .set({
             walletBalancePaise: sql`${users.walletBalancePaise} - ${COST_PER_PALM_SCAN_PAISE}`,
           })
-          .where(eq(users.id, user.id));
+          .where(and(eq(users.id, user.id), gte(users.walletBalancePaise, COST_PER_PALM_SCAN_PAISE)));
       }
     }
 
@@ -383,6 +391,8 @@ CRITICAL RULES:
         suspenseHook: result.suspenseHook || "",
       },
       scansLeft: isPremium ? "Unlimited" : Math.max(0, freeScansLeft - 1),
+      pricePaise: COST_PER_PALM_SCAN_PAISE,
+      priceRupees: TOOL_PRICE_RUPEES.palmistry,
     });
   } catch (error: any) {
     console.error("[palm] Unhandled error:", error?.message);

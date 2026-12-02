@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft, Sparkles, Heart, Loader2, Star } from "lucide-react";
 import { useApp } from "../../Providers";
 import CitySearchInput from "@/components/CitySearchInput";
+import { paywallCopy } from "@/lib/caring-copy";
 
 const getUIText = (lang: string, key: string) => {
   const ui: Record<string, Record<string, string>> = {
@@ -31,6 +32,9 @@ export default function MatchingClient() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<any>(null);
   const [error, setError] = useState("");
+  // Paywall badge (server is the source of truth — see /api/matching):
+  // "Free 2/2" before the 1st free matching, "Free 1/2" after it.
+  const [freeLeft, setFreeLeft] = useState<number | "unlimited" | null>(null);
   
   // Boy Form State
   const [boyName, setBoyName] = useState("");
@@ -155,6 +159,7 @@ export default function MatchingClient() {
       }
 
       setResult(data);
+      if (typeof data?.freeLeft === "number" || data?.freeLeft === "unlimited") setFreeLeft(data.freeLeft);
 
     } catch (err: any) {
       setError(err.message);
@@ -216,6 +221,25 @@ export default function MatchingClient() {
             </div>
 
             {error && <p className="text-red-500 text-[13px] font-bold text-center bg-red-500/10 p-3 rounded-lg">{error}</p>}
+
+            {/* Paywall: 2 free matchings per user, 3rd onwards ₹2 (wallet). */}
+            {freeLeft !== null && freeLeft !== 0 && (
+              <p className="text-center text-[13px] font-bold text-emerald-500">
+                {freeLeft === "unlimited" ? "Premium: Unlimited" : `Free ${freeLeft}/2`}
+              </p>
+            )}
+            {freeLeft === 0 && (
+              <div className={`rounded-xl border p-4 text-center space-y-2 ${isDark ? "border-orange-500/40 bg-orange-500/10" : "border-orange-200 bg-orange-50"}`}>
+                <p className="text-[14px] font-black text-[#ff6b00]">{paywallCopy("matching", lang).title}</p>
+                <p className={`text-[13px] font-medium ${isDark ? "text-slate-300" : "text-gray-700"}`}>{paywallCopy("matching", lang).sub}</p>
+                <ul className={`text-left text-[13px] font-medium space-y-1 ${isDark ? "text-slate-300" : "text-gray-700"}`}>
+                  {paywallCopy("matching", lang).whatYouGet.map((item) => (
+                    <li key={item}>✓ {item}</li>
+                  ))}
+                </ul>
+                <p className="text-[12px] font-bold text-emerald-500">{paywallCopy("matching", lang).trust}</p>
+              </div>
+            )}
 
             <button type="submit" disabled={loading} className="w-full bg-[#ff6b00] hover:bg-[#e65c00] text-white font-black text-[16px] uppercase tracking-wider py-4 rounded-xl shadow-lg transition-all flex justify-center items-center gap-2">
               {loading ? <><Loader2 className="animate-spin" size={20} /> {t("loading")}</> : <><Heart size={20} /> {t("matchBtn")}</>}

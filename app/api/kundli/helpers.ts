@@ -3,12 +3,14 @@ import { sql, eq, and, lt, gte } from "drizzle-orm";
 
 import { db } from "@/index";
 import { aiResponseCache, users } from "@/schema";
+import { TOOL_PRICE_PAISE } from "@/lib/tool-pricing";
+import { findIndianCity } from "@/lib/indian-cities";
 import { RASHIS_HI, chartSummary, type KundliChart } from "@/vedic";
 
 const REQUEST_TIMEOUT_MS = 18_000;
 const DEFAULT_MODEL = "gemini-1.5-flash";
 const FREE_KUNDLI_LIMIT = 2;
-const COST_PER_KUNDLI_PAISE = 200; // ₹2
+const COST_PER_KUNDLI_PAISE = TOOL_PRICE_PAISE.kundli; // ₹2, unchanged — see lib/tool-pricing.ts
 
 // Prompt badalne par isko bump karo, taaki purane cached jawab na aayein
 const PROMPT_VERSION = "v2";
@@ -188,12 +190,12 @@ export async function resolvePlace(place: string): Promise<PlaceHit | null> {
       }
     );
 
-    if (!response.ok) return null;
+    if (!response.ok) return fallbackPlace(place);
 
     const data: unknown = await response.json();
 
     if (!isRecord(data) || !Array.isArray(data.results)) {
-      return null;
+      return fallbackPlace(place);
     }
 
     for (const item of data.results) {
@@ -213,12 +215,23 @@ export async function resolvePlace(place: string): Promise<PlaceHit | null> {
       }
     }
 
-    return null;
+    return fallbackPlace(place);
   } catch {
-    return null;
+    return fallbackPlace(place);
   } finally {
     clearTimeout(timeout);
   }
+}
+
+// Fallback when Open-Meteo is unreachable or finds nothing: major
+// Indian cities resolve from a local list (lib/indian-cities.ts), so
+// typing "Delhi" or "Mumbai" in onboarding can never dead-end on a
+// place lookup. Returns null for places outside the list, exactly
+// like the old behaviour.
+function fallbackPlace(place: string): PlaceHit | null {
+  const city = findIndianCity(place);
+  if (!city) return null;
+  return { lat: city.lat, lng: city.lng, timeZone: city.timeZone };
 }
 
 // ---------- Gemini helpers ----------
@@ -329,6 +342,8 @@ export async function writeInterpretation(params: {
                   `You are Acharya, a warm, wise, confident Vedic astrologer with 30 years of experience. ` +
                   `${getLangInstruction(params.language)} ` +
                   `Speak like a trusted family astrologer: personal, calm, and specific. ` +
+                  `Listen first: open with one gentle line acknowledging what this person may be feeling right now, before any chart talk. ` +
+                  `Use simple everyday words, no heavy Sanskrit jargon. ` +
                   `Use ONLY the calculated chart facts supplied; never invent placements. ` +
                   `Open with 2 specific, relatable observations drawn from Lagna, Moon sign and Nakshatra, so the person feels seen. ` +
                   `Then give short sections: Swabhav (Nature), Career, Rishte (Relationships), and Current Phase (using the running Mahadasha/Antardasha, with a sense of timing). ` +
@@ -405,7 +420,9 @@ export async function writeInterpretation(params: {
 // ---------- Billing ----------
 export type ChargeKind = "free" | "paid" | "none";
 
-// Pehle free quota, warna wallet se ₹2. Dono atomic hain.
+// Pehle free quota (2), warna wallet se ₹2. Dono atomic hain.
+// Premium users never reach this function — the route skips charging
+// for them (see app/api/kundli/route.ts), like matching/palm/face do.
 export async function chargeForKundli(userId: string): Promise<ChargeKind> {
   const free = await db
     .update(users)

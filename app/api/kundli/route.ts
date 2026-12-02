@@ -5,6 +5,13 @@ import { getUser } from "@/auth";
 import { db } from "@/index";
 import { birthDetails, charts } from "@/schema";
 import { computeChart, type KundliChart } from "@/vedic";
+import {
+  FREE_GENERATIONS_PER_TOOL,
+  TOOL_PRICE_PAISE,
+  TOOL_PRICE_RUPEES,
+  freeGenerationsLeft,
+  isPremiumActive,
+} from "@/lib/tool-pricing";
 
 import { getKundliError } from "./messages";
 import {
@@ -32,10 +39,15 @@ export async function GET() {
 
   if (!userRow || userRow.isGuest) {
     return NextResponse.json(
-      { birth: null, chart: null },
+      { birth: null, chart: null, freeLeft: 0, priceRupees: TOOL_PRICE_RUPEES.kundli },
       { headers: { "Cache-Control": "no-store" } }
     );
   }
+
+  const isPremium = isPremiumActive(userRow.premiumUntil);
+  const freeLeft = isPremium
+    ? "unlimited"
+    : freeGenerationsLeft(userRow.freeKundliUsed);
 
   const [birthRows, chartRows] = await Promise.all([
     db
@@ -74,6 +86,10 @@ export async function GET() {
         stored && stored.lagna
           ? calculatedReport(birth?.name || "", stored)
           : null,
+      freeLeft,
+      freeTotal: FREE_GENERATIONS_PER_TOOL,
+      pricePaise: TOOL_PRICE_PAISE.kundli,
+      priceRupees: TOOL_PRICE_RUPEES.kundli,
     },
     { headers: { "Cache-Control": "no-store" } }
   );
@@ -103,6 +119,9 @@ export async function POST(request: Request) {
     : "hi";
 
   const consent = body.consent === true;
+  // Chat onboarding (step 6) only needs to SAVE the birth details so
+  // the user can proceed — it never generates a Kundli here.
+  const saveOnly = body.saveOnly === true;
   const name = typeof body.name === "string" ? body.name.trim() : "";
   const dateOfBirth =
     typeof body.dateOfBirth === "string" ? body.dateOfBirth : "";
@@ -141,9 +160,86 @@ export async function POST(request: Request) {
   }
 
   // 🔥 YEH 3 LINES ADD KI GAYI HAIN (Null Guard Fix)
+  // Login required to GENERATE a Kundli: guests must log in first
+  // (the UI also redirects to /login, but the API must enforce it —
+  // never trust the client). Saving birth details only (saveOnly,
+  // used by chat onboarding step 6) is allowed for guests: it
+  // generates no chart, consumes no free generation and charges
+  // nothing — the guest still cannot generate a Kundli or chat
+  // until they log in, so the funnel is unchanged.
   if (!userRow) {
     return jsonError(getKundliError(language, "calc_failed"), 401);
   }
+  if (userRow.isGuest && !saveOnly) {
+    return jsonError(getKundliError(language, "calc_failed"), 401);
+  }
+
+  // Save-only path (chat onboarding): resolve the place, store the
+  // birth details, return. No chart, no charge, no free count used.
+  if (saveOnly) {
+    const savePlace = await resolvePlace(placeOfBirth);
+
+    if (!savePlace) {
+      return jsonError(getKundliError(language, "place_not_found"), 400);
+    }
+
+    try {
+      await db
+        .insert(birthDetails)
+        .values({
+          userId: userRow.id,
+          name,
+          gender,
+          isBirthTimeUnknown,
+          dob: dateOfBirth,
+          birthTime: timeOfBirth,
+          birthPlace: placeOfBirth,
+          lat: savePlace.lat,
+          lng: savePlace.lng,
+          timeZone: savePlace.timeZone,
+          consent: true,
+        })
+        .onConflictDoUpdate({
+          target: birthDetails.userId,
+          set: {
+            name,
+            gender,
+            isBirthTimeUnknown,
+            dob: dateOfBirth,
+            birthTime: timeOfBirth,
+            birthPlace: placeOfBirth,
+            lat: savePlace.lat,
+            lng: savePlace.lng,
+            timeZone: savePlace.timeZone,
+            consent: true,
+            updatedAt: new Date(),
+          },
+        });
+    } catch (error) {
+      console.error("Kundli save error:", error);
+      return jsonError(getKundliError(language, "calc_failed"), 500);
+    }
+
+    return NextResponse.json(
+      {
+        saved: true,
+        birth: {
+          name,
+          dob: dateOfBirth,
+          birthTime: timeOfBirth,
+          birthPlace: placeOfBirth,
+          gender,
+          isBirthTimeUnknown,
+        },
+      },
+      { headers: { "Cache-Control": "no-store" } }
+    );
+  }
+
+  const isPremium = isPremiumActive(userRow.premiumUntil);
+  const freeLeftBefore = isPremium
+    ? "unlimited"
+    : freeGenerationsLeft(userRow.freeKundliUsed);
 
   const place = await resolvePlace(placeOfBirth);
 
@@ -170,17 +266,34 @@ export async function POST(request: Request) {
     return jsonError(getKundliError(language, "calc_failed"), 500);
   }
 
-  let charged: ChargeKind;
+  // Premium bypasses the per-generation paywall (unlimited Kundli),
+  // exactly like matching / palm / face-reading already do.
+  let charged: ChargeKind | "premium";
 
-  try {
-    charged = await chargeForKundli(userRow.id);
-  } catch (error) {
-    console.error("Kundli billing error:", error);
-    return jsonError(getKundliError(language, "calc_failed"), 500);
+  if (isPremium) {
+    charged = "premium";
+  } else {
+    try {
+      charged = await chargeForKundli(userRow.id);
+    } catch (error) {
+      console.error("Kundli billing error:", error);
+      return jsonError(getKundliError(language, "calc_failed"), 500);
+    }
   }
 
   if (charged === "none") {
-    return jsonError(getKundliError(language, "wallet_recharge"), 402);
+    // 3rd+ generation with an empty wallet: paywall. The client
+    // redirects to /wallet on 402 (see KundliClient).
+    return NextResponse.json(
+      {
+        error: getKundliError(language, "wallet_recharge"),
+        code: "WALLET_RECHARGE_REQUIRED",
+        freeLeft: 0,
+        pricePaise: TOOL_PRICE_PAISE.kundli,
+        priceRupees: TOOL_PRICE_RUPEES.kundli,
+      },
+      { status: 402, headers: { "Cache-Control": "no-store" } }
+    );
   }
 
   try {
@@ -222,7 +335,7 @@ export async function POST(request: Request) {
     });
   } catch (error) {
     console.error("Kundli save error:", error);
-    await refundKundli(userRow.id, charged);
+    if (charged !== "premium") await refundKundli(userRow.id, charged);
     return jsonError(getKundliError(language, "calc_failed"), 500);
   }
 
@@ -241,6 +354,15 @@ export async function POST(request: Request) {
       calculatedReport: calculatedReport(name, chart),
       interpretation: interpretation.text,
       interpretationStatus: interpretation.status,
+      charged,
+      freeLeft:
+        charged === "premium"
+          ? "unlimited"
+          : charged === "free"
+            ? Math.max(0, (freeLeftBefore as number) - 1)
+            : 0,
+      pricePaise: TOOL_PRICE_PAISE.kundli,
+      priceRupees: TOOL_PRICE_RUPEES.kundli,
     },
     { headers: { "Cache-Control": "no-store" } }
   );
