@@ -10,6 +10,17 @@ import {
 } from "lucide-react";
 import { useApp } from "../../Providers";
 import { paywallCopy } from "@/lib/caring-copy";
+import {
+  buildChatSummary,
+  saveChatContext,
+  CHAT_GITA_ROUTE,
+} from "@/lib/chat-context";
+import {
+  displayRashi,
+  displayPlanet,
+  displayNakshatra,
+  resolveKundliLang,
+} from "@/lib/kundli-i18n";
 
 // ============================================================
 // 10 Language Translation Helper
@@ -24,6 +35,27 @@ const getUIText = (lang: string, key: string) => {
     },
     en: { 
       title: "Janam Kundli", subtitle: "Prepared by Gita Jyotishi", name: "Full Name", dob: "Date of Birth", time: "Time of Birth", place: "Place of Birth", calc: "Calculating...", generate: "Generate Kundli", chart: "Birth Chart", by: "By Gita Jyotishi", lagna: "Lagna", rashi: "Moon Sign", nakshatra: "Nakshatra", dasha: "Current Dasha", planetsTitle: "Planetary Positions", planet: "Planet", sign: "Sign", house: "House", degree: "Degree", noPlanets: "Planetary details unavailable", generated: "Generated on", notice: "Special Advice:", scareText: "Talk to our Jyotishi to understand the planets in your chart and accurate career/marriage timing.", chatCTA: "Talk to Jyotishi — First chat FREE", wait: "Wait...", download: "Download PDF", again: "Calculate Again", consentText: "I consent to storing my birth details securely to generate my personal kundli and readings.", unknownTime: "I don't know my exact birth time (12:00 PM will be assumed)", aiReport: "Astrological Analysis", loadingHistory: "Loading your previous kundli...", moonDegree: "Moon Degree"
+    },
+    te: {
+      title: "జన్మ కుండలి", subtitle: "గీత జ్యోతిష్యుడు తయారుచేసారు", name: "పూర్తి పేరు", dob: "పుట్టిన తేదీ", time: "పుట్టిన సమయం", place: "పుట్టిన స్థలం", calc: "లెక్కిస్తున్నాము...", generate: "కుండలి రూపొందించండి", chart: "జన్మ కుండలి", by: "గీత జ్యోతిష్యుడు ద్వారా", lagna: "లగ్నం", rashi: "చంద్ర రాశి", nakshatra: "నక్షత్రం", dasha: "ప్రస్తుత దశ", planetsTitle: "గ్రహ స్థితి", planet: "గ్రహం", sign: "రాశి", house: "భావం", degree: "డిగ్రీ", noPlanets: "గ్రహ వివరాలు అందుబాటులో లేవు", generated: "రూపొందించిన తేదీ", notice: "ప్రత్యేక సూచన:", scareText: "మీ కుండలిలోని గ్రహాలు, సరైన కెరీర్/వివాహ సమయం అర్థం చేసుకోవడానికి మా జ్యోతిష్యుడితో మాట్లాడండి.", chatCTA: "జ్యోతిష్యుడితో మాట్లాడండి — మొదటి చాట్ ఉచితం", wait: "ఆగండి...", download: "PDF డౌన్‌లోడ్", again: "మళ్లీ లెక్కించండి", consentText: "నా పుట్టిన తేదీ, సమయం, స్థలాన్ని సురక్షితంగా భద్రపరచడానికి నేను సమ్మతిస్తున్నాను.", unknownTime: "నాకు నా ఖచ్చితమైన పుట్టిన సమయం తెలియదు (12:00 PM గా భావించబడుతుంది)", aiReport: "జ్యోతిష్య విశ్లేషణ", loadingHistory: "మీ పాత కుండలి లోడ్ అవుతోంది...", moonDegree: "చంద్ర డిగ్రీ"
+    },
+    ta: {
+      title: "ஜன்ம ஜாதகம்", subtitle: "கீதா ஜோதிடரால் தயாரிக்கப்பட்டது", name: "முழு பெயர்", dob: "பிறந்த தேதி", time: "பிறந்த நேரம்", place: "பிறந்த இடம்", calc: "கணக்கிடப்படுகிறது...", generate: "ஜாதகம் உருவாக்கு", chart: "பிறப்பு ஜாதகம்", by: "கீதா ஜோதிடரால்", lagna: "லக்னம்", rashi: "சந்திர ராசி", nakshatra: "நட்சத்திரம்", dasha: "தற்போதைய தசை", planetsTitle: "கிரக நிலைகள்", planet: "கிரகம்", sign: "ராசி", house: "பாவம்", degree: "டிகிரி", noPlanets: "கிரக விவரங்கள் இல்லை", generated: "உருவாக்கப்பட்டது", notice: "சிறப்பு ஆலோசனை:", scareText: "உங்கள் ஜாதகத்தில் உள்ள கிரகங்களையும், சரியான திருமண/தொழில் நேரத்தையும் புரிந்துகொள்ள எங்கள் ஜோதிடரிடம் பேசுங்கள்.", chatCTA: "ஜோதிடரிடம் பேசுங்கள் — முதல் அரட்டை இலவசம்", wait: "காத்திருங்கள்...", download: "PDF பதிவிறக்கம்", again: "மீண்டும் கணக்கிடு", consentText: "எனது பிறந்த தேதி, நேரம், இடத்தைப் பாதுகாப்பாகச் சேமிக்க நான் ஒப்புக்கொள்கிறேன்.", unknownTime: "எனக்கு எனது சரியான பிறந்த நேரம் தெரியாது (12:00 PM எனக் கொள்ளப்படும்)", aiReport: "ஜோதிடப் பகுப்பாய்வு", loadingHistory: "உங்கள் பழைய ஜாதகம் ஏற்றப்படுகிறது...", moonDegree: "சந்திர டிகிரி"
+    },
+    kn: {
+      title: "ಜನ್ಮ ಕುಂಡಲಿ", subtitle: "ಗೀತಾ ಜ್ಯೋತಿಷಿಯಿಂದ ಸಿದ್ಧಪಡಿಸಲಾಗಿದೆ", name: "ಪೂರ್ಣ ಹೆಸರು", dob: "ಜನ್ಮ ದಿನಾಂಕ", time: "ಜನ್ಮ ಸಮಯ", place: "ಜನ್ಮ ಸ್ಥಳ", calc: "ಲೆಕ್ಕ ಹಾಕಲಾಗುತ್ತಿದೆ...", generate: "ಕುಂಡಲಿ ರಚಿಸಿ", chart: "ಜನ್ಮ ಕುಂಡಲಿ", by: "ಗೀತಾ ಜ್ಯೋತಿಷಿಯಿಂದ", lagna: "ಲಗ್ನ", rashi: "ಚಂದ್ರ ರಾಶಿ", nakshatra: "ನಕ್ಷತ್ರ", dasha: "ಪ್ರಸ್ತುತ ದಶಾ", planetsTitle: "ಗ್ರಹ ಸ್ಥಿತಿ", planet: "ಗ್ರಹ", sign: "ರಾಶಿ", house: "ಭಾವ", degree: "ಡಿಗ್ರಿ", noPlanets: "ಗ್ರಹ ವಿವರಗಳು ಲಭ್ಯವಿಲ್ಲ", generated: "ರಚಿಸಿದ ದಿನಾಂಕ", notice: "ವಿಶೇಷ ಸಲಹೆ:", scareText: "ನಿಮ್ಮ ಕುಂಡಲಿಯ ಗ್ರಹಗಳು ಮತ್ತು ಸರಿಯಾದ ವೃತ್ತಿ/ವಿವಾಹ ಸಮಯವನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ನಮ್ಮ ಜ್ಯೋತಿಷಿಯೊಂದಿಗೆ ಮಾತನಾಡಿ.", chatCTA: "ಜ್ಯೋತಿಷಿಯೊಂದಿಗೆ ಮಾತನಾಡಿ — ಮೊದಲ ಚಾಟ್ ಉಚಿತ", wait: "ನಿರೀಕ್ಷಿಸಿ...", download: "PDF ಡೌನ್‌ಲೋಡ್", again: "ಮತ್ತೆ ಲೆಕ್ಕ ಹಾಕಿ", consentText: "ನನ್ನ ಜನ್ಮ ದಿನಾಂಕ, ಸಮಯ ಮತ್ತು ಸ್ಥಳವನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಉಳಿಸಲು ನಾನು ಒಪ್ಪುತ್ತೇನೆ.", unknownTime: "ನನಗೆ ನನ್ನ ನಿಖರವಾದ ಜನ್ಮ ಸಮಯ ಗೊತ್ತಿಲ್ಲ (12:00 PM ಎಂದು ಭಾವಿಸಲಾಗುತ್ತದೆ)", aiReport: "ಜ್ಯೋತಿಷ್ಯ ವಿಶ್ಲೇಷಣೆ", loadingHistory: "ನಿಮ್ಮ ಹಳೆಯ ಕುಂಡಲಿ ಲೋಡ್ ಆಗುತ್ತಿದೆ...", moonDegree: "ಚಂದ್ರ ಡಿಗ್ರಿ"
+    },
+    bn: {
+      title: "জন্ম কুণ্ডলী", subtitle: "গীতা জ্যোতিষী দ্বারা প্রস্তুত", name: "পুরো নাম", dob: "জন্ম তারিখ", time: "জন্ম সময়", place: "জন্মস্থান", calc: "গণনা চলছে...", generate: "কুণ্ডলী তৈরি করুন", chart: "জন্ম কুণ্ডলী", by: "গীতা জ্যোতিষী দ্বারা", lagna: "লগ্ন", rashi: "চন্দ্র রাশি", nakshatra: "নক্ষত্র", dasha: "বর্তমান দশা", planetsTitle: "গ্রহের অবস্থান", planet: "গ্রহ", sign: "রাশি", house: "ভাব", degree: "ডিগ্রি", noPlanets: "গ্রহের তথ্য পাওয়া যায়নি", generated: "তৈরির তারিখ", notice: "বিশেষ পরামর্শ:", scareText: "আপনার কুণ্ডলীর গ্রহ এবং সঠিক ক্যারিয়ার/বিবাহের সময় বুঝতে আমাদের জ্যোতিষীর সাথে কথা বলুন।", chatCTA: "জ্যোতিষীর সাথে কথা বলুন — প্রথম চ্যাট ফ্রি", wait: "অপেক্ষা করুন...", download: "PDF ডাউনলোড", again: "আবার তৈরি করুন", consentText: "আমি আমার জন্ম তারিখ, সময় ও স্থান নিরাপদে সংরক্ষণের সম্মতি দিচ্ছি।", unknownTime: "আমার সঠিক জন্ম সময় জানা নেই (12:00 PM ধরা হবে)", aiReport: "জ্যোতিষ বিশ্লেষণ", loadingHistory: "আপনার পুরনো কুণ্ডলী লোড হচ্ছে...", moonDegree: "চন্দ্র ডিগ্রি"
+    },
+    mr: {
+      title: "जन्म कुंडली", subtitle: "गीता ज्योतिषींनी तयार केलेली", name: "पूर्ण नाव", dob: "जन्म तारीख", time: "जन्म वेळ", place: "जन्म ठिकाण", calc: "गणना सुरू आहे...", generate: "कुंडली तयार करा", chart: "जन्म कुंडली", by: "गीता ज्योतिषींनी", lagna: "लग्न", rashi: "चंद्र रास", nakshatra: "नक्षत्र", dasha: "सध्याची दशा", planetsTitle: "ग्रह स्थिती", planet: "ग्रह", sign: "रास", house: "भाव", degree: "डिग्री", noPlanets: "ग्रहांची माहिती उपलब्ध नाही", generated: "तयार केली", notice: "विशेष सल्ला:", scareText: "तुमच्या कुंडलीतील ग्रह आणि योग्य करिअर/लग्नाची वेळ समजून घेण्यासाठी आमच्या ज्योतिषाशी बोला.", chatCTA: "ज्योतिषाशी बोला — पहिली चॅट मोफत", wait: "थांबा...", download: "PDF डाउनलोड", again: "पुन्हा तयार करा", consentText: "मी माझी जन्म तारीख, वेळ आणि ठिकाण सुरक्षितपणे जतन करण्यास संमती देतो/देते.", unknownTime: "मला माझी अचूक जन्म वेळ माहीत नाही (12:00 PM गृहीत धरली जाईल)", aiReport: "ज्योतिषीय विश्लेषण", loadingHistory: "तुमची जुनी कुंडली लोड होत आहे...", moonDegree: "चंद्र डिग्री"
+    },
+    gu: {
+      title: "જન્મ કુંડળી", subtitle: "ગીતા જ્યોતિષી દ્વારા તૈયાર", name: "પૂરું નામ", dob: "જન્મ તારીખ", time: "જન્મ સમય", place: "જન્મ સ્થળ", calc: "ગણતરી થઈ રહી છે...", generate: "કુંડળી બનાવો", chart: "જન્મ કુંડળી", by: "ગીતા જ્યોતિષી દ્વારા", lagna: "લગ્ન", rashi: "ચંદ્ર રાશિ", nakshatra: "નક્ષત્ર", dasha: "વર્તમાન દશા", planetsTitle: "ગ્રહ સ્થિતિ", planet: "ગ્રહ", sign: "રાશિ", house: "ભાવ", degree: "ડિગ્રી", noPlanets: "ગ્રહોની માહિતી ઉપલબ્ધ નથી", generated: "બનાવ્યાની તારીખ", notice: "ખાસ સૂચન:", scareText: "તમારી કુંડળીના ગ્રહો અને સાચો કારકિર્દી/લગ્ન સમય સમજવા અમારા જ્યોતિષી સાથે વાત કરો.", chatCTA: "જ્યોતિષી સાથે વાત કરો — પ્રથમ ચેટ મફત", wait: "રાહ જુઓ...", download: "PDF ડાઉનલોડ", again: "ફરી બનાવો", consentText: "હું મારી જન્મ તારીખ, સમય અને સ્થળ સુરક્ષિત રીતે સાચવવાની સંમતિ આપું છું.", unknownTime: "મને મારો ચોક્કસ જન્મ સમય ખબર નથી (12:00 PM માની લેવાશે)", aiReport: "જ્યોતિષીય વિશ્લેષણ", loadingHistory: "તમારી જૂની કુંડળી લોડ થઈ રહી છે...", moonDegree: "ચંદ્ર ડિગ્રી"
+    },
+    ml: {
+      title: "ജന്മ കുണ്ഡലി", subtitle: "ഗീത ജ്യോതിഷി തയ്യാറാക്കിയത്", name: "മുഴുവൻ പേര്", dob: "ജനന തീയതി", time: "ജനന സമയം", place: "ജനന സ്ഥലം", calc: "കണക്കാക്കുന്നു...", generate: "കുണ്ഡലി ഉണ്ടാക്കുക", chart: "ജന്മ കുണ്ഡലി", by: "ഗീത ജ്യോതിഷി", lagna: "ലഗ്നം", rashi: "ചന്ദ്ര രാശി", nakshatra: "നക്ഷത്രം", dasha: "നിലവിലെ ദശ", planetsTitle: "ഗ്രഹ സ്ഥിതി", planet: "ഗ്രഹം", sign: "രാശി", house: "ഭാവം", degree: "ഡിഗ്രി", noPlanets: "ഗ്രഹ വിവരങ്ങൾ ലഭ്യമല്ല", generated: "ഉണ്ടാക്കിയ തീയതി", notice: "പ്രത്യേക നിർദ്ദേശം:", scareText: "നിങ്ങളുടെ കുണ്ഡലിയിലെ ഗ്രഹങ്ങളും ശരിയായ കരിയർ/വിവാഹ സമയവും മനസ്സിലാക്കാൻ ഞങ്ങളുടെ ജ്യോതിഷിയുമായി സംസാരിക്കൂ.", chatCTA: "ജ്യോതിഷിയുമായി സംസാരിക്കൂ — ആദ്യ ചാറ്റ് സൗജന്യം", wait: "കാത്തിരിക്കൂ...", download: "PDF ഡൗൺലോഡ്", again: "വീണ്ടും ഉണ്ടാക്കുക", consentText: "എന്റെ ജനന തീയതി, സമയം, സ്ഥലം സുരക്ഷിതമായി സൂക്ഷിക്കാൻ ഞാൻ സമ്മതിക്കുന്നു.", unknownTime: "എന്റെ കൃത്യമായ ജനന സമയം എനിക്കറിയില്ല (12:00 PM ആയി കണക്കാക്കും)", aiReport: "ജ്യോതിഷ വിശകലനം", loadingHistory: "നിങ്ങളുടെ പഴയ കുണ്ഡലി ലോഡ് ചെയ്യുന്നു...", moonDegree: "ചന്ദ്ര ഡിഗ്രി"
     },
   };
   return ui[lang]?.[key] || ui["en"][key] || ui["hi"][key] || "";
@@ -55,6 +87,22 @@ export default function KundliClient() {
 
   const pdfRef = useRef<HTMLDivElement>(null);
   const t = (key: string) => getUIText(lang, key);
+  // Kundli terms in the user's chosen language (lib/kundli-i18n.ts):
+  // "गुरु (Jupiter)", "मिथुन (Gemini)" — chosen language first, simple
+  // English only as a light aid in parentheses, never as a replacement.
+  const kLang = resolveKundliLang(lang);
+  const rashiOf = (v: any): string => {
+    const name = typeof v === "string" ? v : v?.rashiName || v?.rashiNameHi || v?.name;
+    return name ? displayRashi(name, kLang) : "";
+  };
+  const planetOf = (v: any): string => {
+    const name = typeof v === "string" ? v : v?.name;
+    return name ? displayPlanet(name, kLang) : "";
+  };
+  const nakshatraOf = (v: any): string => {
+    const name = typeof v === "string" ? v : v?.name;
+    return name ? displayNakshatra(name, kLang) : "";
+  };
   // Caring paywall copy (lib/caring-copy.ts): warm, no pressure/guilt.
   const pc = paywallCopy("kundli", lang);
 
@@ -189,29 +237,42 @@ export default function KundliClient() {
     }
   };
 
+  // Kundli → Chat handoff (lib/chat-context.ts): the full Kundli summary is
+  // saved to sessionStorage — never into the URL, so birth details (name,
+  // DOB, time, place) never leak into a shareable link — and the chat page
+  // prefills it as an editable draft. Never auto-sent; the user edits it
+  // or presses Send. Button label/copy below is unchanged.
   const handleChatNow = () => {
-    let planetsText = "";
-    if (chart?.planets && Array.isArray(chart.planets)) {
-      planetsText = chart.planets.map((p: any) => {
-        const pName = p.planet?.name || p.planet || "N/A";
-        const pSign = p.rashiName?.name || p.rashiName || "N/A";
-        return `${String(pName)} (${String(pSign)})`;
-      }).join(", ");
-    }
-
-    const summaryText = `Namaste, maine apni kundli banayi hai. Kripya iska vishleshan karein:
-      
-Name: ${String(name)}
-DOB: ${String(dob)} ${time ? `| Time: ${String(time)}` : ""} ${place ? `| Place: ${String(place)}` : ""}
-Lagna: ${typeof chart?.lagna === 'object' ? (chart.lagna.rashiName || chart.lagna.name || "N/A") : String(chart?.lagna || "N/A")}
-Rashi: ${typeof chart?.moonSign === 'object' ? (chart.moonSign.rashiName || chart.moonSign.name || "N/A") : String(chart?.rashi || "N/A")}
-Nakshatra: ${typeof chart?.nakshatra === 'object' ? (chart.nakshatra.name || "N/A") : String(chart?.nakshatra || "N/A")}
-${planetsText ? `Planets: ${planetsText}` : ""}
-
-Mujhe apne career, marriage aur health ke baare mein margdarshan chahiye.`;
-
-    const encodedPrompt = encodeURIComponent(summaryText);
-    router.push(`/chat/gita?prefill=${encodedPrompt}`);
+    if (!chart) return;
+    const summaryText = buildChatSummary(
+      "kundli",
+      {
+        name,
+        dob,
+        time: notSureTime ? "12:00 PM" : time,
+        place,
+        lagna: rashiOf(chart.lagna),
+        lagnaDegree: chart.lagna?.degreeInSign,
+        moonSign: rashiOf(chart.moonSign),
+        nakshatra: nakshatraOf(chart.nakshatra),
+        nakshatraPada: chart.nakshatra?.pada,
+        dashaMaha: planetOf(chart.currentDasha?.maha ?? chart.currentDasha),
+        dashaMahaUntil: chart.currentDasha?.mahaUntil,
+        dashaAntar: planetOf(chart.currentDasha?.antar),
+        planets: Array.isArray(chart.planets)
+          ? chart.planets.map((p: any) => ({
+              planet: planetOf(p.planet),
+              rashi: rashiOf(p.rashiName),
+              house: p.house,
+              degree: p.degreeInSign,
+              retrograde: p.retrograde,
+            }))
+          : [],
+      },
+      lang,
+    );
+    if (summaryText) saveChatContext("kundli", summaryText, lang);
+    router.push(CHAT_GITA_ROUTE);
   };
 
   const resetForm = () => {
@@ -323,20 +384,20 @@ Mujhe apne career, marriage aur health ke baare mein margdarshan chahiye.`;
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div className={`p-3 rounded-xl text-center border ${isDark ? "bg-slate-800/50 border-slate-700" : "bg-orange-50 border-orange-100"}`}>
                     <p className="text-[10px] font-bold text-[#ff6b00] uppercase tracking-wider mb-1">{t("lagna")}</p>
-                    <p className="text-[14px] font-black">{chart.lagna?.rashiNameHi || chart.lagna?.rashiName || chart.lagna?.name || "-"}</p>
+                    <p className="text-[14px] font-black">{rashiOf(chart.lagna) || "-"}</p>
                   </div>
                   <div className={`p-3 rounded-xl text-center border ${isDark ? "bg-slate-800/50 border-slate-700" : "bg-orange-50 border-orange-100"}`}>
                     <p className="text-[10px] font-bold text-[#ff6b00] uppercase tracking-wider mb-1">{t("rashi")}</p>
-                    <p className="text-[14px] font-black">{chart.moonSign?.rashiNameHi || chart.moonSign?.rashiName || chart.moonSign?.name || "-"}</p>
+                    <p className="text-[14px] font-black">{rashiOf(chart.moonSign) || "-"}</p>
                   </div>
                   <div className={`p-3 rounded-xl text-center border ${isDark ? "bg-slate-800/50 border-slate-700" : "bg-orange-50 border-orange-100"}`}>
                     <p className="text-[10px] font-bold text-[#ff6b00] uppercase tracking-wider mb-1">{t("nakshatra")}</p>
-                    <p className="text-[14px] font-black">{chart.nakshatra?.name || chart.nakshatra || "-"}</p>
+                    <p className="text-[14px] font-black">{nakshatraOf(chart.nakshatra) || "-"}</p>
                   </div>
                   {chart.currentDasha && (
                     <div className={`p-3 rounded-xl text-center border ${isDark ? "bg-slate-800/50 border-slate-700" : "bg-orange-50 border-orange-100"}`}>
                       <p className="text-[10px] font-bold text-[#ff6b00] uppercase tracking-wider mb-1">{t("dasha")}</p>
-                      <p className="text-[14px] font-black">{chart.currentDasha?.maha || chart.currentDasha?.name || chart.currentDasha || "-"}</p>
+                      <p className="text-[14px] font-black">{planetOf(chart.currentDasha?.maha ?? chart.currentDasha) || "-"}</p>
                     </div>
                   )}
                 </div>
@@ -360,13 +421,13 @@ Mujhe apne career, marriage aur health ke baare mein margdarshan chahiye.`;
                             
                             {/* 1. Planet Name */}
                             <td className="px-4 py-3 font-bold flex items-center gap-2">
-                              {p.planet?.name || p.planet || "-"} 
+                              {planetOf(p.planet) || "-"} 
                               {p.retrograde && <span className="text-[9px] text-red-500 border border-red-500 rounded px-1">R</span>}
                             </td>
                             
                             {/* 2. Rashi */}
                             <td className="px-4 py-3">
-                              {p.rashiName?.name || p.rashiName || "-"}
+                              {rashiOf(p.rashiName) || "-"}
                             </td>
                             
                             {/* 3. House */}

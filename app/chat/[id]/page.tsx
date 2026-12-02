@@ -5,6 +5,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { getAstrologerById } from "@/lib/astrologers";
+import {
+  readChatContext,
+  clearChatContext,
+  chatContextChipLabel,
+  type ChatContext,
+} from "@/lib/chat-context";
 import { useApp } from "../../Providers";
 import { Wallet, Lock, ArrowLeft, Send, Sparkles, X, Plus, Heart, ImageIcon, Loader2 } from "lucide-react"; 
 
@@ -50,6 +56,10 @@ export default function AstrologerChatPage() {
   const [showPaywall, setShowPaywall] = useState(false);
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
+  // Tool → Chat handoff context (lib/chat-context.ts): the tool result
+  // (Kundli / Matching / …) the user came from, shown as a small chip.
+  const [prefillContext, setPrefillContext] = useState<ChatContext | null>(null);
+  const prefillAppliedRef = useRef(false);
   
   const fileInputRef = useRef<HTMLInputElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
@@ -193,6 +203,43 @@ export default function AstrologerChatPage() {
     setInput("");
   }, [id, validId, astrologer, router]);
 
+  // 🔥 Tool → Chat handoff (lib/chat-context.ts): if the user came from a
+  // tool result (Kundli / Matching / …), prefill the chat input with that
+  // tool's summary as an editable draft. NEVER auto-send — the user edits
+  // it or presses Send. With no stored context the chat behaves exactly
+  // as before. Runs once, after history loads, so it never clobbers the
+  // user's typing or the loaded history.
+  useEffect(() => {
+    if (historyLoading || !me?.birth || prefillAppliedRef.current) return;
+    prefillAppliedRef.current = true;
+    const stored = readChatContext();
+    if (stored) {
+      setPrefillContext(stored);
+      setInput((current) => (current.trim() ? current : stored.text));
+      return;
+    }
+    // Legacy fallback: old ?prefill= links (e.g. Remedies) — the URL is
+    // cleaned after reading so a refresh does not re-apply it.
+    try {
+      const legacy = new URLSearchParams(window.location.search).get("prefill");
+      if (legacy) {
+        setPrefillContext({ version: 1, tool: "other", lang, text: legacy, savedAt: Date.now() });
+        setInput((current) => (current.trim() ? current : legacy));
+        window.history.replaceState(null, "", window.location.pathname);
+      }
+    } catch {
+      // Ignore — no prefill is a normal state for this chat.
+    }
+  }, [historyLoading, me, lang]);
+
+  // Remove the handoff chip (and the draft, but only if the user has not
+  // edited it — edited text is theirs to keep).
+  const clearPrefill = useCallback(() => {
+    if (prefillContext && input === prefillContext.text) setInput("");
+    setPrefillContext(null);
+    clearChatContext();
+  }, [prefillContext, input]);
+
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, loadingChat, imagePreview]);
@@ -226,6 +273,12 @@ export default function AstrologerChatPage() {
 
     setMessages((previous) => [...previous, userMessage]);
     setInput("");
+    // The handoff context has now been sent — drop it so it is not
+    // prefilled again on the next visit.
+    if (prefillContext) {
+      setPrefillContext(null);
+      clearChatContext();
+    }
     setLoadingChat(true);
     requestInProgress.current = true;
 
@@ -430,6 +483,15 @@ export default function AstrologerChatPage() {
       {/* INPUT AREA */}
       <div className={`shrink-0 border-t p-3 sm:p-4 ${isDark ? "border-slate-800 bg-[#151E2E]" : "border-orange-100 bg-white"}`}>
         <div className="max-w-4xl mx-auto flex flex-col gap-2">
+          {prefillContext && (
+            <div className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-[12px] font-semibold w-fit ${isDark ? "border-orange-500/40 bg-orange-500/10 text-orange-300" : "border-orange-300 bg-orange-50 text-orange-700"}`}>
+              <Sparkles size={13} />
+              <span>{chatContextChipLabel(prefillContext.tool, lang)}</span>
+              <button onClick={clearPrefill} aria-label="Remove context" className="rounded-full p-0.5 hover:bg-black/10 dark:hover:bg-white/10">
+                <X size={13} />
+              </button>
+            </div>
+          )}
           {imagePreview && (
             <div className="relative inline-block w-max">
               <img src={imagePreview} alt="Preview" className="h-16 w-16 object-cover rounded-lg border border-orange-500" />
