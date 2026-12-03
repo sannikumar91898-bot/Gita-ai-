@@ -43,7 +43,7 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // Organization + WebSite schema — SIRF Google ke liye, user ko dikhta nahi.
+  // Organization + WebSite + SoftwareApplication schema — SIRF Google ke liye, user ko dikhta nahi.
   // SANNI FINAL (2026-12-03 12:37 IST): founder naam = "Sanni Thakur"
   // (spelling: S-A-N-N-I, double N — ek hi naam har jagah, purane naam radd).
   // Website UI / About / footer par founder ka naam kabhi nahi — sirf 4
@@ -94,8 +94,50 @@ export default function RootLayout({
         url: "https://www.gitatalk.in",
         inLanguage: ["en", "hi", "hi-Latn", "te", "ta", "kn", "bn", "mr", "gu", "ml"],
       },
+      // 🔥 NAYA SCHEMA YAHAN JODA GAYA HAI (SoftwareApplication)
+      {
+        "@type": "SoftwareApplication",
+        "name": "GitaTalk - AI Astrologer & Free Kundli",
+        "url": "https://www.gitatalk.in",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web, Android",
+        "description": "Human-like AI Vedic astrologer powered by real astronomical ephemeris (Swiss Ephemeris), Lahiri ayanamsha and Vimshottari Dasha. Free Daily Rashifal, Kundli, Kundli Matching, Panchang, Remedies, Palmistry and Face Reading in 10 languages. First Chat FREE; first 2 uses of every tool FREE. No per-minute meter, no fear, no forced auto-pay. Your details stay 100% private.",
+        "featureList": [
+          "Real-time astronomical ephemeris and Lahiri ayanamsha calculations",
+          "Vimshottari Dasha and whole-sign house Kundli analysis",
+          "Daily Rashifal with shubh rang and shubh ank",
+          "Kundli Matching (Guna Milan) for marriage",
+          "Panchang: tithi, nakshatra, shubh muhurat, Rahu Kaal",
+          "Remedies and upay in simple words",
+          "AI Palmistry and Face Reading",
+          "Chat in 10 languages: English, Hindi, Hinglish, Telugu, Tamil, Kannada, Bengali, Marathi, Gujarati, Malayalam"
+        ],
+        "knowsAbout": [
+          "Vedic Astrology",
+          "Free Kundli",
+          "Daily Rashifal",
+          "Kundli Matching",
+          "Panchang",
+          "Remedies",
+          "Palmistry",
+          "Face Reading"
+        ],
+        "inLanguage": ["en", "hi", "hinglish", "te", "ta", "kn", "bn", "mr", "gu", "ml"],
+        "sameAs": [
+          "https://www.facebook.com/people/GitaTalk-AI-Astrologer-Free-Kundli/61596515702169/",
+          "https://www.instagram.com/gitatalk.in/",
+          "https://www.youtube.com/@gitatalkai"
+        ],
+        "author": { 
+          "@type": "Organization", 
+          "name": "GitaTalk", 
+          "url": "https://www.gitatalk.in" 
+        },
+        "isAccessibleForFree": true
+      }
     ],
   };
+
   return (
     <html lang="en">
       <body>
