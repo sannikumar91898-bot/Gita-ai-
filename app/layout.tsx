@@ -1,32 +1,8 @@
 // app/layout.tsx
 import "./globals.css";
-import { Marcellus, Mulish, Tiro_Devanagari_Hindi } from "next/font/google";
 import { AppProvider } from "./Providers"; 
 import ServiceWorkerRegister from "./ServiceWorkerRegister";
 import type { Metadata, Viewport } from "next";
-
-// Fonts (next/font): globals.css में --font-marcellus / --font-mulish /
-// --font-devanagari पहले से इस्तेमाल हो रहे थे, पर कहीं define नहीं थे —
-// इसलिए अब ये सच में load होते हैं। Marcellus में Devanagari glyph नहीं
-// होते, इसलिए Hindi टेक्स्ट Tiro Devanagari Hindi से render होता है।
-const marcellus = Marcellus({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-marcellus",
-  display: "swap",
-});
-const mulish = Mulish({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-mulish",
-  display: "swap",
-});
-const devanagari = Tiro_Devanagari_Hindi({
-  subsets: ["devanagari", "latin"],
-  weight: "400",
-  variable: "--font-devanagari",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.gitatalk.in"),
@@ -68,10 +44,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${marcellus.variable} ${mulish.variable} ${devanagari.variable}`}
-    >
+    <html lang="en">
       <body>
         <AppProvider>
           <ServiceWorkerRegister />
