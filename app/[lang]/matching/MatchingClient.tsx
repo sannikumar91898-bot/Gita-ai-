@@ -13,6 +13,7 @@ import { ArrowLeft, Sparkles, Heart, Loader2, Star, MessageCircle, Download } fr
 import { useApp } from "../../Providers";
 import CitySearchInput from "@/components/CitySearchInput";
 import { paywallCopy } from "@/lib/caring-copy";
+import { needsWalletRedirect, walletAllowsPaidUse } from "@/lib/wallet-gate";
 import {
   buildChatSummary,
   saveChatContext,
@@ -276,11 +277,16 @@ export default function MatchingClient() {
       return;
     }
 
-    // Free limit already over (server count loaded with the page):
-    // go to the wallet at once instead of a wasted API call that 402s.
+    // SANNI rule (2026-12-03): Submit par pehle WALLET check karo
+    // (fresh /api/me) — free 0 + balance charge se kam ho, tabhi Wallet;
+    // balance hai to seedha API call. /api/me fail ho to bhi aage badho —
+    // server 402 se faisla karega, button kabhi dead nahi hoga.
     if (freeLeft === 0) {
-      goWallet();
-      return;
+      const canProceed = await walletAllowsPaidUse("matching");
+      if (!canProceed) {
+        goWallet();
+        return;
+      }
     }
 
     setLoading(true);
@@ -525,7 +531,7 @@ export default function MatchingClient() {
             {error && <p className="text-red-500 text-[13px] font-bold text-center bg-red-500/10 p-3 rounded-lg">{error}</p>}
 
             {/* LOGIN WARNING — submit se PEHLE, warm advance warning.
-                Login rule aur price unchanged: 2 free, 3rd se ₹2. */}
+                Login rule and price unchanged: 2 free, 3rd onwards paid (wallet). */}
             {isGuest && (
               <div className={`rounded-xl border p-4 space-y-2 ${isDark ? "border-amber-500/40 bg-amber-500/10" : "border-amber-300 bg-amber-50"}`}>
                 <p className="text-[14px] font-black text-amber-600">{t("loginTitle")}</p>
@@ -537,13 +543,16 @@ export default function MatchingClient() {
               </div>
             )}
 
-            {/* Paywall: 2 free matchings per user, 3rd onwards ₹2 (wallet). */}
+            {/* Paywall: 2 free matchings per user, 3rd onwards paid (wallet). */}
             {freeLeft !== null && freeLeft !== 0 && (
               <p className="text-center text-[13px] font-bold text-emerald-500">
                 {freeLeft === "unlimited" ? "Premium: Unlimited" : `Free ${freeLeft}/2`}
               </p>
             )}
-            {freeLeft === 0 && (
+            {/* Paywall box — sirf tabhi dikhao jab free 0 AUR wallet
+                balance bhi charge se kam ho (balance hai to ye box nahi —
+                user seedha Match kar sakta hai). */}
+            {needsWalletRedirect(freeLeft, me?.user?.walletBalancePaise, "matching", me?.user?.premiumUntil) && (
               <div className={`rounded-xl border p-4 text-center space-y-2 ${isDark ? "border-[#ff6b00]/40 bg-[#ff6b00]/10" : "border-orange-200 bg-orange-50"}`}>
                 <p className="text-[14px] font-black text-[#ff6b00]">{paywallCopy("matching", lang).title}</p>
                 <p className={`text-[13px] font-medium ${isDark ? "text-slate-300" : "text-gray-700"}`}>{paywallCopy("matching", lang).sub}</p>

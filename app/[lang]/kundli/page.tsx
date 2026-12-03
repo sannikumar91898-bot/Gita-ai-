@@ -1,27 +1,17 @@
 // app/[lang]/kundli/page.tsx
 import { Metadata } from 'next';
-import { hreflangForPath } from "@/lib/seo-meta";
+import { localizedMeta } from "@/lib/seo-meta";
 import KundliClient from './KundliClient';
 
-// 1. Dynamic SEO Metadata
+// 1. Dynamic SEO Metadata — title/description user ki bhasha me (10 locales),
+// canonical + hreflang lib/seo-meta.ts se.
 export async function generateMetadata({ params }: { params: { lang: string } }): Promise<Metadata> {
-  const isHindi = params.lang === 'hi';
-  
-  return {
-    title: isHindi ? 'ऑनलाइन कुंडली - GitaTalk' : 'Free Online Kundli - GitaTalk',
-    description: isHindi 
-      ? 'अपनी जन्म कुंडली ऑनलाइन बनाएं और AI ज्योतिषी से अपने बारे में जानें।' 
-      : 'Generate your birth chart online and learn about yourself from our AI astrologer.',
-    // 2. Canonical URL
-    alternates: {
-      canonical: `https://www.gitatalk.in/${params.lang}/kundli`,
-      languages: hreflangForPath("/kundli"),
-    },
-  };
+  return localizedMeta(params.lang, "kundli");
 }
 
 // 3. Tool ke liye alag Schema (SEO)
 export default function KundliPage({ params }: { params: { lang: string } }) {
+  const meta = localizedMeta(params.lang, "kundli");
   const schema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
@@ -29,7 +19,9 @@ export default function KundliPage({ params }: { params: { lang: string } }) {
     "url": `https://www.gitatalk.in/${params.lang}/kundli`,
     "applicationCategory": "AstrologyApplication",
     "operatingSystem": "Web",
-    "description": "Generate your Vedic birth chart online."
+    "description": meta.description,
+    // Sirf PUBLIC jaankari — kisi user ki janm/kundli detail schema me kabhi nahi.
+    "inLanguage": ["en", "hi", "hi-Latn", "te", "ta", "kn", "bn", "mr", "gu", "ml"],
   };
 
   return (

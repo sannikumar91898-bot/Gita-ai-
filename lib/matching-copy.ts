@@ -228,9 +228,9 @@ export function nextStepFor(
 /** Warm advance warning — shown BEFORE the guest fills the form. Login rule unchanged. */
 export function loginWarning(lang: string | null | undefined): string {
   const l = resolveMatchingLang(lang);
-  if (l === "hi") return "Result save करने और astrologer से बात करने के लिए login चाहिए। Google से 1 click में हो जाएगा। Matching में आपको 2 free generation मिलेंगे, तीसरी बार से सिर्फ ₹2।";
-  if (l === "hinglish") return "Result save karne aur astrologer se baat karne ke liye login chahiye. Google se 1 click me ho jayega. Matching me aapko 2 free generation milenge, teesri baar se sirf ₹2.";
-  return "Login is needed to save your result and talk to an astrologer. Google sign-in takes 1 click. You get 2 free generations for Matching, and only ₹2 from the 3rd one.";
+  if (l === "hi") return "Result save करने और astrologer से बात करने के लिए login चाहिए। Google से 1 click में हो जाएगा। Matching में आपको 2 free generation मिलेंगे।";
+  if (l === "hinglish") return "Result save karne aur astrologer se baat karne ke liye login chahiye. Google se 1 click me ho jayega. Matching me aapko 2 free generation milenge.";
+  return "Login is needed to save your result and talk to an astrologer. Google sign-in takes 1 click. You get 2 free generations for Matching.";
 }
 
 export function emptyFormError(lang: string | null | undefined): string {

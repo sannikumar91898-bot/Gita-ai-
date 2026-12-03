@@ -120,14 +120,14 @@ test("nextStepFor: worry wins over weakest koota, exactly one step, manglik firs
   assert.ok(fallback.includes("FREE"));
 });
 
-test("loginWarning: warm, states 2 free + ₹2 from 3rd, Google 1-click", () => {
+test("loginWarning: warm, states 2 free, Google 1-click, never shows the price", () => {
   const w = loginWarning("hinglish");
   assert.ok(w.includes("2 free generation"));
-  assert.ok(w.includes("₹2"));
+  assert.ok(!w.includes("₹2"));
   assert.ok(w.includes("Google se 1 click"));
   const en = loginWarning("en");
   assert.ok(en.includes("2 free generations"));
-  assert.ok(en.includes("only ₹2 from the 3rd"));
+  assert.ok(!en.includes("₹2"));
 });
 
 test("emptyFormError: clear on-page message, no blame", () => {

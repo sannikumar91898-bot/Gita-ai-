@@ -51,12 +51,12 @@ test("next step: one step per worry, default when no worry", () => {
   assert.ok(!/100%/.test(kundliNextStepFor("marriage", "hi")));
 });
 
-test("login warning mentions Google 1-click and 2 free / ₹2", () => {
+test("login warning mentions Google 1-click and 2 free, never shows the price", () => {
   for (const lang of ["hi", "hinglish", "en"]) {
     const w = kundliLoginWarning(lang);
     assert.ok(/Google/.test(w));
     assert.ok(/2 free/.test(w));
-    assert.ok(/₹2/.test(w));
+    assert.ok(!/₹2/.test(w));
   }
 });
 

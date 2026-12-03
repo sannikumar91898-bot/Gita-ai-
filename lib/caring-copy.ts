@@ -60,7 +60,9 @@ export interface PaywallCopy {
   sub: string;
   /** What the paid generation actually includes (truthful only). */
   whatYouGet: string[];
-  /** Trust line: exact price, no hidden charges, secure payment. */
+  /** Trust line: no hidden charges, secure payment. Never shows the
+      per-use price (SANNI rule, 2026-12-03 — price stays in the
+      central constant lib/tool-pricing.ts only). */
   trust: string;
 }
 
@@ -75,7 +77,7 @@ const PAYWALL_COPY: Record<PaidToolId, Record<CaringLang, PaywallCopy>> = {
         "Ek simple, free upay — koi mehenga ratna ya puja nahi",
         "Kundli save rehti hai, PDF download kar sakte hain",
       ],
-      trust: "Sirf ₹2 per Kundli • Koi hidden charge nahi • Secure payment (Razorpay)",
+      trust: "Koi hidden charge nahi • Secure payment (Razorpay)",
     },
     hinglish: {
       title: "Aapki 2 free Kundli poori ho gayi",
@@ -86,7 +88,7 @@ const PAYWALL_COPY: Record<PaidToolId, Record<CaringLang, PaywallCopy>> = {
         "Ek simple, free upay — koi mehenga ratna ya puja nahi",
         "Kundli save rehti hai, PDF download kar sakte hain",
       ],
-      trust: "Sirf ₹2 per Kundli • Koi hidden charge nahi • Secure payment (Razorpay)",
+      trust: "Koi hidden charge nahi • Secure payment (Razorpay)",
     },
     en: {
       title: "Your 2 free Kundlis are complete",
@@ -97,7 +99,7 @@ const PAYWALL_COPY: Record<PaidToolId, Record<CaringLang, PaywallCopy>> = {
         "One simple, free remedy — no expensive gem or puja",
         "Your Kundli stays saved, and you can download the PDF",
       ],
-      trust: "Only ₹2 per Kundli • No hidden charges • Secure payment (Razorpay)",
+      trust: "No hidden charges • Secure payment (Razorpay)",
     },
   },
   matching: {
@@ -110,7 +112,7 @@ const PAYWALL_COPY: Record<PaidToolId, Record<CaringLang, PaywallCopy>> = {
         "Rishte ki taakat aur dhyan dene wali baatein",
         "Agla shubh muhurat aur dasha ki jankari",
       ],
-      trust: "Sirf ₹2 per milan • Koi hidden charge nahi • Secure payment (Razorpay)",
+      trust: "Koi hidden charge nahi • Secure payment (Razorpay)",
     },
     hinglish: {
       title: "Aapke 2 free milan poore ho gaye",
@@ -121,7 +123,7 @@ const PAYWALL_COPY: Record<PaidToolId, Record<CaringLang, PaywallCopy>> = {
         "Rishte ki taakat aur dhyan dene wali baatein",
         "Agla shubh muhurat aur dasha ki jankari",
       ],
-      trust: "Sirf ₹2 per milan • Koi hidden charge nahi • Secure payment (Razorpay)",
+      trust: "Koi hidden charge nahi • Secure payment (Razorpay)",
     },
     en: {
       title: "Your 2 free matchings are complete",
@@ -132,7 +134,7 @@ const PAYWALL_COPY: Record<PaidToolId, Record<CaringLang, PaywallCopy>> = {
         "Relationship strengths and things to gently watch",
         "Next auspicious muhurat and dasha information",
       ],
-      trust: "Only ₹2 per matching • No hidden charges • Secure payment (Razorpay)",
+      trust: "No hidden charges • Secure payment (Razorpay)",
     },
   },
   palmistry: {
@@ -145,7 +147,7 @@ const PAYWALL_COPY: Record<PaidToolId, Record<CaringLang, PaywallCopy>> = {
         "Guru aur Shukra parvat ki samajh",
         "Ek muft upay aur ek shubh mantra",
       ],
-      trust: "Sirf ₹2 per scan • Koi hidden charge nahi • Secure payment (Razorpay)",
+      trust: "Koi hidden charge nahi • Secure payment (Razorpay)",
     },
     hinglish: {
       title: "Aapki 2 free palm reading poori ho gayi",
@@ -156,7 +158,7 @@ const PAYWALL_COPY: Record<PaidToolId, Record<CaringLang, PaywallCopy>> = {
         "Guru aur Shukra parvat ki samajh",
         "Ek muft upay aur ek shubh mantra",
       ],
-      trust: "Sirf ₹2 per scan • Koi hidden charge nahi • Secure payment (Razorpay)",
+      trust: "Koi hidden charge nahi • Secure payment (Razorpay)",
     },
     en: {
       title: "Your 2 free palm readings are complete",
@@ -167,7 +169,7 @@ const PAYWALL_COPY: Record<PaidToolId, Record<CaringLang, PaywallCopy>> = {
         "Jupiter and Venus mount insights",
         "One free remedy and one auspicious mantra",
       ],
-      trust: "Only ₹2 per scan • No hidden charges • Secure payment (Razorpay)",
+      trust: "No hidden charges • Secure payment (Razorpay)",
     },
   },
   "face-reading": {
@@ -179,7 +181,7 @@ const PAYWALL_COPY: Record<PaidToolId, Record<CaringLang, PaywallCopy>> = {
         "Aapke swabhav aur disha ki samajh",
         "Jyotishi se baat karne ke liye ek sawal",
       ],
-      trust: "Sirf ₹2 per scan • Koi hidden charge nahi • Secure payment (Razorpay)",
+      trust: "Koi hidden charge nahi • Secure payment (Razorpay)",
     },
     hinglish: {
       title: "Aapki 2 free face reading poori ho gayi",
@@ -189,7 +191,7 @@ const PAYWALL_COPY: Record<PaidToolId, Record<CaringLang, PaywallCopy>> = {
         "Aapke swabhav aur disha ki samajh",
         "Jyotishi se baat karne ke liye ek sawal",
       ],
-      trust: "Sirf ₹2 per scan • Koi hidden charge nahi • Secure payment (Razorpay)",
+      trust: "Koi hidden charge nahi • Secure payment (Razorpay)",
     },
     en: {
       title: "Your 2 free face readings are complete",
@@ -199,7 +201,7 @@ const PAYWALL_COPY: Record<PaidToolId, Record<CaringLang, PaywallCopy>> = {
         "An understanding of your nature and direction",
         "A question to discuss with the astrologer",
       ],
-      trust: "Only ₹2 per scan • No hidden charges • Secure payment (Razorpay)",
+      trust: "No hidden charges • Secure payment (Razorpay)",
     },
   },
 };

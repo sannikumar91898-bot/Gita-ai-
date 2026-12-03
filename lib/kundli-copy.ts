@@ -148,9 +148,9 @@ export function kundliNextStepFor(
 /** Warm advance warning — shown BEFORE the guest fills the form. Login rule unchanged. */
 export function kundliLoginWarning(lang: string | null | undefined): string {
   const l = resolveKundliCopyLang(lang);
-  if (l === "hi") return "Kundli save करने और astrologer से बात करने के लिए login चाहिए। Google से 1 click में हो जाएगा। Kundli में आपको 2 free generation मिलेंगे, तीसरी बार से सिर्फ ₹2।";
-  if (l === "hinglish") return "Kundli save karne aur astrologer se baat karne ke liye login chahiye. Google se 1 click me ho jayega. Kundli me aapko 2 free generation milenge, teesri baar se sirf ₹2.";
-  return "Login is needed to save your Kundli and talk to an astrologer. Google sign-in takes 1 click. You get 2 free generations for Kundli, and only ₹2 from the 3rd one.";
+  if (l === "hi") return "Kundli save करने और astrologer से बात करने के लिए login चाहिए। Google से 1 click में हो जाएगा। Kundli में आपको 2 free generation मिलेंगे।";
+  if (l === "hinglish") return "Kundli save karne aur astrologer se baat karne ke liye login chahiye. Google se 1 click me ho jayega. Kundli me aapko 2 free generation milenge.";
+  return "Login is needed to save your Kundli and talk to an astrologer. Google sign-in takes 1 click. You get 2 free generations for Kundli.";
 }
 
 export function kundliEmptyFormError(lang: string | null | undefined): string {
@@ -223,7 +223,7 @@ export function kundliFaq(lang: string | null | undefined): {
         },
         {
           q: "पहली कुंडली free है?",
-          a: "हाँ — login के बाद हर tool की तरह कुंडली की भी पहली 2 generation free हैं, तीसरी बार से सिर्फ ₹2।",
+          a: "हाँ — login के बाद हर tool की तरह कुंडली की भी पहली 2 generation free हैं।",
         },
       ],
       copyright: "© 2026 GitaTalk (gitatalk.in). All rights reserved.",
@@ -247,7 +247,7 @@ export function kundliFaq(lang: string | null | undefined): {
         },
         {
           q: "Pehli kundli free hai?",
-          a: "Haan — login ke baad har tool ki tarah kundli ki bhi pehli 2 generation free hain, teesri baar se sirf ₹2.",
+          a: "Haan — login ke baad har tool ki tarah kundli ki bhi pehli 2 generation free hain.",
         },
       ],
       copyright: "© 2026 GitaTalk (gitatalk.in). All rights reserved.",
@@ -270,7 +270,7 @@ export function kundliFaq(lang: string | null | undefined): {
       },
       {
         q: "Is the first Kundli free?",
-        a: "Yes — after login, like every tool, the first 2 Kundli generations are free, and only ₹2 from the 3rd one.",
+        a: "Yes — after login, like every tool, the first 2 Kundli generations are free.",
       },
     ],
     copyright: "© 2026 GitaTalk (gitatalk.in). All rights reserved.",

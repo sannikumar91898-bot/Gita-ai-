@@ -10,7 +10,8 @@ import { Send, Sparkles, Plus, Wallet, X, Copy, Check, Menu, Heart, ImageIcon, C
 import { useApp } from "../Providers";
 import HistorySidebar from "../components/HistorySidebar";
 import CitySearchInput from "@/components/CitySearchInput";
-import { LANGUAGES, type Lang } from "../../i18n"; 
+import { LANGUAGES, type Lang } from "../../i18n";
+import { needsWalletRedirect } from "@/lib/wallet-gate";
 
 type Message = { id: string; role: "user" | "assistant"; content: string; image?: string };
 type Draft = { name: string; dob: string; time: string; place: string; gender: string };
@@ -566,21 +567,24 @@ function ChatPageContent() {
 
       {/* FREE-COUNT STRIP — guests see a login prompt (login is required
           before the first message, approved flow), logged-in users see
-          what is left of their 2 free messages; premium users see nothing. */}
+          what is left of their 2 free messages; premium users see nothing.
+          SANNI rule (2026-12-03): "free over" link sirf tabhi jab free 0
+          AUR wallet balance bhi charge se kam ho — balance hai to koi
+          recharge prompt nahi, user seedha bhej sakta hai. */}
       {!isPremiumUser && me?.user && (
         me.user.isGuest ? (
-          <Link href={"/${lang}/login?redirect=/chat"} className={`shrink-0 px-4 py-2 text-center text-[12px] font-bold border-b ${isDark ? "bg-[#151E2E] text-orange-300 border-slate-800" : "bg-orange-50 text-[#ff6b00] border-orange-100"}`}>
+          <Link href={`/${lang}/login?redirect=/chat`} className={`shrink-0 px-4 py-2 text-center text-[12px] font-bold border-b ${isDark ? "bg-[#151E2E] text-orange-300 border-slate-800" : "bg-orange-50 text-[#ff6b00] border-orange-100"}`}>
             {getChatText("loginForFree")}
           </Link>
-        ) : freeLeft === 0 ? (
+        ) : needsWalletRedirect(freeLeft, me?.user?.walletBalancePaise, "chat", me?.user?.premiumUntil) ? (
           <Link href="/wallet?reason=chat_limit" className={`shrink-0 px-4 py-2 text-center text-[12px] font-bold border-b ${isDark ? "bg-[#151E2E] text-orange-300 border-slate-800" : "bg-orange-50 text-[#ff6b00] border-orange-100"}`}>
             {getChatText("freeOver")}
           </Link>
-        ) : (
+        ) : freeLeft > 0 ? (
           <div className={`shrink-0 px-4 py-1.5 text-center text-[11.5px] font-bold border-b ${isDark ? "bg-[#0B0F19] text-slate-400 border-slate-800/60" : "bg-[#FEF8EF] text-slate-500 border-orange-100"}`}>
             {getChatText("freeLeft").replace("{n}", String(freeLeft))}
           </div>
-        )
+        ) : null
       )}
 
       {/* CHAT MESSAGES */}

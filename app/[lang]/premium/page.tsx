@@ -5,6 +5,7 @@
 // (Previously /en/premium was a 404 because no [lang]/premium route existed.)
 import { redirect } from "next/navigation";
 
-export default function PremiumPage() {
-  redirect("/wallet");
+export default function PremiumPage({ params }: { params: { lang: string } }) {
+  // Locale barkarar rakho — pehle bare /wallet par bhejta tha.
+  redirect(`/${params.lang}/wallet`);
 }

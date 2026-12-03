@@ -16,7 +16,12 @@ test("every paid tool has caring paywall copy in all 3 languages", () => {
       assert.ok(c.title.length > 5, `${tool}/${lang} title`);
       assert.ok(c.sub.length > 10, `${tool}/${lang} sub`);
       assert.ok(c.whatYouGet.length >= 3, `${tool}/${lang} what-you-get`);
-      assert.ok(c.trust.includes("₹2"), `${tool}/${lang} trust must state the real ₹2 price`);
+      // SANNI rule (2026-12-03): price NEVER shown in UI copy — the
+      // per-use price lives only in lib/tool-pricing.ts.
+      assert.ok(!c.trust.includes("₹2"), `${tool}/${lang} trust must never show the ₹2 price`);
+      assert.ok(!c.trust.includes("₹"), `${tool}/${lang} trust must not show any price`);
+      assert.ok(c.trust.includes("hidden charge") || c.trust.includes("hidden charges"), `${tool}/${lang} trust must still say no hidden charges`);
+      assert.ok(c.trust.includes("Secure payment"), `${tool}/${lang} trust must still say secure payment`);
       assert.ok(!c.trust.includes("₹11") && !c.trust.includes("₹21"), `${tool}/${lang} trust must not present top-up packs as the price`);
     }
   }

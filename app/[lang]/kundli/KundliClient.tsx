@@ -9,6 +9,7 @@ import SiteHeader from "../../../components/SiteHeader";
 import SiteBottomNav from "../../../components/SiteBottomNav";
 import CitySearchInput from "@/components/CitySearchInput";
 import { buildChatSummary, saveChatContext } from "@/lib/chat-context";
+import { needsWalletRedirect, walletAllowsPaidUse } from "@/lib/wallet-gate";
 import {
   KUNDLI_WORRY_IDS,
   kundliConsentError,
@@ -67,10 +68,10 @@ const dict: Record<LangKey, Record<string, string>> = {
     needLogin: "कुंडली बनाने के लिए लॉगिन करें",
     errorTitle: "कृपया जाँचें",
     freeLeft: "मुफ्त बची",
-    paid: "₹2 प्रति कुंडली",
+    paid: "पेड",
     oneNextStep: "अगला एक कदम",
     worryChip: "आपकी चिंता",
-    limitOver: "आपकी 2 फ्री कुंडली पूरी हो गईं — आगे ₹2 प्रति कुंडली।",
+    limitOver: "आपकी 2 फ्री कुंडली पूरी हो गईं — आगे बढ़ने के लिए वॉलेट में रिचार्ज करें।",
     goWallet: "वॉलेट में रिचार्ज करें",
     loginMethods: "Google • Email • Phone OTP",
   },
@@ -110,10 +111,10 @@ const dict: Record<LangKey, Record<string, string>> = {
     needLogin: "Kundli banane ke liye login karein",
     errorTitle: "Kripya check karein",
     freeLeft: "Free bachi",
-    paid: "₹2 per Kundli",
+    paid: "Paid",
     oneNextStep: "Ek agla kadam",
     worryChip: "Aapki chinta",
-    limitOver: "Aapki 2 free Kundli poori ho gayi — aage ₹2 per Kundli.",
+    limitOver: "Aapki 2 free Kundli poori ho gayi — aage badhne ke liye wallet mein recharge karein.",
     goWallet: "Wallet mein recharge karein",
     loginMethods: "Google • Email • Phone OTP",
   },
@@ -153,10 +154,10 @@ const dict: Record<LangKey, Record<string, string>> = {
     needLogin: "Login to generate Kundli",
     errorTitle: "Please check",
     freeLeft: "Free left",
-    paid: "₹2 per Kundli",
+    paid: "Paid",
     oneNextStep: "One next step",
     worryChip: "Your worry",
-    limitOver: "Your 2 free Kundli are done — ₹2 per Kundli after that.",
+    limitOver: "Your 2 free Kundlis are done — recharge your wallet to continue.",
     goWallet: "Recharge in Wallet",
     loginMethods: "Google • Email • Phone OTP",
   },
@@ -445,12 +446,18 @@ export default function KundliClient() {
       return;
     }
 
-    // Free limit already over (server count loaded with the page):
-    // go to the wallet at once instead of a wasted API call that 402s.
-    // The form is saved first, so after recharge it is still filled in.
+    // SANNI rule (2026-12-03): Generate par pehle WALLET check karo
+    // (fresh /api/me) — free 0 + balance charge se kam ho, tabhi Wallet;
+    // balance hai to seedha API call. /api/me fail ho to bhi aage badho —
+    // server 402 se faisla karega, button kabhi dead nahi hoga.
+    // The form is saved first (see goWallet), so after recharge it is
+    // still filled in.
     if (freeLeft === 0) {
-      goWallet();
-      return;
+      const canProceed = await walletAllowsPaidUse("kundli");
+      if (!canProceed) {
+        goWallet();
+        return;
+      }
     }
 
     setLoading(true);
@@ -470,7 +477,7 @@ export default function KundliClient() {
       const data = await res.json();
 
       if (res.status === 402) {
-        // 3rd+ generation, wallet < ₹2 — recharge, then come back.
+        // 3rd+ generation, wallet balance below the per-generation price — recharge, then come back.
         // Form is saved first (see goWallet), so nothing is lost.
         goWallet();
         return;
@@ -629,9 +636,11 @@ export default function KundliClient() {
           </div>
         )}
 
-        {/* Free limit over — show it BEFORE Generate, with a direct
-            Wallet button, so the button never looks dead. */}
-        {!chart && freeLeft === 0 && (
+        {/* Free limit over — sirf tabhi dikhao jab free 0 AUR wallet
+            balance bhi charge se kam ho (balance hai to ye box nahi —
+            user seedha Generate kar sakta hai). Wallet button tabhi,
+            jab sach me recharge chahiye, taaki button kabhi dead na lage. */}
+        {!chart && needsWalletRedirect(freeLeft, me?.user?.walletBalancePaise, "kundli", me?.user?.premiumUntil) && (
           <div className="mt-5 p-4 rounded-2xl border border-[#ff8a00]/50 bg-[#ff6b00]/10">
             <p className="text-sm font-semibold leading-relaxed">{t("limitOver")}</p>
             <button

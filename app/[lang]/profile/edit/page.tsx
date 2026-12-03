@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { localizedMeta } from "@/lib/seo-meta";
 import ProfileEditPage from "../../../profile/edit/page";
 
 export async function generateMetadata({
@@ -6,22 +7,7 @@ export async function generateMetadata({
 }: {
   params: { lang: string };
 }): Promise<Metadata> {
-  return {
-    title: "Edit Profile | GitaTalk",
-    description:
-      "Edit your GitaTalk profile — name, birth details and avatar.",
-    alternates: {
-      canonical: `https://www.gitatalk.in/${params.lang}/profile/edit`,
-    },
-    openGraph: {
-      title: "Edit Profile | GitaTalk",
-      description:
-        "Edit your GitaTalk profile — name, birth details and avatar.",
-      url: `https://www.gitatalk.in/${params.lang}/profile/edit`,
-      siteName: "GitaTalk",
-      type: "website",
-    },
-  };
+  return localizedMeta(params.lang, "profile-edit", { noindex: true, nofollow: true });
 }
 
 export default function ProfileEditLangPage() {
