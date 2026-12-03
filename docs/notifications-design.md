@@ -15,6 +15,24 @@
 - **User ke control me** — on/off kar sake, time chun sake. Spam nahi
   hona chahiye: din me max 1, sirf subah.
 
+### Notifications — ALL features (SANNI, 2026-12-03 10:39 IST)
+
+Rashifal ke baad baaki features ke liye bhi notifications — par **no
+spam**: Settings me **har type ka alag on/off toggle** hoga, aur
+default sirf **Daily Rashifal ON** rahega, baaki sab OFF.
+
+| Type | Kya aayega | Kab |
+|---|---|---|
+| Daily Rashifal | Apni rashi + bhasha, shubh rang + shubh ank | Subah 7:00 (default; 06:00 / 08:00 options) |
+| Panchang daily | Tithi, shubh muhurat, Rahu Kaal | Subah (Rashifal ke saath ya alag time) |
+| Festival / Vrat reminder | Aane wala tyohar / vrat, 1 din pehle | Subah, sirf jab koi tyohar ho |
+| Kundli / Matching / Remedies / Chat / Wallet | Sirf update — "aapki kundli taiyaar hai" jaisi | Jab kaam poora ho, tabhi |
+| Offer / marketing | **KABHI NAHI** | — |
+
+Rules (sab types par): kabhi raat me nahi, ek type ki din me max 1,
+har notification tap karne par uska page khulta hai (Rashifal tap →
+Daily Rashifal page). Har type ka toggle Settings → Notifications me.
+
 ## Kaise kaam karega (expert design)
 
 ### 1. Text pehle se ready hai — koi AI kharcha nahi
