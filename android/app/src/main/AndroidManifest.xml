@@ -22,6 +22,17 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
+            <!-- App Links: open gitatalk.in links inside the app instead of
+                 the browser. Verified by public/.well-known/assetlinks.json
+                 (fill in the release keystore SHA-256 fingerprint there). -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="gitatalk.in" />
+                <data android:scheme="https" android:host="www.gitatalk.in" />
+            </intent-filter>
+
         </activity>
 
         <provider
@@ -38,4 +49,8 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Google Play Billing: wallet recharge inside the app (SANNI's
+         decision — Razorpay stays on the website). Without this, Play
+         Console will not allow in-app products for this app. -->
+    <uses-permission android:name="com.android.vending.BILLING" />
 </manifest>
