@@ -1,5 +1,6 @@
 // app/[lang]/kundli/page.tsx
 import { Metadata } from 'next';
+import { hreflangForPath } from "@/lib/seo-meta";
 import KundliClient from './KundliClient';
 
 // 1. Dynamic SEO Metadata
@@ -14,6 +15,7 @@ export async function generateMetadata({ params }: { params: { lang: string } })
     // 2. Canonical URL
     alternates: {
       canonical: `https://www.gitatalk.in/${params.lang}/kundli`,
+      languages: hreflangForPath("/kundli"),
     },
   };
 }

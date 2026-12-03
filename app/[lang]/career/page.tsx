@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { hreflangForPath } from "@/lib/seo-meta";
 import CareerPage from "../../career/page";
 
 export async function generateMetadata({
@@ -15,7 +16,10 @@ export async function generateMetadata({
     title: title,
     description:
       description,
-    alternates: { canonical: `https://www.gitatalk.in/${params.lang}/career` },
+    alternates: {
+      canonical: `https://www.gitatalk.in/${params.lang}/career`,
+      languages: hreflangForPath("/career"),
+    },
     openGraph: {
       title: title,
       description:

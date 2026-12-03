@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { hreflangForPath } from "@/lib/seo-meta";
 import RefundPage from "../../refund/page";
 
 export async function generateMetadata({
@@ -14,7 +15,10 @@ export async function generateMetadata({
   return {
     title: title,
     description: description,
-    alternates: { canonical: `https://www.gitatalk.in/${params.lang}/refund` },
+    alternates: {
+      canonical: `https://www.gitatalk.in/${params.lang}/refund`,
+      languages: hreflangForPath("/refund"),
+    },
     openGraph: {
       title: title,
       description: description,

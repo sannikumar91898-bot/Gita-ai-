@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { hreflangForPath } from "@/lib/seo-meta";
 import PrivacyContent from "@/components/PrivacyContent";
 
 export async function generateMetadata({
@@ -16,7 +17,10 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: { canonical: `https://www.gitatalk.in/${params.lang}/privacy-policy` },
+    alternates: {
+      canonical: `https://www.gitatalk.in/${params.lang}/privacy-policy`,
+      languages: hreflangForPath("/privacy-policy"),
+    },
     openGraph: {
       title,
       description,

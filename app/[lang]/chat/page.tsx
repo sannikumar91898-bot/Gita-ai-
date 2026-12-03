@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { hreflangForPath } from "@/lib/seo-meta";
 import ChatPage from "../../chat/page";
 
 export async function generateMetadata({
@@ -14,7 +15,10 @@ export async function generateMetadata({
   return {
     title: title,
     description: description,
-    alternates: { canonical: `https://www.gitatalk.in/${params.lang}/chat` },
+    alternates: {
+      canonical: `https://www.gitatalk.in/${params.lang}/chat`,
+      languages: hreflangForPath("/chat"),
+    },
     openGraph: {
       title: title,
       description: description,
@@ -22,6 +26,8 @@ export async function generateMetadata({
       siteName: "GitaTalk",
       type: "website",
     },
+    // /chat login-gated shell hai — Google index me nahi aana chahiye.
+    robots: { index: false, follow: true },
   };
 }
 

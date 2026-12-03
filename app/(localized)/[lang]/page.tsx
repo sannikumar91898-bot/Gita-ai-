@@ -10,16 +10,16 @@ const BASE_URL = "https://www.gitatalk.in";
 // पेज का duplicate समझता था। Canonical + hreflang पहले जैसे ही हैं।
 const HOME_META: Record<string, { title: string; description: string }> = {
   en: {
-    title: "GitaTalk – Best AI Astrologer & Free Online Kundli",
-    description: "AI-powered Vedic astrology, kundli, tarot and matching.",
+    title: "GitaTalk – Best AI Astrologer, Free Chat & Free Online Kundli",
+    description: "Free Chat with AI astrologer, kundli, rashifal, panchang and matching.",
   },
   hi: {
-    title: "GitaTalk – सर्वश्रेष्ठ AI ज्योतिषी और मुफ्त ऑनलाइन कुंडली",
-    description: "AI से वैदिक ज्योतिष, कुंडली, टैरो और मिलान — सरल भाषा में, भरोसे के साथ।",
+    title: "GitaTalk – बेस्ट AI ज्योतिषी, Free Chat और फ्री ऑनलाइन कुंडली",
+    description: "AI ज्योतिषी से Free Chat, कुंडली, राशिफल, पंचांग और मिलान — आपकी भाषा में, फ्री में।",
   },
   hinglish: {
-    title: "GitaTalk – Best AI Jyotishi & Free Online Kundli",
-    description: "AI-powered Vedic astrology, kundli, tarot aur matching — aasan bhasha mein, bharose ke saath.",
+    title: "GitaTalk – Best AI Jyotishi, Free Chat & Free Online Kundli",
+    description: "AI Jyotishi se Free Chat, kundli, rashifal, panchang aur milan — aapki bhasha mein, free mein.",
   },
   te: {
     title: "GitaTalk – ఉత్తమ AI జ్యోతిష్యుడు & ఉచిత ఆన్‌లైన్ జాతకం",
@@ -67,7 +67,13 @@ export async function generateMetadata({
     description: meta.description,
     alternates: {
       canonical: `${BASE_URL}/${lang}`,
-      languages: Object.fromEntries(locales.map((l) => [l, `${BASE_URL}/${l}`])),
+      // hreflang tag: hinglish ka Google code nahi hota, hi-Latn use karo.
+      languages: {
+        ...Object.fromEntries(
+          locales.map((l) => [l === "hinglish" ? "hi-Latn" : l, `${BASE_URL}/${l}`])
+        ),
+        "x-default": `${BASE_URL}/en`,
+      },
     },
   };
 }

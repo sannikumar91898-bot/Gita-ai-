@@ -6,11 +6,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const locales = ['en', 'hi', 'hinglish', 'te', 'ta', 'kn', 'bn', 'mr', 'gu', 'ml'];
   // SEO: hinglish पहले hreflang से गायब था — अब सभी 10 भाषाएँ हैं।
+  // hreflang tag: hinglish का Google code नहीं होता, इसलिए key "hi-Latn"
+  // है — URL में /hinglish ही रहता है।
   const hreflangLocales = ['en', 'hi', 'hinglish', 'te', 'ta', 'kn', 'bn', 'mr', 'gu', 'ml'];
+  const hreflangTag = (l: string) => (l === 'hinglish' ? 'hi-Latn' : l);
+  // lastModified: रोज़ बदलने वाले पेज (home/daily/panchang) ही आज की तारीख
+  // दिखाते हैं; बाकी पेजों की तारीख fixed रहती है, वरना Google को लगता है
+  // हर पेज रोज़ बदला है और वह lastModified पर भरोसा छोड़ देता है।
+  const fixedDate = new Date('2026-12-03');
+  const isDailyPage = (path: string) => path === '' || path === '/daily' || path === '/panchang';
 
   const mainRoutes = [
     { path: '', changeFreq: 'daily' as const, priority: 1.0 },
-    { path: '/chat', changeFreq: 'always' as const, priority: 0.95 },
+    // /chat login-gated है (noindex) — sitemap में priority कम रखी है।
+    { path: '/chat', changeFreq: 'monthly' as const, priority: 0.3 },
     { path: '/kundli', changeFreq: 'weekly' as const, priority: 0.9 },
     { path: '/matching', changeFreq: 'weekly' as const, priority: 0.9 },
     { path: '/daily', changeFreq: 'daily' as const, priority: 0.9 },
@@ -36,6 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/premium', changeFreq: 'monthly' as const, priority: 0.5 },
     { path: '/privacy-policy', changeFreq: 'yearly' as const, priority: 0.3 },
     { path: '/refund', changeFreq: 'yearly' as const, priority: 0.3 },
+    { path: '/terms', changeFreq: 'yearly' as const, priority: 0.3 },
   ];
 
   const sitemapEntries: MetadataRoute.Sitemap = [];
@@ -46,13 +56,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       const languages: Record<string, string> = {};
 
       hreflangLocales.forEach((l) => {
-        languages[l] = `${baseUrl}/${l}${route.path}`;
+        languages[hreflangTag(l)] = `${baseUrl}/${l}${route.path}`;
       });
       languages['x-default'] = `${baseUrl}/en${route.path}`;
 
       sitemapEntries.push({
         url: `${baseUrl}/${locale}${route.path}`,
-        lastModified: currentDate,
+        lastModified: isDailyPage(route.path) ? currentDate : fixedDate,
         changeFrequency: route.changeFreq,
         priority: route.priority,
         alternates: {
@@ -62,12 +72,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
-  // 2. कानूनी पेज — /en/privacy हटा दिया गया (अब /privacy-policy redirect
-  // है; उसके 10 locale versions ऊपर infoRoutes में हैं, इसलिए यहाँ दोबारा
-  // /en/privacy-policy लिखने से duplicate entry बनती)।
-  sitemapEntries.push(
-    { url: `${baseUrl}/en/terms`, lastModified: currentDate, changeFrequency: 'yearly', priority: 0.3 }
-  );
+  // 2. /terms अब 10-locale versions में ऊपर infoRoutes में है — bare
+  // /en/terms entry हटाई गई (duplicate entry बनती थी)।
 
   return sitemapEntries;
 }

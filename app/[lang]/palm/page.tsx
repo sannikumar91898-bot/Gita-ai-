@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { hreflangForPath } from "@/lib/seo-meta";
 import PalmistryPage from "../../palmistry/page";
 
 export async function generateMetadata({
@@ -14,7 +15,10 @@ export async function generateMetadata({
   return {
     title: title,
     description: description,
-    alternates: { canonical: `https://www.gitatalk.in/${params.lang}/palmistry` },
+    alternates: {
+      canonical: `https://www.gitatalk.in/${params.lang}/palmistry`,
+      languages: hreflangForPath("/palmistry"),
+    },
     openGraph: {
       title: title,
       description: description,

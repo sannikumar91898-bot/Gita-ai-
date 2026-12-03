@@ -3,6 +3,7 @@
 // (hi/en); canonical stays on the primary /remedies URL, as before.
 // (Previously /en/remedies was a 404 because no [lang]/remedies route existed.)
 import type { Metadata } from "next";
+import { hreflangForPath } from "@/lib/seo-meta";
 
 export { default } from "../../remedies/page";
 
@@ -21,7 +22,10 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: { canonical: "https://www.gitatalk.in/remedies" },
+    alternates: {
+      canonical: `https://www.gitatalk.in/${params.lang}/remedies`,
+      languages: hreflangForPath("/remedies"),
+    },
     openGraph: {
       title,
       description,
