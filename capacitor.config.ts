@@ -5,9 +5,15 @@ const config: CapacitorConfig = {
   appName: 'GitaTalk',
   webDir: 'public',
   server: {
-    url: 'https://gitatalk.in',
-    cleartext: true
-  }
+    // Canonical live site. Bare gitatalk.in 308-redirects to www, so point
+    // the app straight at www to avoid a redirect on every cold start.
+    url: 'https://www.gitatalk.in',
+    cleartext: false,
+  },
+  android: {
+    // Dark splash background to match the site theme (#0a0517).
+    backgroundColor: '#0a0517',
+  },
 };
 
 export default config;
