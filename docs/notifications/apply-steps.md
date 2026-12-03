@@ -37,8 +37,10 @@ commit `ab6fd7b6` ke baad branch me jud gaye hain. Baaki steps SANNI ke hain.**
 14. `npm install` (upar) + `npx drizzle-kit push` (test DB pehle).
 15. Vercel env: `CRON_SECRET` (+ Phase 2 web ke liye
     `NEXT_PUBLIC_FIREBASE_VAPID_KEY`).
-16. ⏳ **Baaki verification:** `npx tsc --noEmit` + `npm run build` — SANNI ki haan
-    ke baad `/tmp/gita-notif` me chalaya ja raha hai; result README me update hoga.
+16. ✅ **Verification ho gaya (2026-12-03):** `npx tsc --noEmit` PASS (zero errors),
+`npm run build` PASS (exit 0), local production server smoke test PASS
+(`/api/daily` hi + ta 200; notification endpoints bina login/secret 401).
+Details `docs/notifications/README.md` §6 me hain.
 
 ## Kya abhi NAHI karna
 - Production DB migration SANNI ke approval ke bina nahi.
