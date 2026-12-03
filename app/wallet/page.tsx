@@ -14,9 +14,9 @@ declare global {
 // 🔥 10 Language Translation Helper
 const getUIText = (lang: string, key: string) => {
   const ui: Record<string, Record<string, string>> = {
-    hi: { title: "मेरा वॉलेट", total: "कुल बैलेंस", secured: "सुरक्षित", choose: "दक्षिणा चुनें", bonus: "10% एक्स्ट्रा बोनस", noBonus: "कोई बोनस नहीं", totalDakshina: "कुल दक्षिणा", pay: "₹X दक्षिणा दें", processing: "प्रोसेस हो रहा है...", verifying: "पेमेंट वेरिफाई हो रहा है...", recovering: "पेमेंट रिकवर हो रहा है...", success: "दक्षिणा सफल! बैलेंस अपडेट हो गया है।", failMsg: "पेमेंट वेरिफाई नहीं हो पाया। कृपया 1 मिनट बाद रिफ्रेश करें, पैसा सुरक्षित है।", securePay: "100% सुरक्षित भुगतान • UPI / कार्ड", sticky: "ज्योतिषी • 24x7 उपलब्ध", stickySub: "अभी बात करें — पहली चैट FREE", chat: "चैट", history: "लेन-देन इतिहास", showHistory: "लेन-देन इतिहास देखें", hideHistory: "इतिहास छिपाएँ", noHistory: "अभी कोई लेन-देन नहीं है। आपका रिचार्ज और ₹2 की कटौती यहाँ दिखेगी।", loginHistory: "लेन-देन इतिहास देखने के लिए लॉगिन करें।", login: "लॉगिन करें", balanceAfter: "बैलेंस", recharge: "रिचार्ज", kundli: "कुंडली", matching: "कुंडली मिलान", palmistry: "हस्तरेखा", faceReading: "चेहरा वाचन", freeLeftTitle: "मुफ्त जनरेशन बाकी — हर टूल पर 2 फ्री", bonusOn51: "₹51+ पर 10% बोनस", limitTitle: "आपकी 2 फ्री {tool} पूरी हो गईं", limitSub: "आगे बढ़ने के लिए ₹2 से रिचार्ज करें — रिचार्ज होते ही आप वापस उसी टूल पर पहुँच जाएँगे।", backToTool: "{tool} पर वापस जाएँ", returnTitle: "रिचार्ज हो गया! अब {tool} पर वापस चलते हैं", returnNow: "अभी {tool} पर जाएँ", returningIn: "{s} सेकंड में अपने आप वापस ले जाया जाएगा…" },
-    hinglish: { title: "My Wallet", total: "Total Balance", secured: "Secured", choose: "Choose Dakshina", bonus: "10% Extra Bonus", noBonus: "No Bonus", totalDakshina: "Total Dakshina", pay: "Pay ₹X Dakshina", processing: "Processing...", verifying: "Verifying payment...", recovering: "Recovering payment...", success: "Dakshina successful! Balance updated.", failMsg: "Payment verify failed. Please refresh after 1 min, money is safe.", securePay: "100% Secure Payments • UPI / Card", sticky: "Astrologer • 24x7 Available", stickySub: "Talk Now — First Chat FREE", chat: "Chat", history: "Transaction History", showHistory: "Show transaction history", hideHistory: "Hide transaction history", noHistory: "No transactions yet. Your recharges and ₹2 deductions will show here.", loginHistory: "Login to see your transaction history.", login: "Login", balanceAfter: "Balance", recharge: "Recharge", kundli: "Kundli", matching: "Kundli Matching", palmistry: "Palmistry", faceReading: "Face Reading", freeLeftTitle: "Free Generations Left — 2 free per tool", bonusOn51: "10% bonus on ₹51+", limitTitle: "Aapki 2 free {tool} poori ho gayi", limitSub: "Aage badhne ke liye ₹2 se recharge karein — recharge hote hi aap wapas usi tool par pahunch jayenge.", backToTool: "{tool} par wapas jayein", returnTitle: "Recharge ho gaya! Ab {tool} par wapas chalte hain", returnNow: "Abhi {tool} par jayein", returningIn: "{s} second mein apne aap wapas le jaya jayega…" },
-    en: { title: "My Wallet", total: "Total Balance", secured: "Secured", choose: "Choose Dakshina", bonus: "10% Extra Bonus", noBonus: "No Bonus", totalDakshina: "Total Dakshina", pay: "Pay ₹X Dakshina", processing: "Processing...", verifying: "Verifying payment...", recovering: "Recovering payment...", success: "Dakshina successful! Balance updated.", failMsg: "Payment verify failed. Please refresh after 1 min, money is safe.", securePay: "100% Secure Payments • UPI / Card", sticky: "Astrologer • 24x7 Available", stickySub: "Talk Now — First Chat FREE", chat: "Chat", history: "Transaction History", showHistory: "Show transaction history", hideHistory: "Hide transaction history", noHistory: "No transactions yet. Your recharges and ₹2 deductions will show here.", loginHistory: "Login to see your transaction history.", login: "Login", balanceAfter: "Balance", recharge: "Recharge", kundli: "Kundli", matching: "Kundli Matching", palmistry: "Palmistry", faceReading: "Face Reading", freeLeftTitle: "Free Generations Left — 2 free per tool", bonusOn51: "10% bonus on ₹51+", limitTitle: "Your 2 free {tool} are done", limitSub: "Recharge with ₹2 to continue — right after recharge we will take you back to the same tool.", backToTool: "Back to {tool}", returnTitle: "Recharge done! Taking you back to {tool}", returnNow: "Go to {tool} now", returningIn: "Taking you back automatically in {s} seconds…" },
+    hi: { title: "मेरा वॉलेट", total: "कुल बैलेंस", secured: "सुरक्षित", choose: "दक्षिणा चुनें", bonus: "10% एक्स्ट्रा बोनस", noBonus: "कोई बोनस नहीं", totalDakshina: "कुल दक्षिणा", pay: "₹X दक्षिणा दें", processing: "प्रोसेस हो रहा है...", verifying: "पेमेंट वेरिफाई हो रहा है...", recovering: "पेमेंट रिकवर हो रहा है...", success: "दक्षिणा सफल! बैलेंस अपडेट हो गया है।", failMsg: "पेमेंट वेरिफाई नहीं हो पाया। कृपया 1 मिनट बाद रिफ्रेश करें, पैसा सुरक्षित है।", securePay: "100% सुरक्षित भुगतान • UPI / कार्ड", sticky: "ज्योतिषी • 24x7 उपलब्ध", stickySub: "अभी बात करें — पहली चैट FREE", chat: "चैट", history: "लेन-देन इतिहास", showHistory: "लेन-देन इतिहास देखें", hideHistory: "इतिहास छिपाएँ", noHistory: "अभी कोई लेन-देन नहीं है। आपका रिचार्ज और ₹2 की कटौती यहाँ दिखेगी।", loginHistory: "लेन-देन इतिहास देखने के लिए लॉगिन करें।", login: "लॉगिन करें", balanceAfter: "बैलेंस", recharge: "रिचार्ज", kundli: "कुंडली", matching: "कुंडली मिलान", palmistry: "हस्तरेखा", faceReading: "चेहरा वाचन", freeLeftTitle: "मुफ्त जनरेशन बाकी — हर टूल पर 2 फ्री", bonusOn51: "₹51+ पर 10% बोनस", limitTitle: "आपकी 2 फ्री {tool} पूरी हो गईं", limitSub: "आगे बढ़ने के लिए ₹2 से रिचार्ज करें — रिचार्ज होते ही आप वापस उसी टूल पर पहुँच जाएँगे।", backToTool: "{tool} पर वापस जाएँ", returnTitle: "रिचार्ज हो गया! अब {tool} पर वापस चलते हैं", returnNow: "अभी {tool} पर जाएँ", returningIn: "{s} सेकंड में अपने आप वापस ले जाया जाएगा…", playNote: "App में payment Google Play से होता है — UPI / Card / NetBanking, 100% secure.", playPending: "Payment हो गया है, balance update हो रहा है। Wallet दोबारा खोलते ही balance आ जाएगा।", playUnavailable: "Google Play payment अभी setup हो रहा है। थोड़ी देर बाद try करें।" },
+    hinglish: { title: "My Wallet", total: "Total Balance", secured: "Secured", choose: "Choose Dakshina", bonus: "10% Extra Bonus", noBonus: "No Bonus", totalDakshina: "Total Dakshina", pay: "Pay ₹X Dakshina", processing: "Processing...", verifying: "Verifying payment...", recovering: "Recovering payment...", success: "Dakshina successful! Balance updated.", failMsg: "Payment verify failed. Please refresh after 1 min, money is safe.", securePay: "100% Secure Payments • UPI / Card", sticky: "Astrologer • 24x7 Available", stickySub: "Talk Now — First Chat FREE", chat: "Chat", history: "Transaction History", showHistory: "Show transaction history", hideHistory: "Hide transaction history", noHistory: "No transactions yet. Your recharges and ₹2 deductions will show here.", loginHistory: "Login to see your transaction history.", login: "Login", balanceAfter: "Balance", recharge: "Recharge", kundli: "Kundli", matching: "Kundli Matching", palmistry: "Palmistry", faceReading: "Face Reading", freeLeftTitle: "Free Generations Left — 2 free per tool", bonusOn51: "10% bonus on ₹51+", limitTitle: "Aapki 2 free {tool} poori ho gayi", limitSub: "Aage badhne ke liye ₹2 se recharge karein — recharge hote hi aap wapas usi tool par pahunch jayenge.", backToTool: "{tool} par wapas jayein", returnTitle: "Recharge ho gaya! Ab {tool} par wapas chalte hain", returnNow: "Abhi {tool} par jayein", returningIn: "{s} second mein apne aap wapas le jaya jayega…", playNote: "In the app, payment is via Google Play — UPI / Card / NetBanking, 100% secure.", playPending: "Payment done, balance is updating. It will appear when you open the wallet again.", playUnavailable: "Google Play payment is still being set up. Please try again shortly." },
+    en: { title: "My Wallet", total: "Total Balance", secured: "Secured", choose: "Choose Dakshina", bonus: "10% Extra Bonus", noBonus: "No Bonus", totalDakshina: "Total Dakshina", pay: "Pay ₹X Dakshina", processing: "Processing...", verifying: "Verifying payment...", recovering: "Recovering payment...", success: "Dakshina successful! Balance updated.", failMsg: "Payment verify failed. Please refresh after 1 min, money is safe.", securePay: "100% Secure Payments • UPI / Card", sticky: "Astrologer • 24x7 Available", stickySub: "Talk Now — First Chat FREE", chat: "Chat", history: "Transaction History", showHistory: "Show transaction history", hideHistory: "Hide transaction history", noHistory: "No transactions yet. Your recharges and ₹2 deductions will show here.", loginHistory: "Login to see your transaction history.", login: "Login", balanceAfter: "Balance", recharge: "Recharge", kundli: "Kundli", matching: "Kundli Matching", palmistry: "Palmistry", faceReading: "Face Reading", freeLeftTitle: "Free Generations Left — 2 free per tool", bonusOn51: "10% bonus on ₹51+", limitTitle: "Your 2 free {tool} are done", limitSub: "Recharge with ₹2 to continue — right after recharge we will take you back to the same tool.", backToTool: "Back to {tool}", returnTitle: "Recharge done! Taking you back to {tool}", returnNow: "Go to {tool} now", returningIn: "Taking you back automatically in {s} seconds…", playNote: "In the app, payment is via Google Play — UPI / Card / NetBanking, 100% secure.", playPending: "Payment done, balance is updating. It will appear when you open the wallet again.", playUnavailable: "Google Play payment is still being set up. Please try again shortly." },
     te: { title: "నా వాలెట్", total: "మొత్తం నిల్వ", secured: "సురక్షితం", choose: "దక్షిణ ఎంచుకోండి", bonus: "10% అదనపు బోనస్", noBonus: "బోనస్ లేదు", totalDakshina: "మొత్తం దక్షిణ", pay: "₹X దక్షిణ చెల్లించండి", processing: "ప్రాసెస్ అవుతోంది...", verifying: "చెల్లింపు ధృవీకరిస్తోంది...", recovering: "చెల్లింపు రికవరీ అవుతోంది...", success: "దక్షిణ విజయవంతం! బ్యాలెన్స్ అప్‌డేట్ అయింది.", failMsg: "చెల్లింపు ధృవీకరణ విఫలమైంది. దయచేసి 1 నిమిషం తర్వాత రిఫ్రెష్ చేయండి, డబ్బు సురక్షితం.", securePay: "100% సురక్షిత చెల్లింపులు • UPI / కార్డ్", sticky: "జ్యోతిష్యుడు • 24x7 అందుబాటులో", stickySub: "ఇప్పుడే మాట్లాడండి — మొదటి చాట్ ఉచితం", chat: "చాట్" },
     ta: { title: "எனது பணப்பை", total: "மொத்த இருப்பு", secured: "பாதுகாப்பானது", choose: "தட்சிணை தேர்ந்தெடுக்கவும்", bonus: "10% கூடுதல் போனஸ்", noBonus: "போனஸ் இல்லை", totalDakshina: "மொத்த தட்சிணை", pay: "₹X தட்சிணை செலுத்துங்கள்", processing: "செயலாக்கப்படுகிறது...", verifying: "பணம் சரிபார்க்கப்படுகிறது...", recovering: "பணம் மீட்டெடுக்கப்படுகிறது...", success: "தட்சிணை வெற்றி! இருப்பு புதுப்பிக்கப்பட்டது.", failMsg: "பணம் சரிபார்க்க முடியவில்லை. 1 நிமிடம் கழித்து புதுப்பிக்கவும், பணம் பாதுகாப்பானது.", securePay: "100% பாதுகாப்பான பணம் • UPI / கார்டு", sticky: "ஜோதிடர் • 24x7 கிடைக்கும்", stickySub: "இப்போது பேசுங்கள் — முதல் அரட்டை இலவசம்", chat: "அரட்டை" },
     kn: { title: "ನನ್ನ ವಾಲೆಟ್", total: "ಒಟ್ಟು ಬಾಕಿ", secured: "ಸುರಕ್ಷಿತ", choose: "ದಕ್ಷಿಣೆ ಆಯ್ಕೆಮಾಡಿ", bonus: "10% ಹೆಚ್ಚುವರಿ ಬೋನಸ್", noBonus: "ಬೋನಸ್ ಇಲ್ಲ", totalDakshina: "ಒಟ್ಟು ದಕ್ಷಿಣೆ", pay: "₹X ದಕ್ಷಿಣೆ ಪಾವತಿಸಿ", processing: "ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿದೆ...", verifying: "ಪಾವತಿ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...", recovering: "ಪಾವತಿ ಮರುಪಡೆಯಲಾಗುತ್ತಿದೆ...", success: "ದಕ್ಷಿಣೆ ಯಶಸ್ವಿ! ಬ್ಯಾಲೆನ್ಸ್ ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ.", failMsg: "ಪಾವತಿ ಪರಿಶೀಲನೆ ವಿಫಲವಾಗಿದೆ. 1 ನಿಮಿಷದ ನಂತರ ರಿಫ್ರೆಶ್ ಮಾಡಿ, ಹಣ ಸುರಕ್ಷಿತವಾಗಿದೆ.", securePay: "100% ಸುರಕ್ಷಿತ ಪಾವತಿಗಳು • UPI / ಕಾರ್ಡ್", sticky: "ಜ್ಯೋತಿಷಿ • 24x7 ಲಭ್ಯವಿದೆ", stickySub: "ಈಗ ಮಾತನಾಡಿ — ಮೊದಲ ಚಾಟ್ ಉಚಿತ", chat: "ಚಾಟ್" },
@@ -74,6 +74,12 @@ function WalletContent() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userName, setUserName] = useState("");
   const [userEmail, setUserEmail] = useState("");
+  const [userId, setUserId] = useState("");
+  // Google Play Billing (Android app only — website keeps Razorpay).
+  // playMode: running inside the installed app. playReady: Play
+  // products loaded successfully (false = products / setup pending).
+  const [playMode, setPlayMode] = useState(false);
+  const [playReady, setPlayReady] = useState(false);
   const [freeLeft, setFreeLeft] = useState<{ kundli: number; matching: number; palmistry: number; faceReading: number } | null>(null);
   const [showHistory, setShowHistory] = useState(false);
   const [history, setHistory] = useState<{ id: string; kind: string; amountPaise: number; balanceAfterPaise: number | null; createdAt: string }[]>([]);
@@ -138,6 +144,7 @@ function WalletContent() {
         setIsLoggedIn(true);
         setUserName(data.user.name || "");
         setUserEmail(data.user.email || "");
+        setUserId(data.user.id || "");
         if (data.user.freeLeft) setFreeLeft(data.user.freeLeft);
       }
       else { setIsLoggedIn(false); setFreeLeft(null); }
@@ -173,6 +180,38 @@ function WalletContent() {
     return () => { if (document.body.contains(script)) document.body.removeChild(script); };
   }, []);
 
+  // Google Play Billing init — app only. The plugin is loaded with a
+  // dynamic import so the website bundle never includes native code.
+  // Runs once when the wallet opens inside the app.
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const mod = await import("@/lib/play-billing");
+        if (!mod.isPlayBilling()) return;
+        if (cancelled) return;
+        setPlayMode(true);
+        // 1) Recover any purchase that was paid but never credited
+        //    (app closed / network failed during the last recharge).
+        const recovered = await mod.recoverPendingPurchases();
+        if (recovered > 0 && !cancelled) {
+          await refresh();
+          await fetchProfile();
+        }
+        // 2) Load live products + prices from Google Play. If the
+        //    products are not created in Play Console yet, this throws
+        //    and playReady stays false (pay button shows a clear msg).
+        const products = await mod.loadPlayProducts();
+        if (!cancelled && products.length > 0) setPlayReady(true);
+      } catch {
+        // Play unavailable on this device — wallet still works,
+        // recharge just shows the setup message.
+      }
+    })();
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // 🔥 NAYA FUNCTION: Verify fail hone par Reconcile call karega
   const reconcilePayment = async () => {
     try {
@@ -200,6 +239,45 @@ function WalletContent() {
     }
   };
 
+  // Google Play Billing payment (Android app only).
+  const handlePlayPayment = async () => {
+    if (!playReady) {
+      alert(t("playUnavailable"));
+      return;
+    }
+    setLoading(true);
+    setSuccess(false);
+    setVerifying(false);
+    try {
+      const mod = await import("@/lib/play-billing");
+      const result = await mod.buyPackWithPlay(amount, userId || "guest");
+      if (result.status === "credited") {
+        await refresh();
+        await fetchProfile();
+        if (showHistory) void fetchHistory();
+        setSuccess(true);
+        setTimeout(() => setSuccess(false), 6000);
+      } else {
+        // Paid on Play, but our server verify is still pending — the
+        // purchase stays unconsumed and is recovered automatically the
+        // next time the wallet opens. Never charge twice for it.
+        alert(t("playPending"));
+      }
+    } catch (err: any) {
+      // User closed the Play payment sheet = not an error, stay silent.
+      const code = err?.code || err?.message || "";
+      if (typeof code === "string" && code.includes("USER_CANCELED")) {
+        // no-op
+      } else {
+        console.error("Play payment error:", err);
+        alert(err?.message || t("playUnavailable"));
+      }
+    } finally {
+      setLoading(false);
+      setVerifying(false);
+    }
+  };
+
   const handlePayment = async () => {
     // Guests cannot pay: /api/payment/create-order returns 401 for them,
     // so send them to login first (and back here after) instead of
@@ -208,6 +286,13 @@ function WalletContent() {
     if (!isLoggedIn) {
       const backTo = returnPath ? `/wallet?reason=${reason}` : "/wallet";
       router.push(`/login?redirect=${encodeURIComponent(backTo)}`);
+      return;
+    }
+
+    // In the installed Android app, wallet recharge uses Google Play
+    // Billing (Play Store policy). Website keeps Razorpay below.
+    if (playMode) {
+      await handlePlayPayment();
       return;
     }
 
@@ -538,7 +623,7 @@ function WalletContent() {
           )}
 
           <p className={`mt-4 text-center text-[10px] font-medium ${isDark ? "text-slate-500" : "text-gray-400"}`}>
-            {t("securePay")}
+            {playMode ? t("playNote") : t("securePay")}
           </p>
         </section>
       </div>
