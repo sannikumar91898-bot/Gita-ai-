@@ -1,10 +1,10 @@
 // app/wallet/page.tsx
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, Suspense } from "react";
 import { ArrowLeft, Wallet as WalletIcon, Zap, ShieldCheck, CheckCircle2, ChevronRight, ChevronDown, ChevronUp, Gift, MessageCircle, Loader2, Clock, History } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useApp } from "../Providers";
 
 declare global {
@@ -14,9 +14,9 @@ declare global {
 // 🔥 10 Language Translation Helper
 const getUIText = (lang: string, key: string) => {
   const ui: Record<string, Record<string, string>> = {
-    hi: { title: "मेरा वॉलेट", total: "कुल बैलेंस", secured: "सुरक्षित", choose: "दक्षिणा चुनें", bonus: "10% एक्स्ट्रा बोनस", noBonus: "कोई बोनस नहीं", totalDakshina: "कुल दक्षिणा", pay: "₹X दक्षिणा दें", processing: "प्रोसेस हो रहा है...", verifying: "पेमेंट वेरिफाई हो रहा है...", recovering: "पेमेंट रिकवर हो रहा है...", success: "दक्षिणा सफल! बैलेंस अपडेट हो गया है।", failMsg: "पेमेंट वेरिफाई नहीं हो पाया। कृपया 1 मिनट बाद रिफ्रेश करें, पैसा सुरक्षित है।", securePay: "100% सुरक्षित भुगतान • UPI / कार्ड", sticky: "ज्योतिषी • 24x7 उपलब्ध", stickySub: "अभी बात करें — पहली चैट FREE", chat: "चैट", history: "लेन-देन इतिहास", showHistory: "लेन-देन इतिहास देखें", hideHistory: "इतिहास छिपाएँ", noHistory: "अभी कोई लेन-देन नहीं है। आपका रिचार्ज और ₹2 की कटौती यहाँ दिखेगी।", loginHistory: "लेन-देन इतिहास देखने के लिए लॉगिन करें।", login: "लॉगिन करें", balanceAfter: "बैलेंस", recharge: "रिचार्ज", kundli: "कुंडली", matching: "कुंडली मिलान", palmistry: "हस्तरेखा", faceReading: "चेहरा वाचन", freeLeftTitle: "मुफ्त जनरेशन बाकी — हर टूल पर 2 फ्री", bonusOn51: "₹51+ पर 10% बोनस" },
-    hinglish: { title: "My Wallet", total: "Total Balance", secured: "Secured", choose: "Choose Dakshina", bonus: "10% Extra Bonus", noBonus: "No Bonus", totalDakshina: "Total Dakshina", pay: "Pay ₹X Dakshina", processing: "Processing...", verifying: "Verifying payment...", recovering: "Recovering payment...", success: "Dakshina successful! Balance updated.", failMsg: "Payment verify failed. Please refresh after 1 min, money is safe.", securePay: "100% Secure Payments • UPI / Card", sticky: "Astrologer • 24x7 Available", stickySub: "Talk Now — First Chat FREE", chat: "Chat", history: "Transaction History", showHistory: "Show transaction history", hideHistory: "Hide transaction history", noHistory: "No transactions yet. Your recharges and ₹2 deductions will show here.", loginHistory: "Login to see your transaction history.", login: "Login", balanceAfter: "Balance", recharge: "Recharge", kundli: "Kundli", matching: "Kundli Matching", palmistry: "Palmistry", faceReading: "Face Reading", freeLeftTitle: "Free Generations Left — 2 free per tool", bonusOn51: "10% bonus on ₹51+" },
-    en: { title: "My Wallet", total: "Total Balance", secured: "Secured", choose: "Choose Dakshina", bonus: "10% Extra Bonus", noBonus: "No Bonus", totalDakshina: "Total Dakshina", pay: "Pay ₹X Dakshina", processing: "Processing...", verifying: "Verifying payment...", recovering: "Recovering payment...", success: "Dakshina successful! Balance updated.", failMsg: "Payment verify failed. Please refresh after 1 min, money is safe.", securePay: "100% Secure Payments • UPI / Card", sticky: "Astrologer • 24x7 Available", stickySub: "Talk Now — First Chat FREE", chat: "Chat", history: "Transaction History", showHistory: "Show transaction history", hideHistory: "Hide transaction history", noHistory: "No transactions yet. Your recharges and ₹2 deductions will show here.", loginHistory: "Login to see your transaction history.", login: "Login", balanceAfter: "Balance", recharge: "Recharge", kundli: "Kundli", matching: "Kundli Matching", palmistry: "Palmistry", faceReading: "Face Reading", freeLeftTitle: "Free Generations Left — 2 free per tool", bonusOn51: "10% bonus on ₹51+" },
+    hi: { title: "मेरा वॉलेट", total: "कुल बैलेंस", secured: "सुरक्षित", choose: "दक्षिणा चुनें", bonus: "10% एक्स्ट्रा बोनस", noBonus: "कोई बोनस नहीं", totalDakshina: "कुल दक्षिणा", pay: "₹X दक्षिणा दें", processing: "प्रोसेस हो रहा है...", verifying: "पेमेंट वेरिफाई हो रहा है...", recovering: "पेमेंट रिकवर हो रहा है...", success: "दक्षिणा सफल! बैलेंस अपडेट हो गया है।", failMsg: "पेमेंट वेरिफाई नहीं हो पाया। कृपया 1 मिनट बाद रिफ्रेश करें, पैसा सुरक्षित है।", securePay: "100% सुरक्षित भुगतान • UPI / कार्ड", sticky: "ज्योतिषी • 24x7 उपलब्ध", stickySub: "अभी बात करें — पहली चैट FREE", chat: "चैट", history: "लेन-देन इतिहास", showHistory: "लेन-देन इतिहास देखें", hideHistory: "इतिहास छिपाएँ", noHistory: "अभी कोई लेन-देन नहीं है। आपका रिचार्ज और ₹2 की कटौती यहाँ दिखेगी।", loginHistory: "लेन-देन इतिहास देखने के लिए लॉगिन करें।", login: "लॉगिन करें", balanceAfter: "बैलेंस", recharge: "रिचार्ज", kundli: "कुंडली", matching: "कुंडली मिलान", palmistry: "हस्तरेखा", faceReading: "चेहरा वाचन", freeLeftTitle: "मुफ्त जनरेशन बाकी — हर टूल पर 2 फ्री", bonusOn51: "₹51+ पर 10% बोनस", limitTitle: "आपकी 2 फ्री {tool} पूरी हो गईं", limitSub: "आगे बढ़ने के लिए ₹2 से रिचार्ज करें — रिचार्ज होते ही आप वापस उसी टूल पर पहुँच जाएँगे।", backToTool: "{tool} पर वापस जाएँ", returnTitle: "रिचार्ज हो गया! अब {tool} पर वापस चलते हैं", returnNow: "अभी {tool} पर जाएँ", returningIn: "{s} सेकंड में अपने आप वापस ले जाया जाएगा…" },
+    hinglish: { title: "My Wallet", total: "Total Balance", secured: "Secured", choose: "Choose Dakshina", bonus: "10% Extra Bonus", noBonus: "No Bonus", totalDakshina: "Total Dakshina", pay: "Pay ₹X Dakshina", processing: "Processing...", verifying: "Verifying payment...", recovering: "Recovering payment...", success: "Dakshina successful! Balance updated.", failMsg: "Payment verify failed. Please refresh after 1 min, money is safe.", securePay: "100% Secure Payments • UPI / Card", sticky: "Astrologer • 24x7 Available", stickySub: "Talk Now — First Chat FREE", chat: "Chat", history: "Transaction History", showHistory: "Show transaction history", hideHistory: "Hide transaction history", noHistory: "No transactions yet. Your recharges and ₹2 deductions will show here.", loginHistory: "Login to see your transaction history.", login: "Login", balanceAfter: "Balance", recharge: "Recharge", kundli: "Kundli", matching: "Kundli Matching", palmistry: "Palmistry", faceReading: "Face Reading", freeLeftTitle: "Free Generations Left — 2 free per tool", bonusOn51: "10% bonus on ₹51+", limitTitle: "Aapki 2 free {tool} poori ho gayi", limitSub: "Aage badhne ke liye ₹2 se recharge karein — recharge hote hi aap wapas usi tool par pahunch jayenge.", backToTool: "{tool} par wapas jayein", returnTitle: "Recharge ho gaya! Ab {tool} par wapas chalte hain", returnNow: "Abhi {tool} par jayein", returningIn: "{s} second mein apne aap wapas le jaya jayega…" },
+    en: { title: "My Wallet", total: "Total Balance", secured: "Secured", choose: "Choose Dakshina", bonus: "10% Extra Bonus", noBonus: "No Bonus", totalDakshina: "Total Dakshina", pay: "Pay ₹X Dakshina", processing: "Processing...", verifying: "Verifying payment...", recovering: "Recovering payment...", success: "Dakshina successful! Balance updated.", failMsg: "Payment verify failed. Please refresh after 1 min, money is safe.", securePay: "100% Secure Payments • UPI / Card", sticky: "Astrologer • 24x7 Available", stickySub: "Talk Now — First Chat FREE", chat: "Chat", history: "Transaction History", showHistory: "Show transaction history", hideHistory: "Hide transaction history", noHistory: "No transactions yet. Your recharges and ₹2 deductions will show here.", loginHistory: "Login to see your transaction history.", login: "Login", balanceAfter: "Balance", recharge: "Recharge", kundli: "Kundli", matching: "Kundli Matching", palmistry: "Palmistry", faceReading: "Face Reading", freeLeftTitle: "Free Generations Left — 2 free per tool", bonusOn51: "10% bonus on ₹51+", limitTitle: "Your 2 free {tool} are done", limitSub: "Recharge with ₹2 to continue — right after recharge we will take you back to the same tool.", backToTool: "Back to {tool}", returnTitle: "Recharge done! Taking you back to {tool}", returnNow: "Go to {tool} now", returningIn: "Taking you back automatically in {s} seconds…" },
     te: { title: "నా వాలెట్", total: "మొత్తం నిల్వ", secured: "సురక్షితం", choose: "దక్షిణ ఎంచుకోండి", bonus: "10% అదనపు బోనస్", noBonus: "బోనస్ లేదు", totalDakshina: "మొత్తం దక్షిణ", pay: "₹X దక్షిణ చెల్లించండి", processing: "ప్రాసెస్ అవుతోంది...", verifying: "చెల్లింపు ధృవీకరిస్తోంది...", recovering: "చెల్లింపు రికవరీ అవుతోంది...", success: "దక్షిణ విజయవంతం! బ్యాలెన్స్ అప్‌డేట్ అయింది.", failMsg: "చెల్లింపు ధృవీకరణ విఫలమైంది. దయచేసి 1 నిమిషం తర్వాత రిఫ్రెష్ చేయండి, డబ్బు సురక్షితం.", securePay: "100% సురక్షిత చెల్లింపులు • UPI / కార్డ్", sticky: "జ్యోతిష్యుడు • 24x7 అందుబాటులో", stickySub: "ఇప్పుడే మాట్లాడండి — మొదటి చాట్ ఉచితం", chat: "చాట్" },
     ta: { title: "எனது பணப்பை", total: "மொத்த இருப்பு", secured: "பாதுகாப்பானது", choose: "தட்சிணை தேர்ந்தெடுக்கவும்", bonus: "10% கூடுதல் போனஸ்", noBonus: "போனஸ் இல்லை", totalDakshina: "மொத்த தட்சிணை", pay: "₹X தட்சிணை செலுத்துங்கள்", processing: "செயலாக்கப்படுகிறது...", verifying: "பணம் சரிபார்க்கப்படுகிறது...", recovering: "பணம் மீட்டெடுக்கப்படுகிறது...", success: "தட்சிணை வெற்றி! இருப்பு புதுப்பிக்கப்பட்டது.", failMsg: "பணம் சரிபார்க்க முடியவில்லை. 1 நிமிடம் கழித்து புதுப்பிக்கவும், பணம் பாதுகாப்பானது.", securePay: "100% பாதுகாப்பான பணம் • UPI / கார்டு", sticky: "ஜோதிடர் • 24x7 கிடைக்கும்", stickySub: "இப்போது பேசுங்கள் — முதல் அரட்டை இலவசம்", chat: "அரட்டை" },
     kn: { title: "ನನ್ನ ವಾಲೆಟ್", total: "ಒಟ್ಟು ಬಾಕಿ", secured: "ಸುರಕ್ಷಿತ", choose: "ದಕ್ಷಿಣೆ ಆಯ್ಕೆಮಾಡಿ", bonus: "10% ಹೆಚ್ಚುವರಿ ಬೋನಸ್", noBonus: "ಬೋನಸ್ ಇಲ್ಲ", totalDakshina: "ಒಟ್ಟು ದಕ್ಷಿಣೆ", pay: "₹X ದಕ್ಷಿಣೆ ಪಾವತಿಸಿ", processing: "ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿದೆ...", verifying: "ಪಾವತಿ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...", recovering: "ಪಾವತಿ ಮರುಪಡೆಯಲಾಗುತ್ತಿದೆ...", success: "ದಕ್ಷಿಣೆ ಯಶಸ್ವಿ! ಬ್ಯಾಲೆನ್ಸ್ ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ.", failMsg: "ಪಾವತಿ ಪರಿಶೀಲನೆ ವಿಫಲವಾಗಿದೆ. 1 ನಿಮಿಷದ ನಂತರ ರಿಫ್ರೆಶ್ ಮಾಡಿ, ಹಣ ಸುರಕ್ಷಿತವಾಗಿದೆ.", securePay: "100% ಸುರಕ್ಷಿತ ಪಾವತಿಗಳು • UPI / ಕಾರ್ಡ್", sticky: "ಜ್ಯೋತಿಷಿ • 24x7 ಲಭ್ಯವಿದೆ", stickySub: "ಈಗ ಮಾತನಾಡಿ — ಮೊದಲ ಚಾಟ್ ಉಚಿತ", chat: "ಚಾಟ್" },
@@ -44,10 +44,27 @@ const getOfferDesc = (lang: string, price: number) => {
   return map[lang]?.[price] || map["en"][price];
 };
 
-export default function WalletPage() {
+// ?reason= — the tool that sent the user here when their 2 free
+// generations were over (Kundli / Matching / Palmistry / Face Reading
+// send ?reason=<tool>_limit). The wallet shows WHY the user is here and
+// where to go back after recharge. Unknown values are ignored.
+const REASON_TOOLS: Record<string, { key: string; path: (lang: string) => string }> = {
+  kundli_limit: { key: "kundli", path: (lang) => `/${lang}/kundli` },
+  matching_limit: { key: "matching", path: (lang) => `/${lang}/matching` },
+  palmistry_limit: { key: "palmistry", path: (lang) => `/${lang}/palmistry` },
+  face_limit: { key: "faceReading", path: (lang) => `/${lang}/face-reading` },
+  chat_limit: { key: "chat", path: () => "/chat" },
+};
+
+function WalletContent() {
   const { lang, theme, refresh } = useApp();
   const router = useRouter();
+  const searchParams = useSearchParams();
   const isDark = theme === "dark";
+
+  const reason = searchParams.get("reason") || "";
+  const reasonTool = REASON_TOOLS[reason] || null;
+  const returnPath = reasonTool ? reasonTool.path(lang) : null;
 
   const [amount, setAmount] = useState(11);
   const [loading, setLoading] = useState(false);
@@ -62,6 +79,8 @@ export default function WalletPage() {
   const [history, setHistory] = useState<{ id: string; kind: string; amountPaise: number; balanceAfterPaise: number | null; createdAt: string }[]>([]);
   const [historyLoading, setHistoryLoading] = useState(false);
   const [historyLoaded, setHistoryLoaded] = useState(false);
+  // Countdown back to the tool after a successful recharge (3 → 0).
+  const [returnIn, setReturnIn] = useState<number | null>(null);
 
   const t = (key: string) => getUIText(lang, key);
 
@@ -129,6 +148,23 @@ export default function WalletPage() {
 
   useEffect(() => { void fetchProfile(); }, [fetchProfile]);
 
+  // After a successful recharge, count down 3 → 0 and take the user back
+  // to the tool they came from (only when ?reason= named one).
+  useEffect(() => {
+    if (!success || !returnPath || returnIn !== null) return;
+    setReturnIn(3);
+  }, [success, returnPath, returnIn]);
+
+  useEffect(() => {
+    if (returnIn === null) return;
+    if (returnIn <= 0) {
+      router.push(returnPath as string);
+      return;
+    }
+    const id = setTimeout(() => setReturnIn((v) => (v === null ? null : v - 1)), 1000);
+    return () => clearTimeout(id);
+  }, [returnIn, returnPath, router]);
+
   useEffect(() => {
     const script = document.createElement("script");
     script.src = "https://checkout.razorpay.com/v1/checkout.js";
@@ -168,8 +204,10 @@ export default function WalletPage() {
     // Guests cannot pay: /api/payment/create-order returns 401 for them,
     // so send them to login first (and back here after) instead of
     // showing a cryptic "Unauthorized" alert after they pick a pack.
+    // The ?reason= is kept, so after login the banner is still shown.
     if (!isLoggedIn) {
-      router.push("/login?redirect=/wallet");
+      const backTo = returnPath ? `/wallet?reason=${reason}` : "/wallet";
+      router.push(`/login?redirect=${encodeURIComponent(backTo)}`);
       return;
     }
 
@@ -285,6 +323,20 @@ export default function WalletPage() {
           </div>
           <WalletIcon className="text-orange-500" size={22} />
         </header>
+
+        {/* LIMIT BANNER — only when a tool sent the user here because
+            their 2 free generations were over (?reason=<tool>_limit).
+            Before this, the user landed here with no explanation at all. */}
+        {reasonTool && returnPath && (
+          <section role="alert" className={`rounded-2xl border p-4 ${isDark ? "border-orange-500/50 bg-orange-500/10" : "border-orange-300 bg-orange-50"}`}>
+            <p className="text-sm font-black text-orange-600">{t("limitTitle").replace("{tool}", t(reasonTool.key))}</p>
+            <p className={`mt-1 text-[13px] font-medium leading-relaxed ${isDark ? "text-slate-200" : "text-gray-700"}`}>{t("limitSub")}</p>
+            <Link href={returnPath} className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#FF6B00] to-[#FF8A00] px-4 py-2.5 text-[13px] font-black text-white shadow-md transition-transform active:scale-95">
+              {t("backToTool").replace("{tool}", t(reasonTool.key))}
+              <ChevronRight size={16} />
+            </Link>
+          </section>
+        )}
 
         {/* BALANCE CARD */}
         <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-orange-500 via-orange-600 to-red-600 p-6 text-white shadow-2xl shadow-orange-500/20">
@@ -470,6 +522,21 @@ export default function WalletPage() {
             </div>
           )}
 
+          {/* RETURN TO TOOL — after a successful recharge, take the user
+              back to the tool they came from (3s countdown + a tap-now
+              button). Before this, the user was left on the wallet page
+              with no way back to their half-finished generation. */}
+          {success && returnPath && reasonTool && (
+            <div className="mt-4 rounded-xl border border-orange-500/40 bg-orange-500/10 p-4 text-center">
+              <p className="text-sm font-black text-orange-600">{t("returnTitle").replace("{tool}", t(reasonTool.key))}</p>
+              <p className={`mt-1 text-xs font-medium ${isDark ? "text-slate-300" : "text-gray-600"}`}>{t("returningIn").replace("{s}", String(returnIn ?? 3))}</p>
+              <Link href={returnPath} className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#FF6B00] to-[#FF8A00] px-5 py-2.5 text-[13px] font-black text-white shadow-md transition-transform active:scale-95">
+                {t("returnNow").replace("{tool}", t(reasonTool.key))}
+                <ChevronRight size={16} />
+              </Link>
+            </div>
+          )}
+
           <p className={`mt-4 text-center text-[10px] font-medium ${isDark ? "text-slate-500" : "text-gray-400"}`}>
             {t("securePay")}
           </p>
@@ -488,5 +555,20 @@ export default function WalletPage() {
         <span className="rounded-full bg-white px-3 py-1.5 text-xs font-black text-rose-700">{t("chat")}</span>
       </Link>
     </main>
+  );
+}
+
+// useSearchParams needs a Suspense boundary (same pattern as /login).
+export default function WalletPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="min-h-screen flex items-center justify-center bg-[#0B0F19]">
+          <Loader2 className="animate-spin text-[#ff6b00]" size={36} />
+        </main>
+      }
+    >
+      <WalletContent />
+    </Suspense>
   );
 }

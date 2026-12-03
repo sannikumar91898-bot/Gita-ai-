@@ -80,11 +80,14 @@ export default function SupportPage() {
     }
   }
 
-  // Theme classes
-  const pageClass = isDark ? "bg-[#100D20] text-white" : "bg-[#FEF8EF] text-slate-900";
-  const cardClass = isDark ? "border-amber-300/20 bg-[#1B1730]" : "border-orange-200 bg-white shadow-xl";
+  // Theme classes — same tokens as the rest of the site (dark #0A0F19 /
+  // #151d2c, orange #ff6b00). Before this the page used purple/amber
+  // tokens (#100D20, #1B1730, violet, amber), so it looked like a
+  // different app from the homepage.
+  const pageClass = isDark ? "bg-[#0A0F19] text-white" : "bg-[#FEF8EF] text-slate-900";
+  const cardClass = isDark ? "border-slate-800 bg-[#151d2c]" : "border-orange-200 bg-white shadow-xl";
   const inputClass = isDark 
-    ? "mt-2 w-full rounded-xl border border-violet-300/20 bg-[#100D20] px-4 py-3 text-white placeholder:text-violet-500 focus:border-amber-300 focus:outline-none"
+    ? "mt-2 w-full rounded-xl border border-slate-700 bg-[#0A0F19] px-4 py-3 text-white placeholder:text-slate-500 focus:border-orange-500 focus:outline-none"
     : "mt-2 w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-orange-500 focus:outline-none";
 
   return (
@@ -95,24 +98,24 @@ export default function SupportPage() {
         <div className="flex items-center gap-3">
           <Link
             href="/settings"
-            className={`rounded-xl p-2 ${isDark ? "bg-slate-800 text-amber-200" : "bg-orange-50 text-orange-600"}`}
+            className={`rounded-xl p-2 ${isDark ? "bg-slate-800 text-orange-400" : "bg-orange-50 text-orange-600"}`}
           >
             <ArrowLeft size={18} />
           </Link>
-          <span className={`text-sm font-semibold ${isDark ? "text-amber-200" : "text-orange-600"}`}>
+          <span className={`text-sm font-semibold ${isDark ? "text-orange-400" : "text-orange-600"}`}>
             {t("सेटिंग्स पर वापस जाएं", "Back to Settings", "Back to Settings")}
           </span>
         </div>
 
         {/* Title Section */}
         <div className="mt-6">
-          <div className={`flex h-12 w-12 items-center justify-center rounded-2xl ${isDark ? "bg-amber-300/10 text-amber-300" : "bg-orange-100 text-orange-600"}`}>
+          <div className={`flex h-12 w-12 items-center justify-center rounded-2xl ${isDark ? "bg-orange-500/10 text-orange-400" : "bg-orange-100 text-orange-600"}`}>
             <MessageSquare size={24} />
           </div>
           <h1 className="mt-3 text-2xl font-bold">
             {t("गीता AI सपोर्ट", "Gita AI Support", "Gita AI Support")}
           </h1>
-          <p className={`mt-2 text-sm leading-6 ${isDark ? "text-violet-200" : "text-gray-600"}`}>
+          <p className={`mt-2 text-sm leading-6 ${isDark ? "text-slate-400" : "text-gray-600"}`}>
             {t(
               "हमें बताएं कि क्या गलत हुआ या गीता AI को बेहतर बनाने के लिए सुझाव दें। हमारी टीम आपकी रिपोर्ट की जांच करेगी।",
               "Humein batayein ki kya galat hua ya Gita AI ko behtar banane ke liye sujhaav dein. Hamari team aapki report ki jaanch karegi.",
@@ -123,7 +126,7 @@ export default function SupportPage() {
 
         {/* Form */}
         <form onSubmit={submit} className="mt-7 space-y-5">
-          <label className={`block text-sm font-medium ${isDark ? "text-violet-100" : "text-gray-700"}`}>
+          <label className={`block text-sm font-medium ${isDark ? "text-slate-300" : "text-gray-700"}`}>
             {t("समस्या की श्रेणी", "Issue category", "Issue category")}
             <select
               value={category}
@@ -138,7 +141,7 @@ export default function SupportPage() {
             </select>
           </label>
 
-          <label className={`block text-sm font-medium ${isDark ? "text-violet-100" : "text-gray-700"}`}>
+          <label className={`block text-sm font-medium ${isDark ? "text-slate-300" : "text-gray-700"}`}>
             {t("विषय", "Subject", "Subject")}
             <input
               required
@@ -151,7 +154,7 @@ export default function SupportPage() {
             />
           </label>
 
-          <label className={`block text-sm font-medium ${isDark ? "text-violet-100" : "text-gray-700"}`}>
+          <label className={`block text-sm font-medium ${isDark ? "text-slate-300" : "text-gray-700"}`}>
             {t("ईमेल (वैकल्पिक)", "Email (optional)", "Email (optional)")}
             <input
               type="email"
@@ -163,7 +166,7 @@ export default function SupportPage() {
             />
           </label>
 
-          <label className={`block text-sm font-medium ${isDark ? "text-violet-100" : "text-gray-700"}`}>
+          <label className={`block text-sm font-medium ${isDark ? "text-slate-300" : "text-gray-700"}`}>
             {t("समस्या का विवरण दें", "Describe the problem", "Describe the problem")}
             <textarea
               required
@@ -211,7 +214,7 @@ export default function SupportPage() {
             disabled={busy}
             className={`w-full rounded-xl px-4 py-3 font-semibold transition-all ${
               isDark
-                ? "bg-gradient-to-r from-amber-200 to-yellow-500 text-[#20172C] hover:opacity-90 disabled:opacity-60"
+                ? "bg-gradient-to-r from-[#ff6b00] to-[#ff8a00] text-white hover:opacity-90 disabled:opacity-60"
                 : "bg-orange-600 text-white hover:bg-orange-700 disabled:opacity-60"
             }`}
           >
@@ -220,7 +223,7 @@ export default function SupportPage() {
               : t("सपोर्ट को भेजें", "Send to Support", "Send to Support")}
           </button>
 
-          <p className={`text-xs leading-5 ${isDark ? "text-violet-300" : "text-gray-500"}`}>
+          <p className={`text-xs leading-5 ${isDark ? "text-slate-400" : "text-gray-500"}`}>
             {t(
               "कृपया अपनी रिपोर्ट में पासवर्ड, OTP, भुगतान पिन, API कुंजी या अन्य संवेदनशील जानकारी शामिल न करें।",
               "Kripya apni report mein password, OTP, payment PIN, API keys ya koi bhi sensitive info shamil na karein.",

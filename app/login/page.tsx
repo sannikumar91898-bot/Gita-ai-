@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -45,6 +44,32 @@ function LoginContent() {
     redirectParam.startsWith("/") && !redirectParam.startsWith("//")
       ? redirectParam
       : "/settings";
+  // Was the user sent here from a tool (?redirect=/.../kundli etc.)?
+  // Only then show the "we will take you back" banner — a direct visit
+  // to /login has no tool to return to.
+  const hasRedirect = Boolean(searchParams.get("redirect"));
+
+  // The tool the user was on when they were sent here. Shown in the
+  // banner so login never feels like a dead end. Unknown paths → no banner.
+  const TOOL_NAMES: Record<string, string> = {
+    kundli: "Kundli",
+    matching: "Kundli Matching",
+    palmistry: "Palmistry",
+    "face-reading": "Face Reading",
+    chat: "Chat",
+    wallet: "Wallet",
+    profile: "Profile",
+    orders: "Orders",
+    support: "Support",
+    settings: "Settings",
+  };
+  const redirectTool = (() => {
+    const parts = redirectUrl.split("/").filter(Boolean);
+    const key = parts[parts.length - 1] || "";
+    if (TOOL_NAMES[key]) return TOOL_NAMES[key];
+    if (redirectUrl.startsWith("/chat/")) return "Chat";
+    return null;
+  })();
 
   const [isLogin, setIsLogin] = useState(true);
   const [method, setMethod] = useState<"email" | "phone">("email");
@@ -101,6 +126,8 @@ function LoginContent() {
       forgotPassword: "पासवर्ड भूल गए?",
       resetSent: "पासवर्ड रीसेट लिंक भेज दिया गया है। अपना इनबॉक्स चेक करें।",
       enterEmailFirst: "पहले ऊपर अपना ईमेल डालें।",
+      returningTo: "लॉगिन करते ही आप वापस {tool} पर पहुँच जाएँगे।",
+      benefits: "✓ कुंडली सेव • ✓ वॉलेट • ✓ चैट हिस्ट्री",
     },
     hinglish: {
       login: "Login",
@@ -135,6 +162,8 @@ function LoginContent() {
       forgotPassword: "Forgot password?",
       resetSent: "Password reset link bhej diya gaya hai. Apna inbox check karein.",
       enterEmailFirst: "Pehle upar apna email daalein.",
+      returningTo: "Login karte hi aap wapas {tool} par pahunch jayenge.",
+      benefits: "✓ Kundli save • ✓ Wallet • ✓ Chat history",
     },
     en: {
       login: "Login",
@@ -169,6 +198,8 @@ function LoginContent() {
       forgotPassword: "Forgot password?",
       resetSent: "Password reset link sent. Check your inbox.",
       enterEmailFirst: "Enter your email above first.",
+      returningTo: "Once you login, we will take you back to {tool}.",
+      benefits: "✓ Kundli saved • ✓ Wallet • ✓ Chat history",
     },
   };
 
@@ -527,6 +558,32 @@ function LoginContent() {
               }`}
             >
               {isLogin ? t("loginDesc") : t("joinDesc")}
+            </p>
+
+            {/* Why am I here? — the user was sent here from a tool
+                (Kundli, Chat, Wallet…). Tell them login takes them
+                straight back there, so it never feels like a dead end. */}
+            {hasRedirect && redirectTool && (
+              <p
+                className={`mt-4 mx-auto max-w-[320px] rounded-xl border px-4 py-3 text-[13px] font-bold leading-relaxed ${
+                  isDark
+                    ? "border-orange-500/40 bg-orange-500/10 text-orange-300"
+                    : "border-orange-200 bg-orange-50 text-orange-700"
+                }`}
+              >
+                {t("returningTo").replace("{tool}", redirectTool)}
+              </p>
+            )}
+
+            {/* What login gives — before the methods, so a new user
+                knows why an account is worth it. Methods themselves
+                are unchanged: Google, Email, Phone OTP. */}
+            <p
+              className={`mt-3 text-[12px] font-bold ${
+                isDark ? "text-emerald-400" : "text-emerald-600"
+              }`}
+            >
+              {t("benefits")}
             </p>
           </div>
 

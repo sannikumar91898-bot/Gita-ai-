@@ -68,6 +68,9 @@ const dict: Record<LangKey, Record<string, string>> = {
     paid: "₹2 प्रति कुंडली",
     oneNextStep: "अगला एक कदम",
     worryChip: "आपकी चिंता",
+    limitOver: "आपकी 2 फ्री कुंडली पूरी हो गईं — आगे ₹2 प्रति कुंडली।",
+    goWallet: "वॉलेट में रिचार्ज करें",
+    loginMethods: "Google • Email • Phone OTP",
   },
   hinglish: {
     title: "Online Kundli",
@@ -108,6 +111,9 @@ const dict: Record<LangKey, Record<string, string>> = {
     paid: "₹2 per Kundli",
     oneNextStep: "Ek agla kadam",
     worryChip: "Aapki chinta",
+    limitOver: "Aapki 2 free Kundli poori ho gayi — aage ₹2 per Kundli.",
+    goWallet: "Wallet mein recharge karein",
+    loginMethods: "Google • Email • Phone OTP",
   },
   en: {
     title: "Online Kundli",
@@ -148,6 +154,9 @@ const dict: Record<LangKey, Record<string, string>> = {
     paid: "₹2 per Kundli",
     oneNextStep: "One next step",
     worryChip: "Your worry",
+    limitOver: "Your 2 free Kundli are done — ₹2 per Kundli after that.",
+    goWallet: "Recharge in Wallet",
+    loginMethods: "Google • Email • Phone OTP",
   },
   // te / ta / kn / bn / mr / gu / ml — sourced from the old
   // app/kundli/page.tsx 10-language table (same strings, same keys);
@@ -388,6 +397,15 @@ export default function KundliClient() {
     router.push(`/login?redirect=/${lang}/kundli`);
   };
 
+  // ---------- Wallet redirect (limit over) — saves the form first ----------
+  // Before this, the 402 redirect went to the wallet WITHOUT saving the
+  // form, so after recharge the user came back to an empty form and had
+  // to type everything again — it felt like "Generate does nothing".
+  const goWallet = () => {
+    saveFormAndWorry();
+    router.push("/wallet?reason=kundli_limit");
+  };
+
   const setWorryAndSave = (w: KundliWorryId) => {
     setWorry(w);
     try {
@@ -425,6 +443,14 @@ export default function KundliClient() {
       return;
     }
 
+    // Free limit already over (server count loaded with the page):
+    // go to the wallet at once instead of a wasted API call that 402s.
+    // The form is saved first, so after recharge it is still filled in.
+    if (freeLeft === 0) {
+      goWallet();
+      return;
+    }
+
     setLoading(true);
     try {
       const res = await fetch("/api/kundli", {
@@ -443,7 +469,8 @@ export default function KundliClient() {
 
       if (res.status === 402) {
         // 3rd+ generation, wallet < ₹2 — recharge, then come back.
-        router.push("/wallet?reason=kundli_limit");
+        // Form is saved first (see goWallet), so nothing is lost.
+        goWallet();
         return;
       }
       if (res.status === 401) {
@@ -598,12 +625,28 @@ export default function KundliClient() {
         {!chart && isGuest && (
           <div className="mt-5 p-4 rounded-2xl border border-amber-400/50 bg-amber-500/10">
             <p className="text-sm leading-relaxed">{kundliLoginWarning(lang)}</p>
+            <p className="mt-2 text-xs font-semibold text-amber-600">{t("loginMethods")}</p>
             <button
               type="button"
               onClick={goLogin}
               className="mt-3 px-5 py-2.5 rounded-xl bg-orange-600 text-white text-sm font-semibold"
             >
               {t("needLogin")}
+            </button>
+          </div>
+        )}
+
+        {/* Free limit over — show it BEFORE Generate, with a direct
+            Wallet button, so the button never looks dead. */}
+        {!chart && freeLeft === 0 && (
+          <div className="mt-5 p-4 rounded-2xl border border-orange-400/50 bg-orange-500/10">
+            <p className="text-sm font-semibold leading-relaxed">{t("limitOver")}</p>
+            <button
+              type="button"
+              onClick={goWallet}
+              className="mt-3 px-5 py-2.5 rounded-xl bg-orange-600 text-white text-sm font-semibold"
+            >
+              {t("goWallet")}
             </button>
           </div>
         )}

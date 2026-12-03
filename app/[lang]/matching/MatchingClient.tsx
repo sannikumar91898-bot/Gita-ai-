@@ -65,22 +65,25 @@ const getUIText = (lang: string, key: string) => {
       title: "कुंडली मिलान", subtitle: "अपनी और साथी की कुंडली मिलाएं", boy: "वर (लड़के) का विवरण", girl: "वधू (लड़की) का विवरण", name: "पूरा नाम", dob: "जन्म तिथि", time: "जन्म समय", place: "जन्म स्थान", matchBtn: "मिलान करें", loading: "मिलान हो रहा है...", resultTitle: "मिलान परिणाम", score: "मिलान अंक", findingLoc: "स्थान खोजा जा रहा है...", chatCTA: "ज्योतिषी से बात करें — पहली चैट FREE", excellent: "उत्तम", veryGood: "बहुत अच्छा", good: "अच्छा", average: "औसत", needsImprovement: "सुधार की जरूरत",
       navHome: "होम", navKundli: "कुंडली", navPanchang: "पंचांग", navRashifal: "राशिफल", navChat: "चैट",
       doAgain: "दोबारा करें", downloadPdf: "PDF डाउनलोड करें", goodTitle: "क्या अच्छा है", careTitle: "ध्यान देने वाली बात", doshaTitle: "दोष और निवारण", nextStepTitle: "आज का एक कदम", kootaTitle: "पूरे 8 गुणों का विवरण",
-      worryOptional: "चिंता चुनना optional है — बिना चुने भी मिलान होगा।", loginTitle: "पहले जान लें", loginCta: "Google से Login करें",
+      worryOptional: "चिंता चुनना optional है — बिना चुने भी मिलान होगा।", loginTitle: "पहले जान लें", loginCta: "लॉगिन करें",
       cancelledBadge: "निवारित", presentBadge: "उपस्थित", noDoshaBadge: "कोई दोष नहीं",
+      goWallet: "वॉलेट में रिचार्ज करें", loginMethods: "Google • Email • Phone OTP",
     },
     hinglish: {
       title: "Kundli Matching", subtitle: "Match your Kundli with your partner", boy: "Boy's Details", girl: "Girl's Details", name: "Full Name", dob: "Date of Birth", time: "Time of Birth", place: "Place of Birth", matchBtn: "Match Kundli", loading: "Matching...", resultTitle: "Match Result", score: "Match Score", findingLoc: "Finding location...", chatCTA: "Jyotishi se baat karein — First chat FREE", excellent: "Excellent", veryGood: "Bahut Achha", good: "Achha", average: "Average", needsImprovement: "Sudhar ki zaroorat",
       navHome: "Home", navKundli: "Kundli", navPanchang: "Panchang", navRashifal: "Rashifal", navChat: "Chat",
       doAgain: "Do again", downloadPdf: "Download PDF", goodTitle: "Kya achha hai", careTitle: "Dhyaan dene wali baat", doshaTitle: "Dosha aur nivaran", nextStepTitle: "Aaj ka ek step", kootaTitle: "Poore 8 gunon ka vivran",
-      worryOptional: "Chinta chunna optional hai — bina chune bhi milan hoga.", loginTitle: "Pehle jaan lein", loginCta: "Google se Login karein",
+      worryOptional: "Chinta chunna optional hai — bina chune bhi milan hoga.", loginTitle: "Pehle jaan lein", loginCta: "Login karein",
       cancelledBadge: "Nivarit", presentBadge: "Upasthit", noDoshaBadge: "Koi dosh nahi",
+      goWallet: "Wallet mein recharge karein", loginMethods: "Google • Email • Phone OTP",
     },
     en: {
       title: "Kundli Matching", subtitle: "Match your Kundli with your partner", boy: "Boy's Details", girl: "Girl's Details", name: "Full Name", dob: "Date of Birth", time: "Time of Birth", place: "Place of Birth", matchBtn: "Match Kundli", loading: "Matching...", resultTitle: "Match Result", score: "Match Score", findingLoc: "Finding location...", chatCTA: "Talk to Jyotishi — First chat FREE", excellent: "Excellent", veryGood: "Very Good", good: "Good", average: "Average", needsImprovement: "Needs Improvement",
       navHome: "Home", navKundli: "Kundli", navPanchang: "Panchang", navRashifal: "Horoscope", navChat: "Chat",
       doAgain: "Do again", downloadPdf: "Download PDF", goodTitle: "What is good", careTitle: "What needs care", doshaTitle: "Dosha and cancellation", nextStepTitle: "One step for today", kootaTitle: "Full 8-koota details",
-      worryOptional: "Picking a worry is optional — you can match without it.", loginTitle: "Good to know first", loginCta: "Login with Google",
+      worryOptional: "Picking a worry is optional — you can match without it.", loginTitle: "Good to know first", loginCta: "Login",
       cancelledBadge: "Cancelled", presentBadge: "Present", noDoshaBadge: "No dosha",
+      goWallet: "Recharge in Wallet", loginMethods: "Google • Email • Phone OTP",
     },
     te: {
       title: "కుండలి మిలనం", subtitle: "మీ మరియు మీ భాగస్వామి కుండలిలను సరిపోల్చండి", boy: "వరుని వివరాలు", girl: "వధువు వివరాలు", name: "పూర్తి పేరు", dob: "పుట్టిన తేదీ", time: "పుట్టిన సమయం", place: "పుట్టిన స్థలం", matchBtn: "కుండలిలను సరిపోల్చండి", loading: "మిలనం జరుగుతోంది...", resultTitle: "మిలనం ఫలితం", score: "మిలనం స్కోరు", findingLoc: "స్థలం వెతుకుతున్నాము...", chatCTA: "జ్యోతిష్యుడితో మాట్లాడండి — మొదటి చాట్ ఉచితం", excellent: "అద్భుతం", veryGood: "చాలా బాగుంది", good: "బాగుంది", average: "సగటు", needsImprovement: "మెరుగుపడాలి"
@@ -234,6 +237,13 @@ export default function MatchingClient() {
     router.push(`/login?redirect=/${lang}/matching`);
   };
 
+  // Limit over (freeLeft === 0): save the form first, then wallet —
+  // the user comes back to a filled form, not an empty one.
+  const goWallet = () => {
+    saveFormData();
+    router.push("/wallet?reason=matching_limit");
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -248,6 +258,13 @@ export default function MatchingClient() {
     // Guest: pehle se bata diya gaya tha (login warning upar) — ab login par bhejo, form save karke.
     if (isGuest) {
       goLogin();
+      return;
+    }
+
+    // Free limit already over (server count loaded with the page):
+    // go to the wallet at once instead of a wasted API call that 402s.
+    if (freeLeft === 0) {
+      goWallet();
       return;
     }
 
@@ -283,8 +300,9 @@ export default function MatchingClient() {
       }
 
       // 🔥 FIX 4: 402 Error (Wallet Empty) par recharge page par bhejo
+      // Form is saved first (see goWallet), so nothing is lost.
       if (res.status === 402 || data?.code === "INSUFFICIENT_BALANCE") {
-        router.push("/wallet?reason=matching_limit");
+        goWallet();
         return;
       }
 
@@ -497,6 +515,7 @@ export default function MatchingClient() {
               <div className={`rounded-xl border p-4 space-y-2 ${isDark ? "border-amber-500/40 bg-amber-500/10" : "border-amber-300 bg-amber-50"}`}>
                 <p className="text-[14px] font-black text-amber-600">{t("loginTitle")}</p>
                 <p className={`text-[13px] font-medium ${isDark ? "text-slate-200" : "text-gray-700"}`}>{loginWarning(lang)}</p>
+                <p className="text-[12px] font-bold text-amber-600">{t("loginMethods")}</p>
                 <button type="button" onClick={goLogin} className="rounded-xl bg-[#ff6b00] px-4 py-2.5 text-[13px] font-black text-white hover:bg-[#e65c00]">
                   {t("loginCta")}
                 </button>
@@ -519,6 +538,9 @@ export default function MatchingClient() {
                   ))}
                 </ul>
                 <p className="text-[12px] font-bold text-emerald-500">{paywallCopy("matching", lang).trust}</p>
+                <button type="button" onClick={goWallet} className="w-full rounded-xl bg-[#ff6b00] px-4 py-3 text-[14px] font-black text-white hover:bg-[#e65c00] transition-colors">
+                  {t("goWallet")}
+                </button>
               </div>
             )}
 

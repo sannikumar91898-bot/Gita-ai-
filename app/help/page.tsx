@@ -99,10 +99,13 @@ export default function HelpCenterPage() {
   const t = (hi: string, hing: string, en: string) =>
     isHindi ? hi : isHinglish ? hing : en;
 
-  const pageClass = isDark ? "bg-slate-950 text-violet-50" : "bg-[#FEF8EF] text-slate-900";
-  const cardClass = isDark ? "border-slate-800 bg-[#1e293b]" : "border-orange-100 bg-white shadow-sm";
+  // Theme — same tokens as the rest of the site (dark #0A0F19 / #151d2c).
+  // Before this the page drifted (bg-slate-950, #1e293b cards, violet
+  // back-button text), so it looked different from the homepage.
+  const pageClass = isDark ? "bg-[#0A0F19] text-slate-100" : "bg-[#FEF8EF] text-slate-900";
+  const cardClass = isDark ? "border-slate-800 bg-[#151d2c]" : "border-orange-100 bg-white shadow-sm";
   const inputClass = isDark
-    ? "w-full rounded-xl border border-slate-700 bg-slate-900 p-3 pl-10 text-sm focus:border-orange-500 focus:outline-none text-white"
+    ? "w-full rounded-xl border border-slate-700 bg-[#0A0F19] p-3 pl-10 text-sm focus:border-orange-500 focus:outline-none text-white"
     : "w-full rounded-xl border border-gray-300 bg-white p-3 pl-10 text-sm focus:border-orange-500 focus:outline-none text-gray-900";
 
   // Search filter logic
@@ -122,7 +125,7 @@ export default function HelpCenterPage() {
         
         {/* HEADER */}
         <header className={`flex items-center gap-3 rounded-2xl border p-4 ${cardClass}`}>
-          <Link href="/settings" className={`rounded-xl p-2 ${isDark ? "bg-slate-800 text-violet-200" : "bg-orange-50 text-orange-600"}`}>
+          <Link href="/settings" className={`rounded-xl p-2 ${isDark ? "bg-slate-800 text-orange-400" : "bg-orange-50 text-orange-600"}`}>
             <ArrowLeft size={18} />
           </Link>
           <div>

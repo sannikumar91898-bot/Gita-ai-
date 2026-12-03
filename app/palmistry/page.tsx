@@ -72,7 +72,7 @@ const getUIText = (lang: string, key: string): string => {
       q2: "क्या हथेली की रेखाएं बदल सकती हैं?", a2: "जी हाँ, कर्म और उपायों के प्रभाव से हर 3-6 महीने में हथेली की छोटी रेखाएं बदल सकती हैं।",
       limitTitle: "आपकी 2 free reading पूरी हो गई है!", limitSub: "कोई जल्दी नहीं है — जब मन करे, ₹2/स्कैन से आगे बढ़ सकते हैं।", chatFree: "ज्योतिषी से फ्री बात करें", recharge: "वॉलेट रिचार्ज करें", close: "बंद करें",
       secInsights: "मुख्य संकेत", secScores: "जीवन स्कोर", secLines: "प्रमुख रेखाएं", secMounts: "पर्वत एवं ग्रह",
-      secPhysical: "शारीरिक एवं स्वभाव विश्लेषण", secUpay: "निःशुल्क वैदिक उपाय", secMantra: "लाभकारी मंत्र", scansLeft: "बचे हुए फ्री स्कैन", reassure: "आपकी हथेली आपकी कहानी है — जो भी रेखाएं दिखें, वे एक मार्गदर्शन हैं, फैसला नहीं। एक-एक कदम, शांति से।", loginWarning: "हस्तरेखा देखने के लिए लॉगिन करें — Google से 1 क्लिक में लॉगिन करें। पहली 2 रीडिंग फ्री हैं, उसके बाद सिर्फ ₹2।", worryQuestion: "आज किस बात की चिंता है?", oneNextStep: "अगला एक कदम", worryChip: "आपकी चिंता",
+      secPhysical: "शारीरिक एवं स्वभाव विश्लेषण", secUpay: "निःशुल्क वैदिक उपाय", secMantra: "लाभकारी मंत्र", scansLeft: "बचे हुए फ्री स्कैन", reassure: "आपकी हथेली आपकी कहानी है — जो भी रेखाएं दिखें, वे एक मार्गदर्शन हैं, फैसला नहीं। एक-एक कदम, शांति से।", loginWarning: "हस्तरेखा देखने के लिए लॉगिन करें — Google, Email या Phone OTP से लॉगिन करें। पहली 2 रीडिंग फ्री हैं, उसके बाद सिर्फ ₹2।", worryQuestion: "आज किस बात की चिंता है?", oneNextStep: "अगला एक कदम", worryChip: "आपकी चिंता",
     },
     hinglish: {
       title: "PALMISTRY", subtitle: "Palm Analysis", free: "FREE",
@@ -92,7 +92,7 @@ const getUIText = (lang: string, key: string): string => {
       q2: "क्या हथेली की रेखाएं बदल सकती हैं?", a2: "जी हाँ, हस्तरेखा शास्त्र कहता है कि कर्म और उपायों के प्रभाव से हर 3-6 महीने में हथेली की छोटी रेखाएं बदल सकती हैं।",
       limitTitle: "Aapki 2 free reading poori ho gayi hai!", limitSub: "Koi jaldi nahi hai — jab mann kare, ₹2/scan se aage badh sakte hain.", chatFree: "Jyotishi se Free baat karein", recharge: "Wallet Recharge", close: "Band karein",
       secInsights: "Mukhya Sanket", secScores: "Life Scores", secLines: "Pramukh Rekhaayein", secMounts: "Parvat aur Grah (Mounts)",
-      secPhysical: "Swabhav aur Physical Analysis", secUpay: "Free Vedic Upay", secMantra: "Shubh Mantra", scansLeft: "Free Scans Bache Hain", reassure: "Aapki hatheli aapki kahani hai — jo bhi rekhaayein dikhein, woh ek guidance hain, faisla nahi. Ek-ek kadam, shaanti se.", loginWarning: "Palmistry ke liye login karein — Google se 1 click mein login karein. Pehli 2 reading FREE hain, uske baad sirf ₹2.", worryQuestion: "Aaj kis baat ki chinta hai?", oneNextStep: "Ek agla kadam", worryChip: "Aapki chinta",
+      secPhysical: "Swabhav aur Physical Analysis", secUpay: "Free Vedic Upay", secMantra: "Shubh Mantra", scansLeft: "Free Scans Bache Hain", reassure: "Aapki hatheli aapki kahani hai — jo bhi rekhaayein dikhein, woh ek guidance hain, faisla nahi. Ek-ek kadam, shaanti se.", loginWarning: "Palmistry ke liye login karein — Google, Email ya Phone OTP se login karein. Pehli 2 reading FREE hain, uske baad sirf ₹2.", worryQuestion: "Aaj kis baat ki chinta hai?", oneNextStep: "Ek agla kadam", worryChip: "Aapki chinta",
     },
     en: {
       title: "PALMISTRY", subtitle: "Palm Analysis", free: "FREE",
@@ -112,7 +112,7 @@ const getUIText = (lang: string, key: string): string => {
       q2: "Can palm lines change?", a2: "Yes, due to karma and remedies, minor lines can change every 3-6 months.",
       limitTitle: "Your 2 free readings are complete!", limitSub: "There is no rush — continue whenever you like, at ₹2/scan.", chatFree: "Chat with Astrologer FREE", recharge: "Recharge Wallet", close: "Close",
       secInsights: "Key Highlights", secScores: "Life Scores", secLines: "Major Palm Lines", secMounts: "Planetary Mounts",
-      secPhysical: "Palm Structure & Nature", secUpay: "Free Vedic Remedy", secMantra: "Recommended Mantra", scansLeft: "Free Scans Left", reassure: "Your palm is your story — whatever the lines show, they are guidance, not a verdict. One calm step at a time.", loginWarning: "Login to read your palm — 1 click with Google. Your first 2 readings are FREE, then just ₹2.", worryQuestion: "What is worrying you today?", oneNextStep: "One next step", worryChip: "Your worry",
+      secPhysical: "Palm Structure & Nature", secUpay: "Free Vedic Remedy", secMantra: "Recommended Mantra", scansLeft: "Free Scans Left", reassure: "Your palm is your story — whatever the lines show, they are guidance, not a verdict. One calm step at a time.", loginWarning: "Login to read your palm — with Google, Email or Phone OTP. Your first 2 readings are FREE, then just ₹2.", worryQuestion: "What is worrying you today?", oneNextStep: "One next step", worryChip: "Your worry",
     },
     te: { title: "హస్త రేఖా పఠనం", subtitle: "వేద విశ్లేషణ", free: "ఉచితం", genderTitle: "మీ లింగం", male: "పురుషుడు", female: "స్త్రీ", other: "ఇతర", handTitle: "ఏ చేయి?", left: "ఎడమ", right: "కుడి", handDesc: "సాధారణంగా పురుషులకు కుడి చేయి, మహిళలకు ఎడమ చేయి ప్రధానం.", uploadTitle: "ఫోటో అప్లోడ్ చేయండి", uploadDesc: "మీ విధిని తెలుసుకోండి", chooseBtn: "ఫోటో ఎంచుకోండి", errorTitle: "లోపం", errSize: "10MB కంటే తక్కువ ఉండాలి.", errType: "JPG, PNG లేదా WEBP మాత్రమే.", errNotPalm: "అరచేయి స్పష్టమైన ఫోటో అప్‌లోడ్ చేయండి.", errNetwork: "నెట్‌వర్క్ లోపం. మళ్లీ ప్రయత్నించండి.", complete: "పూర్తయింది", tryAnother: "మరో ఫోటో", chatNow: "జ్యోతిష్యుడితో మాట్లాడండి", bannerTitle: "జ్యోతిష్యుడు - 24x7", bannerSub: "మొదటి చాట్ ఉచితం", home: "హోమ్", chat: "చాట్", daily: "డైలీ", profile: "ప్రొఫైల్", faqTitle: "Free AI Palmistry Reading Online", faqDesc: "సాముద్రిక శాస్త్రం ప్రకారం...", qTitle: "FAQs", q1: "AI సరైనదా?", a1: "అవును.", q2: "రేఖలు మారవచ్చా?", a2: "అవును.", limitTitle: "పరిమితి ముగిసింది!", limitSub: "రీఛార్జ్ చేయండి.", chatFree: "ఉచిత చాట్", recharge: "రీఛార్జ్", close: "మూసివేయి", secInsights: "ముఖ్య అంశాలు", secScores: "స్కోర్లు", secLines: "ప్రధాన రేఖలు", secMounts: "గ్రహ పర్వతాలు", secPhysical: "విశ్లేషణ", secUpay: "ఉచిత పరిహారం", secMantra: "మంత్రం", scansLeft: "మిగిలిన ఉచిత స్కాన్‌లు" },
     ta: { title: "கைரேகை படிப்பு", subtitle: "வேத பகுப்பாய்வு", free: "இலவசம்", genderTitle: "உங்கள் பாலினம்", male: "ஆண்", female: "பெண்", other: "மற்றவை", handTitle: "எந்த கை?", left: "இடது", right: "வலது", handDesc: "ஆண்களுக்கு வலது கை, பெண்களுக்கு இடது கை முதன்மையானது.", uploadTitle: "புகைப்படத்தை பதிவேற்றவும்", uploadDesc: "உங்கள் விதியை அறியுங்கள்", chooseBtn: "தேர்ந்தெடு", errorTitle: "பிழை", errSize: "10MB க்குள் இருக்க வேண்டும்.", errType: "JPG, PNG மட்டும்.", errNotPalm: "தெளிவான உள்ளங்கை படத்தை பதிவேற்றவும்.", errNetwork: "நெட்வொர்க் பிழை. மீண்டும் முயற்சிக்கவும்.", complete: "முடிந்தது", tryAnother: "மற்றொரு படம்", chatNow: "ஜோதிடரிடம் பேசுங்கள்", bannerTitle: "ஜோதிடர் - 24x7", bannerSub: "முதல் அரட்டை இலவசம்", home: "முகப்பு", chat: "அரட்டை", daily: "தினசரி", profile: "சுயவிவரம்", faqTitle: "Free AI Palmistry Reading Online", faqDesc: "கைரேகை சாஸ்திரத்தின் படி...", qTitle: "FAQs", q1: "AI சரியானதா?", a1: "ஆம்.", q2: "கைரேகைகள் மாறுமா?", a2: "ஆம்.", limitTitle: "வரம்பு முடிந்தது!", limitSub: "ரீசார்ஜ் செய்யுங்கள்.", chatFree: "இலவச அரட்டை", recharge: "ரீசார்ஜ்", close: "மூடு", secInsights: "முக்கிய குறிப்புகள்", secScores: "மதிப்பெண்கள்", secLines: "முக்கிய ரேகைகள்", secMounts: "மேடுகள்", secPhysical: "அமைப்பு", secUpay: "இலவச பரிகாரம்", secMantra: "மந்திரம்", scansLeft: "மீதமுள்ள இலவச ஸ்கேன்கள்" },
@@ -131,10 +131,33 @@ export default function PalmistryPage() {
   // `language` field, so `const { language } = useApp()` was always
   // undefined and the page was stuck on Hinglish even when English was
   // selected. `lang` is the real field.
-  const { lang: language, me } = useApp();
+  const { lang: language, me, theme } = useApp();
   const lang = language || "hinglish";
   const isGuest = me?.user?.isGuest ?? true;
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  // Theme — same tokens as the rest of the site (dark #0A0F19 / #151d2c,
+  // light #FEF8EF / white, orange #ff6b00). Before this the page was
+  // hardcoded light, so it looked like a different app in dark mode.
+  const isDark = theme === "dark";
+  const pageClass = isDark ? "bg-[#0A0F19] text-slate-100" : "bg-[#FEF8EF] text-slate-900";
+  const cardClass = isDark ? "bg-[#151d2c] border-slate-800" : "bg-white border-orange-100";
+  const muted = isDark ? "text-slate-400" : "text-gray-500";
+  const body = isDark ? "text-slate-300" : "text-gray-600";
+  const body2 = isDark ? "text-slate-300" : "text-gray-700";
+  const heading = isDark ? "text-white" : "text-gray-900";
+  const subheading = isDark ? "text-slate-200" : "text-gray-800";
+  const divider = isDark ? "border-slate-800" : "border-orange-100";
+  const faint = isDark ? "text-slate-500" : "text-gray-400";
+  const chipOff = isDark ? "bg-[#0A0F19] border-slate-700 text-slate-200 hover:border-[#FF6B00]" : "bg-orange-50 border-orange-200 text-gray-800 hover:border-[#FF6B00]";
+  const errorBox = isDark ? "bg-rose-500/10 border-rose-500/40 text-rose-300" : "bg-red-50 border-red-200 text-red-600";
+  const warnBox = isDark ? "bg-amber-500/10 border-amber-500/40 text-amber-300" : "bg-amber-50 border-amber-300 text-gray-700";
+  const loadingBox = isDark ? "bg-[#151d2c] border-slate-800" : "bg-orange-50 border-orange-200";
+  const ghostBtn = isDark ? "border-slate-700 text-slate-200 hover:bg-slate-800" : "border-gray-300 text-gray-700 hover:bg-gray-100";
+  const tintBox = isDark ? "bg-[#0A0F19] border-slate-800" : "bg-orange-50 border-orange-100";
+  const rowBg = isDark ? "bg-[#0A0F19]" : "bg-orange-50";
+  const backBtn = isDark ? "bg-slate-800 hover:bg-slate-700 text-orange-400" : "bg-orange-50 hover:bg-orange-100 text-orange-600";
+  const navClass = isDark ? "bg-[#0A0F19] border-slate-800 text-slate-400" : "bg-white border-orange-100 text-gray-500";
 
   const [gender, setGender] = useState<"male" | "female" | "other">("male");
   const [hand, setHand] = useState<"left" | "right">("right");
@@ -333,16 +356,16 @@ export default function PalmistryPage() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#FEF8EF] text-slate-900 flex flex-col pb-32">
+    <div className={`min-h-screen w-full ${pageClass} flex flex-col pb-32`}>
       {/* FULL-WIDTH MAIN CONTAINER */}
       <main className="w-full px-3 sm:px-5 pt-3 space-y-3.5">
         {/* TOP HEADER CARD */}
-        <div className="w-full bg-white border border-orange-100 rounded-2xl px-4 py-3.5 flex items-center justify-between shadow-md">
+        <div className={`w-full ${cardClass} border rounded-2xl px-4 py-3.5 flex items-center justify-between shadow-md`}>
           <div className="flex items-center gap-3">
             <button
               onClick={() => router.back()}
               aria-label="Go Back"
-              className="w-9 h-9 rounded-full bg-orange-50 hover:bg-orange-100 flex items-center justify-center text-orange-600 transition"
+              className={`w-9 h-9 rounded-full ${backBtn} flex items-center justify-center transition`}
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
@@ -350,7 +373,7 @@ export default function PalmistryPage() {
               <h1 className="text-sm sm:text-base font-bold tracking-wider text-[#ff6b00] uppercase leading-tight">
                 {getUIText(lang, "title")}
               </h1>
-              <p className="text-xs text-gray-500">{getUIText(lang, "subtitle")}</p>
+              <p className={`text-xs ${muted}`}>{getUIText(lang, "subtitle")}</p>
             </div>
           </div>
 
@@ -361,10 +384,10 @@ export default function PalmistryPage() {
         </div>
 
         {/* MAIN SELECTION & UPLOAD CARD */}
-        <div className="w-full bg-white border border-orange-100 rounded-2xl p-4 sm:p-6 space-y-5 shadow-lg">
+        <div className={`w-full ${cardClass} border rounded-2xl p-4 sm:p-6 space-y-5 shadow-lg`}>
           {/* Worry picker — before the form, persists after login */}
           <div className="w-full space-y-2">
-            <label className="block text-[11px] font-semibold tracking-wider text-gray-500 uppercase">
+            <label className={`block text-[11px] font-semibold tracking-wider ${muted} uppercase`}>
               {getUIText(lang, "worryQuestion")}
             </label>
             <div className="flex flex-wrap gap-2">
@@ -377,7 +400,7 @@ export default function PalmistryPage() {
                   className={`px-4 py-2 rounded-full border text-xs sm:text-sm font-medium transition ${
                     worry === w
                       ? "bg-[#FF6B00] border-[#FF6B00] text-white"
-                      : "bg-orange-50 border-orange-200 text-gray-800 hover:border-[#FF6B00]"
+                      : chipOff
                   }`}
                 >
                   {kundliWorryLabel(w, lang)}
@@ -388,8 +411,8 @@ export default function PalmistryPage() {
 
           {/* Warm login warning for guests — BEFORE the upload button */}
           {isGuest && !palmData && (
-            <div className="w-full bg-amber-50 border border-amber-300 rounded-xl px-4 py-3 space-y-2">
-              <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
+            <div className={`w-full ${warnBox} border rounded-xl px-4 py-3 space-y-2`}>
+              <p className="text-xs sm:text-sm leading-relaxed">
                 {getUIText(lang, "loginWarning")}
               </p>
               <button
@@ -404,7 +427,7 @@ export default function PalmistryPage() {
 
           {/* Gender Selection */}
           <div className="w-full space-y-2">
-            <label className="block text-[11px] font-semibold tracking-wider text-gray-500 uppercase">
+            <label className={`block text-[11px] font-semibold tracking-wider ${muted} uppercase`}>
               {getUIText(lang, "genderTitle")}
             </label>
             <div className="grid grid-cols-3 gap-2.5 w-full">
@@ -416,7 +439,7 @@ export default function PalmistryPage() {
                   className={`w-full py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium border transition ${
                     gender === item
                       ? "bg-[#FF6B00] border-[#FF6B00] text-white"
-                      : "bg-orange-50 border-orange-200 text-gray-800 hover:border-[#FF6B00]"
+                      : chipOff
                   }`}
                 >
                   {getUIText(lang, item)}
@@ -427,7 +450,7 @@ export default function PalmistryPage() {
 
           {/* Hand Selection */}
           <div className="w-full space-y-2">
-            <label className="block text-[11px] font-semibold tracking-wider text-gray-500 uppercase">
+            <label className={`block text-[11px] font-semibold tracking-wider ${muted} uppercase`}>
               {getUIText(lang, "handTitle")}
             </label>
             <div className="grid grid-cols-2 gap-2.5 w-full">
@@ -439,20 +462,20 @@ export default function PalmistryPage() {
                   className={`w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium border transition ${
                     hand === side
                       ? "bg-[#FF6B00] border-[#FF6B00] text-white"
-                      : "bg-orange-50 border-orange-200 text-gray-800 hover:border-[#FF6B00]"
+                      : chipOff
                   }`}
                 >
                   {getUIText(lang, side)}
                 </button>
               ))}
             </div>
-            <p className="text-[11px] text-gray-500 pt-0.5">
+            <p className={`text-[11px] ${muted} pt-0.5`}>
               {getUIText(lang, "handDesc")}
             </p>
           </div>
 
           {/* Divider */}
-          <div className="w-full border-t border-orange-100" />
+          <div className={`w-full border-t ${divider}`} />
 
           {/* Upload / Preview / Analysis Area */}
           {!imagePreview ? (
@@ -463,16 +486,16 @@ export default function PalmistryPage() {
               </div>
 
               <div className="space-y-1">
-                <h2 className="text-base sm:text-lg font-bold text-gray-900">
+                <h2 className={`text-base sm:text-lg font-bold ${heading}`}>
                   {getUIText(lang, "uploadTitle")}
                 </h2>
-                <p className="text-xs sm:text-sm text-gray-500">
+                <p className={`text-xs sm:text-sm ${muted}`}>
                   {getUIText(lang, "uploadDesc")}
                 </p>
               </div>
 
               {error && (
-                <div className="w-full bg-red-50 border border-red-200 rounded-xl px-4 py-3 flex items-center gap-2.5 text-left text-xs text-red-600">
+                <div className={`w-full ${errorBox} border rounded-xl px-4 py-3 flex items-center gap-2.5 text-left text-xs`}>
                   <AlertCircle className="w-4 h-4 text-red-500 shrink-0" />
                   <span>{error}</span>
                 </div>
@@ -515,7 +538,7 @@ export default function PalmistryPage() {
               </div>
 
               {loading && (
-                <div className="w-full bg-orange-50 border border-orange-200 rounded-xl p-5 flex flex-col items-center text-center space-y-3">
+                <div className={`w-full ${loadingBox} border rounded-xl p-5 flex flex-col items-center text-center space-y-3`}>
                   <Sparkles className="w-7 h-7 text-[#ff6b00] animate-spin" />
                   <p className="text-sm font-medium text-[#ff6b00]">
                     {loadingSteps[stepIdx]}
@@ -524,15 +547,15 @@ export default function PalmistryPage() {
               )}
 
               {error && !loading && (
-                <div className="w-full bg-red-50 border border-red-200 rounded-xl p-4 space-y-3">
-                  <div className="flex items-center gap-2 text-red-600 text-xs sm:text-sm">
+                <div className={`w-full ${errorBox} border rounded-xl p-4 space-y-3`}>
+                  <div className="flex items-center gap-2 text-xs sm:text-sm">
                     <AlertCircle className="w-4 h-4 text-red-500 shrink-0" />
                     <span>{error}</span>
                   </div>
                   <button
                     type="button"
                     onClick={resetAll}
-                    className="w-full py-2.5 rounded-lg border border-gray-300 text-xs font-semibold text-gray-700 hover:bg-gray-100"
+                    className={`w-full py-2.5 rounded-lg border ${ghostBtn} text-xs font-semibold`}
                   >
                     {getUIText(lang, "tryAnother")}
                   </button>
@@ -544,7 +567,7 @@ export default function PalmistryPage() {
                 <div className="w-full space-y-3.5">
                   {/* Reassurance first — before any score or line */}
                   <div className="w-full bg-orange-500/5 border border-orange-500/20 rounded-xl p-4">
-                    <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
+                    <p className={`text-xs sm:text-sm ${body2} leading-relaxed`}>
                       {getUIText(lang, "reassure")}
                     </p>
                     {worry && (
@@ -560,7 +583,7 @@ export default function PalmistryPage() {
                       <span>{getUIText(lang, "complete")}</span>
                     </div>
                     {scansLeft !== null && (
-                      <span className="text-[11px] text-gray-500">
+                      <span className={`text-[11px] ${muted}`}>
                         {getUIText(lang, "scansLeft")}: {scansLeft}
                       </span>
                     )}
@@ -568,7 +591,7 @@ export default function PalmistryPage() {
 
                   {/* 1. Life Scores */}
                   {palmData.scores && Object.keys(palmData.scores).length > 0 && (
-                    <div className="w-full bg-white border border-orange-100 rounded-xl p-4 space-y-2.5">
+                    <div className={`w-full ${cardClass} border rounded-xl p-4 space-y-2.5`}>
                       <h3 className="text-sm font-bold text-[#ff6b00]">
                         {getUIText(lang, "secScores")}
                       </h3>
@@ -576,9 +599,9 @@ export default function PalmistryPage() {
                         {Object.entries(palmData.scores).map(([key, val]) => (
                           <div
                             key={key}
-                            className="bg-orange-50 border border-orange-100 rounded-lg p-2.5 text-center"
+                            className={`${tintBox} border rounded-lg p-2.5 text-center`}
                           >
-                            <p className="text-[11px] uppercase text-gray-500">{key}</p>
+                            <p className={`text-[11px] uppercase ${muted}`}>{key}</p>
                             <p className="text-sm font-bold text-[#ff6b00] mt-0.5">{String(val)}</p>
                           </div>
                         ))}
@@ -592,7 +615,7 @@ export default function PalmistryPage() {
                       <h3 className="text-sm font-bold text-[#ff6b00]">
                         {getUIText(lang, "secInsights")}
                       </h3>
-                      <ul className="space-y-1.5 text-xs sm:text-sm text-gray-700">
+                      <ul className={`space-y-1.5 text-xs sm:text-sm ${body2}`}>
                         {palmData.barnumLines.map((line, i) => (
                           <li key={i} className="flex items-start gap-2">
                             <span className="text-[#ff6b00] mt-0.5">✦</span>
@@ -605,15 +628,15 @@ export default function PalmistryPage() {
 
                   {/* 3. Major Lines (Life, Head, Heart, Fate) */}
                   {palmData.lines && Object.keys(palmData.lines).length > 0 && (
-                    <div className="w-full bg-white border border-orange-100 rounded-xl p-4 space-y-3">
+                    <div className={`w-full ${cardClass} border rounded-xl p-4 space-y-3`}>
                       <h3 className="text-sm font-bold text-[#ff6b00]">
                         {getUIText(lang, "secLines")}
                       </h3>
                       <div className="space-y-2.5">
                         {Object.entries(palmData.lines).map(([lineName, desc]) => (
-                          <div key={lineName} className="bg-orange-50 rounded-lg p-3 space-y-1">
+                          <div key={lineName} className={`${rowBg} rounded-lg p-3 space-y-1`}>
                             <p className="text-xs font-bold uppercase text-[#ff6b00]">{lineName}</p>
-                            <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">{desc}</p>
+                            <p className={`text-xs sm:text-sm ${body2} leading-relaxed`}>{desc}</p>
                           </div>
                         ))}
                       </div>
@@ -622,15 +645,15 @@ export default function PalmistryPage() {
 
                   {/* 4. Planetary Mounts */}
                   {palmData.mounts && Object.keys(palmData.mounts).length > 0 && (
-                    <div className="w-full bg-white border border-orange-100 rounded-xl p-4 space-y-3">
+                    <div className={`w-full ${cardClass} border rounded-xl p-4 space-y-3`}>
                       <h3 className="text-sm font-bold text-[#ff6b00]">
                         {getUIText(lang, "secMounts")}
                       </h3>
                       <div className="space-y-2.5">
                         {Object.entries(palmData.mounts).map(([mountName, desc]) => (
-                          <div key={mountName} className="bg-orange-50 rounded-lg p-3 space-y-1">
+                          <div key={mountName} className={`${rowBg} rounded-lg p-3 space-y-1`}>
                             <p className="text-xs font-bold uppercase text-[#ff6b00]">{mountName}</p>
-                            <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">{desc}</p>
+                            <p className={`text-xs sm:text-sm ${body2} leading-relaxed`}>{desc}</p>
                           </div>
                         ))}
                       </div>
@@ -639,11 +662,11 @@ export default function PalmistryPage() {
 
                   {/* 5. Physical / Hand Structure */}
                   {palmData.physical && (
-                    <div className="w-full bg-white border border-orange-100 rounded-xl p-4 space-y-1.5">
+                    <div className={`w-full ${cardClass} border rounded-xl p-4 space-y-1.5`}>
                       <h3 className="text-sm font-bold text-[#ff6b00]">
                         {getUIText(lang, "secPhysical")}
                       </h3>
-                      <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
+                      <p className={`text-xs sm:text-sm ${body2} leading-relaxed`}>
                         {palmData.physical}
                       </p>
                     </div>
@@ -658,14 +681,14 @@ export default function PalmistryPage() {
                             <ShieldCheck className="w-4 h-4" />
                             <span>{getUIText(lang, "secUpay")}</span>
                           </h3>
-                          <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
+                          <p className={`text-xs sm:text-sm ${body2} leading-relaxed`}>
                             {palmData.freeUpay}
                           </p>
                         </div>
                       )}
                       {palmData.mantra && (
-                        <div className="bg-white border border-orange-200 rounded-lg p-3 space-y-1">
-                          <p className="text-[11px] font-semibold uppercase text-gray-500">
+                        <div className={`${cardClass} border rounded-lg p-3 space-y-1`}>
+                          <p className={`text-[11px] font-semibold uppercase ${muted}`}>
                             {getUIText(lang, "secMantra")}
                           </p>
                           <p className="text-xs sm:text-sm font-semibold text-[#ff6b00]">
@@ -678,7 +701,7 @@ export default function PalmistryPage() {
 
                   {/* 7. Suspense Hook */}
                   {palmData.suspenseHook && (
-                    <div className="w-full bg-amber-50 border border-amber-300 rounded-xl p-3.5 text-xs sm:text-sm text-gray-700">
+                    <div className={`w-full ${warnBox} border rounded-xl p-3.5 text-xs sm:text-sm`}>
                       {palmData.suspenseHook}
                     </div>
                   )}
@@ -688,7 +711,7 @@ export default function PalmistryPage() {
                     <button
                       type="button"
                       onClick={resetAll}
-                      className="w-full py-3 rounded-xl border border-gray-300 text-xs sm:text-sm font-semibold text-gray-700 hover:bg-gray-100"
+                      className={`w-full py-3 rounded-xl border ${ghostBtn} text-xs sm:text-sm font-semibold`}
                     >
                       {getUIText(lang, "tryAnother")}
                     </button>
@@ -708,11 +731,11 @@ export default function PalmistryPage() {
         </div>
 
         {/* FULL-WIDTH SEO & FAQ CARD */}
-        <section className="w-full bg-white border border-orange-100 rounded-2xl p-4 sm:p-6 space-y-4 shadow-md">
-          <h2 className="text-sm sm:text-base font-bold text-gray-900">
+        <section className={`w-full ${cardClass} border rounded-2xl p-4 sm:p-6 space-y-4 shadow-md`}>
+          <h2 className={`text-sm sm:text-base font-bold ${heading}`}>
             {getUIText(lang, "faqTitle")}
           </h2>
-          <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+          <p className={`text-xs sm:text-sm ${body} leading-relaxed`}>
             {getUIText(lang, "faqDesc")}
           </p>
 
@@ -722,19 +745,19 @@ export default function PalmistryPage() {
             </h3>
 
             <div className="space-y-1">
-              <p className="text-xs sm:text-sm font-semibold text-gray-800">
+              <p className={`text-xs sm:text-sm font-semibold ${subheading}`}>
                 Q: {getUIText(lang, "q1")}
               </p>
-              <p className="text-xs sm:text-sm text-gray-500 leading-relaxed">
+              <p className={`text-xs sm:text-sm ${muted} leading-relaxed`}>
                 A: {getUIText(lang, "a1")}
               </p>
             </div>
 
             <div className="space-y-1">
-              <p className="text-xs sm:text-sm font-semibold text-gray-800">
+              <p className={`text-xs sm:text-sm font-semibold ${subheading}`}>
                 Q: {getUIText(lang, "q2")}
               </p>
-              <p className="text-xs sm:text-sm text-gray-500 leading-relaxed">
+              <p className={`text-xs sm:text-sm ${muted} leading-relaxed`}>
                 A: {getUIText(lang, "a2")}
               </p>
             </div>
@@ -742,8 +765,8 @@ export default function PalmistryPage() {
         </section>
 
         {/* FOOTER LINKS */}
-        <footer className="w-full pt-3 pb-4 text-center space-y-2 text-[11px] text-gray-500">
-          <div className="flex items-center justify-center gap-4 text-gray-700 font-medium">
+        <footer className={`w-full pt-3 pb-4 text-center space-y-2 text-[11px] ${muted}`}>
+          <div className={`flex items-center justify-center gap-4 ${body2} font-medium`}>
             <Link href={`/${lang}/privacy-policy`} className="hover:text-[#ff6b00]">
               Privacy Policy
             </Link>
@@ -755,7 +778,7 @@ export default function PalmistryPage() {
             </Link>
           </div>
           <p>© 2026 GitaTalk (gitatalk.in). All rights reserved.</p>
-          <p className="text-[10px] text-gray-400">
+          <p className={`text-[10px] ${faint}`}>
             Astrology is for guidance purposes only, not a substitute for professional advice.
           </p>
         </footer>
@@ -786,7 +809,7 @@ export default function PalmistryPage() {
         </Link>
 
         {/* Bottom Tab Bar */}
-        <nav className="w-full bg-white border-t border-orange-100 grid grid-cols-4 py-2 text-[11px] text-gray-500">
+        <nav className={`w-full ${navClass} border-t grid grid-cols-4 py-2 text-[11px]`}>
           <Link href="/" className="flex flex-col items-center gap-1 hover:text-[#ff6b00]">
             <Home className="w-4 h-4" />
             <span>{getUIText(lang, "home")}</span>

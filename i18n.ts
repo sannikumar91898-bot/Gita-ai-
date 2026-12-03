@@ -33,6 +33,8 @@ const en: Dict = {
   startChat: "Start chat with Astrologer",
   next: "Next",
   chatPlaceholder: "Ask your question...",
+  login: "Login",
+  createAccount: "Create Account",
   // ... (Baaki purane words same rahenge)
 };
 
@@ -52,6 +54,8 @@ const hi: Dict = {
   startChat: "ज्योतिषी से चैट शुरू करें",
   next: "आगे बढ़ें",
   chatPlaceholder: "अपना सवाल पूछें...",
+  login: "लॉगिन",
+  createAccount: "अकाउंट बनाएँ",
   // ... (Baaki purane words)
 };
 
@@ -71,17 +75,19 @@ const hinglish: Dict = {
   startChat: "Astrologer se chat shuru karein",
   next: "Aage Badhein",
   chatPlaceholder: "Apna sawaal poochhein...",
+  login: "Login",
+  createAccount: "Create Account",
   // ... (Baaki purane words)
 };
 
 // Baaki 7 languages (te, ta, kn, bn, mr, gu, ml) ke liye English fallback use hoga.
-const te: Dict = { appName: "గీత AI", tagline: "మీ వ్యక్తిగత AI జ్యోతిష్యుడు", navHome: "హోమ్", navChat: "చాట్", next: "తదుపరి" };
-const ta: Dict = { appName: "கீதா AI", tagline: "உங்கள் தனிப்பட்ட AI ஜோதிடர்", navHome: "முகப்பு", navChat: "அரட்டை", next: "அடுத்து" };
-const kn: Dict = { appName: "ಗೀತಾ AI", tagline: "ನಿಮ್ಮ ವೈಯಕ್ತಿಕ AI ಜ್ಯೋತಿಷಿ", navHome: "ಮುಖಪುಟ", navChat: "ಚಾಟ್", next: "ಮುಂದೆ" };
-const bn: Dict = { appName: "গীতা AI", tagline: "আপনার ব্যক্তিগত AI জ্যোতিষী", navHome: "হোম", navChat: "চ্যাট", next: "পরবর্তী" };
-const mr: Dict = { appName: "गीता AI", tagline: "तुमचा वैयक्तिक AI ज्योतिषी", navHome: "होम", navChat: "चॅट", next: "पुढे" };
-const gu: Dict = { appName: "ગીતા AI", tagline: "તમારા અંગત AI જ્યોતિષી", navHome: "હોમ", navChat: "ચેટ", next: "આગળ" };
-const ml: Dict = { appName: "ഗീത AI", tagline: "നിങ്ങളുടെ വ്യക്തിഗത AI ജ്യോതിഷി", navHome: "ഹോം", navChat: "ചാറ്റ്", next: "അടുത്തത്" };
+const te: Dict = { appName: "గీత AI", tagline: "మీ వ్యక్తిగత AI జ్యోతిష్యుడు", navHome: "హోమ్", navChat: "చాట్", next: "తదుపరి", login: "లాగిన్", createAccount: "ఖాతా సృష్టించండి" };
+const ta: Dict = { appName: "கீதா AI", tagline: "உங்கள் தனிப்பட்ட AI ஜோதிடர்", navHome: "முகப்பு", navChat: "அரட்டை", next: "அடுத்து", login: "உள்நுழைக", createAccount: "கணக்கை உருவாக்கு" };
+const kn: Dict = { appName: "ಗೀತಾ AI", tagline: "ನಿಮ್ಮ ವೈಯಕ್ತಿಕ AI ಜ್ಯೋತಿಷಿ", navHome: "ಮುಖಪುಟ", navChat: "ಚಾಟ್", next: "ಮುಂದೆ", login: "ಲಾಗಿನ್", createAccount: "ಖಾತೆ ರಚಿಸಿ" };
+const bn: Dict = { appName: "গীতা AI", tagline: "আপনার ব্যক্তিগত AI জ্যোতিষী", navHome: "হোম", navChat: "চ্যাট", next: "পরবর্তী", login: "লগইন", createAccount: "অ্যাকাউন্ট তৈরি করুন" };
+const mr: Dict = { appName: "गीता AI", tagline: "तुमचा वैयक्तिक AI ज्योतिषी", navHome: "होम", navChat: "चॅट", next: "पुढे", login: "लॉगिन", createAccount: "खाते तयार करा" };
+const gu: Dict = { appName: "ગીતા AI", tagline: "તમારા અંગત AI જ્યોતિષી", navHome: "હોમ", navChat: "ચેટ", next: "આગળ", login: "લોગિન", createAccount: "એકાઉન્ટ બનાવો" };
+const ml: Dict = { appName: "ഗീത AI", tagline: "നിങ്ങളുടെ വ്യക്തിഗത AI ജ്യോതിഷി", navHome: "ഹോം", navChat: "ചാറ്റ്", next: "അടുത്തത്", login: "ലോഗിൻ", createAccount: "അക്കൗണ്ട് ഉണ്ടാക്കൂ" };
 
 export const DICTS: Record<Lang, Dict> = { en, hi, hinglish, te, ta, kn, bn, mr, gu, ml };
 

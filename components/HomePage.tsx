@@ -19,7 +19,8 @@ const getUIText = (lang: string, key: string) => {
       home: "होम", chat: "चैट", daily: "राशिफल", profile: "प्रोफाइल", 
       readMore: "और पढ़ें...", readLess: "कम पढ़ें...", min: "मिनट",
       stickyTitle: "ज्योतिषी - 24x7 उपलब्ध", stickySub: "अपने नाम करें – पहली चैट FREE",
-      h1Text: "सर्वश्रेष्ठ AI ज्योतिषी और मुफ्त ऑनलाइन कुंडली"
+      h1Text: "सर्वश्रेष्ठ AI ज्योतिषी और मुफ्त ऑनलाइन कुंडली",
+      login: "लॉगिन", createAccount: "अकाउंट बनाएँ", loginTitle: "अकाउंट बनाएँ — पहली चैट FREE", loginSub: "Google, Email या Phone OTP से लॉगिन करें", loginBenefits: "✓ कुंडली सेव • ✓ वॉलेट • ✓ चैट हिस्ट्री"
     },
     hinglish: {
       appName: "GitaTalk", specialOffer: "Special Offer", freeChat: "First Chat FREE 🎉", heroSub: "4 expert Astrologers • Instant replies • 100% Privacy", startFreeChat: "Start Free Chat", 
@@ -28,7 +29,8 @@ const getUIText = (lang: string, key: string) => {
       home: "Home", chat: "Chat", daily: "Daily", profile: "Profile", 
       readMore: "read more...", readLess: "read less...", min: "min",
       stickyTitle: "Astrologer - 24x7 Available", stickySub: "Make them yours – First Chat FREE",
-      h1Text: "Best AI Astrologer & Free Online Kundli"
+      h1Text: "Best AI Astrologer & Free Online Kundli",
+      login: "Login", createAccount: "Create Account", loginTitle: "Account banayein — First Chat FREE", loginSub: "Google, Email ya Phone OTP se login karein", loginBenefits: "✓ Kundli save • ✓ Wallet • ✓ Chat history"
     },
     en: {
       appName: "GitaTalk", specialOffer: "Special Offer", freeChat: "First Chat FREE 🎉", heroSub: "4 expert Astrologers • Instant replies • 100% Privacy", startFreeChat: "Start Free Chat", 
@@ -37,7 +39,8 @@ const getUIText = (lang: string, key: string) => {
       home: "Home", chat: "Chat", daily: "Daily", profile: "Profile", 
       readMore: "read more...", readLess: "read less...", min: "min",
       stickyTitle: "Astrologer - 24x7 Available", stickySub: "Make them yours – First Chat FREE",
-      h1Text: "Best AI Astrologer & Free Online Kundli"
+      h1Text: "Best AI Astrologer & Free Online Kundli",
+      login: "Login", createAccount: "Create Account", loginTitle: "Create Account — First Chat FREE", loginSub: "Login with Google, Email or Phone OTP", loginBenefits: "✓ Kundli saved • ✓ Wallet • ✓ Chat history"
     },
     te: {
       appName: "గీతా టాక్", specialOffer: "ప్రత్యేక ఆఫర్", freeChat: "మొదటి చాట్ ఉచితం 🎉", heroSub: "4 నిపుణుల జ్యోతిష్యులు • తక్షణ సమాధానాలు • 100% గోప్యత", startFreeChat: "ఉచిత చాట్ ప్రారంభించండి", 
@@ -46,7 +49,8 @@ const getUIText = (lang: string, key: string) => {
       home: "హోమ్", chat: "చాట్", daily: "డైలీ", profile: "ప్రొఫైల్", 
       readMore: "మరిన్ని చదవండి...", readLess: "తక్కువ చదవండి...", min: "నిమిషం",
       stickyTitle: "జ్యోతిష్యుడు • 24x7 అందుబాటులో", stickySub: "ఇప్పుడే మాట్లాడండి — మొదటి చాట్ ఉచితం",
-      h1Text: "ఉత్తమ AI జ్యోతిష్యుడు & ఉచిత ఆన్‌లైన్ కుండలి"
+      h1Text: "ఉత్తమ AI జ్యోతిష్యుడు & ఉచిత ఆన్‌లైన్ కుండలి",
+      login: "లాగిన్", createAccount: "ఖాతా సృష్టించండి", loginTitle: "ఖాతా సృష్టించండి — మొదటి చాట్ ఉచితం", loginSub: "Google, Email లేదా Phone OTP తో లాగిన్ చేయండి", loginBenefits: "✓ కుండలి సేవ్ • ✓ వాలెట్ • ✓ చాట్ హిస్టరీ"
     },
     ta: {
       appName: "கீதா டாக்", specialOffer: "சிறப்பு சலுகை", freeChat: "முதல் அரட்டை இலவசம் 🎉", heroSub: "4 நிபுணர் ஜோதிடர்கள் • உடனடி பதில்கள் • 100% தனியுரிமை", startFreeChat: "இலவச அரட்டையைத் தொடங்கு", 
@@ -55,7 +59,8 @@ const getUIText = (lang: string, key: string) => {
       home: "முகப்பு", chat: "அரட்டை", daily: "தினசரி", profile: "சுயவிவரம்", 
       readMore: "மேலும் படிக்க...", readLess: "குறைவாக படிக்க...", min: "நிமிடம்",
       stickyTitle: "ஜோதிடர் • 24x7 கிடைக்கும்", stickySub: "இப்போது பேசுங்கள் — முதல் அரட்டை இலவசம்",
-      h1Text: "சிறந்த AI ஜோதிடர் & இலவச ஆன்லைன் ஜாதகம்"
+      h1Text: "சிறந்த AI ஜோதிடர் & இலவச ஆன்லைன் ஜாதகம்",
+      login: "உள்நுழைக", createAccount: "கணக்கை உருவாக்கு", loginTitle: "கணக்கை உருவாக்கு — முதல் அரட்டை இலவசம்", loginSub: "Google, Email அல்லது Phone OTP மூலம் உள்நுழைக", loginBenefits: "✓ ஜாதகம் சேமி • ✓ பணப்பை • ✓ அரட்டை வரலாறு"
     },
     kn: {
       appName: "ಗೀತಾ ಟಾಕ್", specialOffer: "ವಿಶೇಷ ಕೊಡುಗೆ", freeChat: "ಮೊದಲ ಚಾಟ್ ಉಚಿತ 🎉", heroSub: "4 ತಜ್ಞ ಜ್ಯೋತಿಷಿಗಳು • ತ್ವರಿತ ಉತ್ತರಗಳು • 100% ಗೋಪ್ಯತೆ", startFreeChat: "ಉಚಿತ ಚಾಟ್ ಪ್ರಾರಂಭಿಸಿ", 
@@ -64,7 +69,8 @@ const getUIText = (lang: string, key: string) => {
       home: "ಮುಖಪುಟ", chat: "ಚಾಟ್", daily: "ದೈನಂದಿನ", profile: "ಪ್ರೊಫೈಲ್", 
       readMore: "ಮತ್ತಷ್ಟು ಓದಿ...", readLess: "ಕಡಿಮೆ ಓದಿ...", min: "ನಿಮಿಷ",
       stickyTitle: "ಜ್ಯೋತಿಷಿ • 24x7 ಲಭ್ಯವಿದೆ", stickySub: "ಈಗ ಮಾತನಾಡಿ — ಮೊದಲ ಚಾಟ್ ಉಚಿತ",
-      h1Text: "ಅತ್ಯುತ್ತಮ AI ಜ್ಯೋತಿಷಿ ಮತ್ತು ಉಚಿತ ಆನ್‌ಲೈನ್ ಕುಂಡಲಿ"
+      h1Text: "ಅತ್ಯುತ್ತಮ AI ಜ್ಯೋತಿಷಿ ಮತ್ತು ಉಚಿತ ಆನ್‌ಲೈನ್ ಕುಂಡಲಿ",
+      login: "ಲಾಗಿನ್", createAccount: "ಖಾತೆ ರಚಿಸಿ", loginTitle: "ಖಾತೆ ರಚಿಸಿ — ಮೊದಲ ಚಾಟ್ ಉಚಿತ", loginSub: "Google, Email ಅಥವಾ Phone OTP ಮೂಲಕ ಲಾಗಿನ್ ಮಾಡಿ", loginBenefits: "✓ ಕುಂಡಲಿ ಸೇವ್ • ✓ ವಾಲೆಟ್ • ✓ ಚಾಟ್ ಇತಿಹಾಸ"
     },
     bn: {
       appName: "গীতা টক", specialOffer: "বিশেষ অফার", freeChat: "প্রথম চ্যাট ফ্রি 🎉", heroSub: "4 জন বিশেষজ্ঞ জ্যোতিষী • তাত্ক্ষণিক উত্তর • 100% গোপনীয়তা", startFreeChat: "ফ্রি চ্যাট শুরু করুন", 
@@ -73,7 +79,8 @@ const getUIText = (lang: string, key: string) => {
       home: "হোম", chat: "চ্যাট", daily: "দৈনিক", profile: "প্রোফাইল", 
       readMore: "আরও পড়ুন...", readLess: "কম পড়ুন...", min: "মিনিট",
       stickyTitle: "জ্যোতিষী • 24x7 উপলব্ধ", stickySub: "এখনই কথা বলুন — প্রথম চ্যাট ফ্রি",
-      h1Text: "সেরা AI জ্যোতিষী এবং বিনামূল্যে অনলাইন কুণ্ডলী"
+      h1Text: "সেরা AI জ্যোতিষী এবং বিনামূল্যে অনলাইন কুণ্ডলী",
+      login: "লগইন", createAccount: "অ্যাকাউন্ট তৈরি করুন", loginTitle: "অ্যাকাউন্ট তৈরি করুন — প্রথম চ্যাট ফ্রি", loginSub: "Google, Email বা Phone OTP দিয়ে লগইন করুন", loginBenefits: "✓ কুণ্ডলী সেভ • ✓ ওয়ালেট • ✓ চ্যাট হিস্ট্রি"
     },
     mr: {
       appName: "गीता टॉक", specialOffer: "विशेष ऑफर", freeChat: "पहिली चॅट मोफत 🎉", heroSub: "4 तज्ञ ज्योतिषी • त्वरित उत्तरे • 100% गोपनीयता", startFreeChat: "मोफत चॅट सुरू करा", 
@@ -82,7 +89,8 @@ const getUIText = (lang: string, key: string) => {
       home: "होम", chat: "चॅट", daily: "दैनिक", profile: "प्रोफाइल", 
       readMore: "अधिक वाचा...", readLess: "कमी वाचा...", min: "मिनिट",
       stickyTitle: "ज्योतिषी • 24x7 उपलब्ध", stickySub: "आता बोला — पहिली चॅट मोफत",
-      h1Text: "सर्वोत्तम AI ज्योतिषी आणि विनामूल्य ऑनलाइन कुंडली"
+      h1Text: "सर्वोत्तम AI ज्योतिषी आणि विनामूल्य ऑनलाइन कुंडली",
+      login: "लॉगिन", createAccount: "खाते तयार करा", loginTitle: "खाते तयार करा — पहिली चॅट मोफत", loginSub: "Google, Email किंवा Phone OTP ने लॉगिन करा", loginBenefits: "✓ कुंडली सेव्ह • ✓ वॉलेट • ✓ चॅट हिस्ट्री"
     },
     gu: {
       appName: "ગીતા ટોક", specialOffer: "ખાસ ઑફર", freeChat: "પ્રથમ ચેટ મફત 🎉", heroSub: "4 નિષ્ણાત જ્યોતિષીઓ • તાત્કાલિક જવાબો • 100% ગોપનીયતા", startFreeChat: "મફત ચેટ શરૂ કરો", 
@@ -91,7 +99,8 @@ const getUIText = (lang: string, key: string) => {
       home: "હોમ", chat: "ચેટ", daily: "દૈનિક", profile: "પ્રોફાઇલ", 
       readMore: "વધુ વાંચો...", readLess: "ઓછું વાંચો...", min: "મિનિટ",
       stickyTitle: "જ્યોતિષી • 24x7 ઉપલબ્ધ", stickySub: "હમણાં વાત કરો — પ્રથમ ચેટ મફત",
-      h1Text: "શ્રેષ્ઠ AI જ્યોતિષી અને મફત ઓનલાઈન કુંડળી"
+      h1Text: "શ્રેષ્ઠ AI જ્યોતિષી અને મફત ઓનલાઈન કુંડળી",
+      login: "લોગિન", createAccount: "એકાઉન્ટ બનાવો", loginTitle: "એકાઉન્ટ બનાવો — પ્રથમ ચેટ મફત", loginSub: "Google, Email અથવા Phone OTP થી લોગિન કરો", loginBenefits: "✓ કુંડળી સેવ • ✓ વોલેટ • ✓ ચેટ હિસ્ટ્રી"
     },
     ml: {
       appName: "ഗീത ടോക്ക്", specialOffer: "പ്രത്യേക ഓഫർ", freeChat: "ആദ്യ ചാറ്റ് സൗജന്യം 🎉", heroSub: "4 വിദഗ്ദ്ധ ജ്യോതിഷികൾ • തൽക്ഷണ മറുപടികൾ • 100% സ്വകാര്യത", startFreeChat: "സൗജന്യ ചാറ്റ് ആരംഭിക്കുക", 
@@ -100,7 +109,8 @@ const getUIText = (lang: string, key: string) => {
       home: "ഹോം", chat: "ചാറ്റ്", daily: "ദൈനംദിനം", profile: "പ്രൊഫൈൽ", 
       readMore: "കൂടുതൽ വായിക്കുക...", readLess: "കുറച്ച് വായിക്കുക...", min: "മിനിറ്റ്",
       stickyTitle: "ജ്യോതിഷി • 24x7 ലഭ്യമാണ്", stickySub: "ഇപ്പോൾ സംസാരിക്കുക — ആദ്യ ചാറ്റ് സൗജന്യം",
-      h1Text: "മികച്ച AI ജ്യോതിഷിയും സൗജന്യ ഓൺലൈൻ കുണ്ഡലിയും"
+      h1Text: "മികച്ച AI ജ്യോതിഷിയും സൗജന്യ ഓൺലൈൻ കുണ്ഡലിയും",
+      login: "ലോഗിൻ", createAccount: "അക്കൗണ്ട് ഉണ്ടാക്കൂ", loginTitle: "അക്കൗണ്ട് ഉണ്ടാക്കൂ — ആദ്യ ചാറ്റ് സൗജന്യം", loginSub: "Google, Email അല്ലെങ്കിൽ Phone OTP ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യൂ", loginBenefits: "✓ കുണ്ഡലി സേവ് • ✓ വാലറ്റ് • ✓ ചാറ്റ് ഹിസ്റ്ററി"
     },
   };
   return ui[lang]?.[key] || ui["en"][key] || ui["hi"][key];
@@ -127,6 +137,10 @@ export default function HomePage({ lang: langProp }: { lang?: string } = {}) {
   
   const t = (key: string) => getUIText(lang || "hi", key);
   const walletBalanceRupees = (me?.user?.walletBalancePaise ?? 0) / 100;
+  // Guests (not logged in) are the only ones who need to SEE login:
+  // logged-in users never get the button. me is null until /api/me
+  // loads, so no button flashes for logged-in users.
+  const isGuest = me?.user?.isGuest === true;
 
   useEffect(() => { refresh(); }, [refresh]);
 
@@ -161,6 +175,17 @@ export default function HomePage({ lang: langProp }: { lang?: string } = {}) {
             ₹{me?.user ? walletBalanceRupees : "0"} 
             <span className="flex h-[20px] w-[20px] items-center justify-center rounded-full bg-[#ff6b00] text-[12px] text-white ml-0.5">+</span>
           </Link>
+
+          {/* Login — guests only. Before this, a new user landing on the
+              homepage had NO way to know login exists at all. */}
+          {isGuest && (
+            <Link
+              href="/login"
+              className="rounded-full bg-gradient-to-r from-[#ff6b00] to-[#ff8a00] px-4 py-2 text-[13px] font-extrabold text-white shadow-md transition-transform active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
+            >
+              {t("login")}
+            </Link>
+          )}
         </div>
       </header>
 
@@ -200,8 +225,27 @@ export default function HomePage({ lang: langProp }: { lang?: string } = {}) {
                 {t("startFreeChat")} <ChevronRight size={16} strokeWidth={3} />
               </Link>
             </div>
+
+            {/* Login / Create Account — guests only, right in the hero,
+                with the methods named (Google, Email, Phone OTP). */}
+            {isGuest && (
+              <div className="pt-2">
+                <Link href="/login" className="inline-flex items-center gap-1.5 rounded-full border-2 border-white/80 px-5 py-2.5 text-[13.5px] font-extrabold text-white transition-transform active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                  {t("login")} / {t("createAccount")} <ChevronRight size={16} strokeWidth={3} />
+                </Link>
+                <p className="pt-2 text-[12px] font-semibold text-orange-100/90">{t("loginSub")}</p>
+              </div>
+            )}
           </div>
         </section>
+
+        {/* LOGIN BENEFITS — guests only: what an account gives them. */}
+        {isGuest && (
+          <section className="w-full rounded-[1.5rem] border border-orange-500/30 bg-[#151d2c] p-4">
+            <p className="text-[14px] font-bold text-white">{t("loginTitle")}</p>
+            <p className="mt-1 text-[12.5px] font-medium text-slate-300">{t("loginBenefits")}</p>
+          </section>
+        )}
 
         {/* FREE TOOLS */}
         <section className="space-y-3.5 pt-1 w-full">
