@@ -14,6 +14,7 @@ import {
 } from "@/lib/tool-pricing";
 
 import { getKundliError } from "./messages";
+import { recordWalletCharge } from "@/lib/wallet-ledger";
 import {
   SUPPORTED_LANGUAGES,
   type ChargeKind,
@@ -39,8 +40,10 @@ export async function GET(request: Request) {
   const userRow = await getUser();
 
   if (!userRow || userRow.isGuest) {
+    // Guests have used nothing — freeLeft null hides the badge instead
+    // of showing a wrong "0/2" (they get 2 free after login).
     return NextResponse.json(
-      { birth: null, chart: null, freeLeft: 0, priceRupees: TOOL_PRICE_RUPEES.kundli },
+      { birth: null, chart: null, freeLeft: null, priceRupees: TOOL_PRICE_RUPEES.kundli },
       { headers: { "Cache-Control": "no-store" } }
     );
   }
@@ -147,12 +150,19 @@ export async function POST(request: Request) {
   const name = typeof body.name === "string" ? body.name.trim() : "";
   const dateOfBirth =
     typeof body.dateOfBirth === "string" ? body.dateOfBirth : "";
+  const isBirthTimeUnknown = body.isBirthTimeUnknown === true;
+  // "Birth time unknown": an empty/missing time means noon (12:00) is
+  // assumed, per the FAQ — never a validation failure for these users.
+  // A missing time WITHOUT the flag is still rejected below (bad_details).
   const timeOfBirth =
-    typeof body.timeOfBirth === "string" ? body.timeOfBirth : "12:00";
+    typeof body.timeOfBirth === "string" && body.timeOfBirth
+      ? body.timeOfBirth
+      : isBirthTimeUnknown
+        ? "12:00"
+        : "";
   const placeOfBirth =
     typeof body.placeOfBirth === "string" ? body.placeOfBirth.trim() : "";
   const gender = typeof body.gender === "string" ? body.gender : "other";
-  const isBirthTimeUnknown = body.isBirthTimeUnknown === true;
 
   if (!consent) {
     return jsonError(getKundliError(language, "consent"), 400);
@@ -402,6 +412,13 @@ export async function POST(request: Request) {
     console.error("Kundli save error:", error);
     if (charged !== "premium") await refundKundli(userRow.id, charged);
     return jsonError(getKundliError(language, "calc_failed"), 500);
+  }
+
+  // Paid generation succeeded and will NOT be refunded from here on:
+  // record the ₹2 deduction in the wallet ledger (for /wallet history).
+  // Never throws — a ledger failure must not lose the user's result.
+  if (charged === "paid") {
+    await recordWalletCharge(userRow.id, "kundli", TOOL_PRICE_PAISE.kundli);
   }
 
   return NextResponse.json(

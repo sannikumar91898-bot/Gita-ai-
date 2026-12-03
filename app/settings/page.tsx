@@ -1,7 +1,7 @@
 // app/settings/page.tsx
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { 
   ArrowLeft, Globe, ChevronRight, Clock, 
   Wallet, Headphones, Home, MessageCircle, Scroll, 
@@ -10,6 +10,7 @@ import {
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useApp } from "../Providers";
+import { firebaseLogout } from "../../lib/firebase";
 import { LANGUAGES } from "../../i18n"; 
 
 export default function SettingsPage() {
@@ -141,7 +142,16 @@ export default function SettingsPage() {
 
   const userName = me?.user?.name || t("guest");
   const userEmail = me?.user?.email || t("noEmail");
-  const userAvatar = "https://api.dicebear.com/7.x/avataaars/svg?seed=Sanni&backgroundColor=FBBF24";
+  // Avatar picked in Profile Edit wins; otherwise one avatar per user
+  // (seeded by their own id/email), not the same face for everyone.
+  const [savedAvatar, setSavedAvatar] = useState<string | null>(null);
+  useEffect(() => {
+    try {
+      const a = localStorage.getItem("gita_profile_avatar");
+      if (a) setSavedAvatar(a);
+    } catch {}
+  }, []);
+  const userAvatar = savedAvatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(me?.user?.email || me?.user?.id || "Guest")}&backgroundColor=FBBF24`;
   
   const currentLangLabel = LANGUAGES.find((l) => l.code === lang)?.native || "English";
 
@@ -152,6 +162,13 @@ export default function SettingsPage() {
   const textColorClass = isDark ? "text-slate-200" : "text-gray-800";
   const subTextClass = isDark ? "text-slate-400" : "text-gray-500";
 
+  // Logout must not wipe language/theme prefs (gita_lang / gita_theme).
+  const clearProfileStorage = () => {
+    try {
+      ["gita_profile_name", "gita_profile_avatar", "gita_profile_dob", "gita_profile_tob", "gita_profile_place", "gita_profile_gender", "is_guest_user"].forEach((k) => localStorage.removeItem(k));
+    } catch {}
+  };
+
   const handleLogout = async () => {
     if (window.confirm(t("logout") + "?")) {
       setIsLoggingOut(true);
@@ -160,7 +177,7 @@ export default function SettingsPage() {
       } catch (error) {
         console.error("Logout API failed", error);
       } finally {
-        localStorage.clear();
+        clearProfileStorage();
         window.location.href = "/login";
       }
     }
@@ -170,13 +187,20 @@ export default function SettingsPage() {
     if (window.confirm(t("deleteConfirm"))) {
       setIsDeleting(true);
       try {
-        // Future API Integration Note:
-        // await fetch("/api/user/delete", { method: "DELETE" });
-        await new Promise(resolve => setTimeout(resolve, 1500));
-        localStorage.clear();
+        // Real delete: DELETE /api/user/delete removes the DB user (all
+        // user data cascades) and the Firebase Auth user, then destroys
+        // the session. Only show success by navigating away when the
+        // server confirms — a fake "deleted" message is worse than an error.
+        const res = await fetch("/api/user/delete", { method: "DELETE" });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || "Failed to delete account. Please contact support.");
+        }
+        try { await firebaseLogout(); } catch { /* Firebase session may already be gone */ }
+        clearProfileStorage();
         window.location.href = "/login";
       } catch (error) {
-        alert("Failed to delete account. Please contact support.");
+        alert(error instanceof Error ? error.message : "Failed to delete account. Please contact support.");
         setIsDeleting(false);
       }
     }
@@ -242,6 +266,48 @@ export default function SettingsPage() {
             </Link>
             <Link href="/kundli" className={`flex items-center justify-between p-4 transition-colors ${listItemClass}`}>
               <div className="flex items-center gap-3"><Scroll size={18} className={iconColorClass} /><span className={`text-[13px] font-medium ${textColorClass}`}>{t("myKundli")}</span></div>
+              <ChevronRight size={16} className={subTextClass} />
+            </Link>
+          </div>
+        </section>
+
+        {/* ACCOUNT */}
+        <section>
+          <h3 className={`text-[10px] font-bold uppercase tracking-widest mb-2 px-1 ${subTextClass}`}>{t("account")}</h3>
+          <div className={`rounded-2xl border overflow-hidden ${cardClass}`}>
+            <Link href="/help" className={`flex items-center justify-between p-4 border-b transition-colors ${listItemClass}`}>
+              <div className="flex items-center gap-3"><HelpCircle size={18} className={iconColorClass} /><span className={`text-[13px] font-medium ${textColorClass}`}>{t("helpCenter")}</span></div>
+              <ChevronRight size={16} className={subTextClass} />
+            </Link>
+            <Link href="/support" className={`flex items-center justify-between p-4 border-b transition-colors ${listItemClass}`}>
+              <div className="flex items-center gap-3"><Headphones size={18} className={iconColorClass} /><span className={`text-[13px] font-medium ${textColorClass}`}>{t("supportTicket")}</span></div>
+              <ChevronRight size={16} className={subTextClass} />
+            </Link>
+            <Link href="/wallet#history" className={`flex items-center justify-between p-4 border-b transition-colors ${listItemClass}`}>
+              <div className="flex items-center gap-3"><FileText size={18} className={iconColorClass} /><span className={`text-[13px] font-medium ${textColorClass}`}>{t("walletTx")}</span></div>
+              <ChevronRight size={16} className={subTextClass} />
+            </Link>
+            <Link href="/orders" className={`flex items-center justify-between p-4 transition-colors ${listItemClass}`}>
+              <div className="flex items-center gap-3"><List size={18} className={iconColorClass} /><span className={`text-[13px] font-medium ${textColorClass}`}>{t("orderHistory")}</span></div>
+              <ChevronRight size={16} className={subTextClass} />
+            </Link>
+          </div>
+        </section>
+
+        {/* LEGAL & SUPPORT */}
+        <section>
+          <h3 className={`text-[10px] font-bold uppercase tracking-widest mb-2 px-1 ${subTextClass}`}>{t("legalSupport")}</h3>
+          <div className={`rounded-2xl border overflow-hidden ${cardClass}`}>
+            <Link href="/privacy" className={`flex items-center justify-between p-4 border-b transition-colors ${listItemClass}`}>
+              <div className="flex items-center gap-3"><Shield size={18} className={iconColorClass} /><span className={`text-[13px] font-medium ${textColorClass}`}>{t("privacy")}</span></div>
+              <ChevronRight size={16} className={subTextClass} />
+            </Link>
+            <Link href="/terms" className={`flex items-center justify-between p-4 border-b transition-colors ${listItemClass}`}>
+              <div className="flex items-center gap-3"><FileText size={18} className={iconColorClass} /><span className={`text-[13px] font-medium ${textColorClass}`}>{t("terms")}</span></div>
+              <ChevronRight size={16} className={subTextClass} />
+            </Link>
+            <Link href="/contact" className={`flex items-center justify-between p-4 transition-colors ${listItemClass}`}>
+              <div className="flex items-center gap-3"><Mail size={18} className={iconColorClass} /><span className={`text-[13px] font-medium ${textColorClass}`}>{t("contactUs")}</span></div>
               <ChevronRight size={16} className={subTextClass} />
             </Link>
           </div>

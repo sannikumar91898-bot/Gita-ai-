@@ -124,6 +124,10 @@ export default function TermsPage() {
                 If you accidentally paid twice, email us within 7 days for a full refund to your bank account.
               </p>
             </div>
+
+            <Link href="/refund" className="ml-1 sm:ml-14 inline-flex items-center gap-1 text-[12.5px] font-bold text-[#ff6b00] hover:underline">
+              Read the full Refund &amp; Cancellation Policy →
+            </Link>
           </section>
 
           {/* Section 4 */}

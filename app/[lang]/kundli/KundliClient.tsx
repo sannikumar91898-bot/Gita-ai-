@@ -27,7 +27,7 @@ const FORM_KEY = "kundli_form_data";
 const WORRY_KEY = "kundli_worry";
 
 // ---------- UI text ----------
-type LangKey = "hi" | "hinglish" | "en";
+type LangKey = "hi" | "hinglish" | "en" | "te" | "ta" | "kn" | "bn" | "mr" | "gu" | "ml";
 const dict: Record<LangKey, Record<string, string>> = {
   hi: {
     title: "ऑनलाइन कुंडली",
@@ -149,6 +149,93 @@ const dict: Record<LangKey, Record<string, string>> = {
     oneNextStep: "One next step",
     worryChip: "Your worry",
   },
+  // te / ta / kn / bn / mr / gu / ml — sourced from the old
+  // app/kundli/page.tsx 10-language table (same strings, same keys);
+  // keys not present there fall back to English per-key via t() below.
+  te: {
+    title: "జనన కుండలి", subtitle: "గీత జ్యోతిషి ద్వారా తయారు చేయబడింది",
+    name: "పూర్తి పేరు", dob: "పుట్టిన తేదీ", tob: "పుట్టిన సమయం",
+    pob: "పుట్టిన స్థలం", timeUnknown: "నాకు ఖచ్చితమైన పుట్టిన సమయం తెలియదు",
+    consent: "నా జనన వివరాలను సురక్షితంగా నిల్వ చేయడానికి నేను సమ్మతిస్తున్నాను.",
+    generate: "కుండలిని రూపొందించండి", generating: "లెక్కిస్తోంది...",
+    reset: "మళ్లీ లెక్కించండి", lagna: "లగ్నం", moon: "రాశి",
+    nakshatra: "నక్షత్రం", dasha: "ప్రస్తుత దశ", planets: "గ్రహ స్థానాలు",
+    planet: "గ్రహం", sign: "రాశి", house: "ఇల్లు",
+    interpretation: "జ్యోతిష్య విశ్లేషణ", download: "PDF డౌన్‌లోడ్",
+    talkAstro: "జ్యోతిషిని సంప్రదించండి", freeChat: "మొదటి చాట్ ఉచితం",
+  },
+  ta: {
+    title: "ஜனன ஜாதகம்", subtitle: "கீதா ஜோதிடரால் தயாரிக்கப்பட்டது",
+    name: "முழு பெயர்", dob: "பிறந்த தேதி", tob: "பிறந்த நேரம்",
+    pob: "பிறந்த இடம்", timeUnknown: "எனக்கு சரியான பிறந்த நேரம் தெரியாது",
+    consent: "எனது பிறப்பு விவரங்களை பாதுகாப்பாக சேமிக்க நான் ஒப்புக்கொள்கிறேன்.",
+    generate: "ஜாதகத்தை உருவாக்கு", generating: "கணக்கிடப்படுகிறது...",
+    reset: "மீண்டும் கணக்கிடு", lagna: "லக்னம்", moon: "ராசி",
+    nakshatra: "நட்சத்திரம்", dasha: "தற்போதைய தசை", planets: "கிரக நிலைகள்",
+    planet: "கிரகம்", sign: "ராசி", house: "வீடு",
+    interpretation: "ஜோதிட பகுப்பாய்வு", download: "PDF பதிவிறக்கம்",
+    talkAstro: "ஜோதிடரிடம் பேசுங்கள்", freeChat: "முதல் அரட்டை இலவசம்",
+  },
+  kn: {
+    title: "ಜನ್ಮ ಕುಂಡಲಿ", subtitle: "ಗೀತಾ ಜ್ಯೋತಿಷಿಯಿಂದ ತಯಾರಿಸಲಾಗಿದೆ",
+    name: "ಪೂರ್ಣ ಹೆಸರು", dob: "ಹುಟ್ಟಿದ ದಿನಾಂಕ", tob: "ಹುಟ್ಟಿದ ಸಮಯ",
+    pob: "ಹುಟ್ಟಿದ ಸ್ಥಳ", timeUnknown: "ನನಗೆ ನಿಖರವಾದ ಜನ್ಮ ಸಮಯ ತಿಳಿದಿಲ್ಲ",
+    consent: "ನನ್ನ ಜನ್ಮ ವಿವರಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಸಂಗ್ರಹಿಸಲು ನಾನು ಒಪ್ಪುತ್ತೇನೆ.",
+    generate: "ಕುಂಡಲಿ ರಚಿಸಿ", generating: "ಲೆಕ್ಕಾಚಾರ ಮಾಡುತ್ತಿದೆ...",
+    reset: "ಮತ್ತೆ ಲೆಕ್ಕಹಾಕಿ", lagna: "ಲಗ್ನ", moon: "ರಾಶಿ",
+    nakshatra: "ನಕ್ಷತ್ರ", dasha: "ಪ್ರಸ್ತುತ ದಶೆ", planets: "ಗ್ರಹ ಸ್ಥಾನಗಳು",
+    planet: "ಗ್ರಹ", sign: "ರಾಶಿ", house: "ಮನೆ",
+    interpretation: "ಜ್ಯೋತಿಷ್ಯ ವಿಶ್ಲೇಷಣೆ", download: "PDF ಡೌನ್‌ಲೋಡ್",
+    talkAstro: "ಜ್ಯೋತಿಷಿಯೊಂದಿಗೆ ಮಾತನಾಡಿ", freeChat: "ಮೊದಲ ಚಾಟ್ ಉಚಿತ",
+  },
+  bn: {
+    title: "জন্ম কুণ্ডলী", subtitle: "গীতা জ্যোতিষী দ্বারা তৈরি",
+    name: "পুরো নাম", dob: "জন্ম তারিখ", tob: "জন্ম সময়",
+    pob: "জন্মস্থান", timeUnknown: "আমি আমার সঠিক জন্ম সময় জানি না",
+    consent: "আমার জন্ম বিবরণ সুরক্ষিতভাবে সংরক্ষণ করতে আমি সম্মত।",
+    generate: "কুণ্ডলী তৈরি করুন", generating: "গণনা করা হচ্ছে...",
+    reset: "আবার গণনা করুন", lagna: "লগ্ন", moon: "রাশি",
+    nakshatra: "নক্ষত্র", dasha: "বর্তমান দশা", planets: "গ্রহের অবস্থান",
+    planet: "গ্রহ", sign: "রাশি", house: "ঘর",
+    interpretation: "জ্যোতিষ বিশ্লেষণ", download: "PDF ডাউনলোড",
+    talkAstro: "জ্যোতিষীর সাথে কথা বলুন", freeChat: "প্রথম চ্যাট ফ্রি",
+  },
+  mr: {
+    title: "जन्म कुंडली", subtitle: "गीता ज्योतिषी द्वारे तयार",
+    name: "पूर्ण नाव", dob: "जन्म तारीख", tob: "जन्म वेळ",
+    pob: "जन्मस्थान", timeUnknown: "मला माझी नेमकी जन्मवेळ माहित नाही",
+    consent: "माझे जन्म तपशील सुरक्षितपणे संग्रहित करण्यास मी संमती देतो/देते.",
+    generate: "कुंडली तयार करा", generating: "गणना करत आहे...",
+    reset: "पुन्हा गणना करा", lagna: "लग्न", moon: "राशी",
+    nakshatra: "नक्षत्र", dasha: "सध्याची दशा", planets: "ग्रहांची स्थिती",
+    planet: "ग्रह", sign: "राशी", house: "घर",
+    interpretation: "ज्योतिष विश्लेषण", download: "PDF डाउनलोड",
+    talkAstro: "ज्योतिषाशी बोला", freeChat: "पहिली चॅट मोफत",
+  },
+  gu: {
+    title: "જન્મ કુંડળી", subtitle: "ગીતા જ્યોતિષી દ્વારા તૈયાર",
+    name: "પૂરું નામ", dob: "જન્મ તારીખ", tob: "જન્મ સમય",
+    pob: "જન્મ સ્થળ", timeUnknown: "મને મારો સચોટ જન્મ સમય ખબર નથી",
+    consent: "હું મારી જન્મ વિગતો સુરક્ષિત રીતે સંગ્રહિત કરવા માટે સંમતિ આપું છું.",
+    generate: "કુંડળી બનાવો", generating: "ગણતરી થઈ રહી છે...",
+    reset: "ફરી ગણતરી કરો", lagna: "લગ્ન", moon: "રાશિ",
+    nakshatra: "નક્ષત્ર", dasha: "વર્તમાન દશા", planets: "ગ્રહોની સ્થિતિ",
+    planet: "ગ્રહ", sign: "રાશિ", house: "ઘર",
+    interpretation: "જ્યોતિષ વિશ્લેષણ", download: "PDF ડાઉનલોડ",
+    talkAstro: "જ્યોતિષી સાથે વાત કરો", freeChat: "પ્રથમ ચેટ મફત",
+  },
+  ml: {
+    title: "ജന്മ കുണ്ഡലി", subtitle: "ഗീത ജ്യോതിഷി തയ്യാറാക്കിയത്",
+    name: "മുഴുവൻ പേര്", dob: "ജനന തീയതി", tob: "ജനന സമയം",
+    pob: "ജനന സ്ഥലം", timeUnknown: "എനിക്ക് കൃത്യമായ ജനന സമയം അറിയില്ല",
+    consent: "എന്റെ ജനന വിവരങ്ങൾ സുരക്ഷിതമായി സൂക്ഷിക്കാൻ ഞാൻ സമ്മതിക്കുന്നു.",
+    generate: "കുണ്ഡലി സൃഷ്ടിക്കുക", generating: "കണക്കാക്കുന്നു...",
+    reset: "വീണ്ടും കണക്കാക്കുക", lagna: "ലഗ്നം", moon: "രാശി",
+    nakshatra: "നക്ഷത്രം", dasha: "നിലവിലെ ദശ", planets: "ഗ്രഹ സ്ഥാനങ്ങൾ",
+    planet: "ഗ്രഹം", sign: "രാശി", house: "ഭാവം",
+    interpretation: "ജ്യോതിഷ വിശകലനം", download: "PDF ഡൗൺലോഡ്",
+    talkAstro: "ജ്യോതിഷിയോട് സംസാരിക്കുക", freeChat: "ആദ്യ ചാറ്റ് സൗജന്യം",
+  },
 };
 
 // ---------- Types ----------
@@ -201,8 +288,10 @@ function formatTime12h(hhmm: string): string {
 export default function KundliClient() {
   const { me, lang, theme } = useApp();
   const router = useRouter();
+  // Per-key fallback: a language with only some keys translated still
+  // shows English for the rest, never the raw key name.
   const t = (k: string) =>
-    dict[(lang as LangKey) in dict ? (lang as LangKey) : "en"][k] ?? k;
+    dict[lang as LangKey]?.[k] ?? dict.en[k] ?? k;
   const isGuest = me?.user?.isGuest ?? true;
 
   const [formData, setFormData] = useState<FormData>({
@@ -212,6 +301,9 @@ export default function KundliClient() {
     place: "",
     timeUnknown: false,
   });
+  // "Birth time unknown" → 12:00 is assumed (FAQ). One place, used by
+  // the form, the POST body, the result header and the chat draft.
+  const effectiveTime = formData.timeUnknown ? "12:00" : formData.time;
   const [worry, setWorry] = useState<KundliWorryId | null>(null);
   const [chart, setChart] = useState<ChartData | null>(null);
   const [interpretation, setInterpretation] = useState<string | null>(null);
@@ -263,6 +355,7 @@ export default function KundliClient() {
             dob: data.birth.dob || prev.dob,
             time: data.birth.birthTime || prev.time,
             place: data.birth.birthPlace || prev.place,
+            timeUnknown: data.birth.isBirthTimeUnknown === true ? true : prev.timeUnknown,
           }));
         }
         if (data.chart) setChart(data.chart);
@@ -313,7 +406,9 @@ export default function KundliClient() {
 
     // Manual validation — the form has noValidate, so an empty form
     // shows this on-page sentence instead of a browser popup.
-    if (!formData.name.trim() || !formData.dob || !formData.time || !formData.place.trim()) {
+    // "Birth time unknown" exempts the time field (12:00 is assumed);
+    // without this the checkbox could never submit.
+    if (!formData.name.trim() || !formData.dob || (!formData.timeUnknown && !formData.time) || !formData.place.trim()) {
       setFormError(kundliEmptyFormError(lang));
       return;
     }
@@ -338,7 +433,7 @@ export default function KundliClient() {
         body: JSON.stringify({
           name: formData.name,
           dateOfBirth: formData.dob,
-          timeOfBirth: formData.time,
+          timeOfBirth: effectiveTime,
           placeOfBirth: formData.place,
           timeUnknown: formData.timeUnknown,
           language: lang,
@@ -385,7 +480,7 @@ export default function KundliClient() {
       {
         name: formData.name,
         dob: formatDate(formData.dob),
-        time: formatTime12h(formData.time),
+        time: formatTime12h(effectiveTime),
         place: formData.place,
         lagna: `${displayRashi(chart.lagna.rashiName, lang)} (${chart.lagna.rashiName})`,
         lagnaDegree: chart.lagna.degreeInSign,
@@ -443,7 +538,7 @@ export default function KundliClient() {
       {/* Top nav — only links that work */}
       <nav className={`sticky top-0 z-10 ${card} border-b ${border}`}>
         <div className="max-w-7xl mx-auto px-4 py-3 flex items-center gap-5 overflow-x-auto text-sm">
-          <Link href={`/${lang}`} className="font-bold text-indigo-500 shrink-0">GitaTalk</Link>
+          <Link href={`/${lang}`} className="font-bold text-orange-500 shrink-0">GitaTalk</Link>
           <Link href={`/${lang}/kundli`} className="font-semibold shrink-0">{t("title")}</Link>
           <Link href={`/${lang}/panchang`} className={`${muted} shrink-0`}>Panchang</Link>
           <Link href="/daily" className={`${muted} shrink-0`}>Rashifal</Link>
@@ -464,7 +559,7 @@ export default function KundliClient() {
                 {t("freeLeft")}: {freeLeft}/2
               </span>
             )}
-            <span className="text-xs px-3 py-1.5 rounded-full bg-indigo-500/10 text-indigo-600 font-semibold">
+            <span className="text-xs px-3 py-1.5 rounded-full bg-orange-500/10 text-orange-600 font-semibold">
               {t("paid")}
             </span>
           </div>
@@ -488,8 +583,8 @@ export default function KundliClient() {
                   aria-pressed={worry === w}
                   className={`px-4 py-2 rounded-full border text-sm font-medium transition ${
                     worry === w
-                      ? "bg-indigo-600 text-white border-indigo-600"
-                      : `${card} ${border} hover:border-indigo-400`
+                      ? "bg-orange-600 text-white border-orange-600"
+                      : `${card} ${border} hover:border-orange-400`
                   }`}
                 >
                   {kundliWorryLabel(w, lang)}
@@ -506,7 +601,7 @@ export default function KundliClient() {
             <button
               type="button"
               onClick={goLogin}
-              className="mt-3 px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold"
+              className="mt-3 px-5 py-2.5 rounded-xl bg-orange-600 text-white text-sm font-semibold"
             >
               {t("needLogin")}
             </button>
@@ -542,7 +637,8 @@ export default function KundliClient() {
                   type="time"
                   value={formData.time}
                   onChange={(e) => setFormData({ ...formData, time: e.target.value })}
-                  className={`w-full px-4 py-3 rounded-xl border ${inputCls}`}
+                  disabled={formData.timeUnknown}
+                  className={`w-full px-4 py-3 rounded-xl border ${inputCls} ${formData.timeUnknown ? "opacity-50" : ""}`}
                 />
               </div>
             </div>
@@ -565,7 +661,7 @@ export default function KundliClient() {
                 type="checkbox"
                 checked={formData.timeUnknown}
                 onChange={(e) => setFormData({ ...formData, timeUnknown: e.target.checked })}
-                className="mt-1 accent-indigo-600"
+                className="mt-1 accent-orange-600"
               />
               <span>{t("timeUnknown")}</span>
             </label>
@@ -578,7 +674,7 @@ export default function KundliClient() {
                   setConsent(e.target.checked);
                   if (e.target.checked) setConsentError("");
                 }}
-                className="mt-1 accent-indigo-600"
+                className="mt-1 accent-orange-600"
               />
               <span>{t("consent")}</span>
             </label>
@@ -602,7 +698,7 @@ export default function KundliClient() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold disabled:opacity-60"
+              className="w-full py-3.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-semibold disabled:opacity-60"
             >
               {loading ? t("generating") : t("generate")}
             </button>
@@ -616,7 +712,7 @@ export default function KundliClient() {
             <div className={`p-5 rounded-2xl border ${border} ${card}`}>
               <p className="text-base sm:text-lg leading-relaxed">{kundliReassurance(lang)}</p>
               {worry && (
-                <span className="inline-block mt-3 text-xs px-3 py-1.5 rounded-full bg-indigo-500/10 text-indigo-600 font-semibold">
+                <span className="inline-block mt-3 text-xs px-3 py-1.5 rounded-full bg-orange-500/10 text-orange-600 font-semibold">
                   {t("worryChip")}: {kundliWorryLabel(worry, lang)}
                 </span>
               )}
@@ -628,7 +724,7 @@ export default function KundliClient() {
               </h2>
               <p className={`${muted} text-sm mt-1`}>
                 {t("bornOn")}: {formData.dob ? formatDate(formData.dob) : "—"}
-                {formData.time ? ` · ${formatTime12h(formData.time)}` : ""}
+                {effectiveTime ? ` · ${formatTime12h(effectiveTime)}` : ""}
                 {formData.place ? ` · ${formData.place}` : ""}
               </p>
 
@@ -726,7 +822,7 @@ export default function KundliClient() {
             )}
 
             {/* One next step only */}
-            <div className="p-5 rounded-2xl border border-indigo-400/40 bg-indigo-500/10">
+            <div className="p-5 rounded-2xl border border-orange-400/40 bg-orange-500/10">
               <p className="font-semibold mb-1">{t("oneNextStep")}</p>
               <p className="text-sm leading-relaxed">{kundliNextStepFor(worry, lang)}</p>
             </div>
@@ -734,7 +830,7 @@ export default function KundliClient() {
             <div className="flex flex-wrap gap-3">
               <button
                 onClick={handleChatNow}
-                className="flex-1 min-w-[220px] py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold"
+                className="flex-1 min-w-[220px] py-3.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-semibold"
               >
                 {t("talkAstro")} — {t("freeChat")}
               </button>

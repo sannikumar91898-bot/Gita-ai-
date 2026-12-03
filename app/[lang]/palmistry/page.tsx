@@ -1,22 +1,25 @@
-// app/[lang]/palmistry/page.tsx — localized wrapper: /en/palmistry (etc.) renders
-// the same palmistry page as /palmistry. Same UI, no design change; only metadata
-// is added. (Previously /en/palmistry was a 404 because no [lang]/palmistry
-// route existed — and the sitemap lists it in all 10 locales.)
 import type { Metadata } from "next";
-import { localizedMetadata } from "@/lib/localized-meta";
+import PalmistryPage from "../../palmistry/page";
 
 export async function generateMetadata({
   params,
 }: {
   params: { lang: string };
 }): Promise<Metadata> {
-  return localizedMetadata({
-    lang: params.lang,
-    route: "palmistry",
+  return {
     title: "Free AI Palmistry | Hastrekha Reading Online",
-    description:
-      "Upload your palm photo and get a free AI palmistry reading — lines, mounts and guidance.",
-  });
+    description: "Upload your palm photo and get a free AI palmistry reading — lines, mounts and guidance.",
+    alternates: { canonical: `https://www.gitatalk.in/${params.lang}/palmistry` },
+    openGraph: {
+      title: "Free AI Palmistry | Hastrekha Reading Online",
+      description: "Upload your palm photo and get a free AI palmistry reading — lines, mounts and guidance.",
+      url: `https://www.gitatalk.in/${params.lang}/palmistry`,
+      siteName: "GitaTalk",
+      type: "website",
+    },
+  };
 }
 
-export { default } from "../../palmistry/page";
+export default function PalmistryLangPage() {
+  return <PalmistryPage />;
+}

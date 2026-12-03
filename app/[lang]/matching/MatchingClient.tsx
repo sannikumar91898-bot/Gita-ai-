@@ -37,6 +37,7 @@ import {
   nextStepFor,
   loginWarning,
   emptyFormError,
+  placeNotFoundError,
   matchingFaq,
 } from "@/lib/matching-copy";
 import type { MatchingWorryId } from "@/lib/matching-copy";
@@ -166,6 +167,17 @@ export default function MatchingClient() {
       const savedWorry = sessionStorage.getItem("matching_worry");
       if (savedWorry && isMatchingWorryId(savedWorry)) setWorry(savedWorry);
     }
+    // Free-count badge on load (server is the source of truth — same
+    // pattern as Palmistry / Face Reading). Before this, freeLeft was
+    // only set from a POST response, so the "Free 2/2" badge and the
+    // paywall box never showed until after the first generation.
+    fetch("/api/me")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        const left = (data as any)?.user?.freeLeft?.matching;
+        if (typeof left === "number" || left === "unlimited") setFreeLeft(left);
+      })
+      .catch(() => {});
   }, []);
 
   // Worry badle to turant save karo — reload/login par bhi na khoye
@@ -248,7 +260,7 @@ export default function MatchingClient() {
       const girlCoords = await resolveCoords(girlPlace, girlGeo);
 
       if (!boyCoords || !girlCoords) {
-        throw new Error(emptyFormError(lang));
+        throw new Error(placeNotFoundError(lang));
       }
 
       // Step 2: Call API

@@ -314,6 +314,25 @@ export default function HomePage({ lang: langProp }: { lang?: string } = {}) {
           </div>
         </section>
 
+        {/* FOOTER — social + legal links (previously the homepage had no footer at all) */}
+        <footer className="w-full rounded-[1.5rem] border border-slate-800/80 bg-[#151d2c] p-5 text-center">
+          <p className="text-[13px] font-bold text-white">Follow karein — GitaTalk</p>
+          <div className="mt-3 flex flex-wrap justify-center gap-2">
+            <a href="https://facebook.com/people/GitaTalk-AI-Astrologer-Free-Kundli/61596515702169/" target="_blank" rel="noopener noreferrer" className="rounded-full border border-slate-700 bg-[#0c111b] px-4 py-2 text-[12.5px] font-bold text-slate-200 hover:border-[#ff6b00] hover:text-[#ff6b00]">Facebook</a>
+            <a href="https://instagram.com/gitatalk.in" target="_blank" rel="noopener noreferrer" className="rounded-full border border-slate-700 bg-[#0c111b] px-4 py-2 text-[12.5px] font-bold text-slate-200 hover:border-[#ff6b00] hover:text-[#ff6b00]">Instagram</a>
+            <a href="https://youtube.com/@gitatalkai" target="_blank" rel="noopener noreferrer" className="rounded-full border border-slate-700 bg-[#0c111b] px-4 py-2 text-[12.5px] font-bold text-slate-200 hover:border-[#ff6b00] hover:text-[#ff6b00]">YouTube</a>
+          </div>
+          <div className="mt-4 flex flex-wrap justify-center gap-4 text-[12px] font-semibold text-slate-400">
+            <Link href="/privacy" className="hover:text-[#ff6b00]">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-[#ff6b00]">Terms &amp; Refund Policy</Link>
+            <Link href="/contact" className="hover:text-[#ff6b00]">Contact Us</Link>
+          </div>
+          <p className="mt-3 text-[11px] font-medium text-slate-500 leading-relaxed">
+            © {new Date().getFullYear()} GitaTalk (gitatalk.in). All rights reserved.<br />
+            Astrology is for guidance purposes only. Not a substitute for professional advice.
+          </p>
+        </footer>
+
       </div>
 
       {/* 🔥 FIX 6: Bottom Navigation with aria-current="page" */}

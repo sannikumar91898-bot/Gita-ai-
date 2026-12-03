@@ -337,10 +337,10 @@ Mujhe apne career, marriage aur health ke baare mein margdarshan chahiye.`;
 
             {/* AI Interpretation */}
             {interpretation && typeof interpretation === "string" && (
-              <div className="rounded-xl border border-indigo-100 bg-indigo-50 p-5 mb-5">
+              <div className="rounded-xl border border-orange-100 bg-orange-50 p-5 mb-5">
                 <div className="flex items-center gap-2 mb-3">
-                  <Sparkles size={18} className="text-indigo-500" />
-                  <h3 className="text-[14px] font-black uppercase tracking-wide text-indigo-700">{t("aiReport")}</h3>
+                  <Sparkles size={18} className="text-orange-500" />
+                  <h3 className="text-[14px] font-black uppercase tracking-wide text-orange-700">{t("aiReport")}</h3>
                 </div>
                 <p className="text-[13.5px] leading-relaxed text-gray-700">
                   {interpretation}

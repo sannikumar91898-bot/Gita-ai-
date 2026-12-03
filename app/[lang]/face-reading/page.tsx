@@ -1,23 +1,25 @@
-// app/[lang]/face-reading/page.tsx — localized wrapper: /en/face-reading (etc.)
-// renders the same face reading page as /face-reading. Same UI, no design
-// change; only metadata is added. (Previously /en/face-reading was a 404
-// because no [lang]/face-reading route existed — and the sitemap lists it
-// in all 10 locales.)
 import type { Metadata } from "next";
-import { localizedMetadata } from "@/lib/localized-meta";
+import FaceReadingPage from "../../face-reading/page";
 
 export async function generateMetadata({
   params,
 }: {
   params: { lang: string };
 }): Promise<Metadata> {
-  return localizedMetadata({
-    lang: params.lang,
-    route: "face-reading",
+  return {
     title: "Free AI Face Reading Online",
-    description:
-      "Upload your photo for a free AI face reading based on Vedic astrology.",
-  });
+    description: "Upload your photo for a free AI face reading based on Vedic astrology.",
+    alternates: { canonical: `https://www.gitatalk.in/${params.lang}/face-reading` },
+    openGraph: {
+      title: "Free AI Face Reading Online",
+      description: "Upload your photo for a free AI face reading based on Vedic astrology.",
+      url: `https://www.gitatalk.in/${params.lang}/face-reading`,
+      siteName: "GitaTalk",
+      type: "website",
+    },
+  };
 }
 
-export { default } from "../../face-reading/page";
+export default function FaceReadingLangPage() {
+  return <FaceReadingPage />;
+}

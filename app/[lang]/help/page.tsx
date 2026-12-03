@@ -1,22 +1,25 @@
-// app/[lang]/help/page.tsx — localized wrapper: /help redirects (via middleware)
-// to /en/help, which renders the same help page as /help. Same UI, no design
-// change; only metadata is added.
-// (Previously /en/help was a 404 because no [lang]/help route existed.)
 import type { Metadata } from "next";
-import { localizedMetadata } from "@/lib/localized-meta";
+import HelpPage from "../../help/page";
 
 export async function generateMetadata({
   params,
 }: {
   params: { lang: string };
 }): Promise<Metadata> {
-  return localizedMetadata({
-    lang: params.lang,
-    route: "help",
+  return {
     title: "Help Center",
-    description:
-      "Help and FAQs for GitaTalk — login, wallet, kundli, chat and more.",
-  });
+    description: "Help and FAQs for GitaTalk — login, wallet, kundli, chat and more.",
+    alternates: { canonical: `https://www.gitatalk.in/${params.lang}/help` },
+    openGraph: {
+      title: "Help Center",
+      description: "Help and FAQs for GitaTalk — login, wallet, kundli, chat and more.",
+      url: `https://www.gitatalk.in/${params.lang}/help`,
+      siteName: "GitaTalk",
+      type: "website",
+    },
+  };
 }
 
-export { default } from "../../help/page";
+export default function HelpLangPage() {
+  return <HelpPage />;
+}

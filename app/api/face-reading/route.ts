@@ -6,6 +6,7 @@ import { getUser } from "@/auth";
 import { db } from "@/index";
 import { users } from "@/schema";
 import { TOOL_PRICE_PAISE, TOOL_PRICE_RUPEES } from "@/lib/tool-pricing";
+import { recordWalletCharge } from "@/lib/wallet-ledger";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -47,8 +48,22 @@ function getRejectionMessage(lang: string): string {
   };
   return map[lang] || map["en"];
 }
-function getPsychologicalUnauthorizedMessage(lang: string): string { return "Please login."; }
-function getAIFailureMessage(lang: string): string { return "AI server busy."; }
+function getPsychologicalUnauthorizedMessage(lang: string): string {
+  const map: Record<string, string> = {
+    hi: "आपके चेहरे के राज अभी अनकहे हैं। सटीक फेस रीडिंग और अपने भविष्य की सच्चाई जानने के लिए कृपया लॉगिन या रजिस्टर करें।",
+    hinglish: "Aapke chehre ke raaz abhi ankahe hain. Sahi face reading aur apne bhavishya ki sachai jaanne ke liye kripya login ya register karein.",
+    en: "The secrets of your face are still untold. Please login or register for an accurate face reading and to uncover the truth about your future.",
+  };
+  return map[lang] || map["en"];
+}
+function getAIFailureMessage(lang: string): string {
+  const map: Record<string, string> = {
+    hi: "एआई सर्वर अभी व्यस्त है। कृपया 1 मिनट बाद पुनः प्रयास करें।",
+    hinglish: "AI server thoda busy hai. Kripya 1 minute baad try karein.",
+    en: "AI server is busy. Please try again in 1 minute.",
+  };
+  return map[lang] || map["en"];
+}
 function safeParseJSON(text: string): any {
   try {
     const cleaned = text.replace(/```json/g, "").replace(/```/g, "").trim();
@@ -148,21 +163,33 @@ If the image IS a clear face, return ONLY a valid JSON object with isFace: true,
       return NextResponse.json({ error: "AI_ERROR", message: getAIFailureMessage(language) }, { status: 500 });
     }
 
+    // Charge only on success. The free update is guarded AND checked:
+    // if a concurrent request took the last free scan, fall through to
+    // the paid deduction instead of giving this scan away.
+    let charged: "free" | "paid" | "none" = "none";
     if (!isPremium) {
       // Guarded updates (like Kundli): a concurrent request cannot
       // spend the same free scan or wallet balance twice.
       if (freeScansLeft > 0) {
         // 🔥 अब सीधा sql कमांड चलेगा
-        await db.update(users).set({ freeFaceScansUsed: sql`${users.freeFaceScansUsed} + 1` }).where(and(eq(users.id, user.id), lt(users.freeFaceScansUsed, FREE_FACE_SCAN_LIMIT)));
-      } else if (walletBalance >= COST_PER_FACE_SCAN_PAISE) {
-        await db.update(users).set({ walletBalancePaise: sql`${users.walletBalancePaise} - ${COST_PER_FACE_SCAN_PAISE}` }).where(and(eq(users.id, user.id), gte(users.walletBalancePaise, COST_PER_FACE_SCAN_PAISE)));
+        const free = await db.update(users).set({ freeFaceScansUsed: sql`${users.freeFaceScansUsed} + 1` }).where(and(eq(users.id, user.id), lt(users.freeFaceScansUsed, FREE_FACE_SCAN_LIMIT))).returning({ id: users.id });
+        if (free.length > 0) charged = "free";
+      }
+      if (charged === "none" && walletBalance >= COST_PER_FACE_SCAN_PAISE) {
+        const paid = await db.update(users).set({ walletBalancePaise: sql`${users.walletBalancePaise} - ${COST_PER_FACE_SCAN_PAISE}` }).where(and(eq(users.id, user.id), gte(users.walletBalancePaise, COST_PER_FACE_SCAN_PAISE))).returning({ id: users.id });
+        // Only record when the guarded update really deducted.
+        // Never throws — a ledger failure must not lose the result.
+        if (paid.length > 0) {
+          charged = "paid";
+          await recordWalletCharge(user.id, "face-reading", COST_PER_FACE_SCAN_PAISE);
+        }
       }
     }
 
     return NextResponse.json({
       success: true,
       result: { title, insight, hook, suggestedChatPrompt: typeof result.suggestedChatPrompt === "string" ? result.suggestedChatPrompt : "" },
-      scansLeft: isPremium ? "Unlimited" : Math.max(0, freeScansLeft - 1),
+      scansLeft: isPremium ? "Unlimited" : charged === "free" ? Math.max(0, freeScansLeft - 1) : 0,
       pricePaise: COST_PER_FACE_SCAN_PAISE,
       priceRupees: TOOL_PRICE_RUPEES["face-reading"],
     });

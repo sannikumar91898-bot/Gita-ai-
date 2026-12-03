@@ -20,7 +20,7 @@ import {
   Phone,
   ChevronLeft,
 } from "lucide-react";
-import { updateProfile, type ConfirmationResult, type RecaptchaVerifier } from "firebase/auth";
+import { updateProfile, sendPasswordResetEmail, type ConfirmationResult, type RecaptchaVerifier } from "firebase/auth";
 import { useApp } from "../Providers";
 import {
   auth,
@@ -38,7 +38,13 @@ function LoginContent() {
   const { theme, refresh, lang } = useApp();
 
   const isDark = theme === "dark";
-  const redirectUrl = searchParams.get("redirect") || "/settings";
+  // Only same-site relative paths are honoured — a ?redirect=https://...
+  // (or //evil.com) would otherwise send the user off-site after login.
+  const redirectParam = searchParams.get("redirect") || "/settings";
+  const redirectUrl =
+    redirectParam.startsWith("/") && !redirectParam.startsWith("//")
+      ? redirectParam
+      : "/settings";
 
   const [isLogin, setIsLogin] = useState(true);
   const [method, setMethod] = useState<"email" | "phone">("email");
@@ -59,6 +65,7 @@ function LoginContent() {
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [resetMsg, setResetMsg] = useState<string | null>(null);
 
   const dictionaries: Record<string, Record<string, string>> = {
     hi: {
@@ -91,6 +98,9 @@ function LoginContent() {
       invalidPhone: "कृपया 10 अंकों का सही नंबर दर्ज करें।",
       invalidOtp: "कृपया 6 अंकों का सही OTP दर्ज करें।",
       initError: "फोन वेरिफिकेशन शुरू नहीं हो पाया। पेज रिफ्रेश करें।",
+      forgotPassword: "पासवर्ड भूल गए?",
+      resetSent: "पासवर्ड रीसेट लिंक भेज दिया गया है। अपना इनबॉक्स चेक करें।",
+      enterEmailFirst: "पहले ऊपर अपना ईमेल डालें।",
     },
     hinglish: {
       login: "Login",
@@ -122,6 +132,9 @@ function LoginContent() {
       invalidPhone: "Please enter a valid 10-digit number.",
       invalidOtp: "Please enter the correct 6-digit OTP.",
       initError: "Phone verification init nahi hua. Page refresh karein.",
+      forgotPassword: "Forgot password?",
+      resetSent: "Password reset link bhej diya gaya hai. Apna inbox check karein.",
+      enterEmailFirst: "Pehle upar apna email daalein.",
     },
     en: {
       login: "Login",
@@ -153,6 +166,9 @@ function LoginContent() {
       invalidPhone: "Please enter a valid 10-digit number.",
       invalidOtp: "Please enter the correct 6-digit OTP.",
       initError: "Phone verification failed to init. Refresh page.",
+      forgotPassword: "Forgot password?",
+      resetSent: "Password reset link sent. Check your inbox.",
+      enterEmailFirst: "Enter your email above first.",
     },
   };
 
@@ -338,6 +354,33 @@ function LoginContent() {
     }
   };
 
+  // Forgot password (email method, login mode only): Firebase sends the
+  // reset link to the email typed above — previously there was no way
+  // back in for a user who forgot their password.
+  const handleForgotPassword = async () => {
+    setError(null);
+    setResetMsg(null);
+
+    const normalizedEmail = email.trim().toLowerCase();
+    if (!normalizedEmail) {
+      setError(t("enterEmailFirst"));
+      return;
+    }
+
+    setLoading(true);
+    try {
+      await sendPasswordResetEmail(auth, normalizedEmail);
+      setResetMsg(t("resetSent"));
+    } catch (err) {
+      console.error("Password reset error:", err);
+      setError(
+        getFirebaseError(lang, (err as { code?: string }).code || "default")
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
   // Send phone OTP
   const handleSendOtp = async () => {
     setError(null);
@@ -491,6 +534,13 @@ function LoginContent() {
           {error && (
             <div className="mb-5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-[13px] font-bold text-rose-500 break-words animate-in fade-in slide-in-from-top-2 relative z-10">
               {error}
+            </div>
+          )}
+
+          {/* Password reset confirmation */}
+          {resetMsg && (
+            <div className="mb-5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-[13px] font-bold text-emerald-600 break-words relative z-10">
+              {resetMsg}
             </div>
           )}
 
@@ -652,6 +702,19 @@ function LoginContent() {
                     className={inputClass}
                   />
                 </div>
+
+                {isLogin && (
+                  <div className="flex justify-end">
+                    <button
+                      type="button"
+                      onClick={handleForgotPassword}
+                      disabled={loading}
+                      className="text-[13px] font-bold text-[#ff6b00] hover:underline disabled:opacity-60"
+                    >
+                      {t("forgotPassword")}
+                    </button>
+                  </div>
+                )}
 
                 <button
                   type="submit"

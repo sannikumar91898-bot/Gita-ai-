@@ -1,22 +1,30 @@
-// app/[lang]/horoscope/page.tsx — localized wrapper: /horoscope redirects (via
-// middleware) to /en/horoscope, which renders the same horoscope page as
-// /horoscope. Same UI, no design change; only metadata is added.
-// (Previously /en/horoscope was a 404 because no [lang]/horoscope route existed.)
 import type { Metadata } from "next";
-import { localizedMetadata } from "@/lib/localized-meta";
+import { redirect } from "next/navigation";
 
 export async function generateMetadata({
   params,
 }: {
   params: { lang: string };
 }): Promise<Metadata> {
-  return localizedMetadata({
-    lang: params.lang,
-    route: "horoscope",
+  return {
     title: "Daily Horoscope Free",
     description:
       "Free daily horoscope for all zodiac signs — guidance, lucky colour and lucky number.",
-  });
+    alternates: { canonical: `https://www.gitatalk.in/${params.lang}/horoscope` },
+    openGraph: {
+      title: "Daily Horoscope Free",
+      description:
+        "Free daily horoscope for all zodiac signs — guidance, lucky colour and lucky number.",
+      url: `https://www.gitatalk.in/${params.lang}/horoscope`,
+      siteName: "GitaTalk",
+      type: "website",
+    },
+  };
 }
 
-export { default } from "../../horoscope/page";
+// Root /horoscope is itself just redirect("/daily") and its inferred return
+// type is void, so it cannot be rendered as a JSX component. Redirect here
+// instead — identical runtime behaviour: /en/horoscope → /daily.
+export default function HoroscopeLangPage() {
+  redirect("/daily");
+}

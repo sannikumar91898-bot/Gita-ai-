@@ -240,6 +240,14 @@ export function emptyFormError(lang: string | null | undefined): string {
   return "Please fill in both names, birth dates, birth times and birth places correctly — then match.";
 }
 
+/** Place lookup failed (not an empty form): the city name itself could not be found. */
+export function placeNotFoundError(lang: string | null | undefined): string {
+  const l = resolveMatchingLang(lang);
+  if (l === "hi") return "जन्म स्थान नहीं मिला — कृपया शहर का नाम सही लिखें या सुझावों में से चुनें, फिर मिलान करें।";
+  if (l === "hinglish") return "Janm sthan nahi mila — kripya sheher ka naam sahi likhein ya suggestions me se chunein, phir milan karein.";
+  return "We could not find that birth place — please check the city spelling or pick it from the suggestions, then match.";
+}
+
 /** FAQ + footer — SANNI's exact content, in the Page, never in the API route. */
 export function matchingFaq(lang: string | null | undefined): {
   introTitle: string;

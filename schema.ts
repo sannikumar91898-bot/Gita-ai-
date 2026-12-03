@@ -135,6 +135,37 @@ export const webhookEvents = pgTable("webhook_events", {
   processedAt: timestamp("processed_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+// Wallet ledger — one row per PAID wallet deduction (₹2 per generation
+// for kundli / matching / palmistry / face-reading, see lib/tool-pricing.ts).
+// Free generations are NOT recorded here (no money moved). Recharges are
+// NOT duplicated here — they already live in the `payments` table
+// (status='paid'); the history API merges both sources. A row is only
+// written AFTER the generation succeeded, so a refunded/failed charge
+// never appears. Chat message charges are NOT recorded (chat files are
+// out of scope for this ledger).
+export const walletTransactions = pgTable(
+  "wallet_transactions",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    // Which paid tool was charged: 'kundli' | 'matching' | 'palmistry' | 'face-reading'
+    kind: text("kind").notNull(),
+    // Signed paise: negative for a deduction (e.g. -200 for one ₹2 generation).
+    amountPaise: integer("amount_paise").notNull(),
+    // Wallet balance (paise) right after this deduction, when known.
+    balanceAfterPaise: integer("balance_after_paise"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => ({
+    userCreatedIdx: index("wallet_transactions_user_created_idx").on(
+      table.userId,
+      table.createdAt
+    ),
+  })
+);
+
 export const remedies = pgTable("remedies", {
   id: uuid("id").primaryKey().defaultRandom(),
   userId: uuid("user_id")

@@ -35,13 +35,14 @@ const AVATARS = [
 ];
 
 export default function ProfileEditPage() {
-  const { me, loading, lang, theme } = useApp();
+  const { me, loading, lang, theme, refresh } = useApp();
   const router = useRouter();
   const isDark = theme === "dark";
   
   const [pickerOpen, setPickerOpen] = useState(false);
   const [selectedAvatar, setSelectedAvatar] = useState(AVATARS[0].img);
   const [success, setSuccess] = useState(false);
+  const [saveError, setSaveError] = useState("");
   const [isSaving, setIsSaving] = useState(false); 
   
   const [name, setName] = useState("");
@@ -53,9 +54,9 @@ export default function ProfileEditPage() {
   // 🔥 10 Language Translation Helper
   const t = (key: string) => {
     const dict: Record<string, Record<string, string>> = {
-      hi: { title: "प्रोफाइल एडिट करें", selectAvatar: "अपना अवतार चुनें", name: "नाम", gender: "लिंग", dob: "जन्म तिथि", time: "जन्म समय", place: "जन्म स्थान", cityPlaceholder: "शहर का नाम", save: "प्रोफाइल सेव करें", male: "पुरुष", female: "महिला", other: "अन्य", home: "होम", chat: "चैट", daily: "राशिफल", profile: "प्रोफाइल", successMsg: "प्रोफाइल सफलतापूर्वक सेव हो गई!", changePic: "प्रोफाइल पिक्चर बदलें", selectLib: "लाइब्रेरी से चुनें", saving: "सेव हो रहा है...", kundliNote: "सटीक ज्योतिषीय भविष्यवाणी के लिए सही जन्म विवरण भरें।", bannerTitle: "ज्योतिषी - 24x7 उपलब्ध", bannerSub: "अभी बात करें - पहली चैट FREE", chatBtn: "चैट" },
-      hinglish: { title: "Edit Profile", selectAvatar: "Select your avatar", name: "Name", gender: "Gender", dob: "Date of Birth", time: "Time of Birth", place: "Place of Birth", cityPlaceholder: "City name", save: "Save Profile", male: "Male", female: "Female", other: "Other", home: "Home", chat: "Chat", daily: "Daily", profile: "Profile", successMsg: "Profile saved successfully!", changePic: "Change Profile Pic", selectLib: "Select from Library", saving: "Saving...", kundliNote: "Enter accurate birth details for precise astrological predictions.", bannerTitle: "ASTROLOGER - 24X7 AVAILABLE", bannerSub: "Talk Now -- First Chat FREE", chatBtn: "Chat" },
-      en: { title: "Edit Profile", selectAvatar: "Select your avatar", name: "Name", gender: "Gender", dob: "Date of Birth", time: "Time of Birth", place: "Place of Birth", cityPlaceholder: "City name", save: "Save Profile", male: "Male", female: "Female", other: "Other", home: "Home", chat: "Chat", daily: "Daily", profile: "Profile", successMsg: "Profile saved successfully!", changePic: "Change Profile Pic", selectLib: "Select from Library", saving: "Saving...", kundliNote: "Enter accurate birth details for precise astrological predictions.", bannerTitle: "ASTROLOGER - 24X7 AVAILABLE", bannerSub: "Talk Now -- First Chat FREE", chatBtn: "Chat" },
+      hi: { title: "प्रोफाइल एडिट करें", selectAvatar: "अपना अवतार चुनें", name: "नाम", gender: "लिंग", dob: "जन्म तिथि", time: "जन्म समय", place: "जन्म स्थान", cityPlaceholder: "शहर का नाम", save: "प्रोफाइल सेव करें", male: "पुरुष", female: "महिला", other: "अन्य", home: "होम", chat: "चैट", daily: "राशिफल", profile: "प्रोफाइल", successMsg: "प्रोफाइल सफलतापूर्वक सेव हो गई!", changePic: "प्रोफाइल पिक्चर बदलें", selectLib: "लाइब्रेरी से चुनें", saving: "सेव हो रहा है...", kundliNote: "सटीक ज्योतिषीय भविष्यवाणी के लिए सही जन्म विवरण भरें।", bannerTitle: "ज्योतिषी - 24x7 उपलब्ध", bannerSub: "अभी बात करें - पहली चैट FREE", chatBtn: "चैट", saveError: "सेव नहीं हो पाया। कृपया दोबारा कोशिश करें।", loginRequired: "सेव करने के लिए पहले लॉगिन करें।" },
+      hinglish: { title: "Edit Profile", selectAvatar: "Select your avatar", name: "Name", gender: "Gender", dob: "Date of Birth", time: "Time of Birth", place: "Place of Birth", cityPlaceholder: "City name", save: "Save Profile", male: "Male", female: "Female", other: "Other", home: "Home", chat: "Chat", daily: "Daily", profile: "Profile", successMsg: "Profile saved successfully!", changePic: "Change Profile Pic", selectLib: "Select from Library", saving: "Saving...", kundliNote: "Enter accurate birth details for precise astrological predictions.", bannerTitle: "ASTROLOGER - 24X7 AVAILABLE", bannerSub: "Talk Now -- First Chat FREE", chatBtn: "Chat", saveError: "Could not save. Please try again.", loginRequired: "Please login to save your profile." },
+      en: { title: "Edit Profile", selectAvatar: "Select your avatar", name: "Name", gender: "Gender", dob: "Date of Birth", time: "Time of Birth", place: "Place of Birth", cityPlaceholder: "City name", save: "Save Profile", male: "Male", female: "Female", other: "Other", home: "Home", chat: "Chat", daily: "Daily", profile: "Profile", successMsg: "Profile saved successfully!", changePic: "Change Profile Pic", selectLib: "Select from Library", saving: "Saving...", kundliNote: "Enter accurate birth details for precise astrological predictions.", bannerTitle: "ASTROLOGER - 24X7 AVAILABLE", bannerSub: "Talk Now -- First Chat FREE", chatBtn: "Chat", saveError: "Could not save. Please try again.", loginRequired: "Please login to save your profile." },
       te: { title: "ప్రొఫైల్ సవరించండి", selectAvatar: "మీ అవతార్‌ను ఎంచుకోండి", name: "పేరు", gender: "లింగం", dob: "పుట్టిన తేదీ", time: "పుట్టిన సమయం", place: "పుట్టిన స్థలం", cityPlaceholder: "నగరం పేరు", save: "ప్రొఫైల్ సేవ్ చేయండి", male: "పురుషుడు", female: "స్త్రీ", other: "ఇతర", home: "హోమ్", chat: "చాట్", daily: "డైలీ", profile: "ప్రొఫైల్", successMsg: "ప్రొఫైల్ విజయవంతంగా సేవ్ చేయబడింది!", changePic: "ప్రొఫైల్ చిత్రాన్ని మార్చండి", selectLib: "లైబ్రరీ నుండి ఎంచుకోండి", saving: "సేవ్ అవుతోంది...", kundliNote: "ఖచ్చితమైన జ్యోతిష్య అంచనాల కోసం సరైన పుట్టిన వివరాలను నమోదు చేయండి.", bannerTitle: "జ్యోతిష్యుడు - 24x7 అందుబాటులో", bannerSub: "ఇప్పుడే మాట్లాడండి - మొదటి చాట్ ఉచితం", chatBtn: "చాట్" },
       ta: { title: "சுயவிவரத்தைத் திருத்து", selectAvatar: "உங்கள் அவதாரைத் தேர்ந்தெடுக்கவும்", name: "பெயர்", gender: "பாலினம்", dob: "பிறந்த தேதி", time: "பிறந்த நேரம்", place: "பிறந்த இடம்", cityPlaceholder: "நகரத்தின் பெயர்", save: "சுயவிவரத்தைச் சேமி", male: "ஆண்", female: "பெண்", other: "மற்றவை", home: "முகப்பு", chat: "அரட்டை", daily: "தினசரி", profile: "சுயவிவரம்", successMsg: "சுயவிவரம் வெற்றிகரமாக சேமிக்கப்பட்டது!", changePic: "சுயவிவரப் படத்தை மாற்று", selectLib: "நூலகத்திலிருந்து தேர்ந்தெடுக்கவும்", saving: "சேமிக்கப்படுகிறது...", kundliNote: "துல்லியமான ஜோதிட கணிப்புகளுக்கு சரியான பிறப்பு விவரங்களை உள்ளிடவும்.", bannerTitle: "ஜோதிடர் - 24x7 கிடைக்கும்", bannerSub: "இப்போது பேசுங்கள் - முதல் அரட்டை இலவசம்", chatBtn: "அரட்டை" },
       kn: { title: "ಪ್ರೊಫೈಲ್ ಸಂಪಾದಿಸಿ", selectAvatar: "ನಿಮ್ಮ ಅವತಾರವನ್ನು ಆಯ್ಕೆಮಾಡಿ", name: "ಹೆಸರು", gender: "ಲಿಂಗ", dob: "ಹುಟ್ಟಿದ ದಿನಾಂಕ", time: "ಹುಟ್ಟಿದ ಸಮಯ", place: "ಹುಟ್ಟಿದ ಸ್ಥಳ", cityPlaceholder: "ನಗರದ ಹೆಸರು", save: "ಪ್ರೊಫೈಲ್ ಉಳಿಸಿ", male: "ಪುರುಷ", female: "ಮಹಿಳೆ", other: "ಇತರೆ", home: "ಮುಖಪುಟ", chat: "ಚಾಟ್", daily: "ದೈನಂದಿನ", profile: "ಪ್ರೊಫೈಲ್", successMsg: "ಪ್ರೊಫೈಲ್ ಯಶಸ್ವಿಯಾಗಿ ಉಳಿಸಲಾಗಿದೆ!", changePic: "ಪ್ರೊಫೈಲ್ ಚಿತ್ರವನ್ನು ಬದಲಾಯಿಸಿ", selectLib: "ಲೈಬ್ರರಿಯಿಂದ ಆಯ್ಕೆಮಾಡಿ", saving: "ಉಳಿಸಲಾಗುತ್ತಿದೆ...", kundliNote: "ನಿಖರವಾದ ಜ್ಯೋತಿಷ್ಯ ಮುನ್ಸೂಚನೆಗಳಿಗಾಗಿ ಸರಿಯಾದ ಜನ್ಮ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ.", bannerTitle: "ಜ್ಯೋತಿಷಿ - 24x7 ಲಭ್ಯವಿದೆ", bannerSub: "ಈಗ ಮಾತನಾಡಿ - ಮೊದಲ ಚಾಟ್ ಉಚಿತ", chatBtn: "ಚಾಟ್" },
@@ -90,20 +91,43 @@ export default function ProfileEditPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSaving(true);
-    
-    try {
-      localStorage.setItem("gita_profile_name", name);
-      localStorage.setItem("gita_profile_avatar", selectedAvatar);
-      localStorage.setItem("gita_profile_dob", dob);
-      localStorage.setItem("gita_profile_tob", tob);
-      localStorage.setItem("gita_profile_place", place);
-      localStorage.setItem("gita_profile_gender", gender);
+    setSuccess(false);
+    setSaveError("");
 
-      await new Promise(resolve => setTimeout(resolve, 800));
+    try {
+      // Real save: PATCH /api/profile updates the user's name and birth
+      // details in the database (the Kundli tools read birthDetails).
+      // localStorage below is only a display cache, not the save itself.
+      const res = await fetch("/api/profile", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          gender,
+          dob,
+          birthTime: tob,
+          birthPlace: place.trim(),
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(res.status === 401 ? t("loginRequired") : (data.error || t("saveError")));
+      }
+
+      try {
+        localStorage.setItem("gita_profile_name", name);
+        localStorage.setItem("gita_profile_avatar", selectedAvatar);
+        localStorage.setItem("gita_profile_dob", dob);
+        localStorage.setItem("gita_profile_tob", tob);
+        localStorage.setItem("gita_profile_place", place);
+        localStorage.setItem("gita_profile_gender", gender);
+      } catch {}
+
+      await refresh();
       setSuccess(true);
       setTimeout(() => setSuccess(false), 3000);
     } catch (err) {
-      alert("Error saving profile.");
+      setSaveError(err instanceof Error ? err.message : t("saveError"));
     } finally {
       setIsSaving(false);
     }
@@ -218,6 +242,7 @@ export default function ProfileEditPage() {
               value={place}
               onChange={(e) => setPlace(e.target.value)}
               className={`w-full border rounded-xl px-5 py-4 text-[15px] font-medium focus:outline-none transition-colors ${inputClass}`} 
+              required
             />
           </div>
 
@@ -241,6 +266,12 @@ export default function ProfileEditPage() {
             <div className="flex items-center justify-center gap-2 rounded-xl bg-green-500/10 border border-green-500/20 p-3.5 text-[13px] font-bold text-green-500 mt-4 animate-in fade-in slide-in-from-bottom-2">
               <CheckCircle2 size={18} />
               {t("successMsg")}
+            </div>
+          )}
+
+          {saveError && (
+            <div role="alert" className="flex items-center justify-center gap-2 rounded-xl bg-rose-500/10 border border-rose-500/20 p-3.5 text-[13px] font-bold text-rose-500 mt-4">
+              {saveError}
             </div>
           )}
         </form>

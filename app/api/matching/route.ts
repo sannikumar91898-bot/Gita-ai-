@@ -5,6 +5,7 @@ import { db } from "@/index";
 import { users } from "@/schema";
 import { calculateVedicMatching } from "@/lib/vedic-matching";
 import { TOOL_PRICE_PAISE, TOOL_PRICE_RUPEES } from "@/lib/tool-pricing";
+import { recordWalletCharge } from "@/lib/wallet-ledger";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -396,6 +397,11 @@ export async function POST(request: Request) {
       charged = await chargeOnce(user.id);
       if (charged === "none") {
         return NextResponse.json({ code: "INSUFFICIENT_BALANCE", error: errText(lang, "balance"), pricePaise: COST_PER_MATCHING_PAISE, priceRupees: TOOL_PRICE_RUPEES.matching, freeLeft: 0 }, { status: 402 });
+      }
+      // Paid generation succeeded: record the ₹2 deduction in the
+      // wallet ledger (for /wallet history). Never throws.
+      if (charged === "paid") {
+        await recordWalletCharge(user.id, "matching", COST_PER_MATCHING_PAISE);
       }
     }
 

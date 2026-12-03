@@ -1,22 +1,25 @@
-// app/[lang]/health/page.tsx — localized wrapper: /health redirects (via
-// middleware) to /en/health, which renders the same health page as /health.
-// Same UI, no design change; only metadata is added.
-// (Previously /en/health was a 404 because no [lang]/health route existed.)
 import type { Metadata } from "next";
-import { localizedMetadata } from "@/lib/localized-meta";
+import HealthPage from "../../health/page";
 
 export async function generateMetadata({
   params,
 }: {
   params: { lang: string };
 }): Promise<Metadata> {
-  return localizedMetadata({
-    lang: params.lang,
-    route: "health",
+  return {
     title: "Health Astrology",
-    description:
-      "Health astrology guidance — sleep, rest, breathing and daily wellbeing.",
-  });
+    description: "Health astrology guidance — sleep, rest, breathing and daily wellbeing.",
+    alternates: { canonical: `https://www.gitatalk.in/${params.lang}/health` },
+    openGraph: {
+      title: "Health Astrology",
+      description: "Health astrology guidance — sleep, rest, breathing and daily wellbeing.",
+      url: `https://www.gitatalk.in/${params.lang}/health`,
+      siteName: "GitaTalk",
+      type: "website",
+    },
+  };
 }
 
-export { default } from "../../health/page";
+export default function HealthLangPage() {
+  return <HealthPage />;
+}

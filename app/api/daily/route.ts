@@ -160,33 +160,31 @@ const FALLBACK_DATA: Record<string, Record<string, DailyReading>> = {
     gu: { focus: "ભાવનાત્મક રીતે સંવેદનશીલ દિવસ. ખર્ચ પર નિયંત્રણ રાખો. જીવનના અવરોધો દૂર કરવા જ્યોતિષીનું માર્ગદર્શન લો.", luckyColour: { name: "પીળો", hex: "#FDE047" }, luckyNumber: 7, affirmation: "હું બ્રહ્માંડ પર વિશ્વાસ કરું છું." },
     ml: { focus: "വൈകാരികമായി സംവേദനക്ഷമമായ ദിവസം. ചെലവുകൾ നിയന്ത്രിക്കുക. ജീവിതത്തിലെ തടസ്സങ്ങൾ ഒഴിവാക്കാൻ ജ്യോതിഷിയുടെ മാർഗ്ഗനിർദ്ദേശം തേടുക.", luckyColour: { name: "മഞ്ഞ", hex: "#FDE047" }, luckyNumber: 7, affirmation: "ഞാൻ പ്രപഞ്ചത്തിൽ വിശ്വസിക്കുന്നു." },
   },
-  General: {
-    hi: { focus: "आज का दिन मिलाजुला रहेगा। जीवन के किसी भी क्षेत्र में चल रही अनबन या दुविधा को टालें नहीं। ज्योतिषी से परामर्श लें।", luckyColour: { name: "पीला", hex: "#FDE047" }, luckyNumber: 7, affirmation: "शांति मन में है, बाहर नहीं।" },
-    hinglish: { focus: "Aaj ka din mixed rahega. Life ke kisi bhi area mein chal rahi dikkat ya duvidha ko avoid na karein. Jyotishi se consult karein.", luckyColour: { name: "Peela", hex: "#FDE047" }, luckyNumber: 7, affirmation: "Shanti mann mein hai, bahar nahi." },
-    en: { focus: "Today brings mixed influences. Don't ignore lingering dilemmas. Connect with our experienced Female Astrologer to navigate through them.", luckyColour: { name: "Yellow", hex: "#FDE047" }, luckyNumber: 7, affirmation: "Peace is within, not outside." },
-    te: { focus: "ఈరోజు మిశ్రమ ప్రభావాలు ఉంటాయి. జీవితంలోని ఏ రంగంలోనైనా ఉన్న సమస్యలను విస్మరించవద్దు. మా అనుభవజ్ఞురాలైన మహిళా జ్యోతిష్యురాలిని సంప్రదించండి.", luckyColour: { name: "పసుపు", hex: "#FDE047" }, luckyNumber: 7, affirmation: "శాంతి లోపల ఉంది, బయట కాదు." },
-    ta: { focus: "இன்று கலவையான தாக்கங்கள். வாழ்க்கையில் உள்ள சிக்கல்களை புறக்கணிக்காதீர்கள். எங்கள் அனுபவம் வாய்ந்த பெண் ஜோதிடரை அணுகவும்.", luckyColour: { name: "மஞ்சள்", hex: "#FDE047" }, luckyNumber: 7, affirmation: "அமைதி உள்ளே உள்ளது, வெளியே இல்லை." },
-    kn: { focus: "ಇಂದು ಮಿಶ್ರ ಪ್ರಭಾವಗಳು. ಜೀವನದಲ್ಲಿನ ಸಮಸ್ಯೆಗಳನ್ನು ನಿರ್ಲಕ್ಷಿಸಬೇಡಿ. ನಮ್ಮ ಅನುಭವಿ ಮಹಿಳಾ ಜ್ಯೋತಿಷಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ.", luckyColour: { name: "ಹಳದಿ", hex: "#FDE047" }, luckyNumber: 7, affirmation: "ಶಾಂತಿ ಒಳಗಿದೆ, ಹೊರಗಿಲ್ಲ." },
-    bn: { focus: "আজ মিশ্র প্রভাব। জীবনের সমস্যাগুলি উপেক্ষা করবেন না। আমাদের অভিজ্ঞ মহিলা জ্যোতিষীর সাথে যোগাযোগ করুন।", luckyColour: { name: "হলুদ", hex: "#FDE047" }, luckyNumber: 7, affirmation: "শান্তি ভেতরে, বাইরে নয়।" },
-    mr: { focus: "आज मिश्र प्रभाव. जीवनातील समस्या दुर्लक्षित करू नका. आमच्या अनुभवी महिला ज्योतिषाशी संपर्क साधा.", luckyColour: { name: "पिवळा", hex: "#FDE047" }, luckyNumber: 7, affirmation: "शांती आत आहे, बाहेर नाही." },
-    gu: { focus: "આજે મિશ્ર પ્રભાવો. જીવનની સમસ્યાઓને અવગણો નહીં. અમારા અનુભવી મહિલા જ્યોતિષીનો સંપર્ક કરો.", luckyColour: { name: "પીળો", hex: "#FDE047" }, luckyNumber: 7, affirmation: "શાંતિ અંદર છે, બહાર નહીં." },
-    ml: { focus: "ഇന്ന് മിശ്രിത സ്വാധീനങ്ങൾ. ജീവിതത്തിലെ പ്രശ്നങ്ങൾ അവഗണിക്കരുത്. ഞങ്ങളുടെ അനുഭവപരിചയമുള്ള വനിതാ ജ്യോതിഷിയെ സമീപിക്കുക.", luckyColour: { name: "മഞ്ഞ", hex: "#FDE047" }, luckyNumber: 7, affirmation: "സമാധാനം ഉള്ളിലാണ്, പുറത്തല്ല." },
-  },
 };
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const sign = searchParams.get("sign") || "General";
+  const signParam = searchParams.get("sign");
   const lang = searchParams.get("lang") || "hinglish";
 
+  // No "General" sign: a reading is always for one of the 12 real signs.
+  // Unknown/missing sign is a 400, never a silently wrong reading.
+  if (!signParam) {
+    return NextResponse.json({ error: "Missing sign." }, { status: 400 });
+  }
+
   // Bracket aur case ko normalize kiya (Mesh (Aries) -> Mesh)
-  const formattedSign = sign.split("(")[0].trim().toLowerCase().replace(/^./, (char) => char.toUpperCase());
-  
+  const formattedSign = signParam.split("(")[0].trim().toLowerCase().replace(/^./, (char) => char.toUpperCase());
+
+  if (!FALLBACK_DATA[formattedSign]) {
+    return NextResponse.json({ error: "Unknown sign." }, { status: 400 });
+  }
+
   // Language validate kiya (10 languages)
   const safeLang = SUPPORTED_LANGUAGES.includes(lang) ? lang : "hinglish";
 
   try {
-    const signBucket = FALLBACK_DATA[formattedSign] || FALLBACK_DATA.General;
+    const signBucket = FALLBACK_DATA[formattedSign];
     // Agar us language me data hai to wahi, warna English fallback
     const base = signBucket[safeLang] || signBucket.en || signBucket.hinglish;
 
@@ -207,7 +205,7 @@ export async function GET(request: Request) {
     const reading = {
       ...base,
       luckyNumber: (seed % 9) + 1,
-      signName: sign,
+      signName: signParam,
       date: todayStr,
       moonSign: moon.rashiName,
       source: "daily",
@@ -216,15 +214,9 @@ export async function GET(request: Request) {
     return NextResponse.json({ reading, source: "daily" });
   } catch (error) {
     console.error("Daily API Error:", error);
-    
-    const signBucket = FALLBACK_DATA[formattedSign] || FALLBACK_DATA.General;
-    const fallback = signBucket[safeLang] || signBucket.en || signBucket.hinglish;
-    return NextResponse.json(
-      { 
-        reading: { ...fallback, signName: sign },
-        source: "fallback" 
-      },
-      { status: 200 }
-    );
+    // No silent fallback reading: a failed calculation must surface as
+    // an error (the page shows its on-page retry state), not as a
+    // generic reading for the wrong sign.
+    return NextResponse.json({ error: "Horoscope unavailable." }, { status: 500 });
   }
 }

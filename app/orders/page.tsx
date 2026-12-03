@@ -8,10 +8,10 @@ import {
   ShoppingBag, 
   Clock, 
   CheckCircle2, 
-  ChevronRight, 
   Loader2, 
   XCircle,
   AlertCircle,
+  LogIn,
   Home,
   MessageCircle,
   Sun,
@@ -32,13 +32,22 @@ export default function OrdersPage() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [needsLogin, setNeedsLogin] = useState(false);
 
   useEffect(() => {
     const fetchOrders = async () => {
       try {
         const res = await fetch("/api/orders");
         const data = await res.json();
-        
+
+        // Guests get 401 — that is not an error, it means "login first".
+        // Showing "Something went wrong / Unauthorized" with a reload
+        // button just loops them back to the same screen.
+        if (res.status === 401) {
+          setNeedsLogin(true);
+          return;
+        }
+
         if (!res.ok) {
           throw new Error(data.error || "Failed to load orders");
         }
@@ -115,18 +124,35 @@ export default function OrdersPage() {
           </div>
         )}
 
+        {/* LOGIN REQUIRED (guest, not an error) */}
+        {!loading && needsLogin && (
+          <div className="flex flex-col items-center justify-center h-[50vh] text-center space-y-4 px-4">
+            <div className="bg-[#ff6b00]/10 p-5 rounded-full border border-[#ff6b00]/30">
+              <LogIn size={44} className="text-[#ff6b00]" />
+            </div>
+            <h2 className="text-xl font-bold text-white">Login to see your orders</h2>
+            <p className="text-[13px] text-slate-400 max-w-xs">Aapke orders dekhne ke liye pehle login karein.</p>
+            <Link
+              href="/login?redirect=/orders"
+              className="mt-4 bg-gradient-to-r from-[#FF6B00] to-[#FF8A00] text-white px-8 py-3 rounded-xl font-bold hover:scale-105 active:scale-95 transition-all shadow-lg shadow-orange-500/20"
+            >
+              Login
+            </Link>
+          </div>
+        )}
+
         {/* ORDERS LIST */}
-        {!loading && !error && orders.length > 0 && (
+        {!loading && !needsLogin && !error && orders.length > 0 && (
           <div className="space-y-4">
             {orders.map((order) => (
               <div 
                 key={order.id} 
-                className="rounded-[1.2rem] border border-slate-800 bg-[#151d2c] p-5 shadow-lg hover:border-[#ff6b00]/50 transition-colors cursor-pointer group"
+                className="rounded-[1.2rem] border border-slate-800 bg-[#151d2c] p-5 shadow-lg hover:border-[#ff6b00]/50 transition-colors"
               >
                 {/* Top Section */}
                 <div className="flex justify-between items-start mb-4 border-b border-slate-800/80 pb-4">
                   <div className="flex items-center gap-4">
-                    <div className="bg-[#ff6b00]/10 p-3 rounded-2xl text-[#ff6b00] group-hover:bg-[#ff6b00] group-hover:text-white transition-colors">
+                    <div className="bg-[#ff6b00]/10 p-3 rounded-2xl text-[#ff6b00] transition-colors">
                       <ShoppingBag size={22} />
                     </div>
                     <div>
@@ -166,9 +192,6 @@ export default function OrdersPage() {
                     <Clock size={14} className="text-slate-500" /> 
                     <span>{formatDate(order.createdAt)}</span>
                   </div>
-                  <div className="flex items-center gap-1 text-[#ff6b00] font-bold text-[13px] opacity-0 group-hover:opacity-100 transition-opacity">
-                    View Details <ChevronRight size={16} />
-                  </div>
                 </div>
               </div>
             ))}
@@ -176,7 +199,7 @@ export default function OrdersPage() {
         )}
 
         {/* EMPTY STATE (No Orders) */}
-        {!loading && !error && orders.length === 0 && (
+        {!loading && !needsLogin && !error && orders.length === 0 && (
           <div className="flex flex-col items-center justify-center h-[60vh] text-center space-y-5 px-4">
             <div className="bg-[#151d2c] p-8 rounded-full border border-slate-800 shadow-xl">
               <ShoppingBag size={56} className="text-slate-600" />

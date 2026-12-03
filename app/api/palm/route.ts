@@ -6,6 +6,7 @@ import { getUser } from "@/auth";
 import { db } from "@/index";
 import { users } from "@/schema";
 import { TOOL_PRICE_PAISE, TOOL_PRICE_RUPEES } from "@/lib/tool-pricing";
+import { recordWalletCharge } from "@/lib/wallet-ledger";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -349,20 +350,34 @@ CRITICAL RULES:
     // 🔥 SUCCESS → deduct count/wallet (only on success, never on
     // invalid image / AI failure). Guarded updates, like Kundli's
     // chargeForKundli: a concurrent request cannot spend the same
-    // free scan or the same wallet balance twice.
+    // free scan or the same wallet balance twice. The free update is
+    // CHECKED: if a concurrent request took the last free scan, fall
+    // through to the paid deduction instead of giving this scan away.
+    let charged: "free" | "paid" | "none" = "none";
     if (!isPremium) {
       if (freeScansLeft > 0) {
-        await db
+        const free = await db
           .update(users)
           .set({ freePalmScansUsed: sql`${users.freePalmScansUsed} + 1` })
-          .where(and(eq(users.id, user.id), lt(users.freePalmScansUsed, FREE_PALM_SCAN_LIMIT)));
-      } else if (walletBalance >= COST_PER_PALM_SCAN_PAISE) {
-        await db
+          .where(and(eq(users.id, user.id), lt(users.freePalmScansUsed, FREE_PALM_SCAN_LIMIT)))
+          .returning({ id: users.id });
+        if (free.length > 0) charged = "free";
+      }
+      if (charged === "none" && walletBalance >= COST_PER_PALM_SCAN_PAISE) {
+        const paid = await db
           .update(users)
           .set({
             walletBalancePaise: sql`${users.walletBalancePaise} - ${COST_PER_PALM_SCAN_PAISE}`,
           })
-          .where(and(eq(users.id, user.id), gte(users.walletBalancePaise, COST_PER_PALM_SCAN_PAISE)));
+          .where(and(eq(users.id, user.id), gte(users.walletBalancePaise, COST_PER_PALM_SCAN_PAISE)))
+          .returning({ id: users.id });
+        // Only record when the guarded update really deducted (a
+        // concurrent request cannot spend the same balance twice).
+        // Never throws — a ledger failure must not lose the result.
+        if (paid.length > 0) {
+          charged = "paid";
+          await recordWalletCharge(user.id, "palmistry", COST_PER_PALM_SCAN_PAISE);
+        }
       }
     }
 
@@ -396,7 +411,7 @@ CRITICAL RULES:
         mantra: result.mantra || "ॐ नमो भगवते वासुदेवाय",
         suspenseHook: result.suspenseHook || "",
       },
-      scansLeft: isPremium ? "Unlimited" : Math.max(0, freeScansLeft - 1),
+      scansLeft: isPremium ? "Unlimited" : charged === "free" ? Math.max(0, freeScansLeft - 1) : 0,
       pricePaise: COST_PER_PALM_SCAN_PAISE,
       priceRupees: TOOL_PRICE_RUPEES.palmistry,
     });

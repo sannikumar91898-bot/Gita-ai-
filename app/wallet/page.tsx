@@ -2,8 +2,9 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { ArrowLeft, Wallet as WalletIcon, Zap, ShieldCheck, CheckCircle2, ChevronRight, Gift, MessageCircle, Loader2, Clock } from "lucide-react";
+import { ArrowLeft, Wallet as WalletIcon, Zap, ShieldCheck, CheckCircle2, ChevronRight, ChevronDown, ChevronUp, Gift, MessageCircle, Loader2, Clock, History } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useApp } from "../Providers";
 
 declare global {
@@ -13,9 +14,9 @@ declare global {
 // 🔥 10 Language Translation Helper
 const getUIText = (lang: string, key: string) => {
   const ui: Record<string, Record<string, string>> = {
-    hi: { title: "मेरा वॉलेट", total: "कुल बैलेंस", secured: "सुरक्षित", choose: "दक्षिणा चुनें", bonus: "10% एक्स्ट्रा बोनस", noBonus: "कोई बोनस नहीं", totalDakshina: "कुल दक्षिणा", pay: "₹X दक्षिणा दें", processing: "प्रोसेस हो रहा है...", verifying: "पेमेंट वेरिफाई हो रहा है...", recovering: "पेमेंट रिकवर हो रहा है...", success: "दक्षिणा सफल! बैलेंस अपडेट हो गया है।", failMsg: "पेमेंट वेरिफाई नहीं हो पाया। कृपया 1 मिनट बाद रिफ्रेश करें, पैसा सुरक्षित है।", securePay: "100% सुरक्षित भुगतान • UPI / कार्ड", sticky: "ज्योतिषी • 24x7 उपलब्ध", stickySub: "अभी बात करें — पहली चैट FREE", chat: "चैट" },
-    hinglish: { title: "My Wallet", total: "Total Balance", secured: "Secured", choose: "Choose Dakshina", bonus: "10% Extra Bonus", noBonus: "No Bonus", totalDakshina: "Total Dakshina", pay: "Pay ₹X Dakshina", processing: "Processing...", verifying: "Verifying payment...", recovering: "Recovering payment...", success: "Dakshina successful! Balance updated.", failMsg: "Payment verify failed. Please refresh after 1 min, money is safe.", securePay: "100% Secure Payments • UPI / Card", sticky: "Astrologer • 24x7 Available", stickySub: "Talk Now — First Chat FREE", chat: "Chat" },
-    en: { title: "My Wallet", total: "Total Balance", secured: "Secured", choose: "Choose Dakshina", bonus: "10% Extra Bonus", noBonus: "No Bonus", totalDakshina: "Total Dakshina", pay: "Pay ₹X Dakshina", processing: "Processing...", verifying: "Verifying payment...", recovering: "Recovering payment...", success: "Dakshina successful! Balance updated.", failMsg: "Payment verify failed. Please refresh after 1 min, money is safe.", securePay: "100% Secure Payments • UPI / Card", sticky: "Astrologer • 24x7 Available", stickySub: "Talk Now — First Chat FREE", chat: "Chat" },
+    hi: { title: "मेरा वॉलेट", total: "कुल बैलेंस", secured: "सुरक्षित", choose: "दक्षिणा चुनें", bonus: "10% एक्स्ट्रा बोनस", noBonus: "कोई बोनस नहीं", totalDakshina: "कुल दक्षिणा", pay: "₹X दक्षिणा दें", processing: "प्रोसेस हो रहा है...", verifying: "पेमेंट वेरिफाई हो रहा है...", recovering: "पेमेंट रिकवर हो रहा है...", success: "दक्षिणा सफल! बैलेंस अपडेट हो गया है।", failMsg: "पेमेंट वेरिफाई नहीं हो पाया। कृपया 1 मिनट बाद रिफ्रेश करें, पैसा सुरक्षित है।", securePay: "100% सुरक्षित भुगतान • UPI / कार्ड", sticky: "ज्योतिषी • 24x7 उपलब्ध", stickySub: "अभी बात करें — पहली चैट FREE", chat: "चैट", history: "लेन-देन इतिहास", showHistory: "लेन-देन इतिहास देखें", hideHistory: "इतिहास छिपाएँ", noHistory: "अभी कोई लेन-देन नहीं है। आपका रिचार्ज और ₹2 की कटौती यहाँ दिखेगी।", loginHistory: "लेन-देन इतिहास देखने के लिए लॉगिन करें।", login: "लॉगिन करें", balanceAfter: "बैलेंस", recharge: "रिचार्ज", kundli: "कुंडली", matching: "कुंडली मिलान", palmistry: "हस्तरेखा", faceReading: "चेहरा वाचन", freeLeftTitle: "मुफ्त जनरेशन बाकी — हर टूल पर 2 फ्री", bonusOn51: "₹51+ पर 10% बोनस" },
+    hinglish: { title: "My Wallet", total: "Total Balance", secured: "Secured", choose: "Choose Dakshina", bonus: "10% Extra Bonus", noBonus: "No Bonus", totalDakshina: "Total Dakshina", pay: "Pay ₹X Dakshina", processing: "Processing...", verifying: "Verifying payment...", recovering: "Recovering payment...", success: "Dakshina successful! Balance updated.", failMsg: "Payment verify failed. Please refresh after 1 min, money is safe.", securePay: "100% Secure Payments • UPI / Card", sticky: "Astrologer • 24x7 Available", stickySub: "Talk Now — First Chat FREE", chat: "Chat", history: "Transaction History", showHistory: "Show transaction history", hideHistory: "Hide transaction history", noHistory: "No transactions yet. Your recharges and ₹2 deductions will show here.", loginHistory: "Login to see your transaction history.", login: "Login", balanceAfter: "Balance", recharge: "Recharge", kundli: "Kundli", matching: "Kundli Matching", palmistry: "Palmistry", faceReading: "Face Reading", freeLeftTitle: "Free Generations Left — 2 free per tool", bonusOn51: "10% bonus on ₹51+" },
+    en: { title: "My Wallet", total: "Total Balance", secured: "Secured", choose: "Choose Dakshina", bonus: "10% Extra Bonus", noBonus: "No Bonus", totalDakshina: "Total Dakshina", pay: "Pay ₹X Dakshina", processing: "Processing...", verifying: "Verifying payment...", recovering: "Recovering payment...", success: "Dakshina successful! Balance updated.", failMsg: "Payment verify failed. Please refresh after 1 min, money is safe.", securePay: "100% Secure Payments • UPI / Card", sticky: "Astrologer • 24x7 Available", stickySub: "Talk Now — First Chat FREE", chat: "Chat", history: "Transaction History", showHistory: "Show transaction history", hideHistory: "Hide transaction history", noHistory: "No transactions yet. Your recharges and ₹2 deductions will show here.", loginHistory: "Login to see your transaction history.", login: "Login", balanceAfter: "Balance", recharge: "Recharge", kundli: "Kundli", matching: "Kundli Matching", palmistry: "Palmistry", faceReading: "Face Reading", freeLeftTitle: "Free Generations Left — 2 free per tool", bonusOn51: "10% bonus on ₹51+" },
     te: { title: "నా వాలెట్", total: "మొత్తం నిల్వ", secured: "సురక్షితం", choose: "దక్షిణ ఎంచుకోండి", bonus: "10% అదనపు బోనస్", noBonus: "బోనస్ లేదు", totalDakshina: "మొత్తం దక్షిణ", pay: "₹X దక్షిణ చెల్లించండి", processing: "ప్రాసెస్ అవుతోంది...", verifying: "చెల్లింపు ధృవీకరిస్తోంది...", recovering: "చెల్లింపు రికవరీ అవుతోంది...", success: "దక్షిణ విజయవంతం! బ్యాలెన్స్ అప్‌డేట్ అయింది.", failMsg: "చెల్లింపు ధృవీకరణ విఫలమైంది. దయచేసి 1 నిమిషం తర్వాత రిఫ్రెష్ చేయండి, డబ్బు సురక్షితం.", securePay: "100% సురక్షిత చెల్లింపులు • UPI / కార్డ్", sticky: "జ్యోతిష్యుడు • 24x7 అందుబాటులో", stickySub: "ఇప్పుడే మాట్లాడండి — మొదటి చాట్ ఉచితం", chat: "చాట్" },
     ta: { title: "எனது பணப்பை", total: "மொத்த இருப்பு", secured: "பாதுகாப்பானது", choose: "தட்சிணை தேர்ந்தெடுக்கவும்", bonus: "10% கூடுதல் போனஸ்", noBonus: "போனஸ் இல்லை", totalDakshina: "மொத்த தட்சிணை", pay: "₹X தட்சிணை செலுத்துங்கள்", processing: "செயலாக்கப்படுகிறது...", verifying: "பணம் சரிபார்க்கப்படுகிறது...", recovering: "பணம் மீட்டெடுக்கப்படுகிறது...", success: "தட்சிணை வெற்றி! இருப்பு புதுப்பிக்கப்பட்டது.", failMsg: "பணம் சரிபார்க்க முடியவில்லை. 1 நிமிடம் கழித்து புதுப்பிக்கவும், பணம் பாதுகாப்பானது.", securePay: "100% பாதுகாப்பான பணம் • UPI / கார்டு", sticky: "ஜோதிடர் • 24x7 கிடைக்கும்", stickySub: "இப்போது பேசுங்கள் — முதல் அரட்டை இலவசம்", chat: "அரட்டை" },
     kn: { title: "ನನ್ನ ವಾಲೆಟ್", total: "ಒಟ್ಟು ಬಾಕಿ", secured: "ಸುರಕ್ಷಿತ", choose: "ದಕ್ಷಿಣೆ ಆಯ್ಕೆಮಾಡಿ", bonus: "10% ಹೆಚ್ಚುವರಿ ಬೋನಸ್", noBonus: "ಬೋನಸ್ ಇಲ್ಲ", totalDakshina: "ಒಟ್ಟು ದಕ್ಷಿಣೆ", pay: "₹X ದಕ್ಷಿಣೆ ಪಾವತಿಸಿ", processing: "ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿದೆ...", verifying: "ಪಾವತಿ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...", recovering: "ಪಾವತಿ ಮರುಪಡೆಯಲಾಗುತ್ತಿದೆ...", success: "ದಕ್ಷಿಣೆ ಯಶಸ್ವಿ! ಬ್ಯಾಲೆನ್ಸ್ ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ.", failMsg: "ಪಾವತಿ ಪರಿಶೀಲನೆ ವಿಫಲವಾಗಿದೆ. 1 ನಿಮಿಷದ ನಂತರ ರಿಫ್ರೆಶ್ ಮಾಡಿ, ಹಣ ಸುರಕ್ಷಿತವಾಗಿದೆ.", securePay: "100% ಸುರಕ್ಷಿತ ಪಾವತಿಗಳು • UPI / ಕಾರ್ಡ್", sticky: "ಜ್ಯೋತಿಷಿ • 24x7 ಲಭ್ಯವಿದೆ", stickySub: "ಈಗ ಮಾತನಾಡಿ — ಮೊದಲ ಚಾಟ್ ಉಚಿತ", chat: "ಚಾಟ್" },
@@ -44,16 +45,68 @@ const getOfferDesc = (lang: string, price: number) => {
 };
 
 export default function WalletPage() {
-  const { lang, theme, refresh } = useApp(); 
+  const { lang, theme, refresh } = useApp();
+  const router = useRouter();
   const isDark = theme === "dark";
 
-  const [amount, setAmount] = useState(11); 
+  const [amount, setAmount] = useState(11);
   const [loading, setLoading] = useState(false);
   const [verifying, setVerifying] = useState(false);
   const [success, setSuccess] = useState(false);
   const [walletBalance, setWalletBalance] = useState(0);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [userName, setUserName] = useState("");
+  const [userEmail, setUserEmail] = useState("");
+  const [freeLeft, setFreeLeft] = useState<{ kundli: number; matching: number; palmistry: number; faceReading: number } | null>(null);
+  const [showHistory, setShowHistory] = useState(false);
+  const [history, setHistory] = useState<{ id: string; kind: string; amountPaise: number; balanceAfterPaise: number | null; createdAt: string }[]>([]);
+  const [historyLoading, setHistoryLoading] = useState(false);
+  const [historyLoaded, setHistoryLoaded] = useState(false);
 
   const t = (key: string) => getUIText(lang, key);
+
+  // History kind -> display label (same i18n dict as the rest of the page).
+  const historyLabel = (kind: string) => t(kind === "face-reading" ? "faceReading" : kind);
+
+  const formatHistoryDate = (iso: string) => {
+    try {
+      return new Date(iso).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    } catch {
+      return iso;
+    }
+  };
+
+  const fetchHistory = useCallback(async () => {
+    setHistoryLoading(true);
+    try {
+      const res = await fetch("/api/wallet/transactions", { cache: "no-store" });
+      if (res.status === 401) { setIsLoggedIn(false); setHistory([]); return; }
+      const data = await res.json();
+      if (Array.isArray(data.transactions)) setHistory(data.transactions);
+    } catch (e) {
+      console.error("Failed to fetch transaction history", e);
+    } finally {
+      setHistoryLoading(false);
+      setHistoryLoaded(true);
+    }
+  }, []);
+
+  const toggleHistory = () => {
+    setShowHistory((v) => !v);
+    // Fetching is handled by the effect below, so a #history deep link
+    // (Profile/Settings "Wallet Transactions") loads history too.
+  };
+
+  // Deep link from Profile/Settings "Wallet Transactions": open history directly.
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.location.hash === "#history") {
+      setShowHistory(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (showHistory && isLoggedIn && !historyLoaded && !historyLoading) void fetchHistory();
+  }, [showHistory, isLoggedIn, historyLoaded, historyLoading, fetchHistory]);
 
   const pageClass = isDark ? "bg-[#0B0F19] text-slate-100" : "bg-[#FEF8EF] text-slate-900";
 
@@ -61,7 +114,14 @@ export default function WalletPage() {
     try {
       const res = await fetch("/api/me", { cache: "no-store" });
       const data = await res.json();
-      if (data.user) setWalletBalance(data.user.walletBalancePaise || 0);
+      if (data.user) {
+        setWalletBalance(data.user.walletBalancePaise || 0);
+        setIsLoggedIn(true);
+        setUserName(data.user.name || "");
+        setUserEmail(data.user.email || "");
+        if (data.user.freeLeft) setFreeLeft(data.user.freeLeft);
+      }
+      else { setIsLoggedIn(false); setFreeLeft(null); }
     } catch (e) {
       console.error("Failed to fetch wallet balance", e);
     }
@@ -84,12 +144,16 @@ export default function WalletPage() {
       const res = await fetch("/api/wallet/reconcile", { method: "POST" });
       const data = await res.json();
       
-      if (res.ok && data.success) {
+      if (res.ok && data.success && (data.recoveredCount ?? 0) > 0) {
         await refresh();
         await fetchProfile();
+        if (showHistory) void fetchHistory();
         setSuccess(true);
         setTimeout(() => setSuccess(false), 6000);
       } else {
+        // success:true with recoveredCount 0 means no pending payment was
+        // found — showing "Dakshina successful" then would lie to a user
+        // whose money is stuck. Tell them to refresh / contact support.
         alert(t("failMsg"));
       }
     } catch (err) {
@@ -101,6 +165,14 @@ export default function WalletPage() {
   };
 
   const handlePayment = async () => {
+    // Guests cannot pay: /api/payment/create-order returns 401 for them,
+    // so send them to login first (and back here after) instead of
+    // showing a cryptic "Unauthorized" alert after they pick a pack.
+    if (!isLoggedIn) {
+      router.push("/login?redirect=/wallet");
+      return;
+    }
+
     if (typeof window === "undefined" || !window.Razorpay) {
       alert("Razorpay is loading. Please wait 2 seconds.");
       return;
@@ -150,6 +222,7 @@ export default function WalletPage() {
             if (verifyRes.ok && verifyData.success) {
               await refresh();
               await fetchProfile();
+              if (showHistory) void fetchHistory();
               setSuccess(true);
               setVerifying(false);
               setTimeout(() => setSuccess(false), 6000);
@@ -164,7 +237,7 @@ export default function WalletPage() {
             await reconcilePayment();
           }
         },
-        prefill: { name: "Guest User", email: "guest@example.com", contact: "9999999999" },
+        prefill: { name: userName || "GitaTalk User", email: userEmail || "" },
         theme: { color: "#f97316" },
         modal: { 
           ondismiss: function () { 
@@ -230,6 +303,79 @@ export default function WalletPage() {
           </div>
         </section>
 
+        {/* FREE GENERATIONS LEFT — from /api/me (server is the source of truth:
+            2 free per paid tool). Guests see nothing here until they log in. */}
+        {isLoggedIn && freeLeft && (
+          <section className={`rounded-2xl border p-4 ${isDark ? "border-slate-800 bg-[#151E2E]" : "border-orange-100 bg-white shadow-sm"}`}>
+            <h2 className={`text-sm font-bold ${isDark ? "text-slate-200" : "text-gray-700"}`}>{t("freeLeftTitle")}</h2>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              {(["kundli", "matching", "palmistry", "faceReading"] as const).map((tool) => (
+                <div key={tool} className={`flex items-center justify-between rounded-xl px-3 py-2 text-sm ${isDark ? "bg-slate-800/60" : "bg-orange-50"}`}>
+                  <span className={`font-semibold ${isDark ? "text-slate-300" : "text-gray-600"}`}>{t(tool)}</span>
+                  <span className={`font-black ${freeLeft[tool] > 0 ? "text-emerald-500" : "text-rose-500"}`}>{freeLeft[tool]}/2</span>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* TRANSACTION HISTORY */}
+        <section className="space-y-3">
+          <button
+            onClick={toggleHistory}
+            className={`flex w-full items-center justify-between rounded-2xl border p-4 text-left transition-all ${isDark ? "border-slate-800 bg-[#151E2E] hover:border-slate-600" : "border-orange-100 bg-white shadow-sm hover:border-orange-300"}`}
+          >
+            <span className={`flex items-center gap-2 text-sm font-bold ${isDark ? "text-slate-200" : "text-gray-700"}`}>
+              <History size={16} className="text-orange-500" />
+              {showHistory ? t("hideHistory") : t("showHistory")}
+            </span>
+            {showHistory ? <ChevronUp size={18} className="text-orange-500" /> : <ChevronDown size={18} className="text-orange-500" />}
+          </button>
+
+          {showHistory && (
+            <div className={`rounded-2xl border p-4 ${isDark ? "border-slate-800 bg-[#151E2E]" : "border-orange-100 bg-white shadow-sm"}`}>
+              <h2 className={`mb-3 flex items-center gap-1.5 text-sm font-bold ${isDark ? "text-slate-300" : "text-gray-700"}`}>
+                <History size={16} className="text-orange-500" /> {t("history")}
+              </h2>
+
+              {!isLoggedIn ? (
+                <div className="space-y-3 py-2 text-center">
+                  <p className={`text-sm ${isDark ? "text-slate-400" : "text-gray-500"}`}>{t("loginHistory")}</p>
+                  <Link href="/login" className="inline-block rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-5 py-2 text-xs font-black text-white shadow-md">
+                    {t("login")}
+                  </Link>
+                </div>
+              ) : historyLoading ? (
+                <p className={`flex items-center justify-center gap-2 py-4 text-sm ${isDark ? "text-slate-400" : "text-gray-500"}`}>
+                  <Loader2 size={16} className="animate-spin" /> {t("processing")}
+                </p>
+              ) : history.length === 0 ? (
+                <p className={`py-2 text-center text-sm ${isDark ? "text-slate-400" : "text-gray-500"}`}>{t("noHistory")}</p>
+              ) : (
+                <ul className="divide-y divide-orange-100/70 dark:divide-slate-800">
+                  {history.map((item) => {
+                    const isCredit = item.amountPaise > 0;
+                    return (
+                      <li key={item.id} className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
+                        <div className="min-w-0">
+                          <p className={`truncate text-sm font-bold ${isDark ? "text-slate-100" : "text-gray-800"}`}>{historyLabel(item.kind)}</p>
+                          <p className={`mt-0.5 text-xs ${isDark ? "text-slate-500" : "text-gray-400"}`}>{formatHistoryDate(item.createdAt)}</p>
+                          {item.balanceAfterPaise !== null && item.balanceAfterPaise !== undefined && (
+                            <p className={`mt-0.5 text-xs ${isDark ? "text-slate-500" : "text-gray-400"}`}>{t("balanceAfter")}: ₹{item.balanceAfterPaise / 100}</p>
+                          )}
+                        </div>
+                        <span className={`shrink-0 text-base font-black ${isCredit ? "text-emerald-500" : "text-rose-500"}`}>
+                          {isCredit ? "+" : "−"}₹{Math.abs(item.amountPaise) / 100}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </div>
+          )}
+        </section>
+
         {/* RECHARGE PLANS GRID */}
         <section className="space-y-3">
           <div className="flex items-center justify-between px-1">
@@ -237,7 +383,7 @@ export default function WalletPage() {
               <Zap size={16} className="text-orange-500" /> {t("choose")}
             </h2>
             <span className="flex items-center gap-1 text-[10px] font-black text-emerald-600 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
-              <Gift size={12} /> {t("bonus")}
+              <Gift size={12} /> {amount >= 51 ? t("bonus") : t("bonusOn51")}
             </span>
           </div>
 

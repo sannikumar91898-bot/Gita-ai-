@@ -142,6 +142,12 @@ export default function PrivacyPolicyPage() {
             </p>
           </div>
 
+          {/* Related legal pages */}
+          <div className={`flex flex-wrap items-center justify-center gap-x-5 gap-y-1 border-t pt-4 text-[12.5px] font-bold ${isDark ? "border-slate-700" : "border-orange-100"}`}>
+            <Link href="/terms" className="text-[#ff6b00] hover:underline">Terms &amp; Refunds</Link>
+            <Link href="/refund" className="text-[#ff6b00] hover:underline">Refund Policy</Link>
+          </div>
+
         </div>
 
         {/* Footer Note */}

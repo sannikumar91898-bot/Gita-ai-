@@ -1,22 +1,25 @@
-// app/[lang]/contact/page.tsx — localized wrapper: /contact redirects (via
-// middleware) to /en/contact, which renders the same contact page as /contact.
-// Same UI, no design change; only metadata is added.
-// (Previously /en/contact was a 404 because no [lang]/contact route existed.)
 import type { Metadata } from "next";
-import { localizedMetadata } from "@/lib/localized-meta";
+import ContactPage from "../../contact/page";
 
 export async function generateMetadata({
   params,
 }: {
   params: { lang: string };
 }): Promise<Metadata> {
-  return localizedMetadata({
-    lang: params.lang,
-    route: "contact",
+  return {
     title: "Contact Us",
-    description:
-      "Contact GitaTalk support for help with your account, orders or readings.",
-  });
+    description: "Contact GitaTalk support for help with your account, orders or readings.",
+    alternates: { canonical: `https://www.gitatalk.in/${params.lang}/contact` },
+    openGraph: {
+      title: "Contact Us",
+      description: "Contact GitaTalk support for help with your account, orders or readings.",
+      url: `https://www.gitatalk.in/${params.lang}/contact`,
+      siteName: "GitaTalk",
+      type: "website",
+    },
+  };
 }
 
-export { default } from "../../contact/page";
+export default function ContactLangPage() {
+  return <ContactPage />;
+}

@@ -58,7 +58,10 @@ export default function RefundPolicyPage() {
             <h2 className="text-base font-bold text-orange-500 mt-4">Contact for Support</h2>
             <p className={`text-sm leading-relaxed ${isDark ? "text-slate-300" : "text-gray-700"}`}>
               For any payment-related queries, please email us at: <br/>
-              <span className="font-bold text-orange-500">support@gitatalk.in</span>
+              <a href="mailto:support@gitatalk.in" className="font-bold text-orange-500 hover:underline">support@gitatalk.in</a>
+            </p>
+            <p className={`text-sm leading-relaxed ${isDark ? "text-slate-300" : "text-gray-700"}`}>
+              For the complete rules, see our <Link href="/terms" className="font-bold text-orange-500 hover:underline">Terms &amp; Refunds</Link>.
             </p>
           </section>
         </div>

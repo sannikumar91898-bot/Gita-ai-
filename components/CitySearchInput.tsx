@@ -1,6 +1,7 @@
 // components/CitySearchInput.tsx
 "use client";
 import { useState, useEffect } from "react";
+import { useApp } from "@/app/Providers";
 import { searchIndianCities } from "@/lib/indian-cities";
 
 interface City {
@@ -17,6 +18,10 @@ function labelOf(city: City): string {
 }
 
 export default function CitySearchInput({ value, onChange, onSelect, placeholder, className, autoFocus }: any) {
+  // Dropdown follows the page theme — it was hardcoded dark, which
+  // clashed on the light-theme Kundli / Matching pages.
+  const { theme } = useApp();
+  const isDark = theme !== "light";
   const [query, setQuery] = useState(value || "");
   const [cities, setCities] = useState<City[]>([]);
   const [showDropdown, setShowDropdown] = useState(false);
@@ -82,7 +87,7 @@ export default function CitySearchInput({ value, onChange, onSelect, placeholder
         className={className}
       />
       {showDropdown && query.trim().length >= 3 && (
-        <ul className="absolute z-50 w-full mt-1 bg-[#1e1e2d] border border-slate-700 rounded-xl max-h-52 overflow-y-auto shadow-2xl">
+        <ul className={`absolute z-50 w-full mt-1 border rounded-xl max-h-52 overflow-y-auto shadow-2xl ${isDark ? "bg-[#1e1e2d] border-slate-700" : "bg-white border-gray-200"}`}>
           {isLoading ? (
             <li className="p-3 text-gray-400 text-sm">Searching...</li>
           ) : cities.length > 0 ? (
@@ -103,7 +108,7 @@ export default function CitySearchInput({ value, onChange, onSelect, placeholder
                   }
                   setShowDropdown(false);
                 }}
-                className="p-3 text-white text-sm hover:bg-slate-700 cursor-pointer border-b border-slate-800 last:border-0"
+                className={`p-3 text-sm cursor-pointer border-b last:border-0 ${isDark ? "text-white hover:bg-slate-700 border-slate-800" : "text-gray-900 hover:bg-orange-50 border-gray-100"}`}
               >
                 📍 {labelOf(city)}
               </li>

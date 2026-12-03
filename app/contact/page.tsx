@@ -10,15 +10,66 @@ export default function ContactPage() {
   const { theme } = useApp();
   const isDark = theme === "dark";
   const [submitted, setSubmitted] = useState(false);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
 
   const pageClass = isDark ? "bg-[#0B0F19] text-slate-100" : "bg-[#FEF8EF] text-slate-900";
   const cardClass = isDark ? "border-slate-800 bg-[#151E2E] shadow-xl" : "border-orange-100 bg-white shadow-xl";
   const inputClass = `mt-1 w-full rounded-xl border px-4 py-3 text-sm outline-none transition-colors ${isDark ? "border-slate-700 bg-slate-800 text-white focus:border-orange-500" : "border-gray-200 bg-gray-50 text-slate-900 focus:border-orange-400"}`;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Yahan aap chaho toh koi EmailJS ya backend API laga sakte hain mail bhejne ke liye.
-    setSubmitted(true);
+    setBusy(true);
+    setError("");
+
+    // /api/support needs: category from its list, subject 3-120 chars,
+    // message 10-4000 chars. Build the ticket body from the contact form
+    // fields and cap lengths so the API never rejects a long message.
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const subject = `Contact message from ${trimmedName}`.slice(0, 120);
+    const header = `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\n`;
+    const body = `${header}${message.trim()}`.slice(0, 4000);
+
+    try {
+      const response = await fetch("/api/support", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        cache: "no-store",
+        body: JSON.stringify({
+          // "other" = general contact message (not a bug, payment or
+          // feedback report). Guests are accepted: the API saves the
+          // ticket with the supplied email and no user id.
+          category: "other",
+          subject,
+          message: body,
+          email: trimmedEmail,
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(data.error || "Unable to send your message. Please try again.");
+      }
+
+      // Only now, after a successful save, show the thank-you message.
+      setSubmitted(true);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Unable to send your message. Please try again.",
+      );
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -78,19 +129,24 @@ export default function ContactPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="text-xs font-bold text-gray-500">Your Name</label>
-                  <input type="text" required placeholder="Enter your name" className={inputClass} />
+                  <input type="text" required placeholder="Enter your name" value={name} onChange={(e) => setName(e.target.value)} className={inputClass} />
                 </div>
                 <div>
                   <label className="text-xs font-bold text-gray-500">Email Address</label>
-                  <input type="email" required placeholder="Enter your email" className={inputClass} />
+                  <input type="email" required placeholder="Enter your email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} />
                 </div>
               </div>
               <div>
                 <label className="text-xs font-bold text-gray-500">Message</label>
-                <textarea required placeholder="How can we help you?" rows={4} className={inputClass}></textarea>
+                <textarea required placeholder="How can we help you?" rows={4} value={message} onChange={(e) => setMessage(e.target.value)} className={inputClass}></textarea>
               </div>
-              <button type="submit" className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 py-3.5 text-sm font-bold text-white shadow-lg active:scale-[0.98] transition-transform">
-                <Send size={16} /> Send Message
+              {error && (
+                <p role="alert" className="p-4 bg-red-500/10 border border-red-500/20 rounded-xl text-red-500 text-sm font-bold text-center">
+                  {error}
+                </p>
+              )}
+              <button type="submit" disabled={busy} className="w-full flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 py-3.5 text-sm font-bold text-white shadow-lg active:scale-[0.98] transition-transform disabled:opacity-60">
+                <Send size={16} /> {busy ? "Sending..." : "Send Message"}
               </button>
             </form>
           )}
