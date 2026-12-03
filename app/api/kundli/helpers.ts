@@ -278,7 +278,44 @@ function getLangInstruction(lang: string): string {
   return map[lang] || map.hi;
 }
 
-// ---------- AI interpretation ----------
+// Cache key for a Kundli interpretation — shared by write + read so a
+// returning user gets their saved interpretation back on reload
+// (GET), instead of it silently disappearing.
+export function kundliCacheKey(params: {
+  dateOfBirth: string;
+  timeOfBirth: string;
+  placeOfBirth: string;
+  language: string;
+}): string {
+  return [
+    "kundli",
+    PROMPT_VERSION,
+    params.dateOfBirth,
+    params.timeOfBirth,
+    params.placeOfBirth.toLowerCase().replace(/\s+/g, ""),
+    params.language,
+  ].join("_");
+}
+
+/** The saved interpretation for these exact birth details, if one was cached. */
+export async function getCachedInterpretation(params: {
+  dateOfBirth: string;
+  timeOfBirth: string;
+  placeOfBirth: string;
+  language: string;
+}): Promise<string | null> {
+  try {
+    const cached = await db
+      .select()
+      .from(aiResponseCache)
+      .where(eq(aiResponseCache.questionKey, kundliCacheKey(params)))
+      .limit(1);
+    const text = cached[0]?.aiAnswer?.trim();
+    return text || null;
+  } catch {
+    return null;
+  }
+}
 export async function writeInterpretation(params: {
   name: string;
   dateOfBirth: string;
@@ -287,14 +324,12 @@ export async function writeInterpretation(params: {
   chart: KundliChart;
   language: string;
 }): Promise<{ text: string | null; status: InterpretationStatus }> {
-  const cacheKey = [
-    "kundli",
-    PROMPT_VERSION,
-    params.dateOfBirth,
-    params.timeOfBirth,
-    params.placeOfBirth.toLowerCase().replace(/\s+/g, ""),
-    params.language,
-  ].join("_");
+  const cacheKey = kundliCacheKey({
+    dateOfBirth: params.dateOfBirth,
+    timeOfBirth: params.timeOfBirth,
+    placeOfBirth: params.placeOfBirth,
+    language: params.language,
+  });
 
   try {
     const cached = await db
@@ -347,8 +382,8 @@ export async function writeInterpretation(params: {
                   `Use ONLY the calculated chart facts supplied; never invent placements. ` +
                   `Open with 2 specific, relatable observations drawn from Lagna, Moon sign and Nakshatra, so the person feels seen. ` +
                   `Then give short sections: Swabhav (Nature), Career, Rishte (Relationships), and Current Phase (using the running Mahadasha/Antardasha, with a sense of timing). ` +
-                  `Phrase insights as strong tendencies and phases ("yeh dasha aapko... ki taraf le jaati hai"), not as guaranteed events. ` +
-                  `NEVER write disclaimers like "no guarantee" inside the reflection. ` +
+                  `Phrase insights with the confidence of a Vedic astrologer: state what the book/rule says for this chart — "aisa hua to aisa hi hoga" — in simple words, using only the calculated chart facts. Give timing from the running Mahadasha/Antardasha. ` +
+                  `Do not use the word "guarantee" at all — neither to promise one nor to deny one; just say what the chart says. ` +
                   `NEVER create fear, mention death, serious illness, or say a dosha will cause harm. ` +
                   `Only mention a dosha if it is supported by the calculated chart facts. ` +
                   `Frame any challenge as "ek cheez par dhyan dein" with one simple, practical upay (habit, mindset, or a light ritual). ` +

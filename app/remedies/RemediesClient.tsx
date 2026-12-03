@@ -4,6 +4,7 @@
 import { ArrowLeft, Gem, Info, MessageCircle, Sparkles, Star, Home, Sun, User, Crown, HelpCircle } from "lucide-react";
 import Link from "next/link";
 import { useApp } from "../Providers";
+import { displayPlanet, resolveKundliLang } from "@/lib/kundli-i18n";
 
 // 🔥 10 Language Translation Helper
 const getUIText = (lang: string, key: string) => {
@@ -16,27 +17,30 @@ const getUIText = (lang: string, key: string) => {
       ring: "अनामिका", little: "कनिष्ठा", index: "तर्जनी", middle: "मध्यमा",
       bannerTitle: "ज्योतिषी - 24x7 उपलब्ध", bannerSub: "अपने नाम करें – पहली चैट FREE",
       home: "होम", chat: "चैट", daily: "राशिफल", profile: "प्रोफाइल",
-      prefill: "नमस्ते, मुझे मेरी कुंडली के हिसाब से सही रत्न पहनने की सलाह चाहिए। कौन सा रत्न मेरे लिए शुभ रहेगा?"
+      prefill: "नमस्ते, मुझे मेरी कुंडली के हिसाब से सही रत्न पहनने की सलाह चाहिए। कौन सा रत्न मेरे लिए शुभ रहेगा?",
+      honestNote: "यह एक सामान्य जानकारी है — यहाँ कोई व्यक्तिगत सिफारिश नहीं है, क्योंकि आपकी जन्म जानकारी (कुंडली) इस्तेमाल नहीं हुई है।", seoTitle: "ग्रहों के रत्न और उपाय क्या हैं?", seoDesc: "वैदिक ज्योतिष में हर ग्रह की एक खास ऊर्जा मानी जाती है। कभी-कभी कुंडली में कोई ग्रह कमजोर होता है, जिससे करियर, विवाह या स्वास्थ्य में दिक्कत आती है। रत्न को उस ग्रह की ऊर्जा को संतुलित करने का एक तरीका माना जाता है।", whyTitle: "रत्न पहनने से पहले ज्योतिषी से सलाह क्यों लें?", whyBody: "हर व्यक्ति की कुंडली अलग होती है। एक व्यक्ति को सूट करने वाला रत्न दूसरे को सूट नहीं भी कर सकता — गलत रत्न से आमतौर पर कोई फायदा नहीं होता, नुकसान नहीं। इसलिए रत्न पहनने से पहले अपनी कुंडली (खासकर लग्न और दशा) की जाँच कराना अच्छा रहता है।", faqTitle: "अक्सर पूछे जाने वाले प्रश्न (FAQs)", f1q: "क्या मैं नकली रत्न पहन सकता हूँ?", f1a: "ज्योतिष के अनुसार प्राकृतिक और बिना उपचार वाले रत्नों की सलाह दी जाती है, क्योंकि उनमें ग्रहों की ऊर्जा को ग्रहण करने की क्षमता मानी जाती है।", f2q: "मुझे कैसे पता चलेगा कि कौन सा रत्न मेरे लिए सही है?", f2a: "रत्न आमतौर पर लग्न के स्वामी और कुंडली के सबसे कमजोर शुभ ग्रह के आधार पर बताया जाता है। व्यक्तिगत सलाह के लिए 'Get Personal Recommendation' पर टैप करके हमारे ज्योतिषी से चैट करें।"
     },
     hinglish: { 
       title: "Gemstones & Remedies", sub: "Gemstones according to Planets", planet: "Planet", stone: "Stone", metal: "Metal", day: "Day", finger: "Finger", 
-      warning: "Note: Do not wear any gemstone without consulting an astrologer.", cta: "Get Personal Recommendation", 
+      warning: "Note: Do not wear any gemstone without consulting an astrologer.", cta: 'Get Personal Recommendation', 
       gold: "Gold", silver: "Silver", copper: "Copper", platinum: "Platinum", 
       sunday: "Sunday", monday: "Monday", tuesday: "Tuesday", wednesday: "Wednesday", thursday: "Thursday", friday: "Friday", saturday: "Saturday", 
       ring: "Ring Finger", little: "Little Finger", index: "Index Finger", middle: "Middle Finger",
       bannerTitle: "Astrologer - 24x7 Available", bannerSub: "Make them yours – First Chat FREE",
       home: "Home", chat: "Chat", daily: "Daily", profile: "Profile",
-      prefill: "Namaste, mujhe meri kundli ke hisaab se sahi ratna pehnne ki salah chahiye. Kaun sa ratna mere liye shubh rahega?"
+      prefill: "Namaste, mujhe meri kundli ke hisaab se sahi ratna pehnne ki salah chahiye. Kaun sa ratna mere liye shubh rahega?",
+      honestNote: "Yeh ek general reference hai — yahan koi personal recommendation nahi hai, kyunki aapki birth details (Kundli) use nahi hui hain.", seoTitle: "Planetary Remedies & Gemstones kya hain?", seoDesc: "Vedic Astrology mein har planet ki ek specific energy mani jati hai. Kabhi-kabhi Kundli mein koi planet weak hota hai, jisse career, marriage ya health mein dikkat aati hai. Ratna ko us planet ki energy ko balance karne ka ek tareeka mana jata hai.", whyTitle: "Ratna pehnne se pehle jyotishi se salah kyun lein?", whyBody: "Har vyakti ki Kundli alag hoti hai. Ek vyakti ko suit karne wala ratna dusre ko suit nahi bhi kar sakta — galat ratna se aam taur par koi fayda nahi hota, nuksaan nahi. Isliye ratna pehnne se pehle apni Kundli (khaas taur par Lagna aur Dasha) check karana achha rehta hai.", faqTitle: "Frequently Asked Questions (FAQs)", f1q: "Kya main artificial ratna pehen sakta hoon?", f1a: "Jyotish ke anusar natural aur untreated ratnon ki salah di jati hai, kyunki unmein planetary energies ko absorb karne ki capacity mani jati hai.", f2q: "Mujhe kaise pata chalega ki kaun sa ratna mere liye sahi hai?", f2a: "Ratna aam taur par Lagna ke swami aur Kundli ke sabse kamzor shubh planet ke basis par bataya jata hai. Personal salah ke liye 'Get Personal Recommendation' par tap karke hamare jyotishi se chat karein."
     },
     en: { 
       title: "Gemstones & Remedies", sub: "Gemstones according to Planets", planet: "Planet", stone: "Stone", metal: "Metal", day: "Day", finger: "Finger", 
-      warning: "Note: Do not wear any gemstone without consulting an astrologer.", cta: "Get Personal Recommendation", 
+      warning: "Note: Do not wear any gemstone without consulting an astrologer.", cta: 'Get Personal Recommendation', 
       gold: "Gold", silver: "Silver", copper: "Copper", platinum: "Platinum", 
       sunday: "Sunday", monday: "Monday", tuesday: "Tuesday", wednesday: "Wednesday", thursday: "Thursday", friday: "Friday", saturday: "Saturday", 
       ring: "Ring Finger", little: "Little Finger", index: "Index Finger", middle: "Middle Finger",
       bannerTitle: "Astrologer - 24x7 Available", bannerSub: "Make them yours – First Chat FREE",
       home: "Home", chat: "Chat", daily: "Daily", profile: "Profile",
-      prefill: "Hello, I want a personal gemstone recommendation based on my Kundli. Which stone will be auspicious for me?"
+      prefill: "Hello, I want a personal gemstone recommendation based on my Kundli. Which stone will be auspicious for me?",
+      honestNote: "This is a general reference — there is no personal recommendation here, because no birth details (Kundli) were used.", seoTitle: "What are Planetary Remedies & Gemstones?", seoDesc: "In Vedic Astrology, every planet is believed to carry a specific energy. Sometimes a planet in the birth chart (Kundli) is weak, which is linked to obstacles in career, marriage, or health. A gemstone (Ratna) is seen as one way to balance that planet's energy.", whyTitle: "Why consult an astrologer before wearing a gemstone?", whyBody: "Every individual has a unique birth chart. A stone that suits one person may simply not suit another — a wrong stone usually gives no benefit, not harm. That is why it is good to have your Kundli (especially the Ascendant and Dasha periods) checked before wearing any Ratna.", faqTitle: "Frequently Asked Questions (FAQs)", f1q: "Can I wear an artificial gemstone?", f1a: "Astrologically, natural and untreated gemstones are recommended because they are believed to have the crystalline structure to absorb and transmit planetary energies.", f2q: "How do I know which stone suits me?", f2a: "The gemstone is usually recommended based on the Lord of your Ascendant (Lagna) and the weakest benefic planet in your chart. Tap on 'Get Personal Recommendation' to chat with our AI astrologer."
     },
     te: { 
       title: "రత్నాలు & పరిహారాలు", sub: "గ్రహాల ప్రకారం రత్నాలు", planet: "గ్రహం", stone: "రత్నం", metal: "లోహం", day: "రోజు", finger: "వేలు", 
@@ -130,7 +134,7 @@ export default function RemediesPage() {
 
   const t = (key: string) => getUIText(lang, key);
 
-  const getLocalizedPlanet = (p: any) => lang === "hi" ? p.planetHi : p.planetKey;
+  const getLocalizedPlanet = (p: any) => displayPlanet(p.planetKey, resolveKundliLang(lang));
   const getLocalizedStone = (s: any) => lang === "hi" ? s.stoneHi : s.stoneKey;
 
   const pageClass = isDark ? "bg-[#0A0F19] text-slate-100" : "bg-[#FEF8EF] text-slate-900";
@@ -159,7 +163,7 @@ export default function RemediesPage() {
         "name": "Can I wear a gemstone without consulting an astrologer?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "It is not recommended. Wearing a wrong gemstone can amplify negative energies. Always get your Kundli analyzed before wearing a Ratna."
+          "text": "It is not recommended. A wrong gemstone usually gives no benefit. Always get your Kundli analyzed before wearing a Ratna."
         }
       }
     ]
@@ -174,7 +178,7 @@ export default function RemediesPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 pt-4 space-y-5">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-4 space-y-5">
         
         {/* HEADER */}
         <header className={`flex items-center gap-3 rounded-2xl border p-4 sm:p-5 ${cardClass}`}>
@@ -189,6 +193,15 @@ export default function RemediesPage() {
           </div>
           <Gem className="text-[#ff6b00]" size={26} />
         </header>
+
+        {/* HONESTY NOTE — this page uses no birth data, so it cannot
+            give a personal recommendation. Saying so plainly, on the
+            page, before the table. */}
+        <div className={`rounded-xl border p-4 ${isDark ? "border-amber-500/30 bg-amber-500/5" : "border-amber-200 bg-amber-50"}`}>
+          <p className={`text-[13px] font-semibold leading-relaxed ${isDark ? "text-amber-300" : "text-amber-800"}`}>
+            {t("honestNote")}
+          </p>
+        </div>
 
         {/* WARNING BOX */}
         <div className={`rounded-xl border p-4 relative overflow-hidden ${isDark ? "border-rose-500/30 bg-[#2a151a]" : "border-red-200 bg-red-50"}`}>
@@ -255,35 +268,35 @@ export default function RemediesPage() {
           <Sparkles size={20} /> {t("cta")}
         </Link>
 
-        {/* 🔥 SEO CONTENT BLOCK (For Ranking) */}
+        {/* 🔥 SEO CONTENT BLOCK (For Ranking) — translated, not English-only */}
         <section className={`mt-8 px-5 sm:px-7 py-6 w-full rounded-[1.5rem] border ${isDark ? "border-slate-800/60 bg-[#0c111b]" : "border-orange-100 bg-white"} space-y-4`}>
           <h2 className={`text-[18px] sm:text-[20px] font-bold ${isDark ? "text-white" : "text-gray-900"}`}>
-            What are Planetary Remedies & Gemstones?
+            {t("seoTitle")}
           </h2>
           
           <p className={`text-[13px] sm:text-[14px] leading-relaxed ${isDark ? "text-slate-300" : "text-gray-600"}`}>
-            In Vedic Astrology, every planet emits a specific vibration that influences our lives. Sometimes, certain planets in our birth chart (Kundli) are weak or placed in unfavorable houses, causing obstacles in career, marriage, or health. Wearing a specific gemstone (Ratna) acts as a cosmic filter to strengthen the positive energies of that planet.
+            {t("seoDesc")}
           </p>
 
           <div className={`p-4 rounded-xl border ${isDark ? "border-amber-500/20 bg-amber-500/5" : "border-amber-200 bg-amber-50"}`}>
             <h3 className={`text-[15px] font-bold mb-2 flex items-center gap-2 ${isDark ? "text-amber-400" : "text-amber-700"}`}>
-              <HelpCircle size={18} /> Why should you consult an astrologer before wearing a gemstone?
+              <HelpCircle size={18} /> {t("whyTitle")}
             </h3>
             <p className={`text-[13px] leading-relaxed ${isDark ? "text-slate-300" : "text-gray-700"}`}>
-              Every individual has a unique birth chart. A gemstone that brings immense wealth to one person can bring severe misfortunes to another if it activates a malefic (negative) planet. Therefore, it is highly recommended to analyze your Kundli (especially the Ascendant and Dasha periods) before wearing any Ratna.
+              {t("whyBody")}
             </p>
           </div>
 
-          <h3 className={`text-[15px] font-bold mt-4 ${isDark ? "text-white" : "text-gray-900"}`}>Frequently Asked Questions (FAQs)</h3>
+          <h3 className={`text-[15px] font-bold mt-4 ${isDark ? "text-white" : "text-gray-900"}`}>{t("faqTitle")}</h3>
           
           <div className="space-y-3 mt-2">
             <div>
-              <p className={`text-[13.5px] font-bold ${isDark ? "text-slate-200" : "text-gray-800"}`}>Q: Can I wear an artificial gemstone?</p>
-              <p className={`text-[13px] leading-relaxed mt-1 ${isDark ? "text-slate-400" : "text-gray-600"}`}>A: Astrologically, natural and untreated gemstones are recommended because they have the required crystalline structure to absorb and transmit planetary energies.</p>
+              <p className={`text-[13.5px] font-bold ${isDark ? "text-slate-200" : "text-gray-800"}`}>Q: {t("f1q")}</p>
+              <p className={`text-[13px] leading-relaxed mt-1 ${isDark ? "text-slate-400" : "text-gray-600"}`}>A: {t("f1a")}</p>
             </div>
             <div>
-              <p className={`text-[13.5px] font-bold ${isDark ? "text-slate-200" : "text-gray-800"}`}>Q: How do I know which stone suits me?</p>
-              <p className={`text-[13px] leading-relaxed mt-1 ${isDark ? "text-slate-400" : "text-gray-600"}`}>A: The gemstone is usually recommended based on the Lord of your Ascendant (Lagna) and the weakest benefic planet in your chart. Tap on "Get Personal Recommendation" to chat with our AI astrologer.</p>
+              <p className={`text-[13.5px] font-bold ${isDark ? "text-slate-200" : "text-gray-800"}`}>Q: {t("f2q")}</p>
+              <p className={`text-[13px] leading-relaxed mt-1 ${isDark ? "text-slate-400" : "text-gray-600"}`}>A: {t("f2a")}</p>
             </div>
           </div>
         </section>
@@ -291,8 +304,8 @@ export default function RemediesPage() {
         {/* 🔥 LEGAL FOOTER (For Trust & DPDP Act Compliance) */}
         <footer className="mt-4 pt-6 pb-2 border-t border-slate-800/80 w-full text-center">
           <div className="flex flex-wrap justify-center gap-4 mb-4 text-[12px] font-semibold text-slate-400">
-            <Link href="/privacy-policy" className="hover:text-[#ff6b00] transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-[#ff6b00] transition-colors">Terms & Refund Policy</Link>
+            <Link href={`/${lang}/privacy-policy`} className="hover:text-[#ff6b00] transition-colors">Privacy Policy</Link>
+            <Link href={`/${lang}/terms`} className="hover:text-[#ff6b00] transition-colors">Terms & Refund Policy</Link>
             <a href="mailto:gitaaisupport@gmail.com" className="hover:text-[#ff6b00] transition-colors">Contact Us</a>
           </div>
           <p className="text-[11px] text-slate-500">
@@ -324,7 +337,7 @@ export default function RemediesPage() {
 
         {/* Bottom Navigation Bar */}
         <nav className={`border-t w-full ${navClass}`}>
-          <div className="max-w-4xl mx-auto flex justify-around items-center pt-2.5 pb-5 px-2">
+          <div className="max-w-7xl mx-auto flex justify-around items-center pt-2.5 pb-5 px-2">
             <Link href="/" className="flex flex-col items-center gap-1 hover:text-orange-500 transition-colors">
               <Home size={22} />
               <span className="text-[11px] font-medium">{t("home")}</span>

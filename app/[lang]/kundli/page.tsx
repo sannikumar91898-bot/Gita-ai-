@@ -7,10 +7,10 @@ export async function generateMetadata({ params }: { params: { lang: string } })
   const isHindi = params.lang === 'hi';
   
   return {
-    title: isHindi ? 'ऑनलाइन कुंडली मिलान - GitaTalk' : 'Free Online Kundli - GitaTalk',
+    title: isHindi ? 'ऑनलाइन कुंडली - GitaTalk' : 'Free Online Kundli - GitaTalk',
     description: isHindi 
-      ? 'अपनी जन्म कुंडली ऑनलाइन बनाएं और AI ज्योतिषी से सटीक भविष्यवाणी पाएं।' 
-      : 'Generate your birth chart online and get accurate predictions from AI Astrologer.',
+      ? 'अपनी जन्म कुंडली ऑनलाइन बनाएं और AI ज्योतिषी से अपने बारे में जानें।' 
+      : 'Generate your birth chart online and learn about yourself from our AI astrologer.',
     // 2. Canonical URL
     alternates: {
       canonical: `https://www.gitatalk.in/${params.lang}/kundli`,

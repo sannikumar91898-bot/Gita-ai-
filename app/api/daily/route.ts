@@ -1,5 +1,6 @@
 // app/api/daily/route.ts
 import { NextResponse } from "next/server";
+import { currentMoonSign } from "@/vedic";
 
 export const dynamic = "force-dynamic";
 
@@ -51,10 +52,10 @@ const FALLBACK_DATA: Record<string, Record<string, DailyReading>> = {
     gu: { focus: "સંચાર શક્તિ આજે પ્રબળ રહેશે. સંબંધોમાં જૂની ગેરસમજ ફરી ઊભી થઈ શકે છે. તેને દૂર કરવા અમારા જ્યોતિષી સાથે વાત કરો.", luckyColour: { name: "લીલો", hex: "#22C55E" }, luckyNumber: 5, affirmation: "હું સ્પષ્ટ અને પ્રામાણિકતાથી વાત કરું છું." },
     ml: { focus: "ആശയവിനിമയ ശേഷി ഇന്ന് ശക്തമായിരിക്കും. ബന്ധങ്ങളിൽ പഴയ തെറ്റിദ്ധാരണ വീണ്ടും ഉയർന്നേക്കാം. അത് ഒഴിവാക്കാൻ ഞങ്ങളുടെ ജ്യോതിഷിയുമായി സംസാരിക്കുക.", luckyColour: { name: "പച്ച", hex: "#22C55E" }, luckyNumber: 5, affirmation: "ഞാൻ വ്യക്തമായും സത്യസന്ധമായും സംസാരിക്കുന്നു." },
   },
-  Kark: {
-    hi: { focus: "भावनाएं आज प्रबल रहेंगी। मन में कोई डर बना रह सकता है। अपने मन की बात हमारी महिला ज्योतिषी को बताएं।", luckyColour: { name: "चांदी", hex: "#C0C0C0" }, luckyNumber: 2, affirmation: "मैं अपनी भावनाओं को सुरक्षित महसूस करता हूँ।" },
-    hinglish: { focus: "Bhavnaein aaj strong rahengi. Mann mein koi darr reh sakta hai. Apne mann ki baat humari Mahila Jyotishi ko batayein.", luckyColour: { name: "Chandi", hex: "#C0C0C0" }, luckyNumber: 2, affirmation: "Mein apni feelings ko safe feel karta hoon." },
-    en: { focus: "Emotions run high today. An inner fear might linger. Share your heart with our Female Astrologer to find emotional stability.", luckyColour: { name: "Silver", hex: "#C0C0C0" }, luckyNumber: 2, affirmation: "I feel safe and secure with my emotions." },
+  Karka: {
+    hi: { focus: "भावनाएं आज प्रबल रहेंगी। खुद को थोड़ी extra kindness दें — एक शांत पल, कोई अपना, एक छोटी सी दिनचर्या। मन की बात हमारी महिला ज्योतिषी से कहें।", luckyColour: { name: "चांदी", hex: "#C0C0C0" }, luckyNumber: 2, affirmation: "मैं अपनी भावनाओं को सुरक्षित महसूस करता हूँ।" },
+    hinglish: { focus: "Bhavnaein aaj strong rahengi. Khud ko thodi extra kindness dein — ek shaant pal, koi apna, ek chhoti si routine. Mann ki baat humari Mahila Jyotishi se kahein.", luckyColour: { name: "Chandi", hex: "#C0C0C0" }, luckyNumber: 2, affirmation: "Mein apni feelings ko safe feel karta hoon." },
+    en: { focus: "Emotions run high today. Give yourself a little extra kindness — a quiet moment, a familiar face, a small routine. Share your heart with our female astrologer if you want a listening ear.", luckyColour: { name: "Silver", hex: "#C0C0C0" }, luckyNumber: 2, affirmation: "I feel safe and secure with my emotions." },
     te: { focus: "భావోద్వేగాలు ఈరోజు బలంగా ఉంటాయి. లోపల ఏదో భయం ఉండవచ్చు. మీ మనసులోని మాట మా మహిళా జ్యోతిష్యురాలికి చెప్పండి.", luckyColour: { name: "వెండి", hex: "#C0C0C0" }, luckyNumber: 2, affirmation: "నేను నా భావోద్వేగాలతో సురక్షితంగా ఉన్నాను." },
     ta: { focus: "இன்று உணர்வுகள் அதிகமாக இருக்கும். உள்ளே ஏதோ பயம் இருக்கலாம். எங்கள் பெண் ஜோதிடருடன் மனதில் உள்ளதை பகிருங்கள்.", luckyColour: { name: "வெள்ளி", hex: "#C0C0C0" }, luckyNumber: 2, affirmation: "என் உணர்வுகளுடன் நான் பாதுகாப்பாக உணர்கிறேன்." },
     kn: { focus: "ಇಂದು ಭಾವನೆಗಳು ತೀವ್ರವಾಗಿರುತ್ತವೆ. ಒಳಗೆ ಏನೋ ಭಯವಿರಬಹುದು. ನಿಮ್ಮ ಮನಸ್ಸಿನ ಮಾತು ನಮ್ಮ ಮಹಿಳಾ ಜ್ಯೋತಿಷಿಯೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ.", luckyColour: { name: "ಬೆಳ್ಳಿ", hex: "#C0C0C0" }, luckyNumber: 2, affirmation: "ನಾನು ನನ್ನ ಭಾವನೆಗಳೊಂದಿಗೆ ಸುರಕ್ಷಿತವಾಗಿದ್ದೇನೆ." },
@@ -100,9 +101,9 @@ const FALLBACK_DATA: Record<string, Record<string, DailyReading>> = {
     ml: { focus: "സന്തുലിതാവസ്ഥ നിലനിർത്താനുള്ള ദിവസം. പങ്കാളിത്ത തീരുമാനങ്ങൾ വൈകിയേക്കാം. ശരിയായ ദിശയ്ക്കായി ജ്യോതിഷിയുമായി സംസാരിക്കുക.", luckyColour: { name: "നീല", hex: "#3B82F6" }, luckyNumber: 6, affirmation: "ഞാൻ എന്റെ ജീവിതത്തിൽ സന്തുലനം കൊണ്ടുവരുന്നു." },
   },
   Vrishchik: {
-    hi: { focus: "गहरी अंतर्दृष्टि का दिन है। गुप्त शत्रुओं से सावधान रहें। बड़े नुकसान से बचने के लिए ज्योतिषी से सलाह लें।", luckyColour: { name: "गहरा लाल", hex: "#991B1B" }, luckyNumber: 8, affirmation: "मैं अपनी आंतरिक शक्ति से सुरक्षित हूँ।" },
-    hinglish: { focus: "Gehri insight ka din hai. Hidden shatruon se sawdhan rahein. Bade nuksan se bachne ke liye Jyotishi se salah lein.", luckyColour: { name: "Gehra Laal", hex: "#991B1B" }, luckyNumber: 8, affirmation: "Mein apni inner power se safe hoon." },
-    en: { focus: "A day of deep intuition. Be cautious of hidden enemies. Protect yourself from losses by seeking advice from our Astrologer.", luckyColour: { name: "Dark Red", hex: "#991B1B" }, luckyNumber: 8, affirmation: "I am protected by my inner strength." },
+    hi: { focus: "गहरी अंतर्दृष्टि का दिन है। अपने मन की सुनें, जल्दबाजी में कोई फैसला न लें — आज एक शांत कदम काफी है। मन भारी लगे तो ज्योतिषी से बात करें।", luckyColour: { name: "गहरा लाल", hex: "#991B1B" }, luckyNumber: 8, affirmation: "मैं अपनी आंतरिक शक्ति से सुरक्षित हूँ।" },
+    hinglish: { focus: "Gehri insight ka din hai. Apne mann ki sunein, jaldbaazi mein koi decision na lein — aaj ek shaant kadam kaafi hai. Mann bhaari lage toh Jyotishi se baat karein.", luckyColour: { name: "Gehra Laal", hex: "#991B1B" }, luckyNumber: 8, affirmation: "Mein apni inner power se safe hoon." },
+    en: { focus: "A day of deep intuition. Trust what you feel, and avoid hasty decisions — one calm step at a time is enough today. If something feels heavy, talk it through with our astrologer.", luckyColour: { name: "Dark Red", hex: "#991B1B" }, luckyNumber: 8, affirmation: "I am protected by my inner strength." },
     te: { focus: "లోతైన అంతర్దృష్టి రోజు. దాచిన శత్రువుల పట్ల జాగ్రత్తగా ఉండండి. పెద్ద నష్టాలను నివారించడానికి జ్యోతిష్యుడిని సంప్రదించండి.", luckyColour: { name: "ముదురు ఎరుపు", hex: "#991B1B" }, luckyNumber: 8, affirmation: "నేను నా అంతర్గత శక్తితో సురక్షితంగా ఉన్నాను." },
     ta: { focus: "ஆழ்ந்த உள்ளுணர்வு நாள். மறைவான எதிரிகளை கவனியுங்கள். பெரிய இழப்புகளை தவிர்க்க ஜோதிடரை அணுகவும்.", luckyColour: { name: "அடர் சிவப்பு", hex: "#991B1B" }, luckyNumber: 8, affirmation: "என் உள் சக்தியால் நான் பாதுகாக்கப்படுகிறேன்." },
     kn: { focus: "ಆಳವಾದ ಒಳನೋಟದ ದಿನ. ಗುಪ್ತ ಶತ್ರುಗಳ ಬಗ್ಗೆ ಜಾಗ್ರತೆ ವಹಿಸಿ. ದೊಡ್ಡ ನಷ್ಟಗಳನ್ನು ತಪ್ಪಿಸಲು ಜ್ಯೋತಿಷಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ.", luckyColour: { name: "ಗಾಢ ಕೆಂಪು", hex: "#991B1B" }, luckyNumber: 8, affirmation: "ನಾನು ನನ್ನ ಆಂತರಿಕ ಶಕ್ತಿಯಿಂದ ಸುರಕ್ಷಿತವಾಗಿದ್ದೇನೆ." },
@@ -187,15 +188,32 @@ export async function GET(request: Request) {
   try {
     const signBucket = FALLBACK_DATA[formattedSign] || FALLBACK_DATA.General;
     // Agar us language me data hai to wahi, warna English fallback
-    const fallback = signBucket[safeLang] || signBucket.en || signBucket.hinglish;
-    
+    const base = signBucket[safeLang] || signBucket.en || signBucket.hinglish;
+
+    // "Daily" ko actually daily banayein: lucky number har din badalta
+    // hai (date + sign se seeded, 1-9), aur aaj ka Chandra sign real
+    // transit se aata hai — focus text per-sign general guidance hai,
+    // isliye use "accurate"/"sahi" nahi kaha jata.
+    const todayStr = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Kolkata",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(new Date());
+    let seed = 0;
+    for (const ch of `${todayStr}:${formattedSign}`) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+    const moon = currentMoonSign(new Date());
+
     const reading = {
-      ...fallback,
+      ...base,
+      luckyNumber: (seed % 9) + 1,
       signName: sign,
-      source: "Local Fallback",
+      date: todayStr,
+      moonSign: moon.rashiName,
+      source: "daily",
     };
 
-    return NextResponse.json({ reading, source: "local" });
+    return NextResponse.json({ reading, source: "daily" });
   } catch (error) {
     console.error("Daily API Error:", error);
     

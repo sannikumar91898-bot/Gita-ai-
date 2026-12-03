@@ -23,7 +23,30 @@ const groqClient = groqApiKey ? new OpenAI({ baseURL: "https://api.groq.com/open
 const FREE_FACE_SCAN_LIMIT = 2;
 const COST_PER_FACE_SCAN_PAISE = TOOL_PRICE_PAISE["face-reading"]; // ₹2, unchanged — see lib/tool-pricing.ts
 
-function getLanguageInstruction(lang: string): string { /* आपका पुराना कोड */ return "Reply strictly in Hinglish."; }
+function getLanguageInstruction(lang: string): string {
+  const map: Record<string, string> = {
+    hi: "Reply strictly in pure Hindi (Devanagari script).",
+    hinglish: "Reply strictly in Hinglish (Roman Hindi mixed with English).",
+    en: "Reply strictly in English.",
+    te: "Reply strictly in Telugu (తెలుగు).",
+    ta: "Reply strictly in Tamil (தமிழ்).",
+    kn: "Reply strictly in Kannada (ಕನ್ನಡ).",
+    bn: "Reply strictly in Bengali (বাংলা).",
+    mr: "Reply strictly in Marathi (मराठी).",
+    gu: "Reply strictly in Gujarati (ગુજરાતી).",
+    ml: "Reply strictly in Malayalam (മലയാളം).",
+  };
+  return map[lang] || map["hinglish"];
+}
+
+function getRejectionMessage(lang: string): string {
+  const map: Record<string, string> = {
+    hi: "कृपया अपने चेहरे की साफ़ और सीधी फोटो अपलोड करें। चेहरा अच्छी रोशनी में स्पष्ट दिखना चाहिए।",
+    hinglish: "Kripya apne chehre ki saaf aur seedhi photo upload karein. Chehra acchi roshni mein clear dikhna chahiye.",
+    en: "Please upload a clear, front-facing photo of your face. Your face should be clearly visible in good light.",
+  };
+  return map[lang] || map["en"];
+}
 function getPsychologicalUnauthorizedMessage(lang: string): string { return "Please login."; }
 function getAIFailureMessage(lang: string): string { return "AI server busy."; }
 function safeParseJSON(text: string): any {
@@ -81,7 +104,13 @@ export async function POST(request: Request) {
 
     const bytes = await imageFile.arrayBuffer();
     const base64Image = Buffer.from(bytes).toString("base64");
-    const prompt = `You are a warm, empathetic Vedic Face Reader who listens first. Begin in your mind by acknowledging what this person may be feeling right now, then share the reading gently, in simple everyday words — no heavy jargon, no scary predictions, no fear. Phrase insights as tendencies and phases, not guaranteed events. Never mention death, serious illness, or say a feature will cause harm. If something looks difficult, frame it softly as "ek cheez par dhyan dein" with one simple, free, practical step. Reply in ${language}. Return JSON with title, insight, hook, suggestedChatPrompt.`;
+    const prompt = `You are a warm, empathetic Vedic Face Reader who listens first. Begin in your mind by acknowledging what this person may be feeling right now, then share the reading confidently, as per the face-reading rules for what you see — "aisa hua to aisa hi hota hai" — in simple everyday words, no heavy jargon, no scary predictions, no fear. Do not use the word "guarantee". Never mention death, serious illness, or say a feature will cause harm. If something looks difficult, frame it softly as "ek cheez par dhyan dein" with one simple, free, practical step. ${getLanguageInstruction(language)}
+
+IMAGE VALIDATION (CRITICAL):
+If the image is NOT a clear, front-facing human face (e.g., a wall, a dog, a hand, a document, a blurry photo, or anything with no clearly visible face), return EXACTLY:
+{"isFace": false, "rejectionMessage": "${getRejectionMessage(language)}"}
+
+If the image IS a clear face, return ONLY a valid JSON object with isFace: true, title, insight, hook, suggestedChatPrompt.`;
 
     let aiText: string;
     try {
@@ -94,6 +123,30 @@ export async function POST(request: Request) {
     const result = safeParseJSON(aiText);
     if (!result) return NextResponse.json({ error: "AI_ERROR" }, { status: 500 });
     if (result.error === "INVALID_IMAGE") return NextResponse.json(result, { status: 422 });
+
+    // No face in the photo → 422, NO charge (same gate Palmistry has
+    // with isHand). A wall or a dog must never get a fabricated
+    // reading, and must never be charged for one.
+    if (result.isFace === false) {
+      return NextResponse.json(
+        {
+          error: "INVALID_IMAGE",
+          message: result.rejectionMessage || getRejectionMessage(language),
+        },
+        { status: 422 },
+      );
+    }
+
+    // Empty/garbage output is NOT a success: 500 without charging.
+    // (Previously the "..." fallbacks below charged the user for
+    // empty model output.)
+    const title = typeof result.title === "string" ? result.title.trim() : "";
+    const insight = typeof result.insight === "string" ? result.insight.trim() : "";
+    const hook = typeof result.hook === "string" ? result.hook.trim() : "";
+    if (!title || !insight || !hook) {
+      console.error("[face] Empty model output:", aiText.slice(0, 200));
+      return NextResponse.json({ error: "AI_ERROR", message: getAIFailureMessage(language) }, { status: 500 });
+    }
 
     if (!isPremium) {
       // Guarded updates (like Kundli): a concurrent request cannot
@@ -108,7 +161,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       success: true,
-      result: { title: result.title || "Face Reading", insight: result.insight || "...", hook: result.hook || "...", suggestedChatPrompt: result.suggestedChatPrompt || "..." },
+      result: { title, insight, hook, suggestedChatPrompt: typeof result.suggestedChatPrompt === "string" ? result.suggestedChatPrompt : "" },
       scansLeft: isPremium ? "Unlimited" : Math.max(0, freeScansLeft - 1),
       pricePaise: COST_PER_FACE_SCAN_PAISE,
       priceRupees: TOOL_PRICE_RUPEES["face-reading"],

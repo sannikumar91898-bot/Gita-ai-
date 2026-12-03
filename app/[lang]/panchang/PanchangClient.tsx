@@ -1,6 +1,7 @@
 // app/[lang]/panchang/PanchangClient.tsx
 "use client";
 
+import { useState, useEffect } from "react";
 import { ArrowLeft, CalendarDays, Sun, Moon, Flame, MessageCircle, AlertCircle } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -10,6 +11,39 @@ import {
   saveChatContext,
   CHAT_GITA_ROUTE,
 } from "@/lib/chat-context";
+
+interface PanchangData {
+  date: string;
+  vaar: string;
+  vaarHi: string;
+  tithi: string;
+  tithiNumber: number;
+  paksha: string;
+  pakshaHi: string;
+  nakshatra: string;
+  yoga: string;
+  karan: string;
+  sunrise: string | null;
+  sunset: string | null;
+  rahuKaal: string | null;
+  abhijit: string | null;
+}
+
+// "Today" in India time, not UTC — the Panchang is for the Indian day.
+function todayIST(): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+}
+
+// DD/MM/YYYY for display.
+function formatDate(iso: string): string {
+  const [y, m, d] = iso.split("-");
+  return y && m && d ? `${d}/${m}/${y}` : iso;
+}
 
 // 🔥 10 Language Translation Helper
 const getUIText = (lang: string, key: string) => {
@@ -27,7 +61,8 @@ const getUIText = (lang: string, key: string) => {
       faqTitle: "अक्सर पूछे जाने वाले प्रश्न (FAQs)",
       f1q: "राहु काल क्या है?", f1a: "राहु काल दिन का वह समय होता है जो शुभ कार्यों के लिए अशुभ माना जाता है। इस दौरान नई शुरुआत या पूजा-पाठ नहीं करना चाहिए।",
       f2q: "पंचांग क्यों देखा जाता है?", f2a: "पंचांग से हमें दिन की शुभता और अशुभता का पता चलता है। यह बताता है कि किस समय कौन सा काम करना सही रहेगा।",
-      disclaimer: "यह पंचांग सामान्य जानकारी के लिए है। सटीक गणना के लिए ज्योतिषी से परामर्श लें।"
+      disclaimer: "यह पंचांग सामान्य जानकारी के लिए है। सटीक गणना के लिए ज्योतिषी से परामर्श लें।",
+      nakshatra: "नक्षत्र", yoga: "योग", karan: "करण", vaar: "वार", sunrise: "सूर्योदय", dateLabel: "तारीख", reassure: "आज का दिन आपकी ओर है — पंचांग देखकर दिन की शुरुआत करें, बाकी सब धीरे-धीरे ठीक होगा।", note: "ये मान सूर्योदय (दिल्ली) के समय के हैं। तिथि दिन के बीच में भी बदल सकती है।", loading: "पंचांग लोड हो रहा है...", loadError: "पंचांग लोड नहीं हो पाया। कृपया फिर प्रयास करें।", todayBtn: "आज", approx: "(लगभग)", cityNote: "दिल्ली के लिए",
     },
     hinglish: { 
       title: "Daily Panchang", today: "Aaj Ka Panchang", tithi: "Tithi", shukla: "Shukla Paksha", 
@@ -42,7 +77,8 @@ const getUIText = (lang: string, key: string) => {
       faqTitle: "Frequently Asked Questions (FAQs)",
       f1q: "Rahu Kaal kya hai?", f1a: "Rahu Kaal din ka voh samay hota hai jo shubh kaamon ke liye ashubh mana jata hai. Is dauran nayi shuruaat ya pooja-path nahi karni chahiye.",
       f2q: "Panchang kyun dekha jata hai?", f2a: "Panchang se hamein din ki shubhta aur ashubhta ka pata chalta hai. Yeh batata hai ki kis samay kaun sa kaam karna sahi rahega.",
-      disclaimer: "Yeh panchang samanya jankari ke liye hai. Satik ganna ke liye jyotishi se paramarsh lein."
+      disclaimer: "Yeh panchang samanya jankari ke liye hai. Satik ganna ke liye jyotishi se paramarsh lein.",
+      nakshatra: "Nakshatra", yoga: "Yoga", karan: "Karan", vaar: "Vaar", sunrise: "Sunrise", dateLabel: "Date", reassure: "Aaj ka din aapki taraf hai — Panchang dekhkar din ki shuruaat karein, baaki sab dheere-dheere theek hoga.", note: "Ye values sunrise (Delhi) ke samay ki hain. Tithi din ke beech mein bhi badal sakti hai.", loading: "Panchang load ho raha hai...", loadError: "Panchang load nahi ho paya. Kripya phir try karein.", todayBtn: "Aaj", approx: "(approx)", cityNote: "Delhi ke liye",
     },
     en: { 
       title: "Daily Panchang", today: "Today's Panchang", tithi: "Tithi", shukla: "Shukla Paksha", 
@@ -57,7 +93,8 @@ const getUIText = (lang: string, key: string) => {
       faqTitle: "Frequently Asked Questions (FAQs)",
       f1q: "What is Rahu Kaal?", f1a: "Rahu Kaal is the time of the day which is considered inauspicious for starting new or auspicious activities.",
       f2q: "Why is Panchang observed?", f2a: "Panchang helps us understand the auspiciousness of the day and the right time to perform specific activities.",
-      disclaimer: "This Panchang is for general information. Consult an astrologer for accurate calculations."
+      disclaimer: "This Panchang is for general information. Consult an astrologer for accurate calculations.",
+      nakshatra: "Nakshatra", yoga: "Yoga", karan: "Karan", vaar: "Day", sunrise: "Sunrise", dateLabel: "Date", reassure: "Today is a good day to begin — check the Panchang, plan calmly, and take one step at a time.", note: "These values are at sunrise (Delhi). A tithi can change mid-day.", loading: "Loading Panchang...", loadError: "Panchang could not be loaded. Please try again.", todayBtn: "Today", approx: "(approx)", cityNote: "for Delhi",
     },
     te: { 
       title: "దైనందిన పంచాంగం", today: "నేటి పంచాంగం", tithi: "తిథి", shukla: "శుక్ల పక్షం", 
@@ -172,18 +209,55 @@ export default function PanchangClient() {
   const cardClass = isDark ? "border-slate-800 bg-[#151d2c] shadow-lg" : "border-orange-100 bg-white shadow-xl";
   const innerCardClass = isDark ? "border-slate-800 bg-[#0A0F19]" : "border-orange-100 bg-orange-50";
 
-  // 🔥 Chat handoff (lib/chat-context.ts): the values the Panchang page
-  // displays go to Gita ji's chat as an editable draft. The page shows
-  // static values (no date, no Nakshatra) — the summary repeats exactly
-  // what is displayed, nothing invented. Never auto-sent.
+  // Real Panchang from /api/panchang — computed from astronomy, never
+  // hardcoded. Free, no login.
+  const [date, setDate] = useState<string>(todayIST());
+  const [data, setData] = useState<PanchangData | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    setLoadError("");
+    fetch(`/api/panchang?date=${date}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("load failed"))))
+      .then((json) => {
+        if (!cancelled) {
+          setData(json);
+          setLoading(false);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setLoadError(t("loadError"));
+          setLoading(false);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [date]);
+
+  // Chat handoff (lib/chat-context.ts): the REAL computed values go to
+  // Gita ji's chat as an editable draft — Tithi name + Paksha,
+  // Nakshatra, Yoga, Karan, sunrise. Never auto-sent.
   const handleChatNow = () => {
+    if (!data) return;
     const summaryText = buildChatSummary(
       "panchang",
       {
-        tithi: t("shukla"),
-        rahuKaal: "12:00 PM - 1:30 PM",
-        shubhMuhurat: "10:15 AM - 11:45 AM",
-        sunset: "06:15 PM",
+        date: formatDate(data.date),
+        tithi: `${data.tithi} (${data.tithiNumber})`,
+        paksha: data.paksha,
+        nakshatra: data.nakshatra,
+        yoga: data.yoga,
+        karan: data.karan,
+        sunrise: data.sunrise ?? undefined,
+        rahuKaal: data.rahuKaal ?? undefined,
+        shubhMuhurat: data.abhijit ? `${data.abhijit} ${t("approx")}` : undefined,
+        sunset: data.sunset ?? undefined,
       },
       lang || "hi",
     );
@@ -205,7 +279,7 @@ export default function PanchangClient() {
       
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 pt-4 space-y-5">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-4 space-y-5">
         
         {/* HEADER */}
         <header className={`flex items-center gap-3 rounded-2xl border p-4 sm:p-5 ${cardClass}`}>
@@ -220,31 +294,96 @@ export default function PanchangClient() {
 
         {/* MAIN CARD */}
         <section className={`rounded-[1.5rem] border p-5 sm:p-7 ${cardClass}`}>
-          <h2 className="text-[18px] sm:text-[20px] font-black mb-5 flex items-center gap-2 text-[#ff6b00]">
-            <CalendarDays size={22} /> {t("today")}
-          </h2>
-          
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className={`rounded-2xl border p-5 transition-all hover:scale-[1.02] flex flex-col justify-center gap-2 ${innerCardClass}`}>
-              <div className="flex items-center gap-2"><Moon size={18} className="text-[#ff6b00]" /><p className={`text-[12px] font-bold uppercase tracking-wider ${isDark ? "text-slate-400" : "text-gray-500"}`}>{t("tithi")}</p></div>
-              <p className={`text-[18px] font-black mt-1 ${isDark ? "text-white" : "text-slate-900"}`}>{t("shukla")}</p>
-            </div>
-            
-            <div className={`rounded-2xl border p-5 transition-all hover:scale-[1.02] flex flex-col justify-center gap-2 ${innerCardClass}`}>
-               <div className="flex items-center gap-2"><Flame size={18} className="text-rose-500" /><p className={`text-[12px] font-bold uppercase tracking-wider ${isDark ? "text-slate-400" : "text-gray-500"}`}>{t("rahu")}</p></div>
-              <p className="text-[16px] font-black text-rose-500 mt-1">12:00 PM - 1:30 PM</p>
-            </div>
-            
-            <div className={`rounded-2xl border p-5 transition-all hover:scale-[1.02] flex flex-col justify-center gap-2 ${innerCardClass}`}>
-               <div className="flex items-center gap-2"><Sun size={18} className="text-emerald-500" /><p className={`text-[12px] font-bold uppercase tracking-wider ${isDark ? "text-slate-400" : "text-gray-500"}`}>{t("shubh")}</p></div>
-              <p className="text-[16px] font-black text-emerald-500 mt-1">10:15 AM - 11:45 AM</p>
-            </div>
-            
-            <div className={`rounded-2xl border p-5 transition-all hover:scale-[1.02] flex flex-col justify-center gap-2 ${innerCardClass}`}>
-               <div className="flex items-center gap-2"><Sun size={18} className="text-amber-500" /><p className={`text-[12px] font-bold uppercase tracking-wider ${isDark ? "text-slate-400" : "text-gray-500"}`}>{t("sunset")}</p></div>
-              <p className={`text-[18px] font-black mt-1 ${isDark ? "text-white" : "text-slate-900"}`}>06:15 PM</p>
+          <div className="flex items-center justify-between gap-3 flex-wrap mb-5">
+            <h2 className="text-[18px] sm:text-[20px] font-black flex items-center gap-2 text-[#ff6b00]">
+              <CalendarDays size={22} /> {t("today")}
+            </h2>
+            <div className="flex items-center gap-2">
+              <label className={`text-[12px] font-bold uppercase tracking-wider ${isDark ? "text-slate-400" : "text-gray-500"}`}>{t("dateLabel")}</label>
+              <input
+                type="date"
+                value={date}
+                onChange={(e) => {
+                  if (e.target.value) setDate(e.target.value);
+                }}
+                className={`px-3 py-2 rounded-xl border text-sm ${isDark ? "bg-[#0A0F19] border-slate-700 text-white" : "bg-white border-orange-200 text-slate-900"}`}
+              />
+              <button
+                type="button"
+                onClick={() => setDate(todayIST())}
+                className="px-3 py-2 rounded-xl bg-[#ff6b00] text-white text-sm font-bold"
+              >
+                {t("todayBtn")}
+              </button>
             </div>
           </div>
+
+          {/* Reassurance first — before any warning or number */}
+          <p className="text-[15px] sm:text-base leading-relaxed mb-5">{t("reassure")}</p>
+
+          {loading && (
+            <p className={`text-sm ${isDark ? "text-slate-400" : "text-gray-500"}`}>{t("loading")}</p>
+          )}
+          {loadError && (
+            <p role="alert" className="text-sm text-red-500 bg-red-500/10 border border-red-500/30 rounded-xl px-4 py-3">{loadError}</p>
+          )}
+
+          {data && (
+            <>
+              <p className={`text-[13px] font-semibold mb-4 ${isDark ? "text-slate-300" : "text-gray-700"}`}>
+                {formatDate(data.date)} · {lang === "hi" ? data.vaarHi : data.vaar} · {t("cityNote")}
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className={`rounded-2xl border p-5 transition-all hover:scale-[1.02] flex flex-col justify-center gap-2 ${innerCardClass}`}>
+                  <div className="flex items-center gap-2"><Moon size={18} className="text-[#ff6b00]" /><p className={`text-[12px] font-bold uppercase tracking-wider ${isDark ? "text-slate-400" : "text-gray-500"}`}>{t("tithi")}</p></div>
+                  <p className={`text-[18px] font-black mt-1 ${isDark ? "text-white" : "text-slate-900"}`}>{data.tithi} ({data.tithiNumber})</p>
+                  <p className={`text-[13px] font-medium ${isDark ? "text-slate-400" : "text-gray-500"}`}>{data.paksha} Paksha</p>
+                </div>
+
+                <div className={`rounded-2xl border p-5 transition-all hover:scale-[1.02] flex flex-col justify-center gap-2 ${innerCardClass}`}>
+                  <div className="flex items-center gap-2"><CalendarDays size={18} className="text-[#ff6b00]" /><p className={`text-[12px] font-bold uppercase tracking-wider ${isDark ? "text-slate-400" : "text-gray-500"}`}>{t("nakshatra")}</p></div>
+                  <p className={`text-[18px] font-black mt-1 ${isDark ? "text-white" : "text-slate-900"}`}>{data.nakshatra}</p>
+                </div>
+
+                <div className={`rounded-2xl border p-5 transition-all hover:scale-[1.02] flex flex-col justify-center gap-2 ${innerCardClass}`}>
+                  <div className="flex items-center gap-2"><Sun size={18} className="text-emerald-500" /><p className={`text-[12px] font-bold uppercase tracking-wider ${isDark ? "text-slate-400" : "text-gray-500"}`}>{t("yoga")}</p></div>
+                  <p className={`text-[18px] font-black mt-1 ${isDark ? "text-white" : "text-slate-900"}`}>{data.yoga}</p>
+                </div>
+
+                <div className={`rounded-2xl border p-5 transition-all hover:scale-[1.02] flex flex-col justify-center gap-2 ${innerCardClass}`}>
+                  <div className="flex items-center gap-2"><Moon size={18} className="text-amber-500" /><p className={`text-[12px] font-bold uppercase tracking-wider ${isDark ? "text-slate-400" : "text-gray-500"}`}>{t("karan")}</p></div>
+                  <p className={`text-[18px] font-black mt-1 ${isDark ? "text-white" : "text-slate-900"}`}>{data.karan}</p>
+                </div>
+
+                <div className={`rounded-2xl border p-5 transition-all hover:scale-[1.02] flex flex-col justify-center gap-2 ${innerCardClass}`}>
+                  <div className="flex items-center gap-2"><Sun size={18} className="text-amber-500" /><p className={`text-[12px] font-bold uppercase tracking-wider ${isDark ? "text-slate-400" : "text-gray-500"}`}>{t("sunrise")}</p></div>
+                  <p className={`text-[18px] font-black mt-1 ${isDark ? "text-white" : "text-slate-900"}`}>{data.sunrise ?? "—"}</p>
+                </div>
+
+                <div className={`rounded-2xl border p-5 transition-all hover:scale-[1.02] flex flex-col justify-center gap-2 ${innerCardClass}`}>
+                  <div className="flex items-center gap-2"><Sun size={18} className="text-amber-500" /><p className={`text-[12px] font-bold uppercase tracking-wider ${isDark ? "text-slate-400" : "text-gray-500"}`}>{t("sunset")}</p></div>
+                  <p className={`text-[18px] font-black mt-1 ${isDark ? "text-white" : "text-slate-900"}`}>{data.sunset ?? "—"}</p>
+                </div>
+
+                <div className={`rounded-2xl border p-5 transition-all hover:scale-[1.02] flex flex-col justify-center gap-2 ${innerCardClass}`}>
+                  <div className="flex items-center gap-2"><Flame size={18} className="text-rose-500" /><p className={`text-[12px] font-bold uppercase tracking-wider ${isDark ? "text-slate-400" : "text-gray-500"}`}>{t("rahu")}</p></div>
+                  <p className="text-[16px] font-black text-rose-500 mt-1">{data.rahuKaal ?? "—"}</p>
+                </div>
+
+                <div className={`rounded-2xl border p-5 transition-all hover:scale-[1.02] flex flex-col justify-center gap-2 ${innerCardClass}`}>
+                  <div className="flex items-center gap-2"><Sun size={18} className="text-emerald-500" /><p className={`text-[12px] font-bold uppercase tracking-wider ${isDark ? "text-slate-400" : "text-gray-500"}`}>{t("shubh")}</p></div>
+                  <p className="text-[16px] font-black text-emerald-500 mt-1">{data.abhijit ? `${data.abhijit} ${t("approx")}` : "—"}</p>
+                </div>
+
+                <div className={`rounded-2xl border p-5 transition-all hover:scale-[1.02] flex flex-col justify-center gap-2 ${innerCardClass}`}>
+                  <div className="flex items-center gap-2"><CalendarDays size={18} className="text-[#ff6b00]" /><p className={`text-[12px] font-bold uppercase tracking-wider ${isDark ? "text-slate-400" : "text-gray-500"}`}>{t("vaar")}</p></div>
+                  <p className={`text-[18px] font-black mt-1 ${isDark ? "text-white" : "text-slate-900"}`}>{lang === "hi" ? data.vaarHi : data.vaar}</p>
+                </div>
+              </div>
+
+              <p className={`text-[12px] leading-relaxed mt-4 ${isDark ? "text-slate-400" : "text-gray-500"}`}>{t("note")}</p>
+            </>
+          )}
 
           {/* WARNING BOX */}
           <div className={`mt-6 rounded-2xl border p-5 relative overflow-hidden ${isDark ? "border-rose-500/30 bg-[#2a151a]" : "border-red-200 bg-red-50"}`}>
@@ -279,9 +418,9 @@ export default function PanchangClient() {
         {/* FOOTER */}
         <footer className="mt-4 pt-6 pb-2 border-t border-slate-800/80 w-full text-center">
           <div className="flex flex-wrap justify-center gap-4 mb-4 text-[12px] font-semibold text-slate-400">
-            <Link href="/privacy-policy" className="hover:text-orange-500 transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-orange-500 transition-colors">Terms & Refund Policy</Link>
-            <Link href="/contact" className="hover:text-orange-500 transition-colors">Contact Us</Link>
+            <Link href={`/${lang}/privacy-policy`} className="hover:text-orange-500 transition-colors">Privacy Policy</Link>
+            <Link href={`/${lang}/terms`} className="hover:text-orange-500 transition-colors">Terms & Refund Policy</Link>
+            <Link href={`/${lang}/contact`} className="hover:text-orange-500 transition-colors">Contact Us</Link>
           </div>
           <p className="text-[11px] font-medium text-slate-500 leading-relaxed">
             © {new Date().getFullYear()} GitaTalk (gitatalk.in). All rights reserved.<br />
@@ -292,7 +431,7 @@ export default function PanchangClient() {
 
       {/* Bottom Sticky Banner */}
       <div className={`fixed bottom-0 left-0 right-0 z-50 w-full border-t pb-safe ${isDark ? "bg-[#0A0F19] border-slate-800" : "bg-white border-orange-100"}`}>
-        <div className="flex items-center justify-between p-3 w-full max-w-4xl mx-auto gap-3">
+        <div className="flex items-center justify-between p-3 w-full max-w-7xl mx-auto gap-3">
           <div className="flex items-center gap-3">
             <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${isDark ? "bg-orange-500/20 text-orange-500" : "bg-orange-100 text-orange-600"}`}>
               <MessageCircle size={20} />

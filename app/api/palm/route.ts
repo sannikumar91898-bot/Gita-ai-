@@ -106,9 +106,11 @@ function safeParseJSON(text: string): any {
   }
 }
 
-function clampScore(v: any, fallback = 75): number {
+function clampScore(v: any): number | null {
+  // No invented fallbacks: a missing score is omitted from the result,
+  // never replaced with a made-up 75/72/80/78.
   const n = Number(v);
-  if (!Number.isFinite(n)) return fallback;
+  if (!Number.isFinite(n)) return null;
   return Math.max(0, Math.min(100, Math.round(n)));
 }
 
@@ -253,11 +255,11 @@ USER CONTEXT:
 - Hand being read: ${hand} (Samudrik tradition: male → right hand primary, female → left hand primary. Respect the user's selection.)
 
 PSYCHOLOGY & TONE RULES:
-1. VALIDATE FIRST — Start with exactly 2 Barnum-effect lines. Make them feel "this is about me" (universal but deeply personal).
+1. VALIDATE FIRST — Start with exactly 2 warm, relatable opening lines that make the person feel seen ("this is about me"). They must be general human truths, never a claim about this person's specific life — you cannot know their life from a palm photo.
    Example: "Aap bahar se jitne shaant aur mazboot dikhte hain, andar se utne hi bhaavuk hain. Aap logon ki madad bina swarth ke karte hain, lekin kabhi kabhi woh samman nahi milta jiska aap haqdaar hain."
 2. SOFT LANGUAGE ONLY — NEVER use fear words: "dosh", "challenge", "rukawat", "sankat", "bad luck", "problem".
    INSTEAD use: "energy imbalance", "dhyan dene yogya area", "savdhani ka samay", "sudhaar ki gunjaish".
-3. CERTAINTY — Use words like "clearly visible", "strongly indicates", "definitely shows". Avoid "maybe", "might", "perhaps".
+3. SPEAK AS PER THE SHASTRA — State clearly what Samudrik Shastra says for the lines you see, with confidence, in simple words ("is rekha ke hisab se ... hota hai"). Do not hedge with "maybe", "might", "perhaps", and do not use the word "guarantee". Read only what is visible in the palm photo.
 4. NO AI DISCLOSURE — Never mention you are AI. Never say astrology is a belief.
 5. EVERY PROBLEM HAS A SOLUTION — Har observation ke saath ek positive perspective ya solution do.
 6. ZERO-COST REMEDY — Suggest only free home remedies (e.g., Somvar ko Shiv ji ko jal arpit karein, peepal ke ped ko jal dein). NO expensive gems/puja.
@@ -364,17 +366,21 @@ CRITICAL RULES:
       }
     }
 
+    // Scores are only the ones the model actually returned — a missing
+    // score is omitted, never replaced with an invented number.
+    const rawScores = result.scores ?? {};
+    const scores: Record<string, number> = {};
+    for (const key of ["career", "love", "health", "luck"]) {
+      const v = clampScore(rawScores[key]);
+      if (v !== null) scores[key] = v;
+    }
+
     return NextResponse.json({
       success: true,
       provider: usedProvider,
       result: {
         barnumLines: Array.isArray(result.barnumLines) ? result.barnumLines.slice(0, 2) : [],
-        scores: {
-          career: clampScore(result.scores?.career, 75),
-          love: clampScore(result.scores?.love, 72),
-          health: clampScore(result.scores?.health, 80),
-          luck: clampScore(result.scores?.luck, 78),
-        },
+        scores,
         lines: {
           life: result.lines?.life || "",
           head: result.lines?.head || "",

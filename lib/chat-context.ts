@@ -34,10 +34,11 @@
  * NEVER invent data: every builder includes ONLY fields that are present
  * and non-empty in the input. A missing lagna, score, degree, dasha or
  * nakshatra is simply omitted — never "N/A", never a guessed value.
- * In particular the Panchang page shows no Nakshatra, so the Panchang
- * summary has none; and its "Tithi" card displays "Shukla Paksha"
- * (which is a Paksha, not a Tithi) — the summary repeats the displayed
- * value as-is instead of inventing a real Tithi.
+ * In particular the Panchang summary carries the REAL computed values
+ * from lib/panchang-calc.ts (Tithi name + Paksha, Nakshatra, Yoga,
+ * Karan, sunrise) — never the old hardcoded "Shukla Paksha" label.
+ * A worry, when the tool page collected one, goes FIRST in every
+ * builder — the user's worry is the context, the result comes after.
  *
  * Prices / paywall / first-chat-free are untouched by this module.
  */
@@ -116,6 +117,8 @@ export interface KundliSummaryInput {
   dob?: string;
   time?: string;
   place?: string;
+  /** User's worry picked on the Kundli page, already localised label, e.g. "Shaadi". Goes first in the draft. */
+  worry?: string;
   lagna?: string;
   lagnaDegree?: number | string;
   moonSign?: string;
@@ -154,6 +157,8 @@ export interface MatchingSummaryInput {
 
 export interface HoroscopeSummaryInput {
   sign?: string;
+  /** User's worry picked on the Daily page, already localised label. Goes first in the draft. */
+  worry?: string;
   /** Display date, e.g. "2 December 2026". */
   date?: string;
   focus?: string;
@@ -164,8 +169,20 @@ export interface HoroscopeSummaryInput {
 
 export interface PanchangSummaryInput {
   date?: string;
-  /** The value shown on the Panchang page under "Tithi" (currently "Shukla Paksha"). */
+  /** User's worry picked on the Panchang page, already localised label. Goes first in the draft. */
+  worry?: string;
+  /** The real computed Tithi name, e.g. "Dashami" (never a paksha). */
   tithi?: string;
+  /** e.g. "Shukla" / "Krishna". */
+  paksha?: string;
+  /** Real computed Nakshatra, e.g. "Uttara Phalguni". */
+  nakshatra?: string;
+  /** Real computed Yoga, e.g. "Priti". */
+  yoga?: string;
+  /** Real computed Karan, e.g. "Vanija". */
+  karan?: string;
+  /** e.g. "06:57". */
+  sunrise?: string;
   rahuKaal?: string;
   shubhMuhurat?: string;
   sunset?: string;
@@ -174,6 +191,8 @@ export interface PanchangSummaryInput {
 export interface PalmistrySummaryInput {
   hand?: string;
   gender?: string;
+  /** User's worry picked on the Palmistry page, already localised label. Goes first in the draft. */
+  worry?: string;
   scores?: {
     career?: number | string;
     love?: number | string;
@@ -188,6 +207,8 @@ export interface FaceReadingSummaryInput {
   title?: string;
   insight?: string;
   hook?: string;
+  /** User's worry picked on the Face Reading page, already localised label. Goes first in the draft. */
+  worry?: string;
 }
 
 export type ChatSummaryInput =
@@ -231,6 +252,10 @@ type Labels = {
   luckyNumber: string;
   affirmation: string;
   tithi: string;
+  paksha: string;
+  yoga: string;
+  karan: string;
+  sunrise: string;
   rahuKaal: string;
   shubhMuhurat: string;
   sunset: string;
@@ -272,6 +297,7 @@ const LABELS: Record<ChatLang, Labels> = {
     sign: "राशि", date: "तारीख", focus: "आज का मार्गदर्शन",
     luckyColour: "शुभ रंग", luckyNumber: "शुभ अंक", affirmation: "आज का सकारात्मक विचार",
     tithi: "तिथि", rahuKaal: "राहु काल", shubhMuhurat: "शुभ मुहूर्त", sunset: "सूर्यास्त",
+    paksha: "पक्ष", yoga: "योग", karan: "करण", sunrise: "सूर्योदय",
     hand: "हाथ", gender: "लिंग", scores: "अंक",
     lines: "मुख्य रेखाएँ", lifeLine: "जीवन रेखा", headLine: "मस्तिष्क रेखा",
     heartLine: "हृदय रेखा", fateLine: "भाग्य रेखा", freeUpay: "उपाय",
@@ -299,6 +325,7 @@ const LABELS: Record<ChatLang, Labels> = {
     sign: "Rashi", date: "Date", focus: "Aaj ka Guidance",
     luckyColour: "Lucky Colour", luckyNumber: "Lucky Number", affirmation: "Aaj ka Positive Thought",
     tithi: "Tithi", rahuKaal: "Rahu Kaal", shubhMuhurat: "Shubh Muhurat", sunset: "Sunset",
+    paksha: "Paksha", yoga: "Yoga", karan: "Karan", sunrise: "Sunrise",
     hand: "Haath", gender: "Gender", scores: "Scores",
     lines: "Mukhya Rekhaayein", lifeLine: "Life Line", headLine: "Head Line",
     heartLine: "Heart Line", fateLine: "Fate Line", freeUpay: "Upay",
@@ -324,6 +351,7 @@ const LABELS: Record<ChatLang, Labels> = {
     sign: "Sign", date: "Date", focus: "Today's Guidance",
     luckyColour: "Lucky Colour", luckyNumber: "Lucky Number", affirmation: "Daily Affirmation",
     tithi: "Tithi", rahuKaal: "Rahu Kaal", shubhMuhurat: "Shubh Muhurat", sunset: "Sunset",
+    paksha: "Paksha", yoga: "Yoga", karan: "Karan", sunrise: "Sunrise",
     hand: "Hand", gender: "Gender", scores: "Scores",
     lines: "Main Lines", lifeLine: "Life Line", headLine: "Head Line",
     heartLine: "Heart Line", fateLine: "Fate Line", freeUpay: "Remedy",
@@ -351,6 +379,7 @@ const LABELS: Record<ChatLang, Labels> = {
     sign: "రాశి", date: "తేదీ", focus: "ఈరోజు మార్గదర్శకత్వం",
     luckyColour: "అదృష్ట రంగు", luckyNumber: "అదృష్ట సంఖ్య", affirmation: "ఈరోజు సానుకూల ఆలోచన",
     tithi: "తిథి", rahuKaal: "రాహు కాలం", shubhMuhurat: "శుభ ముహూర్తం", sunset: "సూర్యాస్తమయం",
+    paksha: "పక్షం", yoga: "యోగం", karan: "కరణం", sunrise: "సూర్యోదయం",
     hand: "చేయి", gender: "లింగం", scores: "స్కోర్లు",
     lines: "ముఖ్య రేఖలు", lifeLine: "జీవన రేఖ", headLine: "మస్తిష్క రేఖ",
     heartLine: "హృదయ రేఖ", fateLine: "భాగ్య రేఖ", freeUpay: "పరిహారం",
@@ -378,6 +407,7 @@ const LABELS: Record<ChatLang, Labels> = {
     sign: "ராசி", date: "தேதி", focus: "இன்றைய வழிகாட்டுதல்",
     luckyColour: "அதிர்ஷ்ட நிறம்", luckyNumber: "அதிர்ஷ்ட எண்", affirmation: "இன்றைய நேர்மறை எண்ணம்",
     tithi: "திதி", rahuKaal: "ராகு காலம்", shubhMuhurat: "சுப முகூர்த்தம்", sunset: "சூரிய அஸ்தமனம்",
+    paksha: "பட்சம்", yoga: "யோகம்", karan: "கரணம்", sunrise: "சூரிய உதயம்",
     hand: "கை", gender: "பாலினம்", scores: "மதிப்பெண்கள்",
     lines: "முக்கிய ரேகைகள்", lifeLine: "ஆயுள் ரேகை", headLine: "தலை ரேகை",
     heartLine: "இதய ரேகை", fateLine: "விதி ரேகை", freeUpay: "பரிகாரம்",
@@ -405,6 +435,7 @@ const LABELS: Record<ChatLang, Labels> = {
     sign: "ರಾಶಿ", date: "ದಿನಾಂಕ", focus: "ಇಂದಿನ ಮಾರ್ಗದರ್ಶನ",
     luckyColour: "ಅದೃಷ್ಟದ ಬಣ್ಣ", luckyNumber: "ಅದೃಷ್ಟದ ಸಂಖ್ಯೆ", affirmation: "ಇಂದಿನ ಸಕಾರಾತ್ಮಕ ಚಿಂತನೆ",
     tithi: "ತಿಥಿ", rahuKaal: "ರಾಹು ಕಾಲ", shubhMuhurat: "ಶುಭ ಮುಹೂರ್ತ", sunset: "ಸೂರ್ಯಾಸ್ತ",
+    paksha: "ಪಕ್ಷ", yoga: "ಯೋಗ", karan: "ಕರಣ", sunrise: "ಸೂರ್ಯೋದಯ",
     hand: "ಕೈ", gender: "ಲಿಂಗ", scores: "ಅಂಕಗಳು",
     lines: "ಮುಖ್ಯ ರೇಖೆಗಳು", lifeLine: "ಜೀವನ ರೇಖೆ", headLine: "ಮಸ್ತಿಷ್ಕ ರೇಖೆ",
     heartLine: "ಹೃದಯ ರೇಖೆ", fateLine: "ಭಾಗ್ಯ ರೇಖೆ", freeUpay: "ಪರಿಹಾರ",
@@ -432,6 +463,7 @@ const LABELS: Record<ChatLang, Labels> = {
     sign: "রাশি", date: "তারিখ", focus: "আজকের নির্দেশনা",
     luckyColour: "শুভ রং", luckyNumber: "শুভ সংখ্যা", affirmation: "আজকের ইতিবাচক চিন্তা",
     tithi: "তিথি", rahuKaal: "রাহু কাল", shubhMuhurat: "শুভ মুহূর্ত", sunset: "সূর্যাস্ত",
+    paksha: "পক্ষ", yoga: "যোগ", karan: "করণ", sunrise: "সূর্যোদয়",
     hand: "হাত", gender: "লিঙ্গ", scores: "নম্বর",
     lines: "প্রধান রেখা", lifeLine: "জীবন রেখা", headLine: "মস্তিষ্ক রেখা",
     heartLine: "হৃদয় রেখা", fateLine: "ভাগ্য রেখা", freeUpay: "প্রতিকার",
@@ -459,6 +491,7 @@ const LABELS: Record<ChatLang, Labels> = {
     sign: "रास", date: "तारीख", focus: "आजचे मार्गदर्शन",
     luckyColour: "शुभ रंग", luckyNumber: "शुभ अंक", affirmation: "आजचा सकारात्मक विचार",
     tithi: "तिथी", rahuKaal: "राहू काळ", shubhMuhurat: "शुभ मुहूर्त", sunset: "सूर्यास्त",
+    paksha: "पक्ष", yoga: "योग", karan: "करण", sunrise: "सूर्योदय",
     hand: "हात", gender: "लिंग", scores: "गुण",
     lines: "मुख्य रेषा", lifeLine: "जीवन रेषा", headLine: "मेंदू रेषा",
     heartLine: "हृदय रेषा", fateLine: "भाग्य रेषा", freeUpay: "उपाय",
@@ -486,6 +519,7 @@ const LABELS: Record<ChatLang, Labels> = {
     sign: "રાશિ", date: "તારીખ", focus: "આજનું માર્ગદર્શન",
     luckyColour: "શુભ રંગ", luckyNumber: "શુભ અંક", affirmation: "આજનો સકારાત્મક વિચાર",
     tithi: "તિથિ", rahuKaal: "રાહુ કાળ", shubhMuhurat: "શુભ મુહૂર્ત", sunset: "સૂર્યાસ્ત",
+    paksha: "પક્ષ", yoga: "યોગ", karan: "કરણ", sunrise: "સૂર્યોદય",
     hand: "હાથ", gender: "લિંગ", scores: "સ્કોર",
     lines: "મુખ્ય રેખાઓ", lifeLine: "જીવન રેખા", headLine: "મસ્તિષ્ક રેખા",
     heartLine: "હૃદય રેખા", fateLine: "ભાગ્ય રેખા", freeUpay: "ઉપાય",
@@ -513,6 +547,7 @@ const LABELS: Record<ChatLang, Labels> = {
     sign: "രാശി", date: "തീയതി", focus: "ഇന്നത്തെ മാർഗനിർദ്ദേശം",
     luckyColour: "ഭാഗ്യ നിറം", luckyNumber: "ഭാഗ്യ സംഖ്യ", affirmation: "ഇന്നത്തെ പോസിറ്റീവ് ചിന്ത",
     tithi: "തിഥി", rahuKaal: "രാഹു കാലം", shubhMuhurat: "ശുഭ മുഹൂർത്തം", sunset: "സൂര്യാസ്തമയം",
+    paksha: "പക്ഷം", yoga: "യോഗം", karan: "കരണം", sunrise: "സൂര്യോദയം",
     hand: "കൈ", gender: "ലിംഗം", scores: "സ്കോറുകൾ",
     lines: "പ്രധാന രേഖകൾ", lifeLine: "ജീവിത രേഖ", headLine: "തല രേഖ",
     heartLine: "ഹൃദയ രേഖ", fateLine: "ഭാഗ്യ രേഖ", freeUpay: "പരിഹാരം",
@@ -660,6 +695,12 @@ function displayName(value: unknown): string | null {
 function buildKundliSummary(data: KundliSummaryInput, l: Labels): string {
   const lines: string[] = [l.intro.kundli, ""];
   let hasContent = false;
+  // Worry pehle — user ki chinta hi chat ka context hai, chart baad me.
+  const worry = text(data.worry);
+  if (worry) {
+    hasContent = true;
+    lines.push(`${l.worry}: ${worry}`);
+  }
   const birth: string[] = [];
   const name = text(data.name);
   if (name) birth.push(`${l.name}: ${name}`);
@@ -783,6 +824,9 @@ function buildMatchingSummary(data: MatchingSummaryInput, l: Labels): string {
 
 function buildHoroscopeSummary(data: HoroscopeSummaryInput, l: Labels): string {
   const lines: string[] = [l.intro.horoscope, ""];
+  // Worry pehle — user ki chinta hi chat ka context hai.
+  const worry = text(data.worry);
+  if (worry) lines.push(`${l.worry}: ${worry}`);
   const sign = text(data.sign);
   if (sign) lines.push(`${l.sign}: ${sign}`);
   const date = text(data.date);
@@ -803,10 +847,24 @@ function buildHoroscopeSummary(data: HoroscopeSummaryInput, l: Labels): string {
 
 function buildPanchangSummary(data: PanchangSummaryInput, l: Labels): string {
   const lines: string[] = [l.intro.panchang, ""];
+  // Worry pehle — user ki chinta hi chat ka context hai.
+  const worry = text(data.worry);
+  if (worry) lines.push(`${l.worry}: ${worry}`);
   const date = text(data.date);
   if (date) lines.push(`${l.date}: ${date}`);
   const tithi = text(data.tithi);
-  if (tithi) lines.push(`${l.tithi}: ${tithi}`);
+  if (tithi) {
+    const paksha = text(data.paksha);
+    lines.push(`${l.tithi}: ${tithi}${paksha ? ` (${paksha})` : ""}`);
+  }
+  const nakshatra = text(data.nakshatra);
+  if (nakshatra) lines.push(`${l.nakshatra}: ${nakshatra}`);
+  const yoga = text(data.yoga);
+  if (yoga) lines.push(`${l.yoga}: ${yoga}`);
+  const karan = text(data.karan);
+  if (karan) lines.push(`${l.karan}: ${karan}`);
+  const sunrise = text(data.sunrise);
+  if (sunrise) lines.push(`${l.sunrise}: ${sunrise}`);
   const rahu = text(data.rahuKaal);
   if (rahu) lines.push(`${l.rahuKaal}: ${rahu}`);
   const shubh = text(data.shubhMuhurat);
@@ -821,6 +879,9 @@ function buildPanchangSummary(data: PanchangSummaryInput, l: Labels): string {
 
 function buildPalmistrySummary(data: PalmistrySummaryInput, l: Labels): string {
   const lines: string[] = [l.intro.palmistry, ""];
+  // Worry pehle — user ki chinta hi chat ka context hai.
+  const worry = text(data.worry);
+  if (worry) lines.push(`${l.worry}: ${worry}`);
   const hand = text(data.hand);
   if (hand) lines.push(`${l.hand}: ${hand}`);
   const gender = text(data.gender);
@@ -866,6 +927,9 @@ function buildPalmistrySummary(data: PalmistrySummaryInput, l: Labels): string {
 
 function buildFaceReadingSummary(data: FaceReadingSummaryInput, l: Labels): string {
   const lines: string[] = [l.intro["face-reading"], ""];
+  // Worry pehle — user ki chinta hi chat ka context hai.
+  const worry = text(data.worry);
+  if (worry) lines.push(`${l.worry}: ${worry}`);
   const title = text(data.title);
   if (title) lines.push(`${l.title}: ${title}`);
   const insight = text(data.insight);

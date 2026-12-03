@@ -20,6 +20,7 @@ import {
   type SupportedLanguage,
   calculatedReport,
   chargeForKundli,
+  getCachedInterpretation,
   isRecord,
   jsonError,
   publicChart,
@@ -34,7 +35,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 // ---------- GET: Existing Kundli ----------
-export async function GET() {
+export async function GET(request: Request) {
   const userRow = await getUser();
 
   if (!userRow || userRow.isGuest) {
@@ -78,6 +79,25 @@ export async function GET() {
   const stored =
     birthRows[0] && chartRows[0] ? (chartRows[0].data as KundliChart) : null;
 
+  // Returning users used to lose their AI interpretation on reload —
+  // GET never returned it. Read it back from the same cache POST uses,
+  // in the language the client asks for.
+  const langParam = new URL(request.url).searchParams.get("lang") || "hi";
+  const language: SupportedLanguage = SUPPORTED_LANGUAGES.includes(
+    langParam as SupportedLanguage,
+  )
+    ? (langParam as SupportedLanguage)
+    : "hi";
+  const interpretation =
+    stored && stored.lagna && birthRows[0]
+      ? await getCachedInterpretation({
+          dateOfBirth: birthRows[0].dob,
+          timeOfBirth: birthRows[0].birthTime,
+          placeOfBirth: birthRows[0].birthPlace,
+          language,
+        })
+      : null;
+
   return NextResponse.json(
     {
       birth,
@@ -86,6 +106,8 @@ export async function GET() {
         stored && stored.lagna
           ? calculatedReport(birth?.name || "", stored)
           : null,
+      interpretation,
+      interpretationStatus: interpretation ? "ready" : "empty",
       freeLeft,
       freeTotal: FREE_GENERATIONS_PER_TOOL,
       pricePaise: TOOL_PRICE_PAISE.kundli,
@@ -144,7 +166,15 @@ export async function POST(request: Request) {
     return jsonError(getKundliError(language, "bad_details"), 400);
   }
 
-  const todayStr = new Date().toISOString().slice(0, 10);
+  // "Today" in India time, not UTC — late at night IST, the UTC date is
+  // already tomorrow, and a legitimate today-IST DOB was wrongly
+  // rejected as a future date.
+  const todayStr = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
 
   if (dateOfBirth > todayStr) {
     return jsonError(getKundliError(language, "future_date"), 400);
@@ -168,10 +198,10 @@ export async function POST(request: Request) {
   // nothing — the guest still cannot generate a Kundli or chat
   // until they log in, so the funnel is unchanged.
   if (!userRow) {
-    return jsonError(getKundliError(language, "calc_failed"), 401);
+    return jsonError(getKundliError(language, "guest_blocked"), 401);
   }
   if (userRow.isGuest && !saveOnly) {
-    return jsonError(getKundliError(language, "calc_failed"), 401);
+    return jsonError(getKundliError(language, "guest_blocked"), 401);
   }
 
   // Save-only path (chat onboarding): resolve the place, store the
@@ -241,6 +271,27 @@ export async function POST(request: Request) {
     ? "unlimited"
     : freeGenerationsLeft(userRow.freeKundliUsed);
 
+  // Early paywall check (Matching pattern): a 3rd+ generation with an
+  // empty wallet is told to recharge BEFORE we burn a geocode + a full
+  // chart calculation. The atomic chargeForKundli below stays the
+  // authority — this is only the fast path, never the decision.
+  if (
+    !isPremium &&
+    freeLeftBefore === 0 &&
+    (userRow.walletBalancePaise ?? 0) < TOOL_PRICE_PAISE.kundli
+  ) {
+    return NextResponse.json(
+      {
+        error: getKundliError(language, "wallet_recharge"),
+        code: "WALLET_RECHARGE_REQUIRED",
+        freeLeft: 0,
+        pricePaise: TOOL_PRICE_PAISE.kundli,
+        priceRupees: TOOL_PRICE_RUPEES.kundli,
+      },
+      { status: 402, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
   const place = await resolvePlace(placeOfBirth);
 
   if (!place) {
@@ -265,6 +316,20 @@ export async function POST(request: Request) {
   if (!chart || !chart.lagna) {
     return jsonError(getKundliError(language, "calc_failed"), 500);
   }
+
+  // Build the interpretation BEFORE charging (Matching rule: calculate →
+  // build → charge → return). Previously the user was charged first and
+  // only then did the AI call run — a quota/outage left them paid with
+  // a chart and no interpretation, silently. Now the client sees
+  // interpretationStatus and says so honestly when it is not "ready".
+  const interpretation = await writeInterpretation({
+    name,
+    dateOfBirth,
+    timeOfBirth,
+    placeOfBirth,
+    chart,
+    language,
+  });
 
   // Premium bypasses the per-generation paywall (unlimited Kundli),
   // exactly like matching / palm / face-reading already do.
@@ -338,15 +403,6 @@ export async function POST(request: Request) {
     if (charged !== "premium") await refundKundli(userRow.id, charged);
     return jsonError(getKundliError(language, "calc_failed"), 500);
   }
-
-  const interpretation = await writeInterpretation({
-    name,
-    dateOfBirth,
-    timeOfBirth,
-    placeOfBirth,
-    chart,
-    language,
-  });
 
   return NextResponse.json(
     {

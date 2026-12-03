@@ -1,10 +1,10 @@
 // app/palmistry/page.tsx
 "use client";
 
-import { useRef, useState, ChangeEvent } from "react";
+import { useEffect, useRef, useState, ChangeEvent } from "react";
 import { useRouter } from "next/navigation";
 import {
-  ArrowLeft, Hand, MessageCircle, Upload, X, Lock, Wallet,
+  ArrowLeft, Hand, MessageCircle, Upload, X,
   Sun, Home, User, AlertCircle, CheckCircle, Sparkles, ShieldCheck,
 } from "lucide-react";
 import Link from "next/link";
@@ -14,6 +14,14 @@ import {
   saveChatContext,
   CHAT_GITA_ROUTE,
 } from "@/lib/chat-context";
+import {
+  KUNDLI_WORRY_IDS,
+  kundliWorryLabel,
+  type KundliWorryId,
+} from "@/lib/kundli-copy";
+
+const PALM_STATE_KEY = "palmistry_state";
+const PALM_WORRY_KEY = "palmistry_worry";
 
 type PalmApiResult = {
   barnumLines?: string[];
@@ -64,7 +72,7 @@ const getUIText = (lang: string, key: string): string => {
       q2: "क्या हथेली की रेखाएं बदल सकती हैं?", a2: "जी हाँ, कर्म और उपायों के प्रभाव से हर 3-6 महीने में हथेली की छोटी रेखाएं बदल सकती हैं।",
       limitTitle: "आपकी 2 free reading पूरी हो गई है!", limitSub: "कोई जल्दी नहीं है — जब मन करे, ₹2/स्कैन से आगे बढ़ सकते हैं।", chatFree: "ज्योतिषी से फ्री बात करें", recharge: "वॉलेट रिचार्ज करें", close: "बंद करें",
       secInsights: "मुख्य संकेत", secScores: "जीवन स्कोर", secLines: "प्रमुख रेखाएं", secMounts: "पर्वत एवं ग्रह",
-      secPhysical: "शारीरिक एवं स्वभाव विश्लेषण", secUpay: "निःशुल्क वैदिक उपाय", secMantra: "लाभकारी मंत्र", scansLeft: "बचे हुए फ्री स्कैन"
+      secPhysical: "शारीरिक एवं स्वभाव विश्लेषण", secUpay: "निःशुल्क वैदिक उपाय", secMantra: "लाभकारी मंत्र", scansLeft: "बचे हुए फ्री स्कैन", reassure: "आपकी हथेली आपकी कहानी है — जो भी रेखाएं दिखें, वे एक मार्गदर्शन हैं, फैसला नहीं। एक-एक कदम, शांति से।", loginWarning: "हस्तरेखा देखने के लिए लॉगिन करें — Google से 1 क्लिक में लॉगिन करें। पहली 2 रीडिंग फ्री हैं, उसके बाद सिर्फ ₹2।", worryQuestion: "आज किस बात की चिंता है?", oneNextStep: "अगला एक कदम", worryChip: "आपकी चिंता",
     },
     hinglish: {
       title: "PALMISTRY", subtitle: "Palm Analysis", free: "FREE",
@@ -78,13 +86,13 @@ const getUIText = (lang: string, key: string): string => {
       bannerTitle: "Astrologer - 24x7 Available", bannerSub: "Apni samasya ka samadhan paayein - Pehli chat FREE",
       home: "Home", chat: "Chat", daily: "Rashifal", profile: "Profile",
       faqTitle: "Free AI Palmistry Reading Online",
-      faqDesc: "हस्तरेखा शास्त्र (Palmistry) के अनुसार, हमारी हथेली की रेखाएं हमारे भूतकाल, वर्तमान और भविष्य के बारे में बहुत कुछ बताती हैं। GitaTalk का AI पामिस्ट्री टूल आपकी हथेली की फोटो को स्कैन करके जीवन रेखा (Life Line), मस्तिष्क रेखा (Head Line), हृदय रेखा (Heart Line) और भाग्य रेखा (Fate Line) का सटीक विश्लेषण करता है। साथ ही आपके करियर, प्यार, स्वास्थ्य और भाग्य के बारे में 100% मुफ्त रिपोर्ट देता है।",
+      faqDesc: "हस्तरेखा शास्त्र (Palmistry) के अनुसार, हमारी हथेली की रेखाएं हमारे भूतकाल, वर्तमान और भविष्य के बारे में बहुत कुछ बताती हैं। GitaTalk का AI पामिस्ट्री टूल आपकी हथेली की फोटो को स्कैन करके जीवन रेखा (Life Line), मस्तिष्क रेखा (Head Line), हृदय रेखा (Heart Line) और भाग्य रेखा (Fate Line) का सटीक विश्लेषण करता है। साथ ही आपके करियर, प्यार, स्वास्थ्य और भाग्य के बारे में एक मुफ्त रिपोर्ट देता है।",
       qTitle: "Frequently Asked Questions (FAQs)",
       q1: "क्या AI हस्तरेखा विश्लेषण सटीक है?", a1: "हाँ, हमारा AI पारंपरिक सामुद्रिक शास्त्र के नियमों और आधुनिक विज़न मॉडल का उपयोग करके आपकी हथेली का विश्लेषण करता है। यह मार्गदर्शन के लिए एक बहुत ही सटीक टूल है।",
       q2: "क्या हथेली की रेखाएं बदल सकती हैं?", a2: "जी हाँ, हस्तरेखा शास्त्र कहता है कि कर्म और उपायों के प्रभाव से हर 3-6 महीने में हथेली की छोटी रेखाएं बदल सकती हैं।",
       limitTitle: "Aapki 2 free reading poori ho gayi hai!", limitSub: "Koi jaldi nahi hai — jab mann kare, ₹2/scan se aage badh sakte hain.", chatFree: "Jyotishi se Free baat karein", recharge: "Wallet Recharge", close: "Band karein",
       secInsights: "Mukhya Sanket", secScores: "Life Scores", secLines: "Pramukh Rekhaayein", secMounts: "Parvat aur Grah (Mounts)",
-      secPhysical: "Swabhav aur Physical Analysis", secUpay: "Free Vedic Upay", secMantra: "Shubh Mantra", scansLeft: "Free Scans Bache Hain"
+      secPhysical: "Swabhav aur Physical Analysis", secUpay: "Free Vedic Upay", secMantra: "Shubh Mantra", scansLeft: "Free Scans Bache Hain", reassure: "Aapki hatheli aapki kahani hai — jo bhi rekhaayein dikhein, woh ek guidance hain, faisla nahi. Ek-ek kadam, shaanti se.", loginWarning: "Palmistry ke liye login karein — Google se 1 click mein login karein. Pehli 2 reading FREE hain, uske baad sirf ₹2.", worryQuestion: "Aaj kis baat ki chinta hai?", oneNextStep: "Ek agla kadam", worryChip: "Aapki chinta",
     },
     en: {
       title: "PALMISTRY", subtitle: "Palm Analysis", free: "FREE",
@@ -104,7 +112,7 @@ const getUIText = (lang: string, key: string): string => {
       q2: "Can palm lines change?", a2: "Yes, due to karma and remedies, minor lines can change every 3-6 months.",
       limitTitle: "Your 2 free readings are complete!", limitSub: "There is no rush — continue whenever you like, at ₹2/scan.", chatFree: "Chat with Astrologer FREE", recharge: "Recharge Wallet", close: "Close",
       secInsights: "Key Highlights", secScores: "Life Scores", secLines: "Major Palm Lines", secMounts: "Planetary Mounts",
-      secPhysical: "Palm Structure & Nature", secUpay: "Free Vedic Remedy", secMantra: "Recommended Mantra", scansLeft: "Free Scans Left"
+      secPhysical: "Palm Structure & Nature", secUpay: "Free Vedic Remedy", secMantra: "Recommended Mantra", scansLeft: "Free Scans Left", reassure: "Your palm is your story — whatever the lines show, they are guidance, not a verdict. One calm step at a time.", loginWarning: "Login to read your palm — 1 click with Google. Your first 2 readings are FREE, then just ₹2.", worryQuestion: "What is worrying you today?", oneNextStep: "One next step", worryChip: "Your worry",
     },
     te: { title: "హస్త రేఖా పఠనం", subtitle: "వేద విశ్లేషణ", free: "ఉచితం", genderTitle: "మీ లింగం", male: "పురుషుడు", female: "స్త్రీ", other: "ఇతర", handTitle: "ఏ చేయి?", left: "ఎడమ", right: "కుడి", handDesc: "సాధారణంగా పురుషులకు కుడి చేయి, మహిళలకు ఎడమ చేయి ప్రధానం.", uploadTitle: "ఫోటో అప్లోడ్ చేయండి", uploadDesc: "మీ విధిని తెలుసుకోండి", chooseBtn: "ఫోటో ఎంచుకోండి", errorTitle: "లోపం", errSize: "10MB కంటే తక్కువ ఉండాలి.", errType: "JPG, PNG లేదా WEBP మాత్రమే.", errNotPalm: "అరచేయి స్పష్టమైన ఫోటో అప్‌లోడ్ చేయండి.", errNetwork: "నెట్‌వర్క్ లోపం. మళ్లీ ప్రయత్నించండి.", complete: "పూర్తయింది", tryAnother: "మరో ఫోటో", chatNow: "జ్యోతిష్యుడితో మాట్లాడండి", bannerTitle: "జ్యోతిష్యుడు - 24x7", bannerSub: "మొదటి చాట్ ఉచితం", home: "హోమ్", chat: "చాట్", daily: "డైలీ", profile: "ప్రొఫైల్", faqTitle: "Free AI Palmistry Reading Online", faqDesc: "సాముద్రిక శాస్త్రం ప్రకారం...", qTitle: "FAQs", q1: "AI సరైనదా?", a1: "అవును.", q2: "రేఖలు మారవచ్చా?", a2: "అవును.", limitTitle: "పరిమితి ముగిసింది!", limitSub: "రీఛార్జ్ చేయండి.", chatFree: "ఉచిత చాట్", recharge: "రీఛార్జ్", close: "మూసివేయి", secInsights: "ముఖ్య అంశాలు", secScores: "స్కోర్లు", secLines: "ప్రధాన రేఖలు", secMounts: "గ్రహ పర్వతాలు", secPhysical: "విశ్లేషణ", secUpay: "ఉచిత పరిహారం", secMantra: "మంత్రం", scansLeft: "మిగిలిన ఉచిత స్కాన్‌లు" },
     ta: { title: "கைரேகை படிப்பு", subtitle: "வேத பகுப்பாய்வு", free: "இலவசம்", genderTitle: "உங்கள் பாலினம்", male: "ஆண்", female: "பெண்", other: "மற்றவை", handTitle: "எந்த கை?", left: "இடது", right: "வலது", handDesc: "ஆண்களுக்கு வலது கை, பெண்களுக்கு இடது கை முதன்மையானது.", uploadTitle: "புகைப்படத்தை பதிவேற்றவும்", uploadDesc: "உங்கள் விதியை அறியுங்கள்", chooseBtn: "தேர்ந்தெடு", errorTitle: "பிழை", errSize: "10MB க்குள் இருக்க வேண்டும்.", errType: "JPG, PNG மட்டும்.", errNotPalm: "தெளிவான உள்ளங்கை படத்தை பதிவேற்றவும்.", errNetwork: "நெட்வொர்க் பிழை. மீண்டும் முயற்சிக்கவும்.", complete: "முடிந்தது", tryAnother: "மற்றொரு படம்", chatNow: "ஜோதிடரிடம் பேசுங்கள்", bannerTitle: "ஜோதிடர் - 24x7", bannerSub: "முதல் அரட்டை இலவசம்", home: "முகப்பு", chat: "அரட்டை", daily: "தினசரி", profile: "சுயவிவரம்", faqTitle: "Free AI Palmistry Reading Online", faqDesc: "கைரேகை சாஸ்திரத்தின் படி...", qTitle: "FAQs", q1: "AI சரியானதா?", a1: "ஆம்.", q2: "கைரேகைகள் மாறுமா?", a2: "ஆம்.", limitTitle: "வரம்பு முடிந்தது!", limitSub: "ரீசார்ஜ் செய்யுங்கள்.", chatFree: "இலவச அரட்டை", recharge: "ரீசார்ஜ்", close: "மூடு", secInsights: "முக்கிய குறிப்புகள்", secScores: "மதிப்பெண்கள்", secLines: "முக்கிய ரேகைகள்", secMounts: "மேடுகள்", secPhysical: "அமைப்பு", secUpay: "இலவச பரிகாரம்", secMantra: "மந்திரம்", scansLeft: "மீதமுள்ள இலவச ஸ்கேன்கள்" },
@@ -119,19 +127,77 @@ const getUIText = (lang: string, key: string): string => {
 
 export default function PalmistryPage() {
   const router = useRouter();
-  const { language } = useApp();
+  // FIX (2026-12-03): Providers Ctx has only `lang` — there is no
+  // `language` field, so `const { language } = useApp()` was always
+  // undefined and the page was stuck on Hinglish even when English was
+  // selected. `lang` is the real field.
+  const { lang: language, me } = useApp();
   const lang = language || "hinglish";
+  const isGuest = me?.user?.isGuest ?? true;
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [gender, setGender] = useState<"male" | "female" | "other">("male");
   const [hand, setHand] = useState<"left" | "right">("right");
+  const [worry, setWorry] = useState<KundliWorryId | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [stepIdx, setStepIdx] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [palmData, setPalmData] = useState<PalmApiResult | null>(null);
   const [scansLeft, setScansLeft] = useState<number | null>(null);
-  const [showLimitModal, setShowLimitModal] = useState(false);
+
+  // Restore saved gender/hand/worry (e.g. after login), and show the
+  // SERVER's free-scan count before the first upload — never a
+  // localStorage guess.
+  useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem(PALM_STATE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved) as { gender?: string; hand?: string };
+        if (parsed.gender === "male" || parsed.gender === "female" || parsed.gender === "other") setGender(parsed.gender);
+        if (parsed.hand === "left" || parsed.hand === "right") setHand(parsed.hand);
+      }
+      const savedWorry = sessionStorage.getItem(PALM_WORRY_KEY);
+      if (savedWorry && (KUNDLI_WORRY_IDS as string[]).includes(savedWorry)) {
+        setWorry(savedWorry as KundliWorryId);
+      }
+    } catch {
+      // ignore
+    }
+    fetch("/api/me")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        const left = (data as any)?.user?.freeLeft?.palmistry;
+        if (typeof left === "number") setScansLeft(left);
+      })
+      .catch(() => {});
+  }, []);
+
+  // Guest login redirect — saves gender/hand/worry first (Matching
+  // pattern), so nothing is lost when they come back from login.
+  const saveState = () => {
+    try {
+      sessionStorage.setItem(PALM_STATE_KEY, JSON.stringify({ gender, hand }));
+      if (worry) sessionStorage.setItem(PALM_WORRY_KEY, worry);
+      else sessionStorage.removeItem(PALM_WORRY_KEY);
+    } catch {
+      // ignore
+    }
+  };
+
+  const goLogin = () => {
+    saveState();
+    router.push("/login?redirect=/palmistry");
+  };
+
+  const setWorryAndSave = (w: KundliWorryId) => {
+    setWorry(w);
+    try {
+      sessionStorage.setItem(PALM_WORRY_KEY, w);
+    } catch {
+      // ignore
+    }
+  };
 
   const handleGenderChange = (val: "male" | "female" | "other") => {
     setGender(val);
@@ -184,16 +250,16 @@ export default function PalmistryPage() {
       const data = await res.json().catch(() => ({}));
       clearInterval(interval);
 
-      // 401: Guest / Login required
+      // 401: Guest / Login required — save state, then login.
       if (res.status === 401 || data?.code === "LOGIN_REQUIRED") {
-        router.push("/login?redirect=/palmistry");
+        goLogin();
         return;
       }
 
-      // 402: Free limit exhausted / Insufficient wallet balance
+      // 402: Free limit exhausted / Insufficient wallet balance —
+      // go to the wallet recharge page (Matching pattern), not a modal.
       if (res.status === 402 || data?.limitReached || data?.code === "INSUFFICIENT_BALANCE") {
-        setShowLimitModal(true);
-        setLoading(false);
+        router.push("/wallet?reason=palmistry_limit");
         return;
       }
 
@@ -256,6 +322,9 @@ export default function PalmistryPage() {
           fate: palmData.lines?.fate,
         },
         freeUpay: palmData.freeUpay,
+        // Worry goes first in the chat draft — the user's worry is the
+        // context, the reading comes after.
+        worry: worry ? kundliWorryLabel(worry, lang) : undefined,
       },
       lang,
     );
@@ -293,6 +362,46 @@ export default function PalmistryPage() {
 
         {/* MAIN SELECTION & UPLOAD CARD */}
         <div className="w-full bg-[#121A2B] border border-[#302741] rounded-2xl p-4 sm:p-6 space-y-5 shadow-lg">
+          {/* Worry picker — before the form, persists after login */}
+          <div className="w-full space-y-2">
+            <label className="block text-[11px] font-semibold tracking-wider text-[#AFA5BF] uppercase">
+              {getUIText(lang, "worryQuestion")}
+            </label>
+            <div className="flex flex-wrap gap-2">
+              {KUNDLI_WORRY_IDS.map((w) => (
+                <button
+                  key={w}
+                  type="button"
+                  onClick={() => setWorryAndSave(w)}
+                  aria-pressed={worry === w}
+                  className={`px-4 py-2 rounded-full border text-xs sm:text-sm font-medium transition ${
+                    worry === w
+                      ? "bg-[#211A32] border-[#E4B15A] text-[#F0C75E]"
+                      : "bg-[#1D273A] border-slate-700/70 text-[#E8EAF2] hover:border-slate-500"
+                  }`}
+                >
+                  {kundliWorryLabel(w, lang)}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Warm login warning for guests — BEFORE the upload button */}
+          {isGuest && !palmData && (
+            <div className="w-full bg-[#332817]/60 border border-[#E4B15A]/40 rounded-xl px-4 py-3 space-y-2">
+              <p className="text-xs sm:text-sm text-[#F4EAD7] leading-relaxed">
+                {getUIText(lang, "loginWarning")}
+              </p>
+              <button
+                type="button"
+                onClick={goLogin}
+                className="px-4 py-2 rounded-lg bg-gradient-to-r from-[#E4B15A] to-[#D9A52A] text-[#080A16] text-xs font-bold"
+              >
+                Login
+              </button>
+            </div>
+          )}
+
           {/* Gender Selection */}
           <div className="w-full space-y-2">
             <label className="block text-[11px] font-semibold tracking-wider text-[#AFA5BF] uppercase">
@@ -433,6 +542,18 @@ export default function PalmistryPage() {
               {/* ✅ REAL BACKEND RESULT MAPPING */}
               {palmData && !loading && (
                 <div className="w-full space-y-3.5">
+                  {/* Reassurance first — before any score or line */}
+                  <div className="w-full bg-[#211A32] border border-[#E4B15A]/30 rounded-xl p-4">
+                    <p className="text-xs sm:text-sm text-[#F4EAD7] leading-relaxed">
+                      {getUIText(lang, "reassure")}
+                    </p>
+                    {worry && (
+                      <span className="inline-block mt-2 text-[11px] px-3 py-1 rounded-full bg-[#E4B15A]/15 text-[#F0C75E] font-bold">
+                        {getUIText(lang, "worryChip")}: {kundliWorryLabel(worry, lang)}
+                      </span>
+                    )}
+                  </div>
+
                   <div className="flex items-center justify-between text-xs sm:text-sm font-semibold">
                     <div className="flex items-center gap-2 text-[#E4B15A]">
                       <CheckCircle className="w-4 h-4" />
@@ -445,24 +566,7 @@ export default function PalmistryPage() {
                     )}
                   </div>
 
-                  {/* 1. Barnum Lines / Key Highlights */}
-                  {Array.isArray(palmData.barnumLines) && palmData.barnumLines.length > 0 && (
-                    <div className="w-full bg-[#211A32] border border-[#E4B15A]/30 rounded-xl p-4 space-y-2">
-                      <h3 className="text-sm font-bold text-[#E4B15A]">
-                        {getUIText(lang, "secInsights")}
-                      </h3>
-                      <ul className="space-y-1.5 text-xs sm:text-sm text-[#F4EAD7]">
-                        {palmData.barnumLines.map((line, i) => (
-                          <li key={i} className="flex items-start gap-2">
-                            <span className="text-[#E4B15A] mt-0.5">✦</span>
-                            <span>{line}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  {/* 2. Life Scores */}
+                  {/* 1. Life Scores */}
                   {palmData.scores && Object.keys(palmData.scores).length > 0 && (
                     <div className="w-full bg-[#1D273A] border border-[#302741] rounded-xl p-4 space-y-2.5">
                       <h3 className="text-sm font-bold text-[#E4B15A]">
@@ -479,6 +583,23 @@ export default function PalmistryPage() {
                           </div>
                         ))}
                       </div>
+                    </div>
+                  )}
+
+                  {/* 2. Warm Insights */}
+                  {Array.isArray(palmData.barnumLines) && palmData.barnumLines.length > 0 && (
+                    <div className="w-full bg-[#211A32] border border-[#E4B15A]/30 rounded-xl p-4 space-y-2">
+                      <h3 className="text-sm font-bold text-[#E4B15A]">
+                        {getUIText(lang, "secInsights")}
+                      </h3>
+                      <ul className="space-y-1.5 text-xs sm:text-sm text-[#F4EAD7]">
+                        {palmData.barnumLines.map((line, i) => (
+                          <li key={i} className="flex items-start gap-2">
+                            <span className="text-[#E4B15A] mt-0.5">✦</span>
+                            <span>{line}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   )}
 
@@ -623,13 +744,13 @@ export default function PalmistryPage() {
         {/* FOOTER LINKS */}
         <footer className="w-full pt-3 pb-4 text-center space-y-2 text-[11px] text-[#AFA5BF]">
           <div className="flex items-center justify-center gap-4 text-[#E8EAF2] font-medium">
-            <Link href="/privacy-policy" className="hover:text-[#E4B15A]">
+            <Link href={`/${lang}/privacy-policy`} className="hover:text-[#E4B15A]">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="hover:text-[#E4B15A]">
+            <Link href={`/${lang}/terms`} className="hover:text-[#E4B15A]">
               Terms &amp; Refund Policy
             </Link>
-            <Link href="/contact" className="hover:text-[#E4B15A]">
+            <Link href={`/${lang}/contact`} className="hover:text-[#E4B15A]">
               Contact Us
             </Link>
           </div>
@@ -674,7 +795,7 @@ export default function PalmistryPage() {
             <MessageCircle className="w-4 h-4" />
             <span>{getUIText(lang, "chat")}</span>
           </Link>
-          <Link href="/horoscope" className="flex flex-col items-center gap-1 hover:text-[#E4B15A]">
+          <Link href="/daily" className="flex flex-col items-center gap-1 hover:text-[#E4B15A]">
             <Sun className="w-4 h-4" />
             <span>{getUIText(lang, "daily")}</span>
           </Link>
@@ -685,47 +806,6 @@ export default function PalmistryPage() {
         </nav>
       </div>
 
-      {/* LIMIT EXHAUSTED BOTTOM-SHEET MODAL */}
-      {showLimitModal && (
-        <div className="fixed inset-0 z-50 bg-black/75 flex items-end justify-center">
-          <div className="w-full bg-[#121A2B] border-t border-[#E4B15A]/40 rounded-t-3xl p-6 space-y-4">
-            <div className="w-12 h-12 rounded-full bg-[#332817] text-[#E4B15A] flex items-center justify-center mx-auto">
-              <Lock className="w-6 h-6" />
-            </div>
-            <div className="text-center space-y-1">
-              <h3 className="text-base font-bold text-[#F4EAD7]">
-                {getUIText(lang, "limitTitle")}
-              </h3>
-              <p className="text-xs text-[#AFA5BF]">
-                {getUIText(lang, "limitSub")}
-              </p>
-            </div>
-            <div className="space-y-2.5">
-              <Link
-                href="/chat"
-                className="w-full py-3 rounded-xl bg-gradient-to-r from-[#E4B15A] to-[#D9A52A] text-[#080A16] text-sm font-bold flex items-center justify-center gap-2"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>{getUIText(lang, "chatFree")}</span>
-              </Link>
-              <Link
-                href="/wallet"
-                className="w-full py-3 rounded-xl bg-[#1D273A] hover:bg-[#302741] text-[#E8EAF2] text-sm font-semibold flex items-center justify-center gap-2"
-              >
-                <Wallet className="w-4 h-4 text-[#E4B15A]" />
-                <span>{getUIText(lang, "recharge")}</span>
-              </Link>
-              <button
-                type="button"
-                onClick={() => setShowLimitModal(false)}
-                className="w-full py-2.5 text-xs text-[#AFA5BF] hover:text-white"
-              >
-                {getUIText(lang, "close")}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

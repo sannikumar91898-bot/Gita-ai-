@@ -1,24 +1,30 @@
 import type { Metadata } from "next";
 import RemediesClient from "./RemediesClient";
 
+// Honest relabel (2026-12-03 tools fix, Option A): this page is a
+// GENERAL planet–gemstone reference table. It takes no birth data and
+// computes nothing, so it must not claim to be an "AI recommendation
+// by Birth Chart & Kundli" or "accurate … based on Lagna and planetary
+// strength". The page itself now says so plainly. A real personal
+// recommendation (Option B, birth-data + computeChart) is a separate
+// decision for SANNI — it is NOT shipped here.
 export const metadata: Metadata = {
-  title: "AI Gemstone Recommendation by Birth Chart & Kundli (Free)",
+  title: "Gemstones by Planet — General Reference (Free) | GitaTalk",
   description:
-    "Get accurate AI gemstone recommendation based on your Vedic birth chart (Kundli), Lagna, and planetary positions. Discover lucky ratna, metal, finger, and wearing day.",
+    "A general reference of which gemstone is traditionally linked to each planet, with metal, finger, and wearing day. Not a personal recommendation — no birth details are used on this page.",
   keywords: [
-    "ai gemstone recommendation",
-    "gemstone recommendation by birth chart",
-    "ai ratna suggestion",
-    "lucky stone according to kundli",
-    "vedic astrology gemstone calculator",
+    "gemstone by planet",
+    "ratna reference",
+    "vedic gemstone guide",
+    "lucky stone by planet",
   ],
   alternates: {
     canonical: "https://www.gitatalk.in/remedies",
   },
   openGraph: {
-    title: "AI Gemstone Recommendation by Birth Chart | GitaTalk",
+    title: "Gemstones by Planet — General Reference | GitaTalk",
     description:
-      "Find your auspicious Vedic gemstone using AI Kundli analysis—complete with planet, metal, finger, and wearing day.",
+      "A general planet–gemstone reference: stone, metal, finger, and wearing day. For a personal recommendation, chat with our astrologer with your Kundli.",
     url: "https://www.gitatalk.in/remedies",
     type: "website",
   },
@@ -30,22 +36,22 @@ export default function RemediesPage() {
     "@graph": [
       {
         "@type": "WebApplication",
-        name: "GitaTalk AI Gemstone Recommendation",
+        name: "GitaTalk Gemstone Reference",
         url: "https://www.gitatalk.in/remedies",
         applicationCategory: "AstrologyApplication",
         operatingSystem: "Web",
         description:
-          "AI-powered Vedic astrology gemstone recommendation based on Lagna (Ascendant) and planetary strength in your Kundli.",
+          "A general reference of gemstones traditionally linked to each Vedic planet, with metal, finger, and wearing day. Not a personal recommendation.",
       },
       {
         "@type": "FAQPage",
         mainEntity: [
           {
             "@type": "Question",
-            name: "How does AI gemstone recommendation work?",
+            name: "How does gemstone recommendation work?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Our AI astrologer analyzes your Ascendant (Lagna), Moon sign, and benefic planetary positions in your Vedic Kundli to recommend the most auspicious gemstone along with the right metal, finger, and day to wear it.",
+              text: "A personal gemstone recommendation needs your birth chart: the Ascendant (Lagna), Moon sign, and benefic planetary positions. This page is only a general reference — for a personal recommendation, chat with our astrologer with your Kundli details.",
             },
           },
           {

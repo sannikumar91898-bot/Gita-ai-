@@ -152,24 +152,83 @@ test("horoscope: only a focus still builds; missing lucky fields are omitted", (
   assert.ok(!text.includes("Lucky"), text);
 });
 
-test("panchang: date, tithi, rahu kaal, shubh muhurat, sunset — and no invented nakshatra", () => {
+test("panchang: date, real tithi + paksha, nakshatra, yoga, karan, sunrise — and worry first", () => {
   const text = buildChatSummary(
     "panchang",
     {
-      date: "2 December 2026",
-      tithi: "Shukla Paksha",
-      rahuKaal: "12:00 PM - 1:30 PM",
-      shubhMuhurat: "10:15 AM - 11:45 AM",
-      sunset: "06:15 PM",
+      date: "3 December 2026",
+      worry: "Shaadi",
+      tithi: "Dashami",
+      paksha: "Krishna",
+      nakshatra: "Uttara Phalguni",
+      yoga: "Priti",
+      karan: "Vanija",
+      sunrise: "06:57",
+      rahuKaal: "13:29 – 14:47",
+      shubhMuhurat: "11:48 – 12:36",
+      sunset: "17:23",
     },
     "hinglish",
   );
-  assert.ok(text.includes("Tithi: Shukla Paksha"), text);
-  assert.ok(text.includes("Rahu Kaal: 12:00 PM - 1:30 PM"), text);
-  assert.ok(text.includes("Shubh Muhurat: 10:15 AM - 11:45 AM"), text);
-  assert.ok(text.includes("Sunset: 06:15 PM"), text);
-  // The page shows no Nakshatra, so the summary must not invent one.
+  // Worry goes first, before the date and the values.
+  assert.ok(text.indexOf("Meri chinta: Shaadi") < text.indexOf("Date: 3 December 2026"), text);
+  assert.ok(text.includes("Tithi: Dashami (Krishna)"), text);
+  assert.ok(text.includes("Nakshatra: Uttara Phalguni"), text);
+  assert.ok(text.includes("Yoga: Priti"), text);
+  assert.ok(text.includes("Karan: Vanija"), text);
+  assert.ok(text.includes("Sunrise: 06:57"), text);
+  assert.ok(text.includes("Rahu Kaal: 13:29 – 14:47"), text);
+  assert.ok(text.includes("Sunset: 17:23"), text);
+  // Never a paksha passed off as a tithi.
+  assert.ok(!text.includes("Tithi: Shukla Paksha"), text);
+});
+
+test("panchang: missing nakshatra/yoga/karan are omitted, never guessed", () => {
+  const text = buildChatSummary(
+    "panchang",
+    { date: "3 December 2026", tithi: "Dashami" },
+    "en",
+  );
+  assert.ok(text.includes("Tithi: Dashami"), text);
   assert.ok(!text.includes("Nakshatra"), text);
+  assert.ok(!text.includes("Yoga"), text);
+  assert.ok(!text.includes("Karan"), text);
+});
+
+test("kundli: worry goes first in the chat draft, before the chart", () => {
+  const text = buildChatSummary(
+    "kundli",
+    {
+      name: "Rahul Sharma",
+      worry: "Shaadi",
+      lagna: "Kanya (Virgo)",
+      moonSign: "Makar (Capricorn)",
+    },
+    "hinglish",
+  );
+  assert.ok(text.indexOf("Meri chinta: Shaadi") < text.indexOf("Lagna: Kanya (Virgo)"), text);
+  assert.ok(text.includes("Chandra Rashi: Makar (Capricorn)"), text);
+});
+
+test("palmistry + face-reading + horoscope: worry goes first", () => {
+  const palm = buildChatSummary(
+    "palmistry",
+    { worry: "Career", hand: "Right", gender: "Male" },
+    "en",
+  );
+  assert.ok(palm.indexOf("My worry: Career") < palm.indexOf("Hand: Right"), palm);
+  const face = buildChatSummary(
+    "face-reading",
+    { worry: "Health", title: "Calm Face", insight: "You seem calm.", hook: "Stay calm." },
+    "en",
+  );
+  assert.ok(face.indexOf("My worry: Health") < face.indexOf("Title: Calm Face"), face);
+  const horo = buildChatSummary(
+    "horoscope",
+    { worry: "Paisa", sign: "Mesh (Aries)", focus: "Shaant rahein." },
+    "hinglish",
+  );
+  assert.ok(horo.indexOf("Meri chinta: Paisa") < horo.indexOf("Rashi: Mesh (Aries)"), horo);
 });
 
 test("palmistry: scores and lines, empty lines omitted", () => {
