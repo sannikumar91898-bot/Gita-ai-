@@ -3,7 +3,10 @@
 	"appName": "GitaTalk",
 	"webDir": "public",
 	"server": {
-		"url": "https://gitatalk.in",
-		"cleartext": true
+		"url": "https://www.gitatalk.in",
+		"cleartext": false
+	},
+	"android": {
+		"backgroundColor": "#0a0517"
 	}
 }
