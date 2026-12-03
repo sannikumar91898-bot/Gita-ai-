@@ -34,6 +34,31 @@ export function pricePaiseFor(tool: WalletGateTool): number {
 }
 
 /**
+ * /api/me ka freeLeft camelCase deta hai — sirf faceReading,
+ * "face-reading" (kebab) nahi. Isliye seedha u.freeLeft?.[tool]
+ * padhne se Face Reading par hamesha undefined milta tha aur gate
+ * hamesha aage badhne deta tha. Map se sahi key padho, kebab-case
+ * fallback bhi rakho taaki purana data/mock bhi chale.
+ */
+export const FREE_LEFT_KEY: Record<WalletGateTool, string> = {
+  "face-reading": "faceReading",
+  kundli: "kundli",
+  matching: "matching",
+  palmistry: "palmistry",
+  chat: "chat",
+};
+
+export function freeLeftForTool(
+  freeLeft: Record<string, unknown> | null | undefined,
+  tool: WalletGateTool,
+): number | string | null | undefined {
+  if (!freeLeft) return undefined;
+  const key = FREE_LEFT_KEY[tool];
+  const value = freeLeft[key] ?? freeLeft[tool];
+  return value as number | string | null | undefined;
+}
+
+/**
  * Pure decision: kya user ko Wallet bhejna chahiye?
  * true = free 0 AUR balance charge se kam (aur premium nahi).
  * false = aage badho (free bacha hai, ya balance kaafi hai, ya premium,
@@ -73,7 +98,7 @@ export async function walletAllowsPaidUse(
     const freeLeft =
       tool === "chat"
         ? Math.max(0, 2 - (u.freeMessagesUsed ?? 0))
-        : u.freeLeft?.[tool];
+        : freeLeftForTool(u.freeLeft, tool);
     return !needsWalletRedirect(
       freeLeft,
       u.walletBalancePaise,

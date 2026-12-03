@@ -271,7 +271,18 @@ export default function FaceReadingPage() {
     // Page khulte hi koi limit box nahi dikhta — ye check sirf click
     // par hota hai. /api/me fail ho to bhi picker kholo — server 402
     // se faisla karega, button kabhi dead nahi hoga.
-    if (scansLeft === 0) {
+    // Guest pehle login par — wallet check guest ke liye bekar hai.
+    if (isGuest) {
+      router.push("/login?redirect=/face-reading");
+      return;
+    }
+
+    // Free bacha ho to seedha picker. Free 0 ho YA pata na ho (null),
+    // tabhi click par FRESH wallet check — balance 0 ho to photo picker
+    // khule BINA seedha Wallet; balance hai (₹11 ho ya ₹100) to scan
+    // aage badhega, recharge prompt nahi aayega. Charge sirf ₹2 per
+    // scan, balance se utna hi katega — ₹11 ho to ₹2 katega, ₹9 bachega.
+    if (scansLeft === null || scansLeft === 0) {
       setGateChecking(true);
       try {
         const canProceed = await walletAllowsPaidUse("face-reading");
@@ -282,13 +293,6 @@ export default function FaceReadingPage() {
       } finally {
         setGateChecking(false);
       }
-    }
-
-    // One guest check, one click — the old code had the check and the
-    // click() duplicated.
-    if (isGuest) {
-      router.push("/login?redirect=/face-reading");
-      return;
     }
 
     setErrorMsg(null);

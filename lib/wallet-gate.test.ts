@@ -8,6 +8,7 @@ import {
   needsWalletRedirect,
   walletAllowsPaidUse,
   pricePaiseFor,
+  freeLeftForTool,
   type WalletGateTool,
 } from "./wallet-gate";
 
@@ -104,6 +105,47 @@ test("walletAllowsPaidUse reads fresh /api/me: balance → proceed, no balance �
           user: {
             walletBalancePaise: 0,
             freeLeft: { "face-reading": 0 },
+            premiumUntil: null,
+          },
+        }),
+      }) as unknown as Response;
+    assert.equal(await walletAllowsPaidUse("face-reading"), false);
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test("freeLeftForTool maps kebab to camelCase (real /api/me shape)", () => {
+  assert.equal(freeLeftForTool({ faceReading: 0 }, "face-reading"), 0);
+  assert.equal(freeLeftForTool({ faceReading: 2 }, "face-reading"), 2);
+  // purana kebab mock bhi chale
+  assert.equal(freeLeftForTool({ "face-reading": 0 }, "face-reading"), 0);
+});
+
+test("walletAllowsPaidUse with REAL /api/me shape (faceReading camelCase): ₹11 balance proceeds, ₹0 goes to Wallet", async () => {
+  const origFetch = globalThis.fetch;
+  try {
+    // ₹11 = 1100 paise, charge ₹2 = 200 paise — balance kaafi hai, scan aage
+    globalThis.fetch = async () =>
+      ({
+        ok: true,
+        json: async () => ({
+          user: {
+            walletBalancePaise: 1100,
+            freeLeft: { faceReading: 0 },
+            premiumUntil: null,
+          },
+        }),
+      }) as unknown as Response;
+    assert.equal(await walletAllowsPaidUse("face-reading"), true);
+
+    globalThis.fetch = async () =>
+      ({
+        ok: true,
+        json: async () => ({
+          user: {
+            walletBalancePaise: 0,
+            freeLeft: { faceReading: 0 },
             premiumUntil: null,
           },
         }),
