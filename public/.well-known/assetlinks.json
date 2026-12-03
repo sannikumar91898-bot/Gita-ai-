@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "in.gitatalk.app",
+      "sha256_cert_fingerprints": [
+        "C2B0D083A374F1587B86FC33CF512BDC3AE0BF90AB44EFED2DB8470154063108"
+      ]
+    }
+  }
+]
