@@ -6,13 +6,18 @@ export async function generateMetadata({
 }: {
   params: { lang: string };
 }): Promise<Metadata> {
+  // SEO: hi/en title + description — pehle har lang par ek hi English
+  // title/description tha (duplicate metadata).
+  const isHindi = params.lang === "hi";
+  const title = isHindi ? "मुफ्त AI हस्तरेखा | ऑनलाइन हथेली पढ़ना" : "Free AI Palmistry | Hastrekha Reading Online";
+  const description = isHindi ? "अपनी हथेली की फोटो अपलोड करें और मुफ्त AI हस्तरेखा जानें — रेखाएँ, पर्वत और मार्गदर्शन।" : "Upload your palm photo and get a free AI palmistry reading — lines, mounts and guidance.";
   return {
-    title: "Free AI Palmistry | Hastrekha Reading Online",
-    description: "Upload your palm photo and get a free AI palmistry reading — lines, mounts and guidance.",
+    title: title,
+    description: description,
     alternates: { canonical: `https://www.gitatalk.in/${params.lang}/palmistry` },
     openGraph: {
-      title: "Free AI Palmistry | Hastrekha Reading Online",
-      description: "Upload your palm photo and get a free AI palmistry reading — lines, mounts and guidance.",
+      title: title,
+      description: description,
       url: `https://www.gitatalk.in/${params.lang}/palmistry`,
       siteName: "GitaTalk",
       type: "website",

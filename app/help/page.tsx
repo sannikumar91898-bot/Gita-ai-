@@ -5,6 +5,8 @@ import { useState } from "react";
 import { ArrowLeft, Search, ChevronDown, ChevronUp, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { useApp } from "../Providers";
+import SiteHeader from "../../components/SiteHeader";
+import SiteBottomNav from "../../components/SiteBottomNav";
 
 // 🔥 FIX: Index signature add kiya taaki naye languages error na dein
 type FAQ = {
@@ -105,8 +107,8 @@ export default function HelpCenterPage() {
   const pageClass = isDark ? "bg-[#0A0F19] text-slate-100" : "bg-[#FEF8EF] text-slate-900";
   const cardClass = isDark ? "border-slate-800 bg-[#151d2c]" : "border-orange-100 bg-white shadow-sm";
   const inputClass = isDark
-    ? "w-full rounded-xl border border-slate-700 bg-[#0A0F19] p-3 pl-10 text-sm focus:border-orange-500 focus:outline-none text-white"
-    : "w-full rounded-xl border border-gray-300 bg-white p-3 pl-10 text-sm focus:border-orange-500 focus:outline-none text-gray-900";
+    ? "w-full rounded-xl border border-slate-700 bg-[#0A0F19] p-3 pl-10 text-sm focus:border-[#ff6b00] focus:outline-none text-white"
+    : "w-full rounded-xl border border-gray-300 bg-white p-3 pl-10 text-sm focus:border-[#ff6b00] focus:outline-none text-gray-900";
 
   // Search filter logic
   const filteredFaqs = faqs.filter((faq) => {
@@ -120,16 +122,18 @@ export default function HelpCenterPage() {
   });
 
   return (
-    <main className={`min-h-screen w-full px-4 pb-20 pt-5 ${pageClass}`}>
+    <>
+      <SiteHeader />
+      <main className={`min-h-screen w-full px-4 pb-20 pt-5 ${pageClass}`}>
       <div className="mx-auto max-w-xl space-y-6">
         
         {/* HEADER */}
         <header className={`flex items-center gap-3 rounded-2xl border p-4 ${cardClass}`}>
-          <Link href="/settings" className={`rounded-xl p-2 ${isDark ? "bg-slate-800 text-orange-400" : "bg-orange-50 text-orange-600"}`}>
+          <Link href={`/${lang}/settings`} className={`rounded-xl p-2 ${isDark ? "bg-slate-800 text-[#ff8a00]" : "bg-orange-50 text-[#ff6b00]"}`}>
             <ArrowLeft size={18} />
           </Link>
           <div>
-            <h1 className="text-base font-black uppercase tracking-tight text-orange-600">
+            <h1 className="text-base font-black uppercase tracking-tight text-[#ff6b00]">
               {t("सहायता केंद्र", "Help Center", "Help Center")}
             </h1>
             <p className={`text-xs ${isDark ? "text-slate-400" : "text-gray-500"}`}>
@@ -171,7 +175,7 @@ export default function HelpCenterPage() {
                     className="flex w-full items-center justify-between p-4 text-left"
                   >
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-orange-500 mb-1 block">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#ff6b00] mb-1 block">
                         {faq.category}
                       </span>
                       <span className="text-sm font-semibold">
@@ -179,7 +183,7 @@ export default function HelpCenterPage() {
                       </span>
                     </div>
                     {openId === faq.id ? (
-                      <ChevronUp size={18} className="shrink-0 text-orange-500" />
+                      <ChevronUp size={18} className="shrink-0 text-[#ff6b00]" />
                     ) : (
                       <ChevronDown size={18} className={`shrink-0 ${isDark ? "text-slate-400" : "text-gray-400"}`} />
                     )}
@@ -205,8 +209,8 @@ export default function HelpCenterPage() {
             {t("हमारी सपोर्ट टीम आपकी मदद के लिए तैयार है।", "Hamari support team aapki madad ke liye taiyar hai.", "Our support team is ready to help you.")}
           </p>
           <Link
-            href="/support"
-            className="inline-flex items-center gap-2 rounded-xl bg-orange-600 px-6 py-2.5 text-sm font-bold text-white transition-all hover:bg-orange-700"
+            href={`/${lang}/support`}
+            className="inline-flex items-center gap-2 rounded-xl bg-[#ff6b00] px-6 py-2.5 text-sm font-bold text-white transition-all hover:bg-[#e65c00]"
           >
             <MessageCircle size={16} />
             {t("सपोर्ट से संपर्क करें", "Contact Support", "Contact Support")}
@@ -215,5 +219,7 @@ export default function HelpCenterPage() {
 
       </div>
     </main>
+      <SiteBottomNav />
+    </>
   );
 }

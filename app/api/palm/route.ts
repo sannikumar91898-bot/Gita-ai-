@@ -381,6 +381,24 @@ CRITICAL RULES:
       }
     }
 
+    // SECURITY (P0): Agar NE free scan bacha NE wallet se kata — jaise
+    // do requests ne ek saath aakar aakhri free scan ke liye race ki —
+    // to result FREE mein mat do. 402 bhejo; client user ko /wallet par
+    // bhej deta hai (reason=palmistry_limit). Bina charge ke result
+    // dena hi double-click free-result bug tha.
+    if (!isPremium && charged === "none") {
+      return NextResponse.json(
+        {
+          code: "INSUFFICIENT_BALANCE",
+          error: "INSUFFICIENT_BALANCE",
+          freeLeft: 0,
+          pricePaise: COST_PER_PALM_SCAN_PAISE,
+          priceRupees: TOOL_PRICE_RUPEES.palmistry,
+        },
+        { status: 402 }
+      );
+    }
+
     // Scores are only the ones the model actually returned — a missing
     // score is omitted, never replaced with an invented number.
     const rawScores = result.scores ?? {};

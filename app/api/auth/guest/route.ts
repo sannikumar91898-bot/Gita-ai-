@@ -6,6 +6,7 @@ import {
   setSessionCookie,
   getUser,
 } from "@/auth";
+import { rateLimit, getClientIp } from "@/rate-limit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -83,6 +84,19 @@ export async function POST(request: Request) {
           isNewGuest: false 
         },
         { status: 200 }
+      );
+    }
+
+    // SECURITY: Guest session banana free hai, isliye ek IP se flood
+    // karke hazaron guest account banaye ja sakte the. Naya guest sirf
+    // tab banao jab is IP ne pichhle 15 minute mein 30 se kam guest
+    // session banaye hon. Pehle se login user (upar early-return) par
+    // ye limit lagti hi nahi — wapas aane wala user kabhi block nahi hoga.
+    const guestIp = getClientIp(request);
+    if (!rateLimit(`guest-create:${guestIp}`, 30, 15 * 60 * 1000)) {
+      return NextResponse.json(
+        { error: "Too many guest sessions. Please try again later." },
+        { status: 429 }
       );
     }
 

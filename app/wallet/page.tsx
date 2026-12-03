@@ -6,6 +6,8 @@ import { ArrowLeft, Wallet as WalletIcon, Zap, ShieldCheck, CheckCircle2, Chevro
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useApp } from "../Providers";
+import SiteHeader from "../../components/SiteHeader";
+import SiteBottomNav from "../../components/SiteBottomNav";
 
 declare global {
   interface Window { Razorpay: any; }
@@ -14,9 +16,9 @@ declare global {
 // 🔥 10 Language Translation Helper
 const getUIText = (lang: string, key: string) => {
   const ui: Record<string, Record<string, string>> = {
-    hi: { title: "मेरा वॉलेट", total: "कुल बैलेंस", secured: "सुरक्षित", choose: "दक्षिणा चुनें", bonus: "10% एक्स्ट्रा बोनस", noBonus: "कोई बोनस नहीं", totalDakshina: "कुल दक्षिणा", pay: "₹X दक्षिणा दें", processing: "प्रोसेस हो रहा है...", verifying: "पेमेंट वेरिफाई हो रहा है...", recovering: "पेमेंट रिकवर हो रहा है...", success: "दक्षिणा सफल! बैलेंस अपडेट हो गया है।", failMsg: "पेमेंट वेरिफाई नहीं हो पाया। कृपया 1 मिनट बाद रिफ्रेश करें, पैसा सुरक्षित है।", securePay: "100% सुरक्षित भुगतान • UPI / कार्ड", sticky: "ज्योतिषी • 24x7 उपलब्ध", stickySub: "अभी बात करें — पहली चैट FREE", chat: "चैट", history: "लेन-देन इतिहास", showHistory: "लेन-देन इतिहास देखें", hideHistory: "इतिहास छिपाएँ", noHistory: "अभी कोई लेन-देन नहीं है। आपका रिचार्ज और ₹2 की कटौती यहाँ दिखेगी।", loginHistory: "लेन-देन इतिहास देखने के लिए लॉगिन करें।", login: "लॉगिन करें", balanceAfter: "बैलेंस", recharge: "रिचार्ज", kundli: "कुंडली", matching: "कुंडली मिलान", palmistry: "हस्तरेखा", faceReading: "चेहरा वाचन", freeLeftTitle: "मुफ्त जनरेशन बाकी — हर टूल पर 2 फ्री", bonusOn51: "₹51+ पर 10% बोनस", limitTitle: "आपकी 2 फ्री {tool} पूरी हो गईं", limitSub: "आगे बढ़ने के लिए ₹2 से रिचार्ज करें — रिचार्ज होते ही आप वापस उसी टूल पर पहुँच जाएँगे।", backToTool: "{tool} पर वापस जाएँ", returnTitle: "रिचार्ज हो गया! अब {tool} पर वापस चलते हैं", returnNow: "अभी {tool} पर जाएँ", returningIn: "{s} सेकंड में अपने आप वापस ले जाया जाएगा…" },
-    hinglish: { title: "My Wallet", total: "Total Balance", secured: "Secured", choose: "Choose Dakshina", bonus: "10% Extra Bonus", noBonus: "No Bonus", totalDakshina: "Total Dakshina", pay: "Pay ₹X Dakshina", processing: "Processing...", verifying: "Verifying payment...", recovering: "Recovering payment...", success: "Dakshina successful! Balance updated.", failMsg: "Payment verify failed. Please refresh after 1 min, money is safe.", securePay: "100% Secure Payments • UPI / Card", sticky: "Astrologer • 24x7 Available", stickySub: "Talk Now — First Chat FREE", chat: "Chat", history: "Transaction History", showHistory: "Show transaction history", hideHistory: "Hide transaction history", noHistory: "No transactions yet. Your recharges and ₹2 deductions will show here.", loginHistory: "Login to see your transaction history.", login: "Login", balanceAfter: "Balance", recharge: "Recharge", kundli: "Kundli", matching: "Kundli Matching", palmistry: "Palmistry", faceReading: "Face Reading", freeLeftTitle: "Free Generations Left — 2 free per tool", bonusOn51: "10% bonus on ₹51+", limitTitle: "Aapki 2 free {tool} poori ho gayi", limitSub: "Aage badhne ke liye ₹2 se recharge karein — recharge hote hi aap wapas usi tool par pahunch jayenge.", backToTool: "{tool} par wapas jayein", returnTitle: "Recharge ho gaya! Ab {tool} par wapas chalte hain", returnNow: "Abhi {tool} par jayein", returningIn: "{s} second mein apne aap wapas le jaya jayega…" },
-    en: { title: "My Wallet", total: "Total Balance", secured: "Secured", choose: "Choose Dakshina", bonus: "10% Extra Bonus", noBonus: "No Bonus", totalDakshina: "Total Dakshina", pay: "Pay ₹X Dakshina", processing: "Processing...", verifying: "Verifying payment...", recovering: "Recovering payment...", success: "Dakshina successful! Balance updated.", failMsg: "Payment verify failed. Please refresh after 1 min, money is safe.", securePay: "100% Secure Payments • UPI / Card", sticky: "Astrologer • 24x7 Available", stickySub: "Talk Now — First Chat FREE", chat: "Chat", history: "Transaction History", showHistory: "Show transaction history", hideHistory: "Hide transaction history", noHistory: "No transactions yet. Your recharges and ₹2 deductions will show here.", loginHistory: "Login to see your transaction history.", login: "Login", balanceAfter: "Balance", recharge: "Recharge", kundli: "Kundli", matching: "Kundli Matching", palmistry: "Palmistry", faceReading: "Face Reading", freeLeftTitle: "Free Generations Left — 2 free per tool", bonusOn51: "10% bonus on ₹51+", limitTitle: "Your 2 free {tool} are done", limitSub: "Recharge with ₹2 to continue — right after recharge we will take you back to the same tool.", backToTool: "Back to {tool}", returnTitle: "Recharge done! Taking you back to {tool}", returnNow: "Go to {tool} now", returningIn: "Taking you back automatically in {s} seconds…" },
+    hi: { title: "मेरा वॉलेट", total: "कुल बैलेंस", secured: "सुरक्षित", choose: "दक्षिणा चुनें", bonus: "10% एक्स्ट्रा बोनस", noBonus: "कोई बोनस नहीं", totalDakshina: "कुल दक्षिणा", pay: "₹X दक्षिणा दें", processing: "प्रोसेस हो रहा है...", verifying: "पेमेंट वेरिफाई हो रहा है...", recovering: "पेमेंट रिकवर हो रहा है...", success: "दक्षिणा सफल! बैलेंस अपडेट हो गया है।", failMsg: "पेमेंट वेरिफाई नहीं हो पाया। कृपया 1 मिनट बाद रिफ्रेश करें, पैसा सुरक्षित है।", securePay: "100% सुरक्षित भुगतान • UPI / कार्ड", sticky: "ज्योतिषी • 24x7 उपलब्ध", stickySub: "अभी बात करें — पहली चैट FREE", chat: "चैट", history: "लेन-देन इतिहास", showHistory: "लेन-देन इतिहास देखें", hideHistory: "इतिहास छिपाएँ", noHistory: "अभी कोई लेन-देन नहीं है। आपका रिचार्ज और कटौती यहाँ दिखेगी।", loginHistory: "लेन-देन इतिहास देखने के लिए लॉगिन करें।", login: "लॉगिन करें", balanceAfter: "बैलेंस", recharge: "रिचार्ज", kundli: "कुंडली", matching: "कुंडली मिलान", palmistry: "हस्तरेखा", faceReading: "चेहरा वाचन", freeLeftTitle: "मुफ्त जनरेशन बाकी — हर टूल पर 2 फ्री", bonusOn51: "₹51+ पर 10% बोनस", limitTitle: "आपकी 2 फ्री {tool} पूरी हो गईं", limitSub: "आगे बढ़ने के लिए रिचार्ज करें — रिचार्ज होते ही आप वापस उसी टूल पर पहुँच जाएँगे।", backToTool: "{tool} पर वापस जाएँ", returnTitle: "रिचार्ज हो गया! अब {tool} पर वापस चलते हैं", returnNow: "अभी {tool} पर जाएँ", returningIn: "{s} सेकंड में अपने आप वापस ले जाया जाएगा…", dakshinaTitle: "🙏 गुरु दक्षिणा", dakshinaSub: "भविष्यवाणी सच हुई या काम बन गया? श्रद्धा से कोई भी राशि दें — कोई सीमा नहीं।", dakshinaCustom: "अपनी राशि लिखें (₹)", dakshinaInvalid: "कृपया ₹1 से ₹1,00,000 के बीच की राशि लिखें।", autoTitle: "🔁 Auto Recharge", autoSub: "Balance ₹2 से कम होते ही अपने आप रिचार्ज — बार-बार रिचार्ज करना याद नहीं रखना पड़ेगा।", autoOff: "अभी बंद है (default)। सिर्फ वॉलेट रिचार्ज के लिए ON कर सकते हैं।", autoOn: "ON है — बैलेंस ₹2 से कम होते ही ₹{amt} का रिचार्ज होगा।", autoAmount: "हर बार कितना रिचार्ज हो", autoCap: "महीने में ज़्यादा से ज़्यादा ₹500 ही कटेगा — इससे ज़्यादा कभी नहीं।", autoRbi: "RBI नियम: पहले OTP से आपकी permission, हर debit से 24 घंटे पहले notice, और 1 tap में बंद।", autoMandatePending: "Mandate pending — OTP से permission अभी बाकी है। Permission के बिना एक रुपया भी नहीं कटेगा।", autoTurnOn: "Auto Recharge ON करें", autoTurnOff: "Auto Recharge बंद करें (1 tap)", autoSaved: "Setting save हो गई।", autoLogin: "Auto Recharge के लिए लॉगिन करें।", autoNotReady: "Setting अभी save नहीं हो रही — थोड़ी देर बाद try करें।", autoDakshinaNote: "गुरु दक्षिणा पर auto-pay कभी नहीं लगता — वो हमेशा आप खुद, अपनी मर्ज़ी से देते हैं।" },
+    hinglish: { title: "My Wallet", total: "Total Balance", secured: "Secured", choose: "Choose Dakshina", bonus: "10% Extra Bonus", noBonus: "No Bonus", totalDakshina: "Total Dakshina", pay: "Pay ₹X Dakshina", processing: "Processing...", verifying: "Verifying payment...", recovering: "Recovering payment...", success: "Dakshina successful! Balance updated.", failMsg: "Payment verify failed. Please refresh after 1 min, money is safe.", securePay: "100% Secure Payments • UPI / Card", sticky: "Astrologer • 24x7 Available", stickySub: "Talk Now — First Chat FREE", chat: "Chat", history: "Transaction History", showHistory: "Show transaction history", hideHistory: "Hide transaction history", noHistory: "No transactions yet. Your recharges and deductions will show here.", loginHistory: "Login to see your transaction history.", login: "Login", balanceAfter: "Balance", recharge: "Recharge", kundli: "Kundli", matching: "Kundli Matching", palmistry: "Palmistry", faceReading: "Face Reading", freeLeftTitle: "Free Generations Left — 2 free per tool", bonusOn51: "10% bonus on ₹51+", limitTitle: "Aapki 2 free {tool} poori ho gayi", limitSub: "Aage badhne ke liye recharge karein — recharge hote hi aap wapas usi tool par pahunch jayenge.", backToTool: "{tool} par wapas jayein", returnTitle: "Recharge ho gaya! Ab {tool} par wapas chalte hain", returnNow: "Abhi {tool} par jayein", returningIn: "{s} second mein apne aap wapas le jaya jayega…", dakshinaTitle: "🙏 Guru Dakshina", dakshinaSub: "Prediction sach hui ya kaam ban gaya? Shraddha se koi bhi amount dein — koi limit nahi.", dakshinaCustom: "Apni amount likhein (₹)", dakshinaInvalid: "Kripya ₹1 se ₹1,00,000 ke beech ki amount likhein.", autoTitle: "🔁 Auto Recharge", autoSub: "Balance ₹2 se kam hote hi apne aap recharge — baar-baar recharge karna yaad nahi rakhna padega.", autoOff: "Abhi band hai (default). Sirf wallet recharge ke liye ON kar sakte hain.", autoOn: "ON hai — balance ₹2 se kam hote hi ₹{amt} ka recharge hoga.", autoAmount: "Har baar kitna recharge ho", autoCap: "Mahine me zyada se zyada ₹500 hi katega — isse zyada kabhi nahi.", autoRbi: "RBI niyam: pehle OTP se aapki permission, har debit se 24 ghante pehle notice, aur 1 tap me band.", autoMandatePending: "Mandate pending — OTP se permission abhi baaki hai. Permission ke bina ek rupaya bhi nahi katega.", autoTurnOn: "Auto Recharge ON karein", autoTurnOff: "Auto Recharge band karein (1 tap)", autoSaved: "Setting save ho gayi.", autoLogin: "Auto Recharge ke liye login karein.", autoNotReady: "Setting abhi save nahi ho rahi — thodi der baad try karein.", autoDakshinaNote: "Guru Dakshina par auto-pay kabhi nahi lagta — wo hamesha aap khud, apni marzi se dete hain." },
+    en: { title: "My Wallet", total: "Total Balance", secured: "Secured", choose: "Choose Dakshina", bonus: "10% Extra Bonus", noBonus: "No Bonus", totalDakshina: "Total Dakshina", pay: "Pay ₹X Dakshina", processing: "Processing...", verifying: "Verifying payment...", recovering: "Recovering payment...", success: "Dakshina successful! Balance updated.", failMsg: "Payment verify failed. Please refresh after 1 min, money is safe.", securePay: "100% Secure Payments • UPI / Card", sticky: "Astrologer • 24x7 Available", stickySub: "Talk Now — First Chat FREE", chat: "Chat", history: "Transaction History", showHistory: "Show transaction history", hideHistory: "Hide transaction history", noHistory: "No transactions yet. Your recharges and deductions will show here.", loginHistory: "Login to see your transaction history.", login: "Login", balanceAfter: "Balance", recharge: "Recharge", kundli: "Kundli", matching: "Kundli Matching", palmistry: "Palmistry", faceReading: "Face Reading", freeLeftTitle: "Free Generations Left — 2 free per tool", bonusOn51: "10% bonus on ₹51+", limitTitle: "Your 2 free {tool} are done", limitSub: "Recharge to continue — right after recharge we will take you back to the same tool.", backToTool: "Back to {tool}", returnTitle: "Recharge done! Taking you back to {tool}", returnNow: "Go to {tool} now", returningIn: "Taking you back automatically in {s} seconds…", dakshinaTitle: "🙏 Guru Dakshina", dakshinaSub: "Did a prediction come true or your work get done? Give any amount with gratitude — no limit.", dakshinaCustom: "Enter your amount (₹)", dakshinaInvalid: "Please enter an amount between ₹1 and ₹1,00,000.", autoTitle: "🔁 Auto Recharge", autoSub: "Auto-recharge when balance falls below ₹2 — no need to remember to recharge.", autoOff: "Currently off (default). You can turn it on for wallet recharge only.", autoOn: "On — when balance falls below ₹2, a ₹{amt} recharge will happen.", autoAmount: "Recharge amount each time", autoCap: "Maximum ₹500 per month — never more than that.", autoRbi: "RBI rules: OTP permission first, 24-hour notice before every debit, and 1-tap cancel.", autoMandatePending: "Mandate pending — OTP permission is still needed. Not a single rupee will be deducted without it.", autoTurnOn: "Turn on Auto Recharge", autoTurnOff: "Turn off Auto Recharge (1 tap)", autoSaved: "Setting saved.", autoLogin: "Login to use Auto Recharge.", autoNotReady: "Setting could not be saved right now — please try again later.", autoDakshinaNote: "Auto-pay never applies to Guru Dakshina — that is always given by you, manually, whenever you wish." },
     te: { title: "నా వాలెట్", total: "మొత్తం నిల్వ", secured: "సురక్షితం", choose: "దక్షిణ ఎంచుకోండి", bonus: "10% అదనపు బోనస్", noBonus: "బోనస్ లేదు", totalDakshina: "మొత్తం దక్షిణ", pay: "₹X దక్షిణ చెల్లించండి", processing: "ప్రాసెస్ అవుతోంది...", verifying: "చెల్లింపు ధృవీకరిస్తోంది...", recovering: "చెల్లింపు రికవరీ అవుతోంది...", success: "దక్షిణ విజయవంతం! బ్యాలెన్స్ అప్‌డేట్ అయింది.", failMsg: "చెల్లింపు ధృవీకరణ విఫలమైంది. దయచేసి 1 నిమిషం తర్వాత రిఫ్రెష్ చేయండి, డబ్బు సురక్షితం.", securePay: "100% సురక్షిత చెల్లింపులు • UPI / కార్డ్", sticky: "జ్యోతిష్యుడు • 24x7 అందుబాటులో", stickySub: "ఇప్పుడే మాట్లాడండి — మొదటి చాట్ ఉచితం", chat: "చాట్" },
     ta: { title: "எனது பணப்பை", total: "மொத்த இருப்பு", secured: "பாதுகாப்பானது", choose: "தட்சிணை தேர்ந்தெடுக்கவும்", bonus: "10% கூடுதல் போனஸ்", noBonus: "போனஸ் இல்லை", totalDakshina: "மொத்த தட்சிணை", pay: "₹X தட்சிணை செலுத்துங்கள்", processing: "செயலாக்கப்படுகிறது...", verifying: "பணம் சரிபார்க்கப்படுகிறது...", recovering: "பணம் மீட்டெடுக்கப்படுகிறது...", success: "தட்சிணை வெற்றி! இருப்பு புதுப்பிக்கப்பட்டது.", failMsg: "பணம் சரிபார்க்க முடியவில்லை. 1 நிமிடம் கழித்து புதுப்பிக்கவும், பணம் பாதுகாப்பானது.", securePay: "100% பாதுகாப்பான பணம் • UPI / கார்டு", sticky: "ஜோதிடர் • 24x7 கிடைக்கும்", stickySub: "இப்போது பேசுங்கள் — முதல் அரட்டை இலவசம்", chat: "அரட்டை" },
     kn: { title: "ನನ್ನ ವಾಲೆಟ್", total: "ಒಟ್ಟು ಬಾಕಿ", secured: "ಸುರಕ್ಷಿತ", choose: "ದಕ್ಷಿಣೆ ಆಯ್ಕೆಮಾಡಿ", bonus: "10% ಹೆಚ್ಚುವರಿ ಬೋನಸ್", noBonus: "ಬೋನಸ್ ಇಲ್ಲ", totalDakshina: "ಒಟ್ಟು ದಕ್ಷಿಣೆ", pay: "₹X ದಕ್ಷಿಣೆ ಪಾವತಿಸಿ", processing: "ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿದೆ...", verifying: "ಪಾವತಿ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...", recovering: "ಪಾವತಿ ಮರುಪಡೆಯಲಾಗುತ್ತಿದೆ...", success: "ದಕ್ಷಿಣೆ ಯಶಸ್ವಿ! ಬ್ಯಾಲೆನ್ಸ್ ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ.", failMsg: "ಪಾವತಿ ಪರಿಶೀಲನೆ ವಿಫಲವಾಗಿದೆ. 1 ನಿಮಿಷದ ನಂತರ ರಿಫ್ರೆಶ್ ಮಾಡಿ, ಹಣ ಸುರಕ್ಷಿತವಾಗಿದೆ.", securePay: "100% ಸುರಕ್ಷಿತ ಪಾವತಿಗಳು • UPI / ಕಾರ್ಡ್", sticky: "ಜ್ಯೋತಿಷಿ • 24x7 ಲಭ್ಯವಿದೆ", stickySub: "ಈಗ ಮಾತನಾಡಿ — ಮೊದಲ ಚಾಟ್ ಉಚಿತ", chat: "ಚಾಟ್" },
@@ -28,20 +30,23 @@ const getUIText = (lang: string, key: string) => {
   return ui[lang]?.[key] || ui["en"][key];
 };
 
+// Pack value line: what the pack is REALLY worth in chat. Chat costs
+// ₹2/message (app/api/chat/route.ts COST_PER_MESSAGE_PAISE = 200), and
+// packs of ₹51+ get a 10% bonus — the same math as the payment verify
+// route (amount >= 51 → +Math.floor(amount * 0.1)). So the CREDITED
+// amount, not the paid amount, decides the message count. The old
+// labels (₹11 as a single question, ₹21 as a 5-minute chat) were
+// false: there is no per-question or per-minute billing, only ₹2/message.
+// Counts: ₹11 → ~5, ₹21 → ~10, ₹51 → ~28, ₹101 → ~55, ₹121 → ~66, ₹151 → ~83.
 const getOfferDesc = (lang: string, price: number) => {
-  const map: Record<string, Record<number, string>> = {
-    hi: { 11: "1 सवाल", 21: "5 मिनट चैट", 51: "पूरा समाधान", 101: "विस्तृत रीडिंग", 121: "पूरी कुंडली + उपाय", 151: "अल्टीमेट परामर्श" },
-    hinglish: { 11: "1 Question", 21: "5 Mins Chat", 51: "Full Solution", 101: "Detailed Reading", 121: "Full Kundli + Upay", 151: "Ultimate Consultation" },
-    en: { 11: "1 Question", 21: "5 Mins Chat", 51: "Full Solution", 101: "Detailed Reading", 121: "Full Kundli + Upay", 151: "Ultimate Consultation" },
-    te: { 11: "1 ప్రశ్న", 21: "5 నిమిషాల చాట్", 51: "పూర్తి పరిష్కారం", 101: "వివరమైన పఠనం", 121: "పూర్తి కుండలి + పరిహారం", 151: "అంతిమ సంప్రదింపు" },
-    ta: { 11: "1 கேள்வி", 21: "5 நிமிட அரட்டை", 51: "முழு தீர்வு", 101: "விரிவான வாசிப்பு", 121: "முழு ஜாதகம் + பரிகாரம்", 151: "இறுதி ஆலோசனை" },
-    kn: { 11: "1 ಪ್ರಶ್ನೆ", 21: "5 ನಿಮಿಷ ಚಾಟ್", 51: "ಸಂಪೂರ್ಣ ಪರಿಹಾರ", 101: "ವಿವರವಾದ ಓದುವಿಕೆ", 121: "ಪೂರ್ಣ ಕುಂಡಲಿ + ಪರಿಹಾರ", 151: "ಅಂತಿಮ ಸಮಾಲೋಚನೆ" },
-    bn: { 11: "1 প্রশ্ন", 21: "5 মিনিট চ্যাট", 51: "সম্পূর্ণ সমাধান", 101: "বিস্তারিত পাঠ", 121: "সম্পূর্ণ কুণ্ডলী + প্রতিকার", 151: "চূড়ান্ত পরামর্শ" },
-    mr: { 11: "1 प्रश्न", 21: "5 मिनिट चॅट", 51: "संपूर्ण उपाय", 101: "तपशीलवार वाचन", 121: "संपूर्ण कुंडली + उपाय", 151: "अंतिम सल्ला" },
-    gu: { 11: "1 પ્રશ્ન", 21: "5 મિનિટ ચેટ", 51: "સંપૂર્ણ ઉપાય", 101: "વિગતવાર વાંચન", 121: "સંપૂર્ણ કુંડળી + ઉપાય", 151: "અંતિમ પરામર્શ" },
-    ml: { 11: "1 ചോദ്യം", 21: "5 മിനിറ്റ് ചാറ്റ്", 51: "പൂർണ്ണ പരിഹാരം", 101: "വിശദമായ വായന", 121: "പൂർണ്ണ കുണ്ഡലി + പരിഹാരം", 151: "അന്തിമ കൺസൾട്ടേഷൻ" },
+  const credit = price + (price >= 51 ? Math.floor(price * 0.1) : 0);
+  const messages = Math.floor(credit / 2);
+  const word: Record<string, string> = {
+    hi: "मैसेज", hinglish: "messages", en: "messages", te: "మెసేజ్‌లు",
+    ta: "செய்திகள்", kn: "ಸಂದೇಶಗಳು", bn: "মেসেজ", mr: "मेसेज",
+    gu: "મેસેજ", ml: "സന്ദേശങ്ങൾ",
   };
-  return map[lang]?.[price] || map["en"][price];
+  return `~${messages} ${word[lang] || word["en"]}`;
 };
 
 // ?reason= — the tool that sent the user here when their 2 free
@@ -67,6 +72,10 @@ function WalletContent() {
   const returnPath = reasonTool ? reasonTool.path(lang) : null;
 
   const [amount, setAmount] = useState(11);
+  // Guru Dakshina: custom amount (gratitude). The input text is kept
+  // separately so typing / deleting never fights the numeric amount.
+  const [customText, setCustomText] = useState("");
+  const [customError, setCustomError] = useState(false);
   const [loading, setLoading] = useState(false);
   const [verifying, setVerifying] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -81,6 +90,15 @@ function WalletContent() {
   const [historyLoaded, setHistoryLoaded] = useState(false);
   // Countdown back to the tool after a successful recharge (3 → 0).
   const [returnIn, setReturnIn] = useState<number | null>(null);
+
+  // Auto Recharge (SANNI 2026-12-03 10:52 IST): DEFAULT OFF, opt-in
+  // only, wallet recharge only. Gurudakshina is never auto-pay.
+  // `mandateStatus: "pending"` means the user turned it ON but has not
+  // given OTP permission yet — no debit can happen in that state.
+  const [autoPay, setAutoPay] = useState<{ enabled: boolean; amountPaise: number; thresholdPaise: number; monthlyCapPaise: number; mandateStatus: string; dbReady: boolean } | null>(null);
+  const [autoPayAmount, setAutoPayAmount] = useState(51);
+  const [autoPaySaving, setAutoPaySaving] = useState(false);
+  const [autoPayMsg, setAutoPayMsg] = useState("");
 
   const t = (key: string) => getUIText(lang, key);
 
@@ -126,6 +144,44 @@ function WalletContent() {
   useEffect(() => {
     if (showHistory && isLoggedIn && !historyLoaded && !historyLoading) void fetchHistory();
   }, [showHistory, isLoggedIn, historyLoaded, historyLoading, fetchHistory]);
+
+  // Auto Recharge preference load (logged-in users only).
+  useEffect(() => {
+    if (!isLoggedIn) return;
+    (async () => {
+      try {
+        const res = await fetch("/api/wallet/autopay", { cache: "no-store" });
+        const data = await res.json();
+        if (data && typeof data.enabled === "boolean") {
+          setAutoPay(data);
+          if (typeof data.amountPaise === "number") setAutoPayAmount(Math.round(data.amountPaise / 100));
+        }
+      } catch {}
+    })();
+  }, [isLoggedIn]);
+
+  // Save the Auto Recharge preference. This only records the choice —
+  // it never debits anything. Turning ON leaves mandateStatus
+  // "pending" until OTP permission is given (separate mandate step).
+  const saveAutoPay = async (enabled: boolean, amount: number) => {
+    setAutoPaySaving(true);
+    setAutoPayMsg("");
+    try {
+      const res = await fetch("/api/wallet/autopay", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ enabled, amountPaise: amount * 100 }),
+      });
+      const data = await res.json();
+      if (!res.ok) { setAutoPayMsg(t("autoNotReady")); return; }
+      setAutoPay(data);
+      setAutoPayMsg(t("autoSaved"));
+    } catch {
+      setAutoPayMsg(t("autoNotReady"));
+    } finally {
+      setAutoPaySaving(false);
+    }
+  };
 
   const pageClass = isDark ? "bg-[#0B0F19] text-slate-100" : "bg-[#FEF8EF] text-slate-900";
 
@@ -198,6 +254,17 @@ function WalletContent() {
     } finally {
       setVerifying(false);
     }
+  };
+
+  // Guru Dakshina custom amount: whole rupees, ₹1–₹1,00,000 (no ₹151
+  // cap). A valid value becomes the amount the Pay button charges.
+  const applyCustomAmount = (raw: string) => {
+    setCustomText(raw);
+    if (raw.trim() === "") { setCustomError(false); return; }
+    const n = Number(raw);
+    if (!Number.isInteger(n) || n < 1 || n > 100000) { setCustomError(true); return; }
+    setCustomError(false);
+    setAmount(n);
   };
 
   const handlePayment = async () => {
@@ -276,7 +343,7 @@ function WalletContent() {
           }
         },
         prefill: { name: userName || "GitaTalk User", email: userEmail || "" },
-        theme: { color: "#f97316" },
+        theme: { color: "#ff6b00" },
         modal: { 
           ondismiss: function () { 
             setLoading(false); 
@@ -310,26 +377,28 @@ function WalletContent() {
   ];
 
   return (
-    <main className={`min-h-screen w-full px-4 pb-32 pt-5 ${pageClass}`}>
+    <>
+      <SiteHeader />
+      <main className={`min-h-screen w-full px-4 pb-32 pt-5 ${pageClass}`}>
       <div className="mx-auto max-w-xl space-y-5">
         
         {/* HEADER */}
         <header className={`flex items-center justify-between rounded-2xl border p-4 ${isDark ? "border-slate-800 bg-[#151E2E]" : "border-orange-100 bg-white shadow-sm"}`}>
           <div className="flex items-center gap-3">
-            <Link href="/" className={`rounded-xl p-2 ${isDark ? "bg-slate-800 text-orange-400" : "bg-orange-50 text-orange-600"}`}>
+            <Link href={`/${lang}`} className={`rounded-xl p-2 ${isDark ? "bg-slate-800 text-[#ff8a00]" : "bg-orange-50 text-[#ff6b00]"}`}>
               <ArrowLeft size={18} />
             </Link>
-            <h1 className="text-base font-black uppercase tracking-tight text-orange-500">{t("title")}</h1>
+            <h1 className="text-base font-black uppercase tracking-tight text-[#ff6b00]">{t("title")}</h1>
           </div>
-          <WalletIcon className="text-orange-500" size={22} />
+          <WalletIcon className="text-[#ff6b00]" size={22} />
         </header>
 
         {/* LIMIT BANNER — only when a tool sent the user here because
             their 2 free generations were over (?reason=<tool>_limit).
             Before this, the user landed here with no explanation at all. */}
         {reasonTool && returnPath && (
-          <section role="alert" className={`rounded-2xl border p-4 ${isDark ? "border-orange-500/50 bg-orange-500/10" : "border-orange-300 bg-orange-50"}`}>
-            <p className="text-sm font-black text-orange-600">{t("limitTitle").replace("{tool}", t(reasonTool.key))}</p>
+          <section role="alert" className={`rounded-2xl border p-4 ${isDark ? "border-[#ff6b00]/50 bg-[#ff6b00]/10" : "border-orange-300 bg-orange-50"}`}>
+            <p className="text-sm font-black text-[#ff6b00]">{t("limitTitle").replace("{tool}", t(reasonTool.key))}</p>
             <p className={`mt-1 text-[13px] font-medium leading-relaxed ${isDark ? "text-slate-200" : "text-gray-700"}`}>{t("limitSub")}</p>
             <Link href={returnPath} className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#FF6B00] to-[#FF8A00] px-4 py-2.5 text-[13px] font-black text-white shadow-md transition-transform active:scale-95">
               {t("backToTool").replace("{tool}", t(reasonTool.key))}
@@ -339,7 +408,7 @@ function WalletContent() {
         )}
 
         {/* BALANCE CARD */}
-        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-orange-500 via-orange-600 to-red-600 p-6 text-white shadow-2xl shadow-orange-500/20">
+        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#ff6b00] to-[#ff8a00] p-6 text-white shadow-2xl shadow-[#ff6b00]/20">
           <div className="absolute top-0 right-0 p-4 opacity-20"><WalletIcon size={140} /></div>
           <div className="relative z-10">
             <p className="text-xs font-black uppercase tracking-widest text-orange-100">{t("total")}</p>
@@ -378,22 +447,22 @@ function WalletContent() {
             className={`flex w-full items-center justify-between rounded-2xl border p-4 text-left transition-all ${isDark ? "border-slate-800 bg-[#151E2E] hover:border-slate-600" : "border-orange-100 bg-white shadow-sm hover:border-orange-300"}`}
           >
             <span className={`flex items-center gap-2 text-sm font-bold ${isDark ? "text-slate-200" : "text-gray-700"}`}>
-              <History size={16} className="text-orange-500" />
+              <History size={16} className="text-[#ff6b00]" />
               {showHistory ? t("hideHistory") : t("showHistory")}
             </span>
-            {showHistory ? <ChevronUp size={18} className="text-orange-500" /> : <ChevronDown size={18} className="text-orange-500" />}
+            {showHistory ? <ChevronUp size={18} className="text-[#ff6b00]" /> : <ChevronDown size={18} className="text-[#ff6b00]" />}
           </button>
 
           {showHistory && (
             <div className={`rounded-2xl border p-4 ${isDark ? "border-slate-800 bg-[#151E2E]" : "border-orange-100 bg-white shadow-sm"}`}>
               <h2 className={`mb-3 flex items-center gap-1.5 text-sm font-bold ${isDark ? "text-slate-300" : "text-gray-700"}`}>
-                <History size={16} className="text-orange-500" /> {t("history")}
+                <History size={16} className="text-[#ff6b00]" /> {t("history")}
               </h2>
 
               {!isLoggedIn ? (
                 <div className="space-y-3 py-2 text-center">
                   <p className={`text-sm ${isDark ? "text-slate-400" : "text-gray-500"}`}>{t("loginHistory")}</p>
-                  <Link href="/login" className="inline-block rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-5 py-2 text-xs font-black text-white shadow-md">
+                  <Link href={`/${lang}/login`} className="inline-block rounded-full bg-gradient-to-r from-[#ff6b00] to-[#ff8a00] px-5 py-2 text-xs font-black text-white shadow-md">
                     {t("login")}
                   </Link>
                 </div>
@@ -432,7 +501,7 @@ function WalletContent() {
         <section className="space-y-3">
           <div className="flex items-center justify-between px-1">
             <h2 className={`text-sm font-bold flex items-center gap-1.5 ${isDark ? "text-slate-300" : "text-gray-700"}`}>
-              <Zap size={16} className="text-orange-500" /> {t("choose")}
+              <Zap size={16} className="text-[#ff6b00]" /> {t("choose")}
             </h2>
             <span className="flex items-center gap-1 text-[10px] font-black text-emerald-600 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
               <Gift size={12} /> {amount >= 51 ? t("bonus") : t("bonusOn51")}
@@ -446,25 +515,25 @@ function WalletContent() {
               return (
                 <button
                   key={offer.price}
-                  onClick={() => setAmount(offer.price)}
+                  onClick={() => { setAmount(offer.price); setCustomText(String(offer.price)); setCustomError(false); }}
                   disabled={verifying || loading}
                   className={`relative flex flex-col items-center justify-center rounded-2xl border-2 p-4 transition-all duration-200 disabled:opacity-60 ${
                     isSelected
-                      ? `border-orange-500 shadow-lg shadow-orange-500/10 scale-[1.02] ${isDark ? "bg-[#1e293b]" : "bg-orange-50"}`
+                      ? `border-[#ff6b00] shadow-lg shadow-[#ff6b00]/10 scale-[1.02] ${isDark ? "bg-[#1e293b]" : "bg-orange-50"}`
                       : isDark ? "border-slate-700/50 bg-[#151E2E] hover:border-slate-600" : "border-gray-200 bg-white hover:border-orange-300 hover:shadow-md"
                   }`}
                 >
                   {offer.tag && (
                     <span className={`absolute -top-2.5 rounded-full px-2.5 py-0.5 text-[9px] font-black uppercase tracking-widest text-white shadow-sm ${
-                      offer.tag === "Popular" || offer.tag === "Best" ? "bg-gradient-to-r from-rose-500 to-red-500" : 
-                      offer.tag === "Premium" ? "bg-gradient-to-r from-amber-500 to-orange-500" : 
+                      offer.tag === "Popular" || offer.tag === "Best" ? "bg-gradient-to-r from-[#FF6B00] to-[#FF8A00]" : 
+                      offer.tag === "Premium" ? "bg-gradient-to-r from-[#ff8a00] to-[#ff6b00]" : 
                       "bg-slate-700"
                     }`}>
                       {offer.tag}
                     </span>
                   )}
                   
-                  <span className={`text-2xl font-black ${isSelected ? (isDark ? "text-orange-400" : "text-orange-600") : isDark ? "text-white" : "text-gray-800"}`}>
+                  <span className={`text-2xl font-black ${isSelected ? (isDark ? "text-[#ff8a00]" : "text-[#ff6b00]") : isDark ? "text-white" : "text-gray-800"}`}>
                     ₹{offer.price}
                   </span>
                   
@@ -483,17 +552,139 @@ function WalletContent() {
           </div>
         </section>
 
+        {/* GURU DAKSHINA — custom amount (gratitude when a prediction
+            comes true or work gets done). Any amount, no ₹151 cap:
+            quick buttons ₹101 / ₹501 / ₹1001 / ₹1100, or type any
+            amount from ₹1 to ₹1,00,000. Uses the same Pay flow below,
+            and the same 10% bonus on ₹51+ applies. */}
+        <section className={`rounded-2xl border p-5 space-y-3 ${isDark ? "border-slate-800 bg-[#151E2E]" : "border-orange-100 bg-white shadow-lg"}`}>
+          <div>
+            <h2 className={`text-sm font-bold ${isDark ? "text-slate-100" : "text-gray-800"}`}>{t("dakshinaTitle")}</h2>
+            <p className={`mt-1 text-xs leading-relaxed ${isDark ? "text-slate-400" : "text-gray-500"}`}>{t("dakshinaSub")}</p>
+          </div>
+          <div className="grid grid-cols-4 gap-2">
+            {[101, 501, 1001, 1100].map((v) => (
+              <button
+                key={v}
+                type="button"
+                onClick={() => { setAmount(v); setCustomText(String(v)); setCustomError(false); }}
+                disabled={verifying || loading}
+                className={`rounded-xl border-2 py-2.5 text-sm font-black transition-all disabled:opacity-60 ${amount === v ? "border-[#ff6b00] bg-[#ff6b00]/10 text-[#ff6b00] shadow-md" : isDark ? "border-slate-700/50 bg-[#0B0F19] text-slate-200 hover:border-slate-600" : "border-gray-200 bg-white text-gray-800 hover:border-orange-300"}`}
+              >
+                ₹{v}
+              </button>
+            ))}
+          </div>
+          <div className={`flex items-center gap-2 rounded-xl border-2 px-4 py-1 ${isDark ? "border-slate-700 bg-[#0B0F19]" : "border-gray-200 bg-white"} focus-within:border-[#ff6b00]`}>
+            <span className="text-lg font-black text-[#ff6b00]">₹</span>
+            <input
+              type="number"
+              inputMode="numeric"
+              min={1}
+              max={100000}
+              value={customText}
+              onChange={(e) => applyCustomAmount(e.target.value)}
+              placeholder={t("dakshinaCustom")}
+              disabled={verifying || loading}
+              className={`w-full bg-transparent py-3 text-[15px] font-bold outline-none disabled:opacity-60 ${isDark ? "text-white placeholder-slate-500" : "text-gray-900 placeholder-gray-400"}`}
+            />
+          </div>
+          {customError && (
+            <p className="text-xs font-semibold text-rose-500">{t("dakshinaInvalid")}</p>
+          )}
+          <p className={`text-[11px] font-semibold ${isDark ? "text-slate-400" : "text-gray-500"}`}>
+            {amount >= 51 ? t("bonus") : t("bonusOn51")}
+          </p>
+          <p className={`text-[11px] leading-relaxed ${isDark ? "text-slate-400" : "text-gray-500"}`}>{t("autoDakshinaNote")}</p>
+        </section>
+
+        {/* AUTO RECHARGE — SANNI decision 2026-12-03 10:52 IST: DEFAULT
+            OFF, opt-in only, wallet recharge only, never Gurudakshina.
+            RBI: OTP permission, 24h pre-debit notice, 1-tap cancel,
+            ₹500/month cap. Turning ON only saves the preference
+            (mandate pending) — no debit happens without OTP permission. */}
+        <section id="auto-recharge" className={`rounded-2xl border p-5 space-y-3 ${isDark ? "border-slate-800 bg-[#151E2E]" : "border-orange-100 bg-white shadow-lg"}`}>
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <h2 className={`text-sm font-bold ${isDark ? "text-slate-100" : "text-gray-800"}`}>{t("autoTitle")}</h2>
+              <p className={`mt-1 text-xs leading-relaxed ${isDark ? "text-slate-400" : "text-gray-500"}`}>{t("autoSub")}</p>
+            </div>
+            {isLoggedIn && autoPay && autoPay.dbReady && (
+              <button
+                type="button"
+                role="switch"
+                aria-checked={autoPay.enabled}
+                aria-label={t("autoTitle")}
+                disabled={autoPaySaving}
+                onClick={() => saveAutoPay(!autoPay.enabled, autoPayAmount)}
+                className={`relative h-7 w-12 shrink-0 rounded-full transition-colors disabled:opacity-60 ${autoPay.enabled ? "bg-[#ff6b00]" : isDark ? "bg-slate-700" : "bg-gray-300"}`}
+              >
+                <span className={`absolute top-0.5 h-6 w-6 rounded-full bg-white shadow transition-all ${autoPay.enabled ? "left-6" : "left-0.5"}`} />
+              </button>
+            )}
+          </div>
+          {!isLoggedIn ? (
+            <p className={`text-xs font-semibold ${isDark ? "text-slate-400" : "text-gray-500"}`}>{t("autoLogin")}</p>
+          ) : !autoPay ? (
+            <p className={`text-xs font-semibold ${isDark ? "text-slate-400" : "text-gray-500"}`}>Loading…</p>
+          ) : !autoPay.dbReady ? (
+            <p className="text-xs font-semibold text-rose-500">{t("autoNotReady")}</p>
+          ) : (
+            <>
+              <p className={`text-xs font-bold ${autoPay.enabled ? "text-[#ff6b00]" : isDark ? "text-slate-300" : "text-gray-700"}`}>
+                {autoPay.enabled ? t("autoOn").replace("{amt}", String(autoPayAmount)) : t("autoOff")}
+              </p>
+              {autoPay.enabled && (
+                <>
+                  <div>
+                    <p className={`mb-2 text-xs font-bold ${isDark ? "text-slate-300" : "text-gray-700"}`}>{t("autoAmount")}</p>
+                    <div className="grid grid-cols-6 gap-2">
+                      {[11, 21, 51, 101, 121, 151].map((v) => (
+                        <button
+                          key={v}
+                          type="button"
+                          disabled={autoPaySaving}
+                          onClick={() => { setAutoPayAmount(v); saveAutoPay(true, v); }}
+                          className={`rounded-xl border-2 py-2.5 text-sm font-black transition-all disabled:opacity-60 ${autoPayAmount === v ? "border-[#ff6b00] bg-[#ff6b00]/10 text-[#ff6b00] shadow-md" : isDark ? "border-slate-700/50 bg-[#0B0F19] text-slate-200 hover:border-slate-600" : "border-gray-200 bg-white text-gray-800 hover:border-orange-300"}`}
+                        >
+                          ₹{v}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <p className={`text-[11px] leading-relaxed ${isDark ? "text-slate-400" : "text-gray-500"}`}>{t("autoCap")}</p>
+                  <p className={`text-[11px] leading-relaxed ${isDark ? "text-slate-400" : "text-gray-500"}`}>{t("autoRbi")}</p>
+                  {autoPay.mandateStatus === "pending" && (
+                    <p className={`rounded-xl border px-3 py-2 text-[11px] font-bold leading-relaxed ${isDark ? "border-amber-500/40 bg-amber-500/10 text-amber-300" : "border-amber-200 bg-amber-50 text-amber-700"}`}>{t("autoMandatePending")}</p>
+                  )}
+                  <button
+                    type="button"
+                    disabled={autoPaySaving}
+                    onClick={() => saveAutoPay(false, autoPayAmount)}
+                    className="w-full rounded-xl border-2 border-rose-500/40 py-2.5 text-sm font-black text-rose-500 transition-all disabled:opacity-60 hover:bg-rose-500/10"
+                  >
+                    {t("autoTurnOff")}
+                  </button>
+                </>
+              )}
+              {autoPayMsg && (
+                <p className={`text-xs font-semibold ${isDark ? "text-slate-300" : "text-gray-600"}`}>{autoPayMsg}</p>
+              )}
+            </>
+          )}
+        </section>
+
         {/* PAYMENT BUTTON SECTION */}
         <section className={`rounded-2xl border p-5 ${isDark ? "border-slate-800 bg-[#151E2E]" : "border-orange-100 bg-white shadow-lg"}`}>
           <div className="flex items-center justify-between mb-4">
             <span className={`text-sm font-semibold ${isDark ? "text-slate-300" : "text-gray-600"}`}>{t("totalDakshina")}</span>
-            <span className="text-2xl font-black text-orange-500">₹{amount}</span>
+            <span className="text-2xl font-black text-[#ff6b00]">₹{amount}</span>
           </div>
 
           <button
             onClick={handlePayment}
             disabled={loading || verifying}
-            className="group relative w-full overflow-hidden rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-4 py-4 text-sm font-black text-white shadow-[0_0_20px_rgba(249,115,22,0.4)] transition-all hover:shadow-[0_0_30px_rgba(249,115,22,0.6)] active:scale-95 disabled:opacity-70"
+            className="group relative w-full overflow-hidden rounded-xl bg-gradient-to-r from-[#ff6b00] to-[#ff8a00] px-4 py-4 text-sm font-black text-white shadow-[0_0_20px_rgba(255,107,0,0.4)] transition-all hover:shadow-[0_0_30px_rgba(255,107,0,0.6)] active:scale-95 disabled:opacity-70"
           >
             <span className="relative z-10 flex items-center justify-center gap-2">
               {loading ? (
@@ -527,8 +718,8 @@ function WalletContent() {
               button). Before this, the user was left on the wallet page
               with no way back to their half-finished generation. */}
           {success && returnPath && reasonTool && (
-            <div className="mt-4 rounded-xl border border-orange-500/40 bg-orange-500/10 p-4 text-center">
-              <p className="text-sm font-black text-orange-600">{t("returnTitle").replace("{tool}", t(reasonTool.key))}</p>
+            <div className="mt-4 rounded-xl border border-[#ff6b00]/40 bg-[#ff6b00]/10 p-4 text-center">
+              <p className="text-sm font-black text-[#ff6b00]">{t("returnTitle").replace("{tool}", t(reasonTool.key))}</p>
               <p className={`mt-1 text-xs font-medium ${isDark ? "text-slate-300" : "text-gray-600"}`}>{t("returningIn").replace("{s}", String(returnIn ?? 3))}</p>
               <Link href={returnPath} className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#FF6B00] to-[#FF8A00] px-5 py-2.5 text-[13px] font-black text-white shadow-md transition-transform active:scale-95">
                 {t("returnNow").replace("{tool}", t(reasonTool.key))}
@@ -543,18 +734,20 @@ function WalletContent() {
         </section>
       </div>
 
-      {/* FIXED BOTTOM RED BAR */}
-      <Link href="/chat" className="fixed bottom-0 left-0 right-0 z-50 flex items-center justify-between gap-3 bg-gradient-to-r from-rose-700 via-red-600 to-rose-700 px-4 py-3.5 text-white shadow-2xl">
+      {/* FIXED BOTTOM BANNER (orange) above the shared bottom nav */}
+      <Link href={`/${lang}/chat`} className="fixed bottom-14 left-0 right-0 z-40 flex items-center justify-between gap-3 bg-gradient-to-r from-[#FF6B00] via-[#FF8A00] to-[#FF6B00] px-4 py-3.5 text-white shadow-2xl">
         <div className="flex items-center gap-3">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/20"><MessageCircle size={18} /></span>
           <div className="leading-tight">
-            <p className="text-[10px] font-black uppercase tracking-wider text-rose-100">{t("sticky")}</p>
+            <p className="text-[10px] font-black uppercase tracking-wider text-orange-100">{t("sticky")}</p>
             <p className="text-sm font-black">{t("stickySub")}</p>
           </div>
         </div>
-        <span className="rounded-full bg-white px-3 py-1.5 text-xs font-black text-rose-700">{t("chat")}</span>
+        <span className="rounded-full bg-white px-3 py-1.5 text-xs font-black text-[#ff6b00]">{t("chat")}</span>
       </Link>
     </main>
+      <SiteBottomNav />
+    </>
   );
 }
 

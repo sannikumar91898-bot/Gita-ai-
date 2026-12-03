@@ -37,7 +37,9 @@ const openai = new OpenAI({
 });
 
 const COST_PER_MESSAGE_PAISE = 200;
-const FREE_MESSAGE_LIMIT = 3;
+// Free limit is 2 for EVERY tool including Chat (SANNI: "do free chat,
+// do free kundli"). Do not raise this to 3.
+const FREE_MESSAGE_LIMIT = 2;
 
 /* -------------------------------------------------------------------------- */
 /*                              PERSONAS & TONE                               */

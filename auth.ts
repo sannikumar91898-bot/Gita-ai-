@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { randomBytes, randomUUID } from "crypto";
-import { eq, and, gt } from "drizzle-orm";
+import { eq, and, gt, ne } from "drizzle-orm";
 
 import { db } from "@/index";
 import { users, sessions } from "@/schema";
@@ -119,4 +119,28 @@ export async function destroySession(): Promise<void> {
   }
 
   store.delete(SESSION_COOKIE);
+}
+
+/**
+ * SECURITY: Delete every session of this user EXCEPT the one just
+ * created (keepToken). Call on every successful login, so a login
+ * from a new device/phone immediately kills sessions on any old or
+ * stolen device. The current login keeps working.
+ */
+export async function destroyOtherSessions(
+  userId: string,
+  keepToken: string
+): Promise<void> {
+  await db
+    .delete(sessions)
+    .where(and(eq(sessions.userId, userId), ne(sessions.token, keepToken)));
+}
+
+/**
+ * SECURITY: Delete ALL sessions of this user (every device).
+ * Used by POST /api/auth/logout-all. The caller must also clear the
+ * session cookie, because the current browser still holds it.
+ */
+export async function destroyAllSessions(userId: string): Promise<void> {
+  await db.delete(sessions).where(eq(sessions.userId, userId));
 }

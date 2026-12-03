@@ -1,9 +1,11 @@
 // app/remedies/page.tsx
 "use client";
 
-import { ArrowLeft, Gem, Info, MessageCircle, Sparkles, Star, Home, Sun, User, Crown, HelpCircle } from "lucide-react";
+import { ArrowLeft, Gem, Info, MessageCircle, Sparkles, Star, Crown, HelpCircle } from "lucide-react";
 import Link from "next/link";
 import { useApp } from "../Providers";
+import SiteHeader from "../../components/SiteHeader";
+import SiteBottomNav from "../../components/SiteBottomNav";
 import { displayPlanet, resolveKundliLang } from "@/lib/kundli-i18n";
 
 // 🔥 10 Language Translation Helper
@@ -148,7 +150,6 @@ export default function RemediesPage() {
   const cardClass = isDark ? "border-slate-800 bg-[#151d2c] shadow-lg" : "border-orange-100 bg-white shadow-xl";
   
   const dividerClass = isDark ? "border-slate-800/50" : "border-gray-100";
-  const navClass = isDark ? "bg-[#0b101b] border-slate-800 text-slate-400" : "bg-white border-gray-200 text-gray-500";
 
   const chatLink = `/chat/gita?prefill=${encodeURIComponent(t("prefill"))}`;
 
@@ -177,7 +178,9 @@ export default function RemediesPage() {
   };
 
   return (
-    <main className={`min-h-[100dvh] w-full pb-36 ${pageClass} font-sans`}>
+    <>
+      <SiteHeader />
+      <main className={`min-h-[100dvh] w-full pb-36 ${pageClass} font-sans`}>
       
       {/* Inject FAQ Schema */}
       <script
@@ -189,7 +192,7 @@ export default function RemediesPage() {
         
         {/* HEADER */}
         <header className={`flex items-center gap-3 rounded-2xl border p-4 sm:p-5 ${cardClass}`}>
-          <Link href="/" className={`rounded-xl p-2.5 transition-colors ${isDark ? "bg-[#0A0F19] text-slate-300 hover:bg-slate-800" : "bg-orange-50 text-orange-600 hover:bg-orange-100"}`}>
+          <Link href={`/${lang}`} className={`rounded-xl p-2.5 transition-colors ${isDark ? "bg-[#0A0F19] text-slate-300 hover:bg-slate-800" : "bg-orange-50 text-[#ff6b00] hover:bg-orange-100"}`}>
             <ArrowLeft size={20} />
           </Link>
           <div className="flex-1">
@@ -270,7 +273,7 @@ export default function RemediesPage() {
         {/* CTA BUTTON (Frictionless Chat) */}
         <Link 
           href={chatLink} 
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FF6B00] to-[#FF8A00] px-4 py-4 text-[15px] sm:text-[16px] font-bold text-white shadow-lg shadow-orange-500/20 transition-transform hover:scale-[1.02] active:scale-95 mt-2"
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FF6B00] to-[#FF8A00] px-4 py-4 text-[15px] sm:text-[16px] font-bold text-white shadow-lg shadow-[#ff6b00]/20 transition-transform hover:scale-[1.02] active:scale-95 mt-2"
         >
           <Sparkles size={20} /> {t("cta")}
         </Link>
@@ -324,10 +327,10 @@ export default function RemediesPage() {
       </div>
 
       {/* STICKY BOTTOM BANNER & NAVIGATION */}
-      <div className="fixed bottom-0 left-0 right-0 z-50 flex flex-col w-full">
+      <div className="fixed bottom-14 left-0 right-0 z-50 flex flex-col w-full">
         
-        {/* Pink Banner */}
-        <div className="bg-gradient-to-r from-[#d81b60] via-[#e91e63] to-[#c2185b] px-4 py-2.5 flex items-center justify-between shadow-[0_-4px_20px_rgba(233,30,99,0.3)]">
+        {/* Orange Banner — site theme */}
+        <div className="bg-gradient-to-r from-[#FF6B00] to-[#FF8A00] px-4 py-2.5 flex items-center justify-between shadow-[0_-4px_20px_rgba(255,107,0,0.3)]">
           <div className="flex items-center gap-3">
              <div className="h-8 w-8 rounded-full border border-white/50 flex items-center justify-center shrink-0 bg-white/10">
                <Crown size={16} className="text-white" />
@@ -337,34 +340,15 @@ export default function RemediesPage() {
                <p className="text-[13px] font-extrabold text-white leading-tight">{t("bannerSub")}</p>
              </div>
           </div>
-          <Link href="/chat" className="h-8 w-8 rounded-full bg-white flex items-center justify-center shrink-0 shadow-md active:scale-95 transition-transform">
-               <Crown size={16} className="text-[#d81b60]" fill="#d81b60" />
+          <Link href={`/${lang}/chat`} className="h-8 w-8 rounded-full bg-white flex items-center justify-center shrink-0 shadow-md active:scale-95 transition-transform">
+               <Crown size={16} className="text-[#ff6b00]" fill="#ff6b00" />
           </Link>
         </div>
 
-        {/* Bottom Navigation Bar */}
-        <nav className={`border-t w-full ${navClass}`}>
-          <div className="max-w-7xl mx-auto flex justify-around items-center pt-2.5 pb-5 px-2">
-            <Link href="/" className="flex flex-col items-center gap-1 hover:text-orange-500 transition-colors">
-              <Home size={22} />
-              <span className="text-[11px] font-medium">{t("home")}</span>
-            </Link>
-            <Link href="/chat" className="flex flex-col items-center gap-1 hover:text-orange-500 transition-colors">
-              <MessageCircle size={22} />
-              <span className="text-[11px] font-medium">{t("chat")}</span>
-            </Link>
-            <Link href="/daily" className="flex flex-col items-center gap-1 hover:text-orange-500 transition-colors">
-              <Sun size={22} />
-              <span className="text-[11px] font-medium">{t("daily")}</span>
-            </Link>
-            <Link href="/profile" className="flex flex-col items-center gap-1 hover:text-orange-500 transition-colors">
-              <User size={22} />
-              <span className="text-[11px] font-medium">{t("profile")}</span>
-            </Link>
-          </div>
-        </nav>
       </div>
 
     </main>
+      <SiteBottomNav />
+    </>
   );
 }

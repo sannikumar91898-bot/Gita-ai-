@@ -5,8 +5,12 @@ import { getUser } from "@/auth";
 import { db } from "@/index";
 import { payments } from "@/schema";
 
-// 🔥 Allowed Packages 🔥
-const ALLOWED_AMOUNTS = [11, 21, 51, 101, 121, 151];
+// 🔥 Packs stay as-is: 11 / 21 / 51 / 101 / 121 / 151. Guru Dakshina
+// allows ANY whole-rupee amount from ₹1 to ₹1,00,000 (e.g. ₹101 /
+// ₹501 / ₹1001 / ₹1100 / ₹5000, when a prediction comes true and the
+// user wants to give out of gratitude). The 10% bonus on ₹51+ is
+// computed from the amount itself in verify + webhook, so custom
+// amounts are credited correctly with no other change. 🔥
 
 export async function POST(req: Request) {
   try {
@@ -25,10 +29,14 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Payment gateway config missing." }, { status: 500 });
     }
 
-    // 3. Parse and Validate Amount
+    // 3. Parse and Validate Amount — a pack amount, or any whole-rupee
+    // Guru Dakshina amount between ₹1 and ₹1,00,000.
     const { amount } = await req.json();
-    if (!amount || !ALLOWED_AMOUNTS.includes(Number(amount))) {
-      return NextResponse.json({ error: "Invalid amount. Please select from available packages." }, { status: 400 });
+    const amountNum = Number(amount);
+    const isValidAmount =
+      Number.isInteger(amountNum) && amountNum >= 1 && amountNum <= 100000;
+    if (!isValidAmount) {
+      return NextResponse.json({ error: "Invalid amount. Please enter an amount between ₹1 and ₹1,00,000." }, { status: 400 });
     }
 
     // 4. Initialize Razorpay

@@ -6,15 +6,20 @@ export async function generateMetadata({
 }: {
   params: { lang: string };
 }): Promise<Metadata> {
+  // SEO: hi/en title + description — pehle har lang par ek hi English
+  // title/description tha (duplicate metadata).
+  const isHindi = params.lang === "hi";
+  const title = isHindi ? "सपोर्ट | GitaTalk" : "Support | GitaTalk";
+  const description = isHindi ? "GitaTalk सपोर्ट से संपर्क करें — कोई समस्या बताएं या सुझाव दें।" : "Contact GitaTalk support — report a problem or share feedback.";
   return {
-    title: "Support | GitaTalk",
+    title: title,
     description:
-      "Contact GitaTalk support — report a problem or share feedback.",
+      description,
     alternates: { canonical: `https://www.gitatalk.in/${params.lang}/support` },
     openGraph: {
-      title: "Support | GitaTalk",
+      title: title,
       description:
-        "Contact GitaTalk support — report a problem or share feedback.",
+        description,
       url: `https://www.gitatalk.in/${params.lang}/support`,
       siteName: "GitaTalk",
       type: "website",

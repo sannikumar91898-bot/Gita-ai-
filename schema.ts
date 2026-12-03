@@ -46,6 +46,35 @@ export const users = pgTable(
   })
 );
 
+// Auto-pay preference (SANNI decision 2026-12-03 10:52 IST): DEFAULT OFF,
+// opt-in only, wallet recharge ONLY — never Gurudakshina (that stays
+// manual, always). One row per user. `mandateStatus` tracks the RBI
+// e-mandate: "none" (never enabled), "pending" (user turned it ON but
+// has not given OTP permission yet — NO debit can happen), "active"
+// (mandate registered via OTP), "cancelled" (user turned it OFF —
+// 1-tap cancel). The debit engine itself (mandate registration +
+// scheduler + 24h pre-debit notice) is a separate step; this table
+// only records the preference, and no code path debits from it.
+export const autoPaySettings = pgTable("auto_pay_settings", {
+  userId: uuid("user_id")
+    .primaryKey()
+    .references(() => users.id, { onDelete: "cascade" }),
+  enabled: boolean("enabled").notNull().default(false),
+  // Recharge amount per auto-debit (paise). Only the wallet pack
+  // amounts are allowed: 11/21/51/101/121/151 rupees.
+  amountPaise: integer("amount_paise").notNull().default(5100),
+  // Recharge triggers when the wallet balance falls below this (paise).
+  // ₹2 = the price of one chat message.
+  thresholdPaise: integer("threshold_paise").notNull().default(200),
+  // Hard monthly cap for auto-debits (paise). ₹500 — always visible
+  // to the user, never exceeded.
+  monthlyCapPaise: integer("monthly_cap_paise").notNull().default(50000),
+  mandateStatus: text("mandate_status").notNull().default("none"),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
+
 export const sessions = pgTable("sessions", {
   token: text("token").primaryKey(),
   userId: uuid("user_id")

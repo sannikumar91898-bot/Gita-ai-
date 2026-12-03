@@ -6,13 +6,18 @@ export async function generateMetadata({
 }: {
   params: { lang: string };
 }): Promise<Metadata> {
+  // SEO: hi/en title + description — pehle har lang par ek hi English
+  // title/description tha (duplicate metadata).
+  const isHindi = params.lang === "hi";
+  const title = isHindi ? "परिवार और घर का ज्योतिष" : "Family & Home Astrology";
+  const description = isHindi ? "परिवार और घर के लिए ज्योतिष मार्गदर्शन — रिश्ते, सामंजस्य और सुख-शांति।" : "Astrology guidance for family and home — relationships, harmony and wellbeing.";
   return {
-    title: "Family & Home Astrology",
-    description: "Astrology guidance for family and home — relationships, harmony and wellbeing.",
+    title: title,
+    description: description,
     alternates: { canonical: `https://www.gitatalk.in/${params.lang}/family` },
     openGraph: {
-      title: "Family & Home Astrology",
-      description: "Astrology guidance for family and home — relationships, harmony and wellbeing.",
+      title: title,
+      description: description,
       url: `https://www.gitatalk.in/${params.lang}/family`,
       siteName: "GitaTalk",
       type: "website",

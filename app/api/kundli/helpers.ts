@@ -176,6 +176,10 @@ export function calculatedReport(name: string, chart: KundliChart): string {
 }
 
 // ---------- Place lookup ----------
+// Order: Open-Meteo (GeoNames, towns/cities) -> Nominatim (OpenStreetMap,
+// villages/suburbs/localities — the source that knows "Lajpat Nagar" or
+// "Bahua") -> bundled major-city list. A manually typed place is never
+// rejected here just because the first source missed it.
 export async function resolvePlace(place: string): Promise<PlaceHit | null> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 8000);
@@ -190,34 +194,70 @@ export async function resolvePlace(place: string): Promise<PlaceHit | null> {
       }
     );
 
-    if (!response.ok) return fallbackPlace(place);
+    if (response.ok) {
+      const data: unknown = await response.json();
 
-    const data: unknown = await response.json();
+      if (isRecord(data) && Array.isArray(data.results)) {
+        for (const item of data.results) {
+          if (!isRecord(item)) continue;
 
-    if (!isRecord(data) || !Array.isArray(data.results)) {
-      return fallbackPlace(place);
-    }
-
-    for (const item of data.results) {
-      if (!isRecord(item)) continue;
-
-      if (
-        typeof item.latitude === "number" &&
-        typeof item.longitude === "number" &&
-        typeof item.timezone === "string" &&
-        item.timezone
-      ) {
-        return {
-          lat: item.latitude,
-          lng: item.longitude,
-          timeZone: item.timezone,
-        };
+          if (
+            typeof item.latitude === "number" &&
+            typeof item.longitude === "number" &&
+            typeof item.timezone === "string" &&
+            item.timezone
+          ) {
+            return {
+              lat: item.latitude,
+              lng: item.longitude,
+              timeZone: item.timezone,
+            };
+          }
+        }
       }
     }
 
+    const nominatim = await nominatimPlace(place);
+    if (nominatim) return nominatim;
     return fallbackPlace(place);
   } catch {
+    const nominatim = await nominatimPlace(place).catch(() => null);
+    if (nominatim) return nominatim;
     return fallbackPlace(place);
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+// Nominatim (OpenStreetMap) — villages, suburbs, localities, postcodes.
+// India-only search; the whole country is one timezone (Asia/Kolkata).
+async function nominatimPlace(place: string): Promise<PlaceHit | null> {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 6000);
+  try {
+    const response = await fetch(
+      "https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=3&countrycodes=in&q=" +
+        encodeURIComponent(place.split(",")[0].trim()),
+      {
+        cache: "no-store",
+        signal: controller.signal,
+        headers: {
+          "User-Agent": "GitaTalk/1.0 (https://www.gitatalk.in)",
+          "Accept-Language": "en",
+        },
+      }
+    );
+    if (!response.ok) return null;
+    const data: unknown = await response.json();
+    if (!Array.isArray(data) || data.length === 0) return null;
+    const item = data[0];
+    if (!isRecord(item)) return null;
+    const lat = parseFloat(String(item.lat ?? ""));
+    const lon = parseFloat(String(item.lon ?? ""));
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+    return { lat, lng: lon, timeZone: "Asia/Kolkata" };
+  } catch {
+    return null;
   } finally {
     clearTimeout(timeout);
   }

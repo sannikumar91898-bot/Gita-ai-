@@ -8,16 +8,20 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useApp } from "../Providers";
+import SiteHeader from "../../components/SiteHeader";
+import SiteBottomNav from "../../components/SiteBottomNav";
 
 export default function TermsPage() {
-  const { theme } = useApp();
+  const { theme, lang } = useApp();
   const isDark = theme === "dark";
 
   const pageClass = isDark ? "bg-[#070B14] text-slate-100" : "bg-[#FEF8EF] text-slate-900";
   const cardClass = isDark ? "border-slate-800/80 bg-[#151D2C]/90 shadow-xl" : "border-orange-100 bg-white shadow-lg";
 
   return (
-    <main className={`min-h-[100dvh] w-full px-4 pb-24 pt-5 font-sans ${pageClass}`}>
+    <>
+      <SiteHeader />
+      <main className={`min-h-[100dvh] w-full px-4 pb-24 pt-5 font-sans ${pageClass}`}>
       <div className="mx-auto max-w-3xl space-y-6">
         
         {/* 🔥 PREMIUM HERO HEADER */}
@@ -26,7 +30,7 @@ export default function TermsPage() {
              <Sparkles size={200} className="text-white" />
           </div>
           
-          <Link href="/settings" className="relative z-10 rounded-xl bg-white/20 backdrop-blur-sm p-2.5 text-white hover:bg-white/30 transition-colors">
+          <Link href={`/${lang}/settings`} className="relative z-10 rounded-xl bg-white/20 backdrop-blur-sm p-2.5 text-white hover:bg-white/30 transition-colors">
             <ArrowLeft size={22} />
           </Link>
           <div className="relative z-10 flex-1">
@@ -41,17 +45,17 @@ export default function TermsPage() {
 
         {/* 🔥 TRUST BADGES (Psychological Marketing) */}
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          <div className={`flex items-center gap-2 p-3 rounded-xl border ${isDark ? "border-emerald-500/20 bg-emerald-500/10" : "border-emerald-200 bg-emerald-50"}`}>
-            <ShieldCheck size={16} className="text-emerald-500 shrink-0" />
-            <span className={`text-[11px] font-bold ${isDark ? "text-emerald-400" : "text-emerald-700"}`}>100% Safe Payments</span>
+          <div className={`flex items-center gap-2 p-3 rounded-xl border ${isDark ? "border-[#ff6b00]/20 bg-[#ff6b00]/10" : "border-orange-200 bg-orange-50"}`}>
+            <ShieldCheck size={16} className="text-[#ff6b00] shrink-0" />
+            <span className={`text-[11px] font-bold ${isDark ? "text-[#ff8a00]" : "text-[#ff6b00]"}`}>100% Safe Payments</span>
           </div>
-          <div className={`flex items-center gap-2 p-3 rounded-xl border ${isDark ? "border-amber-500/20 bg-amber-500/10" : "border-amber-200 bg-amber-50"}`}>
-            <RefreshCcw size={16} className="text-amber-500 shrink-0" />
-            <span className={`text-[11px] font-bold ${isDark ? "text-amber-400" : "text-amber-700"}`}>Easy Refunds</span>
+          <div className={`flex items-center gap-2 p-3 rounded-xl border ${isDark ? "border-[#ff6b00]/20 bg-[#ff6b00]/10" : "border-orange-200 bg-orange-50"}`}>
+            <RefreshCcw size={16} className="text-[#ff6b00] shrink-0" />
+            <span className={`text-[11px] font-bold ${isDark ? "text-[#ff8a00]" : "text-[#ff6b00]"}`}>Easy Refunds</span>
           </div>
-          <div className={`flex items-center gap-2 p-3 rounded-xl border sm:col-span-1 col-span-2 ${isDark ? "border-blue-500/20 bg-blue-500/10" : "border-blue-200 bg-blue-50"}`}>
-            <Lock size={16} className="text-blue-500 shrink-0" />
-            <span className={`text-[11px] font-bold ${isDark ? "text-blue-400" : "text-blue-700"}`}>Razorpay Secured</span>
+          <div className={`flex items-center gap-2 p-3 rounded-xl border sm:col-span-1 col-span-2 ${isDark ? "border-[#ff6b00]/20 bg-[#ff6b00]/10" : "border-orange-200 bg-orange-50"}`}>
+            <Lock size={16} className="text-[#ff6b00] shrink-0" />
+            <span className={`text-[11px] font-bold ${isDark ? "text-[#ff8a00]" : "text-[#ff6b00]"}`}>Razorpay Secured</span>
           </div>
         </div>
 
@@ -61,7 +65,7 @@ export default function TermsPage() {
           {/* Section 1 */}
           <section className="space-y-3 relative">
             <div className="flex items-center gap-3">
-              <div className={`p-2.5 rounded-xl ${isDark ? "bg-orange-500/10 text-orange-400" : "bg-orange-100 text-orange-600"}`}>
+              <div className={`p-2.5 rounded-xl ${isDark ? "bg-[#ff6b00]/10 text-[#ff8a00]" : "bg-orange-100 text-[#ff6b00]"}`}>
                 <FileText size={20} />
               </div>
               <h2 className={`text-[16px] font-black ${isDark ? "text-white" : "text-slate-900"}`}>
@@ -76,7 +80,7 @@ export default function TermsPage() {
           {/* Section 2 */}
           <section className="space-y-3 relative">
             <div className="flex items-center gap-3">
-              <div className={`p-2.5 rounded-xl ${isDark ? "bg-orange-500/10 text-orange-400" : "bg-orange-100 text-orange-600"}`}>
+              <div className={`p-2.5 rounded-xl ${isDark ? "bg-[#ff6b00]/10 text-[#ff8a00]" : "bg-orange-100 text-[#ff6b00]"}`}>
                 <AlertTriangle size={20} />
               </div>
               <h2 className={`text-[16px] font-black ${isDark ? "text-white" : "text-slate-900"}`}>
@@ -91,7 +95,7 @@ export default function TermsPage() {
           {/* Section 3 - Payment & Refund (Most Important for Trust) */}
           <section className="space-y-3 relative">
             <div className="flex items-center gap-3">
-              <div className={`p-2.5 rounded-xl ${isDark ? "bg-orange-500/10 text-orange-400" : "bg-orange-100 text-orange-600"}`}>
+              <div className={`p-2.5 rounded-xl ${isDark ? "bg-[#ff6b00]/10 text-[#ff8a00]" : "bg-orange-100 text-[#ff6b00]"}`}>
                 <CreditCard size={20} />
               </div>
               <h2 className={`text-[16px] font-black ${isDark ? "text-white" : "text-slate-900"}`}>
@@ -103,29 +107,29 @@ export default function TermsPage() {
             </p>
             
             {/* Trust Booster Box for Refund */}
-            <div className={`ml-1 sm:ml-14 mt-2 p-4 rounded-xl border flex flex-col gap-2 ${isDark ? "border-emerald-500/20 bg-emerald-500/5" : "border-emerald-100 bg-emerald-50"}`}>
+            <div className={`ml-1 sm:ml-14 mt-2 p-4 rounded-xl border flex flex-col gap-2 ${isDark ? "border-[#ff6b00]/20 bg-[#ff6b00]/5" : "border-orange-100 bg-orange-50"}`}>
               <div className="flex items-start gap-2">
-                <CheckCircle2 size={16} className="text-emerald-500 shrink-0 mt-0.5" />
-                <p className={`text-[12.5px] font-bold ${isDark ? "text-emerald-300" : "text-emerald-800"}`}>
+                <CheckCircle2 size={16} className="text-[#ff6b00] shrink-0 mt-0.5" />
+                <p className={`text-[12.5px] font-bold ${isDark ? "text-orange-300" : "text-orange-800"}`}>
                   Auto-Refund on Disconnection
                 </p>
               </div>
-              <p className={`text-[12px] pl-6 ${isDark ? "text-emerald-400/80" : "text-emerald-700"}`}>
+              <p className={`text-[12px] pl-6 ${isDark ? "text-[#ff8a00]/80" : "text-[#ff6b00]"}`}>
                 If a chat gets disconnected due to server/technical issues, the deducted amount is instantly refunded to your GitaTalk wallet.
               </p>
               
               <div className="flex items-start gap-2 mt-2">
-                <CheckCircle2 size={16} className="text-emerald-500 shrink-0 mt-0.5" />
-                <p className={`text-[12.5px] font-bold ${isDark ? "text-emerald-300" : "text-emerald-800"}`}>
+                <CheckCircle2 size={16} className="text-[#ff6b00] shrink-0 mt-0.5" />
+                <p className={`text-[12.5px] font-bold ${isDark ? "text-orange-300" : "text-orange-800"}`}>
                   Duplicate Payment Refund
                 </p>
               </div>
-              <p className={`text-[12px] pl-6 ${isDark ? "text-emerald-400/80" : "text-emerald-700"}`}>
+              <p className={`text-[12px] pl-6 ${isDark ? "text-[#ff8a00]/80" : "text-[#ff6b00]"}`}>
                 If you accidentally paid twice, email us within 7 days for a full refund to your bank account.
               </p>
             </div>
 
-            <Link href="/refund" className="ml-1 sm:ml-14 inline-flex items-center gap-1 text-[12.5px] font-bold text-[#ff6b00] hover:underline">
+            <Link href={`/${lang}/refund`} className="ml-1 sm:ml-14 inline-flex items-center gap-1 text-[12.5px] font-bold text-[#ff6b00] hover:underline">
               Read the full Refund &amp; Cancellation Policy →
             </Link>
           </section>
@@ -133,7 +137,7 @@ export default function TermsPage() {
           {/* Section 4 */}
           <section className="space-y-3 relative">
             <div className="flex items-center gap-3">
-              <div className={`p-2.5 rounded-xl ${isDark ? "bg-orange-500/10 text-orange-400" : "bg-orange-100 text-orange-600"}`}>
+              <div className={`p-2.5 rounded-xl ${isDark ? "bg-[#ff6b00]/10 text-[#ff8a00]" : "bg-orange-100 text-[#ff6b00]"}`}>
                 <UserCheck size={20} />
               </div>
               <h2 className={`text-[16px] font-black ${isDark ? "text-white" : "text-slate-900"}`}>
@@ -141,14 +145,14 @@ export default function TermsPage() {
               </h2>
             </div>
             <p className={`text-[13.5px] leading-relaxed pl-1 sm:pl-14 ${isDark ? "text-slate-300" : "text-gray-600"}`}>
-              You agree not to upload abusive images, use offensive language with astrologers, or misuse the platform. Accounts violating this will be banned without refund. Your privacy is governed by our <Link href="/privacy" className="text-[#ff6b00] hover:underline font-semibold">Privacy Policy</Link>.
+              You agree not to upload abusive images, use offensive language with astrologers, or misuse the platform. Accounts violating this will be banned without refund. Your privacy is governed by our <Link href={`/${lang}/privacy`} className="text-[#ff6b00] hover:underline font-semibold">Privacy Policy</Link>.
             </p>
           </section>
 
           {/* Section 5 */}
           <section className="space-y-3 relative">
             <div className="flex items-center gap-3">
-              <div className={`p-2.5 rounded-xl ${isDark ? "bg-orange-500/10 text-orange-400" : "bg-orange-100 text-orange-600"}`}>
+              <div className={`p-2.5 rounded-xl ${isDark ? "bg-[#ff6b00]/10 text-[#ff8a00]" : "bg-orange-100 text-[#ff6b00]"}`}>
                 <Scale size={20} />
               </div>
               <h2 className={`text-[16px] font-black ${isDark ? "text-white" : "text-slate-900"}`}>
@@ -191,5 +195,7 @@ export default function TermsPage() {
 
       </div>
     </main>
+      <SiteBottomNav />
+    </>
   );
 }

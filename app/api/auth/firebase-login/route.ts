@@ -5,9 +5,31 @@ import { NextResponse } from "next/server";
 import { db } from "@/index";
 import { users } from "@/schema";
 import { eq } from "drizzle-orm";
-import { createSession, setSessionCookie } from "@/auth";
+import { createSession, setSessionCookie, destroyOtherSessions } from "@/auth";
 // FIX: Admin SDK import kiya gaya hai secure verification ke liye
 import { adminAuth } from "@/lib/firebase-admin";
+import {
+  rateLimit,
+  isRateLimited,
+  resetRateLimit,
+  getClientIp,
+} from "@/rate-limit";
+
+// SECURITY: Login brute-force protection — 5 failed login attempts per
+// 15 minutes per IP+email, then 429 lockout. A successful login resets
+// the counter. (rate-limit.ts is the same in-memory limiter the chat
+// fair-use check already uses.)
+const LOGIN_MAX_FAILED_ATTEMPTS = 5;
+const LOGIN_LOCKOUT_WINDOW_MS = 15 * 60 * 1000;
+
+// Rate-limit key for failed logins. Email is included when known so
+// one attacker cannot lock out every user behind a shared IP, and one
+// user cannot be locked out by someone else's failures.
+function loginFailKey(ip: string, email?: string): string {
+  return email
+    ? `firebase-login:failed:${ip}:${email.toLowerCase()}`
+    : `firebase-login:failed:${ip}`;
+}
 
 // Marketing Hook (Aapke baaki code ki tarah 10 languages me)
 function getWelcomeMessage(lang: string): string {
@@ -36,6 +58,8 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Firebase token is required" }, { status: 400 });
     }
 
+    const clientIp = getClientIp(request);
+
     // 1. Verify Firebase ID Token securely using Admin SDK
     // Isse humein pakka pata chalega ki token genuine hai aur expired nahi hai
     let decodedToken;
@@ -43,12 +67,94 @@ export async function POST(request: Request) {
       decodedToken = await adminAuth.verifyIdToken(token);
     } catch (verifyError: any) {
       console.error("Firebase Token Verification Failed:", verifyError.message);
+      // SECURITY: Failed login attempt — count it. If this IP already
+      // hit 5 failures in 15 minutes, answer 429 (lockout) instead.
+      const allowed = rateLimit(
+        loginFailKey(clientIp),
+        LOGIN_MAX_FAILED_ATTEMPTS,
+        LOGIN_LOCKOUT_WINDOW_MS
+      );
+      if (!allowed) {
+        return NextResponse.json(
+          {
+            error:
+              "Too many failed login attempts. Please try again after 15 minutes.",
+            code: "TOO_MANY_ATTEMPTS",
+          },
+          { status: 429 }
+        );
+      }
       return NextResponse.json({ error: "Invalid or expired Firebase token" }, { status: 401 });
     }
+
+    // SECURITY (P0): Firebase token verify hone ka matlab ye NAHI hai ki
+    // email verify hua hai. Bina verify kiye email/password account se
+    // koi bhi kisi bhi email se login kar sakta tha. Isliye:
+    // - google.com / phone se login hamesha verified hota hai (allow).
+    // - email/password ("password" provider) par email_verified true
+    //   hona zaroori hai, warna 401.
+    const signInProvider: string =
+      decodedToken.firebase?.sign_in_provider || "";
+    const emailVerified: boolean = decodedToken.email_verified === true;
 
     // Token verified! Ab humein user ka data decodedToken se milega
     const verifiedEmail = decodedToken.email || "";
     const verifiedPhone = decodedToken.phone_number || "";
+
+    if (signInProvider === "password" && !emailVerified) {
+      // SECURITY: Failed login attempt — count it under IP+email.
+      const allowed = rateLimit(
+        loginFailKey(clientIp, verifiedEmail),
+        LOGIN_MAX_FAILED_ATTEMPTS,
+        LOGIN_LOCKOUT_WINDOW_MS
+      );
+      if (!allowed) {
+        return NextResponse.json(
+          {
+            error:
+              "Too many failed login attempts. Please try again after 15 minutes.",
+            code: "TOO_MANY_ATTEMPTS",
+          },
+          { status: 429 }
+        );
+      }
+      return NextResponse.json(
+        {
+          error:
+            "Please verify your email before logging in. Check your inbox for the verification link.",
+          code: "EMAIL_NOT_VERIFIED",
+        },
+        { status: 401 }
+      );
+    }
+
+    // SECURITY: Lockout gate — 5 failed attempts already recorded for
+    // this IP+email (ya sirf IP — galat token wali failures mein email
+    // pata nahi hota) in the last 15 minutes means NO login, even with
+    // a valid token. (Without this gate a valid token would bypass the
+    // lockout that the failure-counting above builds.)
+    if (
+      isRateLimited(
+        loginFailKey(clientIp, verifiedEmail || verifiedPhone),
+        LOGIN_MAX_FAILED_ATTEMPTS,
+        LOGIN_LOCKOUT_WINDOW_MS
+      ) ||
+      isRateLimited(
+        loginFailKey(clientIp),
+        LOGIN_MAX_FAILED_ATTEMPTS,
+        LOGIN_LOCKOUT_WINDOW_MS
+      )
+    ) {
+      return NextResponse.json(
+        {
+          error:
+            "Too many failed login attempts. Please try again after 15 minutes.",
+          code: "TOO_MANY_ATTEMPTS",
+        },
+        { status: 429 }
+      );
+    }
+
     const firebaseName = decodedToken.name || "User";
 
     // Email ya Phone me se jo bhi mile, use identifier banayenge
@@ -95,6 +201,24 @@ export async function POST(request: Request) {
     // 3. Session create karein aur Cookie set karein (Aapka purana logic, bilkul waisa hi)
     const session = await createSession(user.id);
     await setSessionCookie(session.token, session.expires);
+
+    // SECURITY: Is naye login ke baad user ke PURANE sessions (dusre
+    // phone / browser / chori hua device) turant khatm kar do — sirf
+    // abhi bana session chalega. Agar ye fail ho jaye to login phir
+    // bhi chalega, lekin error log hoga (kabhi chhupakar fail mat karo).
+    try {
+      await destroyOtherSessions(user.id, session.token);
+    } catch (sessionError: any) {
+      console.error(
+        "Failed to invalidate other sessions on login:",
+        sessionError?.message
+      );
+    }
+
+    // SECURITY: Login kamyab hua — is IP+email ke failed-attempt
+    // counter ko reset kar do, taaki purani galtiyan gin-ti mein na aayein.
+    resetRateLimit(loginFailKey(clientIp, verifiedEmail || verifiedPhone));
+    resetRateLimit(loginFailKey(clientIp));
 
     const safeUser = {
       id: user.id,

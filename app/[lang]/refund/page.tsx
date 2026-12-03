@@ -6,13 +6,18 @@ export async function generateMetadata({
 }: {
   params: { lang: string };
 }): Promise<Metadata> {
+  // SEO: hi/en title + description — pehle har lang par ek hi English
+  // title/description tha (duplicate metadata).
+  const isHindi = params.lang === "hi";
+  const title = isHindi ? "रिफंड नीति" : "Refund Policy";
+  const description = isHindi ? "GitaTalk वॉलेट रिचार्ज और सेवाओं के लिए रिफंड नीति।" : "Refund policy for GitaTalk wallet recharges and services.";
   return {
-    title: "Refund Policy",
-    description: "Refund policy for GitaTalk wallet recharges and services.",
+    title: title,
+    description: description,
     alternates: { canonical: `https://www.gitatalk.in/${params.lang}/refund` },
     openGraph: {
-      title: "Refund Policy",
-      description: "Refund policy for GitaTalk wallet recharges and services.",
+      title: title,
+      description: description,
       url: `https://www.gitatalk.in/${params.lang}/refund`,
       siteName: "GitaTalk",
       type: "website",

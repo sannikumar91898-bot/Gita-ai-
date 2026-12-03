@@ -200,10 +200,23 @@ export default function MatchingClient() {
   const cardClass = isDark ? "border-slate-800 bg-[#151d2c] shadow-lg" : "border-orange-100 bg-white shadow-md";
   const inputClass = isDark ? "w-full rounded-xl border border-slate-700 bg-[#0A0F19] p-3 text-[14px] focus:border-[#ff6b00] focus:outline-none text-white" : "w-full rounded-xl border border-gray-300 bg-white p-3 text-[14px] focus:border-[#ff6b00] focus:outline-none text-gray-900";
 
-  // Helper function to get Lat/Lon from Place (live Open-Meteo, last resort)
+  // Helper function to get Lat/Lon from Place — first our own /api/places
+  // (Nominatim + Open-Meteo + pincode, so small towns/villages resolve),
+  // then direct Open-Meteo as a last resort.
   const getCoordinates = async (place: string) => {
+    const term = place.split(",")[0].trim();
     try {
-      const res = await fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&format=json&name=" + encodeURIComponent(place.split(",")[0].trim()));
+      const res = await fetch("/api/places?q=" + encodeURIComponent(term));
+      const data = await res.json();
+      if (Array.isArray(data?.results) && data.results.length > 0) {
+        const first = data.results[0];
+        return { lat: first.lat, lon: first.lon, tz: first.tz };
+      }
+    } catch {
+      // fall through to Open-Meteo below
+    }
+    try {
+      const res = await fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&format=json&name=" + encodeURIComponent(term));
       const data = await res.json();
       if (data.results && data.results.length > 0) {
         return { lat: data.results[0].latitude, lon: data.results[0].longitude, tz: data.results[0].timezone };
@@ -214,10 +227,12 @@ export default function MatchingClient() {
     }
   };
 
-  // Coordinates: pehle dropdown se chuna hua geo, phir local fallback list
-  // (Delhi/Mumbai bina network ke), aakhir me live Open-Meteo.
+  // Coordinates: pehle dropdown se chuna hua geo (manual entry me lat/lon
+  // null hote hain — tab geo ko ignore karo, warna null coords save hote),
+  // phir local fallback list (Delhi/Mumbai bina network ke), aakhir me
+  // live /api/places (Nominatim + Open-Meteo).
   const resolveCoords = async (place: string, geo: any) => {
-    if (geo) return { lat: geo.lat, lon: geo.lon, tz: geo.tz };
+    if (geo && geo.lat != null && geo.lon != null) return { lat: geo.lat, lon: geo.lon, tz: geo.tz };
     const local = findIndianCity(place);
     if (local) return { lat: local.lat, lon: local.lng, tz: local.timeZone };
     return getCoordinates(place);
@@ -421,20 +436,20 @@ export default function MatchingClient() {
             /daily aur /chat middleware MAIN_ROUTES hain. /en/settings jaisi
             404 links yahan nahi hain. */}
         <nav className={`flex flex-wrap items-center gap-1 rounded-2xl border p-2 text-[13px] font-bold ${cardClass}`}>
-          <Link href={`/${lang}`} className="rounded-xl px-3 py-2 hover:bg-orange-500/10 text-[#ff6b00]">{t("navHome")}</Link>
+          <Link href={`/${lang}`} className="rounded-xl px-3 py-2 hover:bg-[#ff6b00]/10 text-[#ff6b00]">{t("navHome")}</Link>
           <span className={isDark ? "text-slate-600" : "text-gray-300"}>|</span>
-          <Link href={`/${lang}/kundli`} className="rounded-xl px-3 py-2 hover:bg-orange-500/10">{t("navKundli")}</Link>
+          <Link href={`/${lang}/kundli`} className="rounded-xl px-3 py-2 hover:bg-[#ff6b00]/10">{t("navKundli")}</Link>
           <span className={isDark ? "text-slate-600" : "text-gray-300"}>|</span>
-          <Link href={`/${lang}/panchang`} className="rounded-xl px-3 py-2 hover:bg-orange-500/10">{t("navPanchang")}</Link>
+          <Link href={`/${lang}/panchang`} className="rounded-xl px-3 py-2 hover:bg-[#ff6b00]/10">{t("navPanchang")}</Link>
           <span className={isDark ? "text-slate-600" : "text-gray-300"}>|</span>
-          <Link href="/daily" className="rounded-xl px-3 py-2 hover:bg-orange-500/10">{t("navRashifal")}</Link>
+          <Link href={`/${lang}/daily`} className="rounded-xl px-3 py-2 hover:bg-[#ff6b00]/10">{t("navRashifal")}</Link>
           <span className={isDark ? "text-slate-600" : "text-gray-300"}>|</span>
-          <Link href="/chat" className="rounded-xl px-3 py-2 hover:bg-orange-500/10">{t("navChat")}</Link>
+          <Link href={`/${lang}/chat`} className="rounded-xl px-3 py-2 hover:bg-[#ff6b00]/10">{t("navChat")}</Link>
         </nav>
 
         {/* HEADER — look unchanged */}
         <header className={`flex items-center gap-3 rounded-2xl border p-4 ${cardClass}`}>
-          <Link href={`/${lang}`} className={`rounded-xl p-2.5 ${isDark ? "bg-[#0A0F19] text-slate-300" : "bg-orange-50 text-orange-600"}`}>
+          <Link href={`/${lang}`} className={`rounded-xl p-2.5 ${isDark ? "bg-[#0A0F19] text-slate-300" : "bg-orange-50 text-[#ff6b00]"}`}>
             <ArrowLeft size={20} />
           </Link>
           <div>
@@ -529,7 +544,7 @@ export default function MatchingClient() {
               </p>
             )}
             {freeLeft === 0 && (
-              <div className={`rounded-xl border p-4 text-center space-y-2 ${isDark ? "border-orange-500/40 bg-orange-500/10" : "border-orange-200 bg-orange-50"}`}>
+              <div className={`rounded-xl border p-4 text-center space-y-2 ${isDark ? "border-[#ff6b00]/40 bg-[#ff6b00]/10" : "border-orange-200 bg-orange-50"}`}>
                 <p className="text-[14px] font-black text-[#ff6b00]">{paywallCopy("matching", lang).title}</p>
                 <p className={`text-[13px] font-medium ${isDark ? "text-slate-300" : "text-gray-700"}`}>{paywallCopy("matching", lang).sub}</p>
                 <ul className={`text-left text-[13px] font-medium space-y-1 ${isDark ? "text-slate-300" : "text-gray-700"}`}>
@@ -579,7 +594,7 @@ export default function MatchingClient() {
                   </p>
                 )}
                 {worry && (
-                  <p className={`mt-2 inline-block rounded-full px-3 py-1 text-[12px] font-bold ${isDark ? "bg-orange-500/15 text-orange-300" : "bg-orange-100 text-orange-700"}`}>
+                  <p className={`mt-2 inline-block rounded-full px-3 py-1 text-[12px] font-bold ${isDark ? "bg-[#ff6b00]/15 text-orange-300" : "bg-orange-100 text-[#ff6b00]"}`}>
                     {worryLabel(worry, lang)}
                   </p>
                 )}

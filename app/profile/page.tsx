@@ -3,19 +3,22 @@
 
 import { useState, useEffect } from "react";
 import { 
-  ArrowLeft, User, Globe, ChevronRight, Clock, 
+  ArrowLeft, Globe, ChevronRight, Clock, 
   Wallet, Headphones, Home, MessageCircle, Scroll, 
   HelpCircle, FileText, List, Shield, Mail, LogOut, Moon, Sun, PhoneCall, Check, Loader2, Crown,
   Facebook, Instagram, Youtube
 } from "lucide-react";
 import Link from "next/link";
-import { useApp } from "../Providers"; 
+import { useApp } from "../Providers";
+import SiteHeader from "../../components/SiteHeader";
+import SiteBottomNav from "../../components/SiteBottomNav";
 import { LANGUAGES } from "../../i18n"; 
 
 export default function ProfileDashboardPage() {
   const { lang, setLanguage, theme, setTheme, me } = useApp();
   const isDark = theme === "dark";
   const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [isLoggingOutAll, setIsLoggingOutAll] = useState(false);
   
   // 🔥 10 Languages Translation Helper
   const t = (key: string) => {
@@ -26,6 +29,8 @@ export default function ProfileDashboardPage() {
         account: "अकाउंट", helpCenter: "हेल्प सेंटर (FAQ)", supportTicket: "सपोर्ट टिकट", walletTx: "वॉलेट ट्रांजैक्शन", orderHistory: "ऑर्डर हिस्ट्री",
         legalSupport: "कानूनी और सपोर्ट", privacy: "प्राइवेसी पॉलिसी", terms: "नियम और शर्तें", contactUs: "संपर्क करें",
         appSettings: "ऐप सेटिंग्स", theme: "थीम", light: "लाइट", dark: "डार्क", language: "भाषा", logout: "लॉगआउट", loggingOut: "लॉगआउट हो रहा है...",
+        logoutAll: "सभी डिवाइस से लॉगआउट", loggingOutAll: "सभी डिवाइस से लॉगआउट हो रहा है...",
+        logoutAllConfirm: "क्या आप वाकई सभी डिवाइस से लॉगआउट करना चाहते हैं? इस फोन के अलावा बाकी सब जगह से आपका अकाउंट निकल जाएगा।",
         bannerTitle: "ज्योतिषी - 24x7 उपलब्ध", bannerSub: "अभी बात करें - पहली चैट FREE", chatBtn: "चैट", guest: "गेस्ट यूजर", noEmail: "ईमेल उपलब्ध नहीं है", login: "लॉगिन",
         logoutConfirm: "क्या आप वाकई लॉगआउट करना चाहते हैं?", premiumUser: "प्रीमियम यूजर", daily: "राशिफल", followUs: "सोशल मीडिया पर फॉलो करें"
       },
@@ -35,6 +40,8 @@ export default function ProfileDashboardPage() {
         account: "ACCOUNT", helpCenter: "Help Center (FAQ)", supportTicket: "Support Ticket", walletTx: "Wallet Transactions", orderHistory: "Order History",
         legalSupport: "LEGAL & SUPPORT", privacy: "Privacy Policy", terms: "Terms of Service", contactUs: "Contact Us",
         appSettings: "APP SETTINGS", theme: "Theme", light: "Light", dark: "Dark", language: "Language", logout: "Logout", loggingOut: "Logging out...",
+        logoutAll: "Sabhi device se logout", loggingOutAll: "Sabhi device se logout ho raha hai...",
+        logoutAllConfirm: "Kya aap waqai sabhi device se logout karna chahte hain? Is phone ke alawa baaki sab jagah se aapka account nikal jayega.",
         bannerTitle: "ASTROLOGER - 24X7 AVAILABLE", bannerSub: "Talk Now -- First Chat FREE", chatBtn: "Chat", guest: "Guest User", noEmail: "No email available", login: "Login",
         logoutConfirm: "Are you sure you want to logout?", premiumUser: "Premium User", daily: "Daily", followUs: "FOLLOW ON SOCIAL MEDIA"
       },
@@ -44,6 +51,8 @@ export default function ProfileDashboardPage() {
         account: "ACCOUNT", helpCenter: "Help Center (FAQ)", supportTicket: "Support Ticket", walletTx: "Wallet Transactions", orderHistory: "Order History",
         legalSupport: "LEGAL & SUPPORT", privacy: "Privacy Policy", terms: "Terms of Service", contactUs: "Contact Us",
         appSettings: "APP SETTINGS", theme: "Theme", light: "Light", dark: "Dark", language: "Language", logout: "Logout", loggingOut: "Logging out...",
+        logoutAll: "Logout from all devices", loggingOutAll: "Logging out from all devices...",
+        logoutAllConfirm: "Are you sure you want to logout from all devices? Your account will be signed out everywhere except this phone.",
         bannerTitle: "ASTROLOGER - 24X7 AVAILABLE", bannerSub: "Talk Now -- First Chat FREE", chatBtn: "Chat", guest: "Guest User", noEmail: "No email available", login: "Login",
         logoutConfirm: "Are you sure you want to logout?", premiumUser: "Premium User", daily: "Daily", followUs: "FOLLOW ON SOCIAL MEDIA"
       },
@@ -65,6 +74,27 @@ export default function ProfileDashboardPage() {
         await fetch("/api/auth/logout", { method: "POST" });
       } catch (error) {
         console.error("Logout API failed", error);
+      } finally {
+        // Keep language/theme prefs — logout must not reset them.
+        try {
+          ["gita_profile_name", "gita_profile_avatar", "gita_profile_dob", "gita_profile_tob", "gita_profile_place", "gita_profile_gender", "is_guest_user"].forEach((k) => localStorage.removeItem(k));
+        } catch {}
+        window.location.href = "/login";
+      }
+    }
+  };
+
+  // SECURITY: "Sabhi device se logout" — pehle confirm, phir
+  // /api/auth/logout-all (ye is phone ke saath baki sab device ke
+  // sessions bhi delete karta hai). Uske baad wahi cleanup + /login,
+  // jo normal logout karta hai.
+  const handleLogoutAll = async () => {
+    if (window.confirm(t("logoutAllConfirm"))) {
+      setIsLoggingOutAll(true);
+      try {
+        await fetch("/api/auth/logout-all", { method: "POST" });
+      } catch (error) {
+        console.error("Logout-all API failed", error);
       } finally {
         // Keep language/theme prefs — logout must not reset them.
         try {
@@ -98,13 +128,14 @@ export default function ProfileDashboardPage() {
   const dividerClass = isDark ? "border-slate-800/50" : "border-orange-100/50";
 
   return (
-    <main className={`h-[100dvh] w-full overflow-hidden font-sans transition-colors duration-300 ${pageClass}`}>
+    <main className={`h-[100dvh] w-full overflow-hidden font-sans transition-colors duration-300 flex flex-col ${pageClass}`}>
+      <SiteHeader />
       
-    <div className="h-full w-full overflow-y-auto overscroll-contain px-3 sm:px-5 pt-3 space-y-4 pb-36 max-w-none mx-auto">
+    <div className="flex-1 min-h-0 w-full overflow-y-auto overscroll-contain px-3 sm:px-5 pt-3 space-y-4 pb-36 max-w-none mx-auto">
         
         {/* HEADER */}
         <header className={`rounded-2xl flex items-center p-3 border ${cardClass}`}>
-          <Link href="/" className={`p-2 rounded-full transition-colors ${isDark ? "text-slate-400 hover:text-white" : "text-gray-500 hover:text-black"}`}>
+          <Link href={`/${lang}`} className={`p-2 rounded-full transition-colors ${isDark ? "text-slate-400 hover:text-white" : "text-gray-500 hover:text-black"}`}>
             <ArrowLeft size={20} />
           </Link>
           <h1 className="text-[15px] font-black text-[#ff6b00] ml-4 tracking-wider uppercase">{t("header")}</h1>
@@ -113,7 +144,7 @@ export default function ProfileDashboardPage() {
         {/* USER CARD */}
         <div className={`rounded-2xl p-4 flex items-center justify-between border relative overflow-hidden ${cardClass}`}>
           {isPremium && (
-            <div className="absolute top-0 right-0 bg-gradient-to-r from-amber-400 to-orange-500 text-white text-[9px] font-bold px-3 py-1 rounded-bl-lg flex items-center gap-1 shadow-sm">
+            <div className="absolute top-0 right-0 bg-gradient-to-r from-amber-400 to-[#ff6b00] text-white text-[9px] font-bold px-3 py-1 rounded-bl-lg flex items-center gap-1 shadow-sm">
               <Crown size={10} /> {t("premiumUser")}
             </div>
           )}
@@ -128,14 +159,14 @@ export default function ProfileDashboardPage() {
             </div>
           </div>
           
-          <Link href="/profile/edit" className={`text-[10px] font-bold px-3.5 py-2 rounded-lg transition-colors ${isDark ? "bg-[#3b2517] text-[#ff6b00] hover:bg-[#4a2e1c]" : "bg-orange-100 text-orange-600 hover:bg-orange-200"}`}>
+          <Link href={`/${lang}/profile/edit`} className={`text-[10px] font-bold px-3.5 py-2 rounded-lg transition-colors ${isDark ? "bg-[#3b2517] text-[#ff6b00] hover:bg-[#4a2e1c]" : "bg-orange-100 text-[#ff6b00] hover:bg-orange-200"}`}>
             {t("edit")}
           </Link>
         </div>
 
         {/* QUICK ACTIONS */}
         <div className="grid grid-cols-3 gap-3">
-          <Link href="/orders" className={`rounded-2xl p-4 flex flex-col items-center justify-center gap-2 border transition-colors ${cardClass} ${hoverClass}`}>
+          <Link href={`/${lang}/orders`} className={`rounded-2xl p-4 flex flex-col items-center justify-center gap-2 border transition-colors ${cardClass} ${hoverClass}`}>
             <Clock size={22} className="text-[#ff6b00]" />
             <span className={`text-[11px] font-semibold text-center ${textHighlightClass}`}>{t("myOrders")}</span>
           </Link>
@@ -143,7 +174,7 @@ export default function ProfileDashboardPage() {
             <Wallet size={22} className="text-[#ff6b00]" />
             <span className={`text-[11px] font-semibold text-center ${textHighlightClass}`}>{t("wallet")}</span>
           </Link>
-          <Link href="/support" className={`rounded-2xl p-4 flex flex-col items-center justify-center gap-2 border transition-colors ${cardClass} ${hoverClass}`}>
+          <Link href={`/${lang}/support`} className={`rounded-2xl p-4 flex flex-col items-center justify-center gap-2 border transition-colors ${cardClass} ${hoverClass}`}>
             <Headphones size={22} className="text-[#ff6b00]" />
             <span className={`text-[11px] font-semibold text-center ${textHighlightClass}`}>{t("support")}</span>
           </Link>
@@ -153,15 +184,15 @@ export default function ProfileDashboardPage() {
         <section>
           <h3 className={`text-[10px] font-bold uppercase tracking-widest mb-2 px-1 ${textMutedClass}`}>{t("explore")}</h3>
           <div className={`rounded-2xl border overflow-hidden ${cardClass}`}>
-            <Link href="/" className={`flex items-center justify-between p-4 border-b ${dividerClass} ${hoverClass} transition-colors`}>
+            <Link href={`/${lang}`} className={`flex items-center justify-between p-4 border-b ${dividerClass} ${hoverClass} transition-colors`}>
               <div className="flex items-center gap-3"><Home size={18} className={textMutedClass} /><span className={`text-[13px] font-medium ${textHighlightClass}`}>{t("home")}</span></div>
               <ChevronRight size={16} className={textMutedClass} />
             </Link>
-            <Link href="/chat" className={`flex items-center justify-between p-4 border-b ${dividerClass} ${hoverClass} transition-colors`}>
+            <Link href={`/${lang}/chat`} className={`flex items-center justify-between p-4 border-b ${dividerClass} ${hoverClass} transition-colors`}>
               <div className="flex items-center gap-3"><MessageCircle size={18} className={textMutedClass} /><span className={`text-[13px] font-medium ${textHighlightClass}`}>{t("chatGita")}</span></div>
               <ChevronRight size={16} className={textMutedClass} />
             </Link>
-            <Link href="/kundli" className={`flex items-center justify-between p-4 ${hoverClass} transition-colors`}>
+            <Link href={`/${lang}/kundli`} className={`flex items-center justify-between p-4 ${hoverClass} transition-colors`}>
               <div className="flex items-center gap-3"><Scroll size={18} className={textMutedClass} /><span className={`text-[13px] font-medium ${textHighlightClass}`}>{t("myKundli")}</span></div>
               <ChevronRight size={16} className={textMutedClass} />
             </Link>
@@ -172,11 +203,11 @@ export default function ProfileDashboardPage() {
         <section>
           <h3 className={`text-[10px] font-bold uppercase tracking-widest mb-2 px-1 ${textMutedClass}`}>{t("account")}</h3>
           <div className={`rounded-2xl border overflow-hidden ${cardClass}`}>
-            <Link href="/help" className={`flex items-center justify-between p-4 border-b ${dividerClass} ${hoverClass} transition-colors`}>
+            <Link href={`/${lang}/help`} className={`flex items-center justify-between p-4 border-b ${dividerClass} ${hoverClass} transition-colors`}>
               <div className="flex items-center gap-3"><HelpCircle size={18} className={textMutedClass} /><span className={`text-[13px] font-medium ${textHighlightClass}`}>{t("helpCenter")}</span></div>
               <ChevronRight size={16} className={textMutedClass} />
             </Link>
-            <Link href="/support" className={`flex items-center justify-between p-4 border-b ${dividerClass} ${hoverClass} transition-colors`}>
+            <Link href={`/${lang}/support`} className={`flex items-center justify-between p-4 border-b ${dividerClass} ${hoverClass} transition-colors`}>
               <div className="flex items-center gap-3"><Headphones size={18} className={textMutedClass} /><span className={`text-[13px] font-medium ${textHighlightClass}`}>{t("supportTicket")}</span></div>
               <ChevronRight size={16} className={textMutedClass} />
             </Link>
@@ -184,7 +215,7 @@ export default function ProfileDashboardPage() {
               <div className="flex items-center gap-3"><FileText size={18} className={textMutedClass} /><span className={`text-[13px] font-medium ${textHighlightClass}`}>{t("walletTx")}</span></div>
               <ChevronRight size={16} className={textMutedClass} />
             </Link>
-            <Link href="/orders" className={`flex items-center justify-between p-4 ${hoverClass} transition-colors`}>
+            <Link href={`/${lang}/orders`} className={`flex items-center justify-between p-4 ${hoverClass} transition-colors`}>
               <div className="flex items-center gap-3"><List size={18} className={textMutedClass} /><span className={`text-[13px] font-medium ${textHighlightClass}`}>{t("orderHistory")}</span></div>
               <ChevronRight size={16} className={textMutedClass} />
             </Link>
@@ -195,15 +226,15 @@ export default function ProfileDashboardPage() {
         <section>
           <h3 className={`text-[10px] font-bold uppercase tracking-widest mb-2 px-1 ${textMutedClass}`}>{t("legalSupport")}</h3>
           <div className={`rounded-2xl border overflow-hidden ${cardClass}`}>
-            <Link href="/privacy" className={`flex items-center justify-between p-4 border-b ${dividerClass} ${hoverClass} transition-colors`}>
+            <Link href={`/${lang}/privacy`} className={`flex items-center justify-between p-4 border-b ${dividerClass} ${hoverClass} transition-colors`}>
               <div className="flex items-center gap-3"><Shield size={18} className={textMutedClass} /><span className={`text-[13px] font-medium ${textHighlightClass}`}>{t("privacy")}</span></div>
               <ChevronRight size={16} className={textMutedClass} />
             </Link>
-            <Link href="/terms" className={`flex items-center justify-between p-4 border-b ${dividerClass} ${hoverClass} transition-colors`}>
+            <Link href={`/${lang}/terms`} className={`flex items-center justify-between p-4 border-b ${dividerClass} ${hoverClass} transition-colors`}>
               <div className="flex items-center gap-3"><FileText size={18} className={textMutedClass} /><span className={`text-[13px] font-medium ${textHighlightClass}`}>{t("terms")}</span></div>
               <ChevronRight size={16} className={textMutedClass} />
             </Link>
-            <Link href="/contact" className={`flex items-center justify-between p-4 ${hoverClass} transition-colors`}>
+            <Link href={`/${lang}/contact`} className={`flex items-center justify-between p-4 ${hoverClass} transition-colors`}>
               <div className="flex items-center gap-3"><Mail size={18} className={textMutedClass} /><span className={`text-[13px] font-medium ${textHighlightClass}`}>{t("contactUs")}</span></div>
               <ChevronRight size={16} className={textMutedClass} />
             </Link>
@@ -281,22 +312,35 @@ export default function ProfileDashboardPage() {
 
         {/* LOGOUT BUTTON — guests (no session) get a Login button instead:
             "Logout" for a guest just wiped local prefs and went to /login. */}
-        {me?.user ? (
-          <button
-            onClick={handleLogout}
-            disabled={isLoggingOut}
-            className={`w-full flex items-center justify-center gap-2 rounded-2xl border border-rose-500/20 bg-rose-500/5 py-4 text-[14px] font-bold text-rose-500 hover:bg-rose-500/10 transition-colors disabled:opacity-50`}
-          >
-            {isLoggingOut ? (
-              <><Loader2 size={18} className="animate-spin" /> {t("loggingOut")}</>
-            ) : (
-              <><LogOut size={18} /> {t("logout")}</>
-            )}
-          </button>
+        {me?.user && !me.user.isGuest ? (
+          <>
+            <button
+              onClick={handleLogout}
+              disabled={isLoggingOut || isLoggingOutAll}
+              className={`w-full flex items-center justify-center gap-2 rounded-2xl border border-rose-500/20 bg-rose-500/5 py-4 text-[14px] font-bold text-rose-500 hover:bg-rose-500/10 transition-colors disabled:opacity-50`}
+            >
+              {isLoggingOut ? (
+                <><Loader2 size={18} className="animate-spin" /> {t("loggingOut")}</>
+              ) : (
+                <><LogOut size={18} /> {t("logout")}</>
+              )}
+            </button>
+            <button
+              onClick={handleLogoutAll}
+              disabled={isLoggingOut || isLoggingOutAll}
+              className={`w-full flex items-center justify-center gap-2 rounded-2xl border border-rose-500/20 bg-rose-500/5 py-4 text-[14px] font-bold text-rose-500 hover:bg-rose-500/10 transition-colors disabled:opacity-50`}
+            >
+              {isLoggingOutAll ? (
+                <><Loader2 size={18} className="animate-spin" /> {t("loggingOutAll")}</>
+              ) : (
+                <><LogOut size={18} /> {t("logoutAll")}</>
+              )}
+            </button>
+          </>
         ) : (
           <Link
-            href="/login"
-            className="w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#FF6B00] to-[#FF8A00] py-4 text-[14px] font-bold text-white shadow-lg shadow-orange-500/20 transition-all hover:scale-[1.01] active:scale-95"
+            href={`/${lang}/login`}
+            className="w-full flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#FF6B00] to-[#FF8A00] py-4 text-[14px] font-bold text-white shadow-lg shadow-[#ff6b00]/20 transition-all hover:scale-[1.01] active:scale-95"
           >
             {t("login")}
           </Link>
@@ -305,10 +349,10 @@ export default function ProfileDashboardPage() {
       </div>
 
       {/* 🔥 STICKY BOTTOM BANNER & NAVIGATION */}
-      <div className="fixed bottom-0 left-0 right-0 z-50 flex flex-col w-full">
+      <div className="fixed bottom-14 left-0 right-0 z-40 w-full">
         
-        {/* Pink Banner */}
-        <div className="bg-gradient-to-r from-[#d81b60] via-[#e91e63] to-[#c2185b] px-4 py-2.5 flex items-center justify-between shadow-[0_-4px_20px_rgba(233,30,99,0.3)]">
+        {/* Orange Banner */}
+        <div className="bg-gradient-to-r from-[#FF6B00] via-[#FF8A00] to-[#ff6b00] px-4 py-2.5 flex items-center justify-between shadow-[0_-4px_20px_rgba(255,107,0,0.3)]">
           <div className="flex items-center gap-3">
              <div className="h-8 w-8 rounded-full border border-white/50 flex items-center justify-center shrink-0 bg-white/10">
                <Crown size={16} className="text-white" />
@@ -318,27 +362,13 @@ export default function ProfileDashboardPage() {
                <p className="text-[13px] font-extrabold text-white leading-tight">{t("bannerSub")}</p>
              </div>
           </div>
-          <Link href="/chat/gita" className="h-8 w-8 rounded-full bg-white flex items-center justify-center shrink-0 shadow-md">
-               <Crown size={16} className="text-[#d81b60]" fill="currentColor" />
+          <Link href={`/${lang}/chat/gita`} className="h-8 w-8 rounded-full bg-white flex items-center justify-center shrink-0 shadow-md">
+               <Crown size={16} className="text-[#FF6B00]" fill="currentColor" />
           </Link>
         </div>
 
-        {/* Bottom Navigation Bar */}
-        <nav className={`flex justify-around border-t py-2.5 ${isDark ? "border-slate-800 bg-[#0A0F19]/95" : "border-amber-100 bg-white/95"} backdrop-blur`}>
-          <Link href="/" className={`flex flex-col items-center gap-0.5 px-3 ${isDark ? "text-slate-400" : "text-gray-500"}`}>
-            <Home size={18} /><span className="text-[9.5px] font-bold">{t("home")}</span>
-          </Link>
-          <Link href="/chat" className={`flex flex-col items-center gap-0.5 px-3 ${isDark ? "text-slate-400" : "text-gray-500"}`}>
-            <MessageCircle size={18} /><span className="text-[9.5px] font-bold">{t("chatBtn")}</span>
-          </Link>
-          <Link href="/daily" className={`flex flex-col items-center gap-0.5 px-3 ${isDark ? "text-slate-400" : "text-gray-500"}`}>
-            <Sun size={18} /><span className="text-[9.5px] font-bold">{t("daily")}</span>
-          </Link>
-          <Link href="/profile" className={`flex flex-col items-center gap-0.5 px-3 ${isDark ? "text-[#ff6b00]" : "text-[#ff6b00]"}`}>
-            <User size={18} /><span className="text-[9.5px] font-bold">{t("header")}</span>
-          </Link>
-        </nav>
       </div>
+      <SiteBottomNav active="profile" />
     </main>
   );
 }

@@ -12,7 +12,7 @@ import {
   type ChatContext,
 } from "@/lib/chat-context";
 import { useApp } from "../../Providers";
-import { Wallet, Lock, ArrowLeft, Send, Sparkles, X, Plus, Heart, ImageIcon, Loader2 } from "lucide-react"; 
+import { Wallet, ArrowLeft, Send, Sparkles, X, Plus, Heart, ImageIcon, Loader2 } from "lucide-react"; 
 
 type Message = {
   id: string;
@@ -43,6 +43,12 @@ export default function AstrologerChatPage() {
   const { lang, theme, me, loading, refresh } = useApp(); 
 
   const isDark = theme === "dark";
+  // 2 free messages per user (FREE_MESSAGE_LIMIT in /api/chat). Premium
+  // users never run out; guests are asked to log in before the first
+  // message (approved flow), so the strip shows them a login prompt.
+  const freeUsed = me?.user?.freeMessagesUsed ?? 0;
+  const freeLeft = Math.max(0, 2 - freeUsed);
+  const isPremiumUser = Boolean(me?.user?.premiumUntil && new Date(me.user.premiumUntil) > new Date());
   const id = typeof params?.id === "string" ? params.id : "";
   const astrologer = getAstrologerById(id);
   const validId = VALID_PERSONAS.has(id);
@@ -53,7 +59,6 @@ export default function AstrologerChatPage() {
   const [historyLoading, setHistoryLoading] = useState(true);
   const [conversationId, setConversationId] = useState<string | null>(null);
   const [walletBalance, setWalletBalance] = useState(0);
-  const [showPaywall, setShowPaywall] = useState(false);
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   // Tool → Chat handoff context (lib/chat-context.ts): the tool result
@@ -73,7 +78,7 @@ export default function AstrologerChatPage() {
         connecting: "ज्योतिषी जुड़ रही हैं...", placeholder: "अपना सवाल लिखें...",
         paywallTitle: "बैलेंस खत्म हो गया है", paywallDesc: "आपके फ्री मैसेज या वॉलेट बैलेंस खत्म हो गए हैं। भविष्य की सच्चाई जानने के लिए रिचार्ज करें।", 
         currentBalance: "वर्तमान बैलेंस", addCash: "अभी रिचार्ज करें", maybeLater: "बाद में", 
-        chatEnded: "आपकी चैट अधूरी रह गई... सच्चाई जानने के लिए रिचार्ज करें।",
+        chatEnded: "आपकी चैट अधूरी रह गई... सच्चाई जानने के लिए रिचार्ज करें।", freeLeft: "2 फ्री मैसेज में से {n} बचे", freeOver: "फ्री मैसेज खत्म — आगे बढ़ने के लिए रिचार्ज करें", loginForFree: "लॉगिन करें — 2 फ्री मैसेज पाएँ", loadingChat: "चैट खुल रही है…", backHome: "होम पर वापस", welcome: "नमस्ते! अपना सवाल नीचे लिखें, मैं जवाब देती हूँ।",
         missingDetails: "कृपया चैट शुरू करने से पहले अपनी जन्म कुंडली की जानकारी भरें।",
         fillDetails: "विवरण भरें", preparing: "ज्योतिषी जी तैयार हो रही हैं...",
         typing: "टाइप कर रही हैं..."
@@ -82,7 +87,7 @@ export default function AstrologerChatPage() {
         connecting: "Jyotishi jud rahi hain...", placeholder: "Apna sawal likhein...",
         paywallTitle: "Balance Exhausted", paywallDesc: "Aapke free messages ya wallet balance khatam ho gaye hain. Future ki sachai jaanne ke liye recharge karein.", 
         currentBalance: "Current Balance", addCash: "Recharge Now", maybeLater: "Maybe Later",
-        chatEnded: "Aapki chat adhuri reh gayi... sachai jaanne ke liye recharge karein.",
+        chatEnded: "Aapki chat adhuri reh gayi... sachai jaanne ke liye recharge karein.", freeLeft: "{n} of 2 free messages left", freeOver: "Free messages khatam — continue karne ke liye recharge karein", loginForFree: "Login karein — 2 free messages paayein", loadingChat: "Chat khul raha hai…", backHome: "Home par wapas", welcome: "Namaste! Apna sawal neeche likhein, main jawab deti hoon.",
         missingDetails: "Kripya chat shuru karne se pehle apni janam kundli ki jankari bharein.",
         fillDetails: "Details Bharein", preparing: "Jyotishi ji taiyaar ho rahi hain...",
         typing: "Typing kar rahi hain..."
@@ -91,18 +96,18 @@ export default function AstrologerChatPage() {
         connecting: "Astrologer is connecting...", placeholder: "Ask your question...",
         paywallTitle: "Balance Exhausted", paywallDesc: "Your free messages or wallet balance is over. Recharge to uncover the truth about your future.", 
         currentBalance: "Current Balance", addCash: "Recharge Now", maybeLater: "Maybe Later",
-        chatEnded: "Your chat was left incomplete... Recharge to hear the truth.",
+        chatEnded: "Your chat was left incomplete... Recharge to hear the truth.", freeLeft: "{n} of 2 free messages left", freeOver: "Free messages over — recharge to continue", loginForFree: "Login to get 2 free messages", loadingChat: "Chat is opening…", backHome: "Back to Home", welcome: "Namaste! Type your question below and I will answer.",
         missingDetails: "Please fill your birth details before starting a chat.",
         fillDetails: "Fill Details", preparing: "Astrologer is getting ready...",
         typing: "Typing..."
       },
-      te: { connecting: "జ్యోతిష్యుడు కనెక్ట్ అవుతున్నారు...", placeholder: "మీ ప్రశ్న అడగండి...", paywallTitle: "బ్యాలెన్స్ అయిపోయింది", paywallDesc: "మీ ఉచిత సందేశాలు లేదా వాలెట్ బ్యాలెన్స్ ముగిసింది.", currentBalance: "ప్రస్తుత బ్యాలెన్స్", addCash: "ఇప్పుడే రీఛార్జ్ చేయండి", maybeLater: "తర్వాత", chatEnded: "మీ చాట్ అసంపూర్ణంగా మిగిలిపోయింది...", missingDetails: "దయచేసి చాట్ ప్రారంభించే ముందు మీ పుట్టిన వివరాలను పూరించండి.", fillDetails: "వివరాలు పూరించండి", preparing: "జ్యోతిష్యుడు సిద్ధమవుతున్నారు...", typing: "టైప్ చేస్తోంది..." },
-      ta: { connecting: "ஜோதிடர் இணைகிறார்...", placeholder: "உங்கள் கேள்வியைக் கேளுங்கள்...", paywallTitle: "இருப்பு தீர்ந்தது", paywallDesc: "உங்கள் இலவச செய்திகள் அல்லது பணப்பை இருப்பு தீர்ந்தது.", currentBalance: "தற்போதைய இருப்பு", addCash: "இப்போதே ரீசார்ஜ் செய்", maybeLater: "பின்னர்", chatEnded: "உங்கள் அரட்டை முழுமையடையவில்லை...", missingDetails: "அரட்டையைத் தொடங்குவதற்கு முன் உங்கள் பிறப்பு விவரங்களை நிரப்பவும்.", fillDetails: "விவரங்களை நிரப்பவும்", preparing: "ஜோதிடர் தயாராகிறார்...", typing: "தட்டச்சு செய்கிறது..." },
-      kn: { connecting: "ಜ್ಯೋತಿಷಿ ಸಂಪರ್ಕಿಸುತ್ತಿದ್ದಾರೆ...", placeholder: "ನಿಮ್ಮ ಪ್ರಶ್ನೆ ಕೇಳಿ...", paywallTitle: "ಬ್ಯಾಲೆನ್ಸ್ ಖಾಲಿಯಾಗಿದೆ", paywallDesc: "ನಿಮ್ಮ ಉಚಿತ ಸಂದೇಶಗಳು ಅಥವಾ ವಾಲೆಟ್ ಬ್ಯಾಲೆನ್ಸ್ ಮುಗಿದಿದೆ.", currentBalance: "ಪ್ರಸ್ತುತ ಬ್ಯಾಲೆನ್ಸ್", addCash: "ಈಗಲೇ ರೀಚಾರ್ಜ್ ಮಾಡಿ", maybeLater: "ನಂತರ", chatEnded: "ನಿಮ್ಮ ಚಾಟ್ ಅಪೂರ್ಣವಾಗಿದೆ...", missingDetails: "ದಯವಿಟ್ಟು ಚಾಟ್ ಪ್ರಾರಂಭಿಸುವ ಮೊದಲು ನಿಮ್ಮ ಜನ್ಮ ವಿವರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ.", fillDetails: "ವಿವರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ", preparing: "ಜ್ಯೋತಿಷಿ ಸಿದ್ಧರಾಗುತ್ತಿದ್ದಾರೆ...", typing: "ಟೈಪ್ ಮಾಡುತ್ತಿದ್ದಾರೆ..." },
-      bn: { connecting: "জ্যোতিষী সংযোগ করছেন...", placeholder: "আপনার প্রশ্ন জিজ্ঞাসা করুন...", paywallTitle: "ব্যালেন্স শেষ", paywallDesc: "আপনার ফ্রি মেসেজ বা ওয়ালেট ব্যালেন্স শেষ।", currentBalance: "বর্তমান ব্যালেন্স", addCash: "এখনই রিচার্জ করুন", maybeLater: "পরে", chatEnded: "আপনার চ্যাট অসম্পূর্ণ ছিল...", missingDetails: "চ্যাট শুরু করার আগে আপনার জন্ম বিবরণ পূরণ করুন।", fillDetails: "বিবরণ পূরণ করুন", preparing: "জ্যোতিষী প্রস্তুত হচ্ছেন...", typing: "টাইপ করছেন..." },
-      mr: { connecting: "ज्योतिषी जोडत आहेत...", placeholder: "तुमचा प्रश्न विचारा...", paywallTitle: "बॅलन्स संपला आहे", paywallDesc: "तुमचे फ्री मेसेज किंवा वॉलेट बॅलन्स संपले आहे.", currentBalance: "सध्याचा बॅलन्स", addCash: "आता रिचार्ज करा", maybeLater: "नंतर", chatEnded: "तुमची चॅट अपूर्ण राहिली...", missingDetails: "कृपया चॅट सुरू करण्यापूर्वी तुमची जन्म तपशील भरा.", fillDetails: "तपशील भरा", preparing: "ज्योतिषी तयार होत आहेत...", typing: "टाइप करत आहे..." },
-      gu: { connecting: "જ્યોતિષી જોડાઈ રહ્યા છે...", placeholder: "તમારો પ્રશ્ન પૂછો...", paywallTitle: "બેલેન્સ ખતમ", paywallDesc: "તમારા ફ્રી મેસેજ અથવા વોલેટ બેલેન્સ ખતમ થઈ ગયા છે.", currentBalance: "વર્તમાન બેલેન્સ", addCash: "હમણાં જ રિચાર્જ કરો", maybeLater: "પછી", chatEnded: "તમારી ચેટ અધૂરી રહી ગઈ...", missingDetails: "કૃપા કરીને ચેટ શરૂ કરતા પહેલા તમારી જન્મ વિગતો ભરો.", fillDetails: "વિગતો ભરો", preparing: "જ્યોતિષી તૈયાર થઈ રહ્યા છે...", typing: "ટાઇપ કરી રહ્યા છે..." },
-      ml: { connecting: "ജ്യോതിഷി ബന്ധിപ്പിക്കുന്നു...", placeholder: "നിങ്ങളുടെ ചോദ്യം ചോദിക്കുക...", paywallTitle: "ബാലൻസ് തീർന്നു", paywallDesc: "നിങ്ങളുടെ സൗജന്യ സന്ദേശങ്ങളോ വാലറ്റ് ബാലൻസോ തീർന്നു.", currentBalance: "നിലവിലെ ബാലൻസ്", addCash: "ഇപ്പോൾ റീചാർജ് ചെയ്യുക", maybeLater: "പിന്നീട്", chatEnded: "നിങ്ങളുടെ ചാറ്റ് അപൂർണ്ണമായി...", missingDetails: "ചാറ്റ് ആരംഭിക്കുന്നതിന് മുമ്പ് നിങ്ങളുടെ ജനന വിവരങ്ങൾ പൂരിപ്പിക്കുക.", fillDetails: "വിവരങ്ങൾ പൂരിപ്പിക്കുക", preparing: "ജ്യോതിഷി തയ്യാറെടുക്കുന്നു...", typing: "ടൈപ്പ് ചെയ്യുന്നു..." },
+      te: { connecting: "జ్యోతిష్యుడు కనెక్ట్ అవుతున్నారు...", placeholder: "మీ ప్రశ్న అడగండి...", paywallTitle: "బ్యాలెన్స్ అయిపోయింది", paywallDesc: "మీ ఉచిత సందేశాలు లేదా వాలెట్ బ్యాలెన్స్ ముగిసింది.", currentBalance: "ప్రస్తుత బ్యాలెన్స్", addCash: "ఇప్పుడే రీఛార్జ్ చేయండి", maybeLater: "తర్వాత", chatEnded: "మీ చాట్ అసంపూర్ణంగా మిగిలిపోయింది...", freeLeft: "2 ఉచిత సందేశాలలో {n} మిగిలి ఉన్నాయి", freeOver: "ఉచిత సందేశాలు అయిపోయాయి — కొనసాగించడానికి రీఛార్జ్ చేయండి", loginForFree: "2 ఉచిత సందేశాలు పొందడానికి లాగిన్ చేయండి", loadingChat: "చాట్ తెరుచుకుంటోంది…", backHome: "హోమ్‌కి తిరిగి", welcome: "నమస్తే! మీ ప్రశ్నను క్రింద వ్రాయండి, నేను సమాధానం ఇస్తాను.", missingDetails: "దయచేసి చాట్ ప్రారంభించే ముందు మీ పుట్టిన వివరాలను పూరించండి.", fillDetails: "వివరాలు పూరించండి", preparing: "జ్యోతిష్యుడు సిద్ధమవుతున్నారు...", typing: "టైప్ చేస్తోంది..." },
+      ta: { connecting: "ஜோதிடர் இணைகிறார்...", placeholder: "உங்கள் கேள்வியைக் கேளுங்கள்...", paywallTitle: "இருப்பு தீர்ந்தது", paywallDesc: "உங்கள் இலவச செய்திகள் அல்லது பணப்பை இருப்பு தீர்ந்தது.", currentBalance: "தற்போதைய இருப்பு", addCash: "இப்போதே ரீசார்ஜ் செய்", maybeLater: "பின்னர்", chatEnded: "உங்கள் அரட்டை முழுமையடையவில்லை...", freeLeft: "2 இலவச செய்திகளில் {n} மீதம்", freeOver: "இலவச செய்திகள் தீர்ந்தன — தொடர ரீசார்ஜ் செய்யுங்கள்", loginForFree: "2 இலவச செய்திகளைப் பெற உள்நுழைக", loadingChat: "அரட்டை திறக்கிறது…", backHome: "முகப்புக்குத் திரும்பு", welcome: "வணக்கம்! உங்கள் கேள்வியை கீழே எழுதுங்கள், நான் பதிலளிக்கிறேன்.", missingDetails: "அரட்டையைத் தொடங்குவதற்கு முன் உங்கள் பிறப்பு விவரங்களை நிரப்பவும்.", fillDetails: "விவரங்களை நிரப்பவும்", preparing: "ஜோதிடர் தயாராகிறார்...", typing: "தட்டச்சு செய்கிறது..." },
+      kn: { connecting: "ಜ್ಯೋತಿಷಿ ಸಂಪರ್ಕಿಸುತ್ತಿದ್ದಾರೆ...", placeholder: "ನಿಮ್ಮ ಪ್ರಶ್ನೆ ಕೇಳಿ...", paywallTitle: "ಬ್ಯಾಲೆನ್ಸ್ ಖಾಲಿಯಾಗಿದೆ", paywallDesc: "ನಿಮ್ಮ ಉಚಿತ ಸಂದೇಶಗಳು ಅಥವಾ ವಾಲೆಟ್ ಬ್ಯಾಲೆನ್ಸ್ ಮುಗಿದಿದೆ.", currentBalance: "ಪ್ರಸ್ತುತ ಬ್ಯಾಲೆನ್ಸ್", addCash: "ಈಗಲೇ ರೀಚಾರ್ಜ್ ಮಾಡಿ", maybeLater: "ನಂತರ", chatEnded: "ನಿಮ್ಮ ಚಾಟ್ ಅಪೂರ್ಣವಾಗಿದೆ...", freeLeft: "2 ಉಚಿತ ಸಂದೇಶಗಳಲ್ಲಿ {n} ಉಳಿದಿವೆ", freeOver: "ಉಚಿತ ಸಂದೇಶಗಳು ಮುಗಿದಿವೆ — ಮುಂದುವರಿಸಲು ರೀಚಾರ್ಜ್ ಮಾಡಿ", loginForFree: "2 ಉಚಿತ ಸಂದೇಶಗಳನ್ನು ಪಡೆಯಲು ಲಾಗಿನ್ ಮಾಡಿ", loadingChat: "ಚಾಟ್ ತೆರೆಯುತ್ತಿದೆ…", backHome: "ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ", welcome: "ನಮಸ್ತೆ! ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಕೆಳಗೆ ಬರೆಯಿರಿ, ನಾನು ಉತ್ತರಿಸುತ್ತೇನೆ.", missingDetails: "ದಯವಿಟ್ಟು ಚಾಟ್ ಪ್ರಾರಂಭಿಸುವ ಮೊದಲು ನಿಮ್ಮ ಜನ್ಮ ವಿವರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ.", fillDetails: "ವಿವರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ", preparing: "ಜ್ಯೋತಿಷಿ ಸಿದ್ಧರಾಗುತ್ತಿದ್ದಾರೆ...", typing: "ಟೈಪ್ ಮಾಡುತ್ತಿದ್ದಾರೆ..." },
+      bn: { connecting: "জ্যোতিষী সংযোগ করছেন...", placeholder: "আপনার প্রশ্ন জিজ্ঞাসা করুন...", paywallTitle: "ব্যালেন্স শেষ", paywallDesc: "আপনার ফ্রি মেসেজ বা ওয়ালেট ব্যালেন্স শেষ।", currentBalance: "বর্তমান ব্যালেন্স", addCash: "এখনই রিচার্জ করুন", maybeLater: "পরে", chatEnded: "আপনার চ্যাট অসম্পূর্ণ ছিল...", freeLeft: "২টি ফ্রি মেসেজের মধ্যে {n}টি বাকি", freeOver: "ফ্রি মেসেজ শেষ — চালিয়ে যেতে রিচার্জ করুন", loginForFree: "২টি ফ্রি মেসেজ পেতে লগইন করুন", loadingChat: "চ্যাট খুলছে…", backHome: "হোমে ফিরে যান", welcome: "নমস্কার! আপনার প্রশ্ন নিচে লিখুন, আমি উত্তর দেব।", missingDetails: "চ্যাট শুরু করার আগে আপনার জন্ম বিবরণ পূরণ করুন।", fillDetails: "বিবরণ পূরণ করুন", preparing: "জ্যোতিষী প্রস্তুত হচ্ছেন...", typing: "টাইপ করছেন..." },
+      mr: { connecting: "ज्योतिषी जोडत आहेत...", placeholder: "तुमचा प्रश्न विचारा...", paywallTitle: "बॅलन्स संपला आहे", paywallDesc: "तुमचे फ्री मेसेज किंवा वॉलेट बॅलन्स संपले आहे.", currentBalance: "सध्याचा बॅलन्स", addCash: "आता रिचार्ज करा", maybeLater: "नंतर", chatEnded: "तुमची चॅट अपूर्ण राहिली...", freeLeft: "२ मोफत संदेशांपैकी {n} शिल्लक", freeOver: "फ्री मेसेज संपले — पुढे जाण्यासाठी रिचार्ज करा", loginForFree: "२ मोफत संदेश मिळवण्यासाठी लॉगिन करा", loadingChat: "चॅट उघडत आहे…", backHome: "होमवर परत जा", welcome: "नमस्कार! तुमचा प्रश्न खाली लिहा, मी उत्तर देते.", missingDetails: "कृपया चॅट सुरू करण्यापूर्वी तुमची जन्म तपशील भरा.", fillDetails: "तपशील भरा", preparing: "ज्योतिषी तयार होत आहेत...", typing: "टाइप करत आहे..." },
+      gu: { connecting: "જ્યોતિષી જોડાઈ રહ્યા છે...", placeholder: "તમારો પ્રશ્ન પૂછો...", paywallTitle: "બેલેન્સ ખતમ", paywallDesc: "તમારા ફ્રી મેસેજ અથવા વોલેટ બેલેન્સ ખતમ થઈ ગયા છે.", currentBalance: "વર્તમાન બેલેન્સ", addCash: "હમણાં જ રિચાર્જ કરો", maybeLater: "પછી", chatEnded: "તમારી ચેટ અધૂરી રહી ગઈ...", freeLeft: "૨ ફ્રી મેસેજમાંથી {n} બાકી", freeOver: "ફ્રી મેસેજ ખતમ — આગળ વધવા રિચાર્જ કરો", loginForFree: "૨ ફ્રી મેસેજ મેળવવા લોગિન કરો", loadingChat: "ચેટ ખૂલી રહી છે…", backHome: "હોમ પર પાછા જાઓ", welcome: "નમસ્તે! તમારો પ્રશ્ન નીચે લખો, હું જવાબ આપીશ.", missingDetails: "કૃપા કરીને ચેટ શરૂ કરતા પહેલા તમારી જન્મ વિગતો ભરો.", fillDetails: "વિગતો ભરો", preparing: "જ્યોતિષી તૈયાર થઈ રહ્યા છે...", typing: "ટાઇપ કરી રહ્યા છે..." },
+      ml: { connecting: "ജ്യോതിഷി ബന്ധിപ്പിക്കുന്നു...", placeholder: "നിങ്ങളുടെ ചോദ്യം ചോദിക്കുക...", paywallTitle: "ബാലൻസ് തീർന്നു", paywallDesc: "നിങ്ങളുടെ സൗജന്യ സന്ദേശങ്ങളോ വാലറ്റ് ബാലൻസോ തീർന്നു.", currentBalance: "നിലവിലെ ബാലൻസ്", addCash: "ഇപ്പോൾ റീചാർജ് ചെയ്യുക", maybeLater: "പിന്നീട്", chatEnded: "നിങ്ങളുടെ ചാറ്റ് അപൂർണ്ണമായി...", freeLeft: "2 സൗജന്യ സന്ദേശങ്ങളിൽ {n} ബാക്കി", freeOver: "സൗജന്യ സന്ദേശങ്ങൾ തീർന്നു — തുടരാൻ റീചാർജ് ചെയ്യുക", loginForFree: "2 സൗജന്യ സന്ദേശങ്ങൾ ലഭിക്കാൻ ലോഗിൻ ചെയ്യുക", loadingChat: "ചാറ്റ് തുറക്കുന്നു…", backHome: "ഹോമിലേക്ക് മടങ്ങുക", welcome: "നമസ്കാരം! നിങ്ങളുടെ ചോദ്യം താഴെ എഴുതൂ, ഞാൻ മറുപടി നൽകാം.", missingDetails: "ചാറ്റ് ആരംഭിക്കുന്നതിന് മുമ്പ് നിങ്ങളുടെ ജനന വിവരങ്ങൾ പൂരിപ്പിക്കുക.", fillDetails: "വിവരങ്ങൾ പൂരിപ്പിക്കുക", preparing: "ജ്യോതിഷി തയ്യാറെടുക്കുന്നു...", typing: "ടൈപ്പ് ചെയ്യുന്നു..." },
     };
     return dict[lang || "en"]?.[key] || dict["en"][key];
   };
@@ -244,6 +249,19 @@ export default function AstrologerChatPage() {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, loadingChat, imagePreview]);
 
+  // Wallet se wapas aane par (402 ke baad): save kiya hua draft wapas input me.
+  // Prefill effect input ko overwrite nahi karta (khali hone par hi bharta
+  // hai), isliye draft yahan pehle se hone par bhi surakshit rehta hai.
+  useEffect(() => {
+    try {
+      const draftText = localStorage.getItem("gitalk_chat_draft");
+      if (draftText) {
+        setInput(draftText);
+        localStorage.removeItem("gitalk_chat_draft");
+      }
+    } catch {}
+  }, []);
+
   const handleImageSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -260,6 +278,11 @@ export default function AstrologerChatPage() {
 
   async function sendMessage(text: string, imageFile?: File | null) {
     if (typeof window !== "undefined" && localStorage.getItem("is_guest_user") === "true") {
+      // Guest typed a message before login: keep it as a draft so it is
+      // still in the input after they come back from /login (same key the
+      // restore effect on mount reads).
+      const draftText = text.trim();
+      if (draftText) { try { localStorage.setItem("gitalk_chat_draft", draftText); } catch {} }
       router.push(`/login?redirect=/chat/${id}`);
       return; 
     }
@@ -302,12 +325,22 @@ export default function AstrologerChatPage() {
       if (activePersonaRef.current !== selectedPersona) return;
 
       if (response.status === 401) {
+        // Session gone: same as the 402 path — the message was never
+        // answered, so take it back out and keep it as a draft.
+        setMessages((previous) => previous.filter((m) => m.id !== userMessage.id));
+        try { localStorage.setItem("gitalk_chat_draft", content); } catch {}
         router.push(`/login?redirect=/chat/${id}`);
         return;
       }
 
       if (response.status === 402) {
-        setShowPaywall(true);
+        // Limit over: the message was never answered, so take it back out
+        // of the list and keep the text as a draft — then go straight to
+        // the Wallet (Kundli-style). After recharge the Wallet sends the
+        // user back here and the draft is restored into the input.
+        setMessages((previous) => previous.filter((m) => m.id !== userMessage.id));
+        try { localStorage.setItem("gitalk_chat_draft", content); } catch {}
+        router.push("/wallet?reason=chat_limit");
         return;
       }
 
@@ -349,17 +382,28 @@ export default function AstrologerChatPage() {
   }
 
   if (loading) {
-    return <div className={`flex h-[100dvh] items-center justify-center ${isDark ? "bg-[#0B0F19] text-white" : "bg-[#FFF9E6] text-gray-600"}`}><Sparkles className="animate-spin text-orange-500" size={32} /></div>;
+    return (
+      <div className={`flex h-[100dvh] flex-col items-center justify-center gap-4 px-6 text-center ${isDark ? "bg-[#0B0F19] text-slate-200" : "bg-[#FEF8EF] text-slate-700"}`}>
+        <Sparkles className="animate-spin text-[#ff6b00]" size={32} />
+        <p className="text-sm font-bold">{getChatText("loadingChat")}</p>
+        <Link href={`/${lang}`} className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#ff6b00] px-5 py-2.5 text-[13.5px] font-extrabold text-[#ff6b00] transition-transform active:scale-95">
+          <ArrowLeft size={16} strokeWidth={3} /> {getChatText("backHome")}
+        </Link>
+      </div>
+    );
   }
 
   if (me?.user && !me?.birth) {
     return (
-      <div className={`flex h-[100dvh] flex-col items-center justify-center p-4 ${isDark ? "bg-[#0B0F19] text-white" : "bg-[#FFF9E6] text-gray-900"}`}>
+      <div className={`flex h-[100dvh] flex-col items-center justify-center p-4 ${isDark ? "bg-[#0B0F19] text-white" : "bg-[#FEF8EF] text-gray-900"}`}>
         <div className="flex flex-col items-center gap-3">
           <Loader2 className="animate-spin text-[#ff6b00]" size={40} />
           <p className={`text-sm font-bold ${isDark ? "text-slate-400" : "text-gray-500"}`}>
             {getChatText("preparing")}
           </p>
+          <Link href={`/${lang}`} className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#ff6b00] px-5 py-2.5 text-[13.5px] font-extrabold text-[#ff6b00] transition-transform active:scale-95">
+            <ArrowLeft size={16} strokeWidth={3} /> {getChatText("backHome")}
+          </Link>
         </div>
       </div>
     );
@@ -367,27 +411,38 @@ export default function AstrologerChatPage() {
 
   if (!me?.user) {
     return (
-      <div className={`flex h-[100dvh] flex-col items-center justify-center p-4 ${isDark ? "bg-[#0B0F19] text-white" : "bg-[#FFF9E6] text-gray-600"}`}>
-        <Loader2 className="animate-spin text-orange-500 mb-4" size={32} />
+      <div className={`flex h-[100dvh] flex-col items-center justify-center p-4 ${isDark ? "bg-[#0B0F19] text-white" : "bg-[#FEF8EF] text-gray-600"}`}>
+        <Loader2 className="animate-spin text-[#ff6b00] mb-4" size={32} />
         <p className="text-sm font-medium">{getChatText("preparing")}</p>
+        <Link href={`/${lang}`} className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#ff6b00] px-5 py-2.5 text-[13.5px] font-extrabold text-[#ff6b00] transition-transform active:scale-95">
+          <ArrowLeft size={16} strokeWidth={3} /> {getChatText("backHome")}
+        </Link>
       </div>
     );
   }
 
   if (!astrologer || !validId) {
-    return <div className={`flex h-[100dvh] items-center justify-center ${isDark ? "bg-[#0B0F19] text-white" : "bg-[#FFF9E6] text-gray-600"}`}><Sparkles className="animate-spin text-orange-500" size={32} /></div>;
+    return (
+      <div className={`flex h-[100dvh] flex-col items-center justify-center gap-4 px-6 text-center ${isDark ? "bg-[#0B0F19] text-slate-200" : "bg-[#FEF8EF] text-slate-700"}`}>
+        <Sparkles className="animate-spin text-[#ff6b00]" size={32} />
+        <p className="text-sm font-bold">{getChatText("loadingChat")}</p>
+        <Link href={`/${lang}`} className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#ff6b00] px-5 py-2.5 text-[13.5px] font-extrabold text-[#ff6b00] transition-transform active:scale-95">
+          <ArrowLeft size={16} strokeWidth={3} /> {getChatText("backHome")}
+        </Link>
+      </div>
+    );
   }
 
   return (
-    <div className={`flex h-[100dvh] flex-col overflow-hidden transition-colors duration-300 ${isDark ? "bg-[#0B0F19]" : "bg-[#FFF9E6]"}`}>
+    <div className={`flex h-[100dvh] flex-col overflow-hidden transition-colors duration-300 ${isDark ? "bg-[#0B0F19]" : "bg-[#FEF8EF]"}`}>
       
       {/* HEADER */}
       <header className={`sticky top-0 z-30 flex shrink-0 items-center justify-between gap-3 border-b px-4 py-3 shadow-sm ${isDark ? "border-slate-800 bg-[#151E2E]/95 backdrop-blur-md" : "border-orange-100 bg-white/95 backdrop-blur-md"}`}>
         <div className="flex items-center gap-3 min-w-0 flex-1">
-          <Link href="/" aria-label="Back" className={`p-2 rounded-full transition-transform active:scale-95 ${isDark ? "text-white hover:bg-slate-800" : "text-black hover:bg-gray-100"}`}>
+          <Link href={`/${lang}`} aria-label="Back" className={`p-2 rounded-full transition-transform active:scale-95 ${isDark ? "text-white hover:bg-slate-800" : "text-black hover:bg-gray-100"}`}>
             <ArrowLeft size={20} />
           </Link>
-          <div className="h-11 w-11 flex-shrink-0 overflow-hidden rounded-full border-2 border-orange-500 shadow-sm">
+          <div className="h-11 w-11 flex-shrink-0 overflow-hidden rounded-full border-2 border-[#ff6b00] shadow-sm">
             <img src={astrologer.photo} alt={astrologer.name} className="h-full w-full object-cover" />
           </div>
           <div className="min-w-0 flex-1">
@@ -395,14 +450,33 @@ export default function AstrologerChatPage() {
             <p className="text-[11px] font-bold text-emerald-500 flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block animate-pulse"></span> Online</p>
           </div>
         </div>
-        <Link href="/wallet" className={`flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] font-bold border shadow-sm transition active:scale-95 ${isDark ? "bg-slate-800 border-slate-700 text-orange-400 hover:bg-slate-700" : "bg-orange-50 border-orange-200 text-orange-600 hover:bg-orange-100"}`}>
+        <Link href="/wallet" className={`flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] font-bold border shadow-sm transition active:scale-95 ${isDark ? "bg-slate-800 border-slate-700 text-[#ff8a00] hover:bg-slate-700" : "bg-orange-50 border-orange-200 text-[#ff6b00] hover:bg-orange-100"}`}>
           <Wallet size={14} /> ₹{walletBalance / 100} <span className="h-3.5 w-px bg-current opacity-30 mx-0.5"></span> <Plus size={14} className="font-black" />
         </Link>
       </header>
 
+      {/* FREE-COUNT STRIP — guests see a login prompt (login is required
+          before the first message, approved flow), logged-in users see
+          what is left of their 2 free messages; premium users see nothing. */}
+      {!isPremiumUser && me?.user && (
+        me.user.isGuest ? (
+          <Link href={"/${lang}/login?redirect=/chat/${id}"} className={`shrink-0 px-4 py-2 text-center text-[12px] font-bold border-b ${isDark ? "bg-[#151E2E] text-orange-300 border-slate-800" : "bg-orange-50 text-[#ff6b00] border-orange-100"}`}>
+            {getChatText("loginForFree")}
+          </Link>
+        ) : freeLeft === 0 ? (
+          <Link href="/wallet?reason=chat_limit" className={`shrink-0 px-4 py-2 text-center text-[12px] font-bold border-b ${isDark ? "bg-[#151E2E] text-orange-300 border-slate-800" : "bg-orange-50 text-[#ff6b00] border-orange-100"}`}>
+            {getChatText("freeOver")}
+          </Link>
+        ) : (
+          <div className={`shrink-0 px-4 py-1.5 text-center text-[11.5px] font-bold border-b ${isDark ? "bg-[#0B0F19] text-slate-400 border-slate-800/60" : "bg-[#FEF8EF] text-slate-500 border-orange-100"}`}>
+            {getChatText("freeLeft").replace("{n}", String(freeLeft))}
+          </div>
+        )
+      )}
+
       {/* WARNING BANNER (Positive Marketing) */}
       {walletBalance < 200 && (
-         <Link href="/wallet" className={`flex items-center justify-between gap-2 px-4 py-2.5 text-[12px] font-bold border-b animate-in slide-in-from-top-2 ${isDark ? "bg-amber-950/40 border-amber-900/50 text-amber-300" : "bg-amber-50 border-amber-200 text-amber-800"}`}>
+         <Link href="/wallet" className={`flex items-center justify-between gap-2 px-4 py-2.5 text-[12px] font-bold border-b animate-in slide-in-from-top-2 ${isDark ? "bg-orange-950/40 border-orange-900/50 text-orange-300" : "bg-orange-50 border-orange-200 text-orange-800"}`}>
           <div className="flex items-center gap-2">
             <Heart size={16} className="text-rose-500 animate-pulse" />
             <span>Apni kundli ke grahon aur sahi timing samajhne ke liye recharge karein.</span>
@@ -416,11 +490,21 @@ export default function AstrologerChatPage() {
         <div className="w-full max-w-4xl mx-auto space-y-5">
           {historyLoading ? (
             <div className={`py-10 text-center flex flex-col items-center gap-2 ${isDark ? "text-slate-400" : "text-gray-500"}`}>
-              <Sparkles size={24} className="animate-spin text-orange-500" />
+              <Sparkles size={24} className="animate-spin text-[#ff6b00]" />
               <span className="text-sm font-medium">{getChatText("connecting")}</span>
             </div>
           ) : (
             <>
+              {messages.length === 0 && (
+                <div className="flex gap-3 justify-start">
+                  <div className="h-8 w-8 rounded-full overflow-hidden shrink-0 mt-1 shadow-sm border border-slate-700">
+                    <img src={astrologer.photo} alt="Astro" className="h-full w-full object-cover" />
+                  </div>
+                  <div className={`max-w-[85%] sm:max-w-[75%] rounded-[1.3rem] rounded-tl-sm px-5 py-3.5 text-[15.5px] leading-relaxed shadow-md ${isDark ? "bg-[#151E2E] text-slate-200 border border-slate-800" : "bg-white text-slate-800 border border-orange-100"}`}>
+                    {getChatText("welcome")}
+                  </div>
+                </div>
+              )}
               {messages.length === 0 && (
                 <div className="flex flex-wrap justify-center gap-2 mb-6 animate-in fade-in slide-in-from-bottom-4">
                   {INTENT_CHIPS.map((chip, idx) => (
@@ -428,7 +512,7 @@ export default function AstrologerChatPage() {
                       key={idx} 
                       onClick={() => sendMessage(chip)} 
                       className={`rounded-full border px-4 py-2.5 text-[13px] font-semibold transition active:scale-95 shadow-sm ${
-                        isDark ? "border-slate-700 bg-[#151E2E] text-slate-300 hover:bg-slate-800 hover:text-white" : "border-orange-200 bg-white text-orange-600 hover:bg-orange-50"
+                        isDark ? "border-slate-700 bg-[#151E2E] text-slate-300 hover:bg-slate-800 hover:text-white" : "border-orange-200 bg-white text-[#ff6b00] hover:bg-orange-50"
                       }`}
                     >
                       {chip}
@@ -447,7 +531,7 @@ export default function AstrologerChatPage() {
                   )}
                   <div className={`max-w-[85%] sm:max-w-[75%] rounded-[1.3rem] px-5 py-3.5 text-[15.5px] leading-relaxed shadow-md ${
                     message.role === "user" 
-                      ? "bg-gradient-to-br from-orange-400 to-orange-600 text-white rounded-tr-sm font-medium" 
+                      ? "bg-gradient-to-br from-[#ff8a00] to-[#ff6b00] text-white rounded-tr-sm font-medium" 
                       : isDark ? "bg-[#151E2E] text-slate-200 border border-slate-800 rounded-tl-sm" : "bg-white text-slate-800 border border-orange-100 rounded-tl-sm"
                   }`}>
                     {message.image && (
@@ -468,9 +552,9 @@ export default function AstrologerChatPage() {
                   </div>
                   <div className={`inline-flex items-center gap-1.5 rounded-[1.3rem] rounded-tl-sm px-5 py-4 border shadow-sm ${isDark ? "bg-[#151E2E] border-slate-800" : "bg-white border-orange-100"}`}>
                     <span className="text-[12px] font-semibold text-slate-400 mr-1">{getChatText("typing")}</span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-bounce"></span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-bounce" style={{ animationDelay: '0.2s' }}></span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-bounce" style={{ animationDelay: '0.4s' }}></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#ff6b00] animate-bounce"></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#ff6b00] animate-bounce" style={{ animationDelay: '0.2s' }}></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#ff6b00] animate-bounce" style={{ animationDelay: '0.4s' }}></span>
                   </div>
                 </div>
               )}
@@ -484,7 +568,7 @@ export default function AstrologerChatPage() {
       <div className={`shrink-0 border-t p-3 sm:p-4 ${isDark ? "border-slate-800 bg-[#151E2E]" : "border-orange-100 bg-white"}`}>
         <div className="max-w-4xl mx-auto flex flex-col gap-2">
           {prefillContext && (
-            <div className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-[12px] font-semibold w-fit ${isDark ? "border-orange-500/40 bg-orange-500/10 text-orange-300" : "border-orange-300 bg-orange-50 text-orange-700"}`}>
+            <div className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-[12px] font-semibold w-fit ${isDark ? "border-[#ff6b00]/40 bg-[#ff6b00]/10 text-orange-300" : "border-orange-300 bg-orange-50 text-[#ff6b00]"}`}>
               <Sparkles size={13} />
               <span>{chatContextChipLabel(prefillContext.tool, lang)}</span>
               <button onClick={clearPrefill} aria-label="Remove context" className="rounded-full p-0.5 hover:bg-black/10 dark:hover:bg-white/10">
@@ -494,14 +578,14 @@ export default function AstrologerChatPage() {
           )}
           {imagePreview && (
             <div className="relative inline-block w-max">
-              <img src={imagePreview} alt="Preview" className="h-16 w-16 object-cover rounded-lg border border-orange-500" />
+              <img src={imagePreview} alt="Preview" className="h-16 w-16 object-cover rounded-lg border border-[#ff6b00]" />
               <button onClick={clearImage} className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1 shadow-md">
                 <X size={12} />
               </button>
             </div>
           )}
           <div className={`flex items-end gap-2 rounded-2xl border-2 p-2 transition-all ${
-            isDark ? "bg-[#0B0F19] border-slate-700 focus-within:border-orange-500" : "bg-gray-50 border-gray-200 focus-within:border-orange-400"
+            isDark ? "bg-[#0B0F19] border-slate-700 focus-within:border-[#ff6b00]" : "bg-gray-50 border-gray-200 focus-within:border-[#ff8a00]"
           }`}>
             <button onClick={() => fileInputRef.current?.click()} className={`p-2 rounded-xl transition-colors ${isDark ? "text-slate-400 hover:text-white hover:bg-slate-800" : "text-gray-500 hover:text-black hover:bg-gray-200"}`}>
               <ImageIcon size={22} />
@@ -523,7 +607,7 @@ export default function AstrologerChatPage() {
             <button
               onClick={() => sendMessage(input, selectedImage)}
               disabled={(!input.trim() && !selectedImage) || loadingChat}
-              className="p-3 rounded-xl bg-gradient-to-r from-orange-500 to-red-500 text-white shadow-md disabled:opacity-50 disabled:grayscale transition-all active:scale-95"
+              className="p-3 rounded-xl bg-gradient-to-r from-[#ff6b00] to-[#ff8a00] text-white shadow-md disabled:opacity-50 disabled:grayscale transition-all active:scale-95"
             >
               <Send size={20} />
             </button>
@@ -531,32 +615,6 @@ export default function AstrologerChatPage() {
         </div>
       </div>
 
-      {/* PAYWALL MODAL */}
-      {showPaywall && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in">
-          <div className={`w-full max-w-sm rounded-3xl border p-6 text-center shadow-2xl animate-in zoom-in-95 ${isDark ? "bg-[#151E2E] border-slate-700" : "bg-white border-orange-100"}`}>
-            <div className="mx-auto w-16 h-16 rounded-full bg-red-500/10 flex items-center justify-center mb-4">
-              <Lock className="text-red-500" size={32} />
-            </div>
-            <h2 className={`text-xl font-black mb-2 ${isDark ? "text-white" : "text-gray-900"}`}>
-              {getChatText("paywallTitle")}
-            </h2>
-            <p className={`text-[13px] mb-6 ${isDark ? "text-slate-400" : "text-gray-500"}`}>
-              {getChatText("paywallDesc")}
-            </p>
-            <div className={`rounded-xl p-3 mb-6 flex justify-between items-center border ${isDark ? "bg-[#0B0F19] border-slate-800" : "bg-gray-50 border-gray-200"}`}>
-              <span className={`text-xs font-bold uppercase ${isDark ? "text-slate-400" : "text-gray-500"}`}>{getChatText("currentBalance")}</span>
-              <span className="text-xl font-black text-red-500">₹{walletBalance / 100}</span>
-            </div>
-            <Link href="/wallet" className="block w-full py-3.5 rounded-xl bg-gradient-to-r from-orange-500 to-red-500 text-white font-bold text-[15px] shadow-lg active:scale-95 transition-all mb-3">
-              {getChatText("addCash")}
-            </Link>
-            <button onClick={() => setShowPaywall(false)} className={`text-[13px] font-bold w-full py-2 ${isDark ? "text-slate-500 hover:text-white" : "text-gray-500 hover:text-gray-900"}`}>
-              {getChatText("maybeLater")}
-            </button>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

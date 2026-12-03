@@ -9,6 +9,8 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useApp } from "../Providers";
+import SiteHeader from "../../components/SiteHeader";
+import SiteBottomNav from "../../components/SiteBottomNav";
 import {
   buildChatSummary,
   saveChatContext,
@@ -46,15 +48,15 @@ const getUIText = (lang: string, key: string) => {
   const ui: Record<string, Record<string, string>> = {
     hi: {
       title: "फेस रीडिंग", subtitle: "वैदिक विश्लेषण", free: "FREE", errorTitle: "Error", errSize: "फोटो 10MB से छोटी होनी चाहिए।", errType: "सिर्फ JPG, PNG या WEBP फोटो अपलोड करें।", uploadTitle: "अपना फोटो अपलोड करें", uploadDesc: "आपके चेहरे के लक्षण आपके भाग्य की दिशा बताते हैं (सिर्फ साफ चेहरे की फोटो डालें, Max 10MB)", chooseBtn: "फोटो चुनें", complete: "विश्लेषण पूरा हुआ", talkAstro: "ज्योतिषी से बात करें — FREE", tryAnother: "दूसरी फोटो अपलोड करें", bannerTitle: "ज्योतिषी - 24x7 उपलब्ध", bannerSub: "अपनी समस्या का समाधान पाएं – पहली चैट FREE", home: "होम", chat: "चैट", daily: "राशिफल", profile: "प्रोफाइल",
-      limitTitle: "आपकी 2 free reading पूरी हो गई है!", limitSub: "कोई जल्दी नहीं है — जब मन करे, ₹2/स्कैन से आगे बढ़ सकते हैं।", chatFree: "ज्योतिषी से फ्री बात करें", recharge: "वॉलेट रिचार्ज करें", close: "बंद करें", chatNow: "इस रिपोर्ट पर ज्योतिषी से बात करें", errNotFace: "आपने जो फोटो भेजी है वह चेहरे की नहीं लग रही। कृपया साफ चेहरे की फोटो भेजें।", privacyNote: "आपकी फोटो सुरक्षित है – सर्वर पर सेव नहीं होती।", reassure: "आपका चेहरा आपकी कहानी है — जो भी दिखे, वह एक मार्गदर्शन है, फैसला नहीं। एक-एक कदम, शांति से।", loginWarning: "फेस रीडिंग के लिए लॉगिन करें — Google से 1 क्लिक में लॉगिन करें। पहली 2 रीडिंग फ्री हैं, उसके बाद सिर्फ ₹2।", worryQuestion: "आज किस बात की चिंता है?", worryChip: "आपकी चिंता", scansLeft: "बचे हुए फ्री स्कैन"
+      limitTitle: "आपकी 2 free reading पूरी हो गई है!", limitSub: "कोई जल्दी नहीं है — जब मन करे, ₹2/स्कैन से आगे बढ़ सकते हैं।", chatFree: "ज्योतिषी से फ्री बात करें", recharge: "वॉलेट रिचार्ज करें", close: "बंद करें", chatNow: "इस रिपोर्ट पर ज्योतिषी से बात करें", errNotFace: "आपने जो फोटो भेजी है वह चेहरे की नहीं लग रही। कृपया साफ चेहरे की फोटो भेजें।", privacyNote: "आपकी फोटो सुरक्षित है – सर्वर पर सेव नहीं होती।", reassure: "आपका चेहरा आपकी कहानी है — जो भी दिखे, वह एक मार्गदर्शन है, फैसला नहीं। एक-एक कदम, शांति से।", loginWarning: "फेस रीडिंग के लिए लॉगिन करें — Google, Email या Phone OTP से लॉगिन करें। पहली 2 रीडिंग फ्री हैं, उसके बाद सिर्फ ₹2।", worryQuestion: "आज किस बात की चिंता है?", worryChip: "आपकी चिंता", scansLeft: "बचे हुए फ्री स्कैन"
     },
     hinglish: {
       title: "Face Reading", subtitle: "Vedic Analysis", free: "FREE", errorTitle: "Error", errSize: "Photo 10MB se chhoti honi chahiye.", errType: "Sirf JPG, PNG ya WEBP upload karein.", uploadTitle: "Apna photo upload karein", uploadDesc: "Aapke chehre ke lakshan aapke bhagya ki disha batate hain (Sirf face ki clear photo daalein, Max 10MB)", chooseBtn: "Choose Photo", complete: "Analysis Complete", talkAstro: "Talk to Astrologer — FREE", tryAnother: "Try another photo", bannerTitle: "Astrologer - 24x7 Available", bannerSub: "Apni samasya ka samadhan paayein – Pehli Chat FREE", home: "Home", chat: "Chat", daily: "Daily", profile: "Profile",
-      limitTitle: "Aapki 2 free reading poori ho gayi hai!", limitSub: "Koi jaldi nahi hai — jab mann kare, ₹2/scan se aage badh sakte hain.", chatFree: "Jyotishi se Free baat karein", recharge: "Wallet Recharge", close: "Band karein", chatNow: "Is report par jyotishi se baat karein", errNotFace: "Aapne jo photo bheji hai wo chehre ki nahi lag rahi. Kripya saaf chehre ki photo bhejein.", privacyNote: "Aapki photo safe hai – server par save nahi hoti.", reassure: "Aapka chehra aapki kahani hai — jo bhi dikhe, woh ek guidance hai, faisla nahi. Ek-ek kadam, shaanti se.", loginWarning: "Face Reading ke liye login karein — Google se 1 click mein login karein. Pehli 2 reading FREE hain, uske baad sirf ₹2.", worryQuestion: "Aaj kis baat ki chinta hai?", worryChip: "Aapki chinta", scansLeft: "Free Scans Bache Hain"
+      limitTitle: "Aapki 2 free reading poori ho gayi hai!", limitSub: "Koi jaldi nahi hai — jab mann kare, ₹2/scan se aage badh sakte hain.", chatFree: "Jyotishi se Free baat karein", recharge: "Wallet Recharge", close: "Band karein", chatNow: "Is report par jyotishi se baat karein", errNotFace: "Aapne jo photo bheji hai wo chehre ki nahi lag rahi. Kripya saaf chehre ki photo bhejein.", privacyNote: "Aapki photo safe hai – server par save nahi hoti.", reassure: "Aapka chehra aapki kahani hai — jo bhi dikhe, woh ek guidance hai, faisla nahi. Ek-ek kadam, shaanti se.", loginWarning: "Face Reading ke liye login karein — Google, Email ya Phone OTP se login karein. Pehli 2 reading FREE hain, uske baad sirf ₹2.", worryQuestion: "Aaj kis baat ki chinta hai?", worryChip: "Aapki chinta", scansLeft: "Free Scans Bache Hain"
     },
     en: {
       title: "Face Reading", subtitle: "Vedic Analysis", free: "FREE", errorTitle: "Error", errSize: "Photo must be under 10MB.", errType: "Only JPG, PNG or WEBP are supported.", uploadTitle: "Upload your photo", uploadDesc: "Your facial features reveal your destiny (Upload clear face only, Max 10MB)", chooseBtn: "Choose Photo", complete: "Analysis Complete", talkAstro: "Talk to Astrologer — FREE", tryAnother: "Try another photo", bannerTitle: "Astrologer - 24x7 Available", bannerSub: "Get solutions to your problems – First Chat FREE", home: "Home", chat: "Chat", daily: "Daily", profile: "Profile",
-      limitTitle: "Your 2 free readings are complete!", limitSub: "There is no rush — continue whenever you like, at ₹2/scan.", chatFree: "Chat with Astrologer FREE", recharge: "Recharge Wallet", close: "Close", chatNow: "Talk to Astrologer about this", errNotFace: "The photo you sent does not look like a face. Please send a clear photo of your face.", privacyNote: "Your photo is safe — it is not saved on the server.", reassure: "Your face is your story — whatever it shows, it is guidance, not a verdict. One calm step at a time.", loginWarning: "Login for Face Reading — 1 click with Google. Your first 2 readings are FREE, then just ₹2.", worryQuestion: "What is worrying you today?", worryChip: "Your worry", scansLeft: "Free Scans Left"
+      limitTitle: "Your 2 free readings are complete!", limitSub: "There is no rush — continue whenever you like, at ₹2/scan.", chatFree: "Chat with Astrologer FREE", recharge: "Recharge Wallet", close: "Close", chatNow: "Talk to Astrologer about this", errNotFace: "The photo you sent does not look like a face. Please send a clear photo of your face.", privacyNote: "Your photo is safe — it is not saved on the server.", reassure: "Your face is your story — whatever it shows, it is guidance, not a verdict. One calm step at a time.", loginWarning: "Login for Face Reading — with Google, Email or Phone OTP. Your first 2 readings are FREE, then just ₹2.", worryQuestion: "What is worrying you today?", worryChip: "Your worry", scansLeft: "Free Scans Left"
     },
     te: { title: "ఫేస్ రీడింగ్", subtitle: "వేద విశ్లేషణ", free: "ఉచితం", errorTitle: "లోపం", errSize: "ఫోటో 10MB కంటే తక్కువ ఉండాలి.", errType: "JPG, PNG లేదా WEBP మాత్రమే.", uploadTitle: "మీ ఫోటో అప్‌లోడ్ చేయండి", uploadDesc: "మీ ముఖ లక్షణాలు మీ విధిని వెల్లడిస్తాయి (స్పష్టమైన ఫోటో మాత్రమే, Max 10MB)", chooseBtn: "ఫోటో ఎంచుకోండి", complete: "విశ్లేషణ పూర్తయింది", talkAstro: "జ్యోతిష్యుడితో మాట్లాడండి — ఉచితం", tryAnother: "మరో ఫోటో ప్రయత్నించండి", bannerTitle: "జ్యోతిష్యుడు - 24x7 అందుబాటులో", bannerSub: "ఇప్పుడే మాట్లాడండి — మొదటి చాట్ ఉచితం", home: "హోమ్", chat: "చాట్", daily: "డైలీ", profile: "ప్రొఫైల్", limitTitle: "మీ ఉచిత పరిమితి ముగిసింది!", limitSub: "మరింత సమాచారం కోసం జ్యోతిష్యుడిని సంప్రదించండి.", chatFree: "ఉచితంగా మాట్లాడండి", recharge: "వాలెట్ రీఛార్జ్", close: "మూసివేయి", chatNow: "ఈ నివేదిక గురించి జ్యోతిష్యుడితో మాట్లాడండి", errNotFace: "మీరు పంపిన ఫోటో ముఖం అనిపించడం లేదు. దయచేసి ముఖం స్పష్టంగా కనిపించే ఫోటో పంపండి.", privacyNote: "మీ ఫోటో సురక్షితం — సర్వర్‌లో సేవ్ అవ్వదు." },
     ta: { title: "முக படிப்பு", subtitle: "வேத பகுப்பாய்வு", free: "இலவசம்", errorTitle: "பிழை", errSize: "புகைப்படம் 10MB க்குள் இருக்க வேண்டும்.", errType: "JPG, PNG அல்லது WEBP மட்டும்.", uploadTitle: "உங்கள் புகைப்படத்தை பதிவேற்றவும்", uploadDesc: "உங்கள் முக அம்சங்கள் உங்கள் விதியை வெளிப்படுத்துகின்றன (தெளிவான முகம் மட்டும், Max 10MB)", chooseBtn: "புகைப்படத்தை தேர்ந்தெடு", complete: "பகுப்பாய்வு முடிந்தது", talkAstro: "ஜோதிடரிடம் பேசுங்கள் — இலவசம்", tryAnother: "மற்றொரு புகைப்படத்தை முயற்சிக்கவும்", bannerTitle: "ஜோதிடர் - 24x7 கிடைக்கும்", bannerSub: "இப்போது பேசுங்கள் — முதல் அரட்டை இலவசம்", home: "முகப்பு", chat: "அரட்டை", daily: "தினசரி", profile: "சுயவிவரம்", limitTitle: "உங்கள் இலவச வரம்பு முடிந்தது!", limitSub: "மேலும் அறிய ஜோதிடரை அணுகவும்.", chatFree: "இலவசமாக பேசுங்கள்", recharge: "வாலெட் ரீசார்ஜ்", close: "மூடு", chatNow: "இந்த அறிக்கை பற்றி ஜோதிடரிடம் பேசுங்கள்", errNotFace: "நீங்கள் அனுப்பிய புகைப்படம் முகமாக தெரியவில்லை. தயவுசெய்து தெளிவான முக புகைப்படத்தை அனுப்புங்கள்.", privacyNote: "உங்கள் புகைப்படம் பாதுகாப்பானது — சர்வரில் சேமிக்கப்படாது." },
@@ -161,6 +163,12 @@ export default function FaceReadingPage() {
     return () => { abortRef.current?.abort(); };
   }, []);
 
+  // 🔥 Free limit over — go to the wallet recharge page
+  // (Kundli/Matching pattern), not a modal.
+  const goWallet = () => {
+    router.push("/wallet?reason=face_limit");
+  };
+
   const handleFile = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -218,7 +226,7 @@ export default function FaceReadingPage() {
         // 🔥 LIMIT EXCEEDED / WALLET RECHARGE — go to the wallet
         // recharge page (Matching pattern), not a modal.
         if (res.status === 402 || data?.code === "INSUFFICIENT_BALANCE" || data?.code === "LIMIT_EXCEEDED") {
-          router.push("/wallet?reason=face_limit");
+          goWallet();
           return;
         }
 
@@ -254,6 +262,13 @@ export default function FaceReadingPage() {
 
   const openFilePicker = () => {
     if (authLoading) return;
+
+    // Free scans over — do NOT open the file picker, go to the
+    // wallet first (pre-check, before upload/API call).
+    if (scansLeft === 0) {
+      goWallet();
+      return;
+    }
 
     // One guest check, one click — the old code had the check and the
     // click() duplicated.
@@ -340,12 +355,13 @@ export default function FaceReadingPage() {
 
   return (
     <main className={`min-h-[100dvh] w-full pb-32 ${pageClass} font-sans`}>
+      <SiteHeader />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-4 space-y-5">
         {/* HEADER */}
         <header className={`flex items-center gap-3 rounded-2xl border p-4 sm:p-5 ${cardClass}`}>
-          <Link href="/" className={`rounded-xl p-2.5 transition-colors ${isDark ? "bg-[#0A0F19] text-slate-300" : "bg-orange-50 text-orange-600"}`}>
+          <Link href={`/${lang}`} className={`rounded-xl p-2.5 transition-colors ${isDark ? "bg-[#0A0F19] text-slate-300" : "bg-orange-50 text-[#ff6b00]"}`}>
             <ArrowLeft size={20} />
           </Link>
           <div className="flex-1">
@@ -406,10 +422,31 @@ export default function FaceReadingPage() {
             </div>
           )}
 
+          {/* 🔥 FREE LIMIT OVER — visible card above the Choose Photo button.
+              The user cannot miss it: title + sub + real Wallet button. */}
+          {scansLeft === 0 && !result && (
+            <div className={`mb-6 rounded-2xl border p-5 text-center ${isDark ? "border-[#ff6b00]/40 bg-[#ff6b00]/10" : "border-orange-300 bg-orange-50"}`}>
+              <p className="text-[16px] font-black text-[#ff6b00] mb-2">{t("limitTitle")}</p>
+              <p className={`text-[13px] leading-relaxed mb-4 ${isDark ? "text-slate-300" : "text-gray-600"}`}>
+                {t("limitSub")}
+              </p>
+              <button
+                type="button"
+                onClick={goWallet}
+                className="w-full rounded-xl bg-gradient-to-r from-[#FF6B00] to-[#FF8A00] px-8 py-3.5 text-[15px] font-bold text-white shadow-lg transition-transform active:scale-95"
+              >
+                {t("recharge")}
+              </button>
+              <Link href={`/${lang}/chat`} className="mt-3 inline-block text-[13px] font-bold text-[#ff6b00] underline">
+                {t("chatFree")}
+              </Link>
+            </div>
+          )}
+
           {!photo ? (
             /* UPLOAD SECTION */
             <div className="flex flex-col items-center justify-center">
-              <div className="h-20 w-20 sm:h-24 sm:w-24 rounded-full bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center text-white shadow-lg mb-5">
+              <div className="h-20 w-20 sm:h-24 sm:w-24 rounded-full bg-gradient-to-br from-[#ff8a00] to-[#ff6b00] flex items-center justify-center text-white shadow-lg mb-5">
                 <ScanFace size={44} strokeWidth={1.5} />
               </div>
               <h2 className="text-[18px] sm:text-[22px] font-black mb-2">{t("uploadTitle")}</h2>
@@ -434,7 +471,7 @@ export default function FaceReadingPage() {
                 
                 {loading && (
                   <div className="absolute inset-0 bg-black/70 backdrop-blur-sm flex flex-col items-center justify-center text-white p-4 text-center">
-                    <RefreshCw size={32} className="animate-spin text-orange-500 mb-4" />
+                    <RefreshCw size={32} className="animate-spin text-[#ff6b00] mb-4" />
                     <p className="text-[14px] font-bold tracking-wide">{loadingText}</p>
                   </div>
                 )}
@@ -470,7 +507,7 @@ export default function FaceReadingPage() {
                   {t("worryChip")}: {kundliWorryLabel(worry, lang)}
                 </span>
               )}
-              <div className="rounded-2xl border border-orange-500/20 bg-orange-500/5 p-5 sm:p-6 mb-6">
+              <div className="rounded-2xl border border-[#ff6b00]/20 bg-[#ff6b00]/5 p-5 sm:p-6 mb-6">
                 <h3 className="text-[20px] font-black text-[#ff6b00] mb-3 flex items-center gap-2">
                   <Sparkles size={20} /> {result.title}
                 </h3>
@@ -537,9 +574,9 @@ export default function FaceReadingPage() {
         {/* FOOTER */}
         <footer className="mt-4 pt-6 pb-2 border-t border-slate-800/80 w-full text-center">
           <div className="flex flex-wrap justify-center gap-4 mb-4 text-[12px] font-semibold text-slate-400">
-            <Link href={`/${lang}/privacy-policy`} className="hover:text-orange-500 transition-colors">Privacy Policy</Link>
-            <Link href={`/${lang}/terms`} className="hover:text-orange-500 transition-colors">Terms & Refund Policy</Link>
-            <Link href={`/${lang}/contact`} className="hover:text-orange-500 transition-colors">Contact Us</Link>
+            <Link href={`/${lang}/privacy-policy`} className="hover:text-[#ff6b00] transition-colors">Privacy Policy</Link>
+            <Link href={`/${lang}/terms`} className="hover:text-[#ff6b00] transition-colors">Terms & Refund Policy</Link>
+            <Link href={`/${lang}/contact`} className="hover:text-[#ff6b00] transition-colors">Contact Us</Link>
           </div>
           <p className="text-[11px] font-medium text-slate-500 leading-relaxed">
             © {new Date().getFullYear()} GitaTalk (gitatalk.in). All rights reserved.<br />
@@ -549,18 +586,19 @@ export default function FaceReadingPage() {
 
       </div>
 
-      {/* 🔥 BOTTOM STICKY BANNER (Fixed at bottom, Pink color exactly like Screenshot 2) */}
-      <div className={`fixed bottom-0 left-0 right-0 z-40 p-3 w-full max-w-7xl mx-auto`}>
-        <div className="rounded-xl bg-gradient-to-r from-[#ff0055] to-[#ff4b72] p-3.5 shadow-lg flex items-center justify-between text-white">
+      {/* 🔥 BOTTOM STICKY BANNER (Fixed at bottom, orange theme) */}
+      <div className={`fixed bottom-14 left-0 right-0 z-40 p-3 w-full max-w-7xl mx-auto`}>
+        <div className="rounded-xl bg-gradient-to-r from-[#FF6B00] to-[#FF8A00] p-3.5 shadow-lg flex items-center justify-between text-white">
           <div>
             <p className="text-[13px] sm:text-[14px] font-bold">{t("bannerTitle")}</p>
             <p className="text-[10px] sm:text-[11px] opacity-90">{t("bannerSub")}</p>
           </div>
-          <Link href="/chat" className="shrink-0 bg-white text-[#ff0055] text-[11px] sm:text-[12px] font-bold px-4 py-2 rounded-full flex items-center gap-1 active:scale-95 transition-transform shadow-sm">
+          <Link href={`/${lang}/chat`} className="shrink-0 bg-white text-[#ff6b00] text-[11px] sm:text-[12px] font-bold px-4 py-2 rounded-full flex items-center gap-1 active:scale-95 transition-transform shadow-sm">
             <MessageCircle size={14} /> {t("chat")}
           </Link>
         </div>
       </div>
+      <SiteBottomNav />
 
     </main>
   );

@@ -4,6 +4,7 @@
 import {
   createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode,
 } from "react";
+import { usePathname } from "next/navigation";
 
 import { translate, type Lang } from "../i18n"; 
 import type { Entitlement } from "../entitlement";
@@ -15,6 +16,15 @@ export const SUPPORTED_LANGUAGES = ["en", "hi", "hinglish", "te", "ta", "kn", "b
 
 function isLang(value: unknown): value is Lang {
   return typeof value === "string" && (SUPPORTED_LANGUAGES as readonly string[]).includes(value);
+}
+
+// SEO: URL की पहली segment से भाषा निकालें — /hi/daily => "hi".
+// URL ही source of truth है: /hi/daily और /en/daily एक जैसे नहीं दिखने चाहिए,
+// वरना Google Hindi पेज को duplicate समझता है।
+function langFromPath(pathname: string | null): Lang | null {
+  if (!pathname) return null;
+  const first = pathname.split("/").filter(Boolean)[0];
+  return isLang(first) ? (first as Lang) : null;
 }
 
 function readSavedLanguage(): Lang | null {
@@ -101,14 +111,24 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const languageLoadedRef = useRef(false);
   const hasLocalLanguageRef = useRef(false);
   const refreshInProgressRef = useRef(false);
+  const pathname = usePathname();
+  const lastPathnameRef = useRef<string | null>(null);
 
   // 1. Initial Load
   useEffect(() => {
     mountedRef.current = true;
+    const urlLanguage = langFromPath(pathname);
     const savedLanguage = readSavedLanguage();
     const savedTheme = readSavedTheme();
 
-    if (savedLanguage) {
+    if (urlLanguage) {
+      // [lang] पेज पर URL ही भाषा तय करता है — localStorage से ऊपर।
+      // बाद में non-locale पेज (/wallet, /chat, /login) पर यही भाषा रहे,
+      // इसलिए इसे localStorage में भी सहेज दें।
+      hasLocalLanguageRef.current = true;
+      setLocalLang(urlLanguage);
+      try { localStorage.setItem("gita_lang", urlLanguage); } catch {}
+    } else if (savedLanguage) {
       hasLocalLanguageRef.current = true;
       setLocalLang(savedLanguage);
     } else {
@@ -124,7 +144,23 @@ export function AppProvider({ children }: { children: ReactNode }) {
     languageLoadedRef.current = true;
 
     return () => { mountedRef.current = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // 1b. Navigation पर URL भाषा फिर से लागू करें — जैसे /hi/daily से
+  // /en/kundli जाने पर भाषा "en" हो जाए। Non-locale पेज (/wallet, /chat,
+  // /login) पर URL में भाषा नहीं होती, तो सहेजी हुई भाषा ही रहती है।
+  // सिर्फ pathname बदलने पर चलता है, ताकि पेज के अंदर भाषा बदलने वाला
+  // switcher (setLanguage) अगले navigation तक अपनी पसंद रख सके।
+  useEffect(() => {
+    if (lastPathnameRef.current === pathname) return;
+    lastPathnameRef.current = pathname;
+    const urlLanguage = langFromPath(pathname);
+    if (!urlLanguage) return;
+    hasLocalLanguageRef.current = true;
+    setLocalLang(urlLanguage);
+    try { localStorage.setItem("gita_lang", urlLanguage); } catch {}
+  }, [pathname]);
 
   // 2. Update HTML Theme
   useEffect(() => {

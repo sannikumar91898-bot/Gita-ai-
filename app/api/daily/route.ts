@@ -162,6 +162,199 @@ const FALLBACK_DATA: Record<string, Record<string, DailyReading>> = {
   },
 };
 
+// SEO: Focus रोज़ बदले — हर भाषा में 7 hopeful variants (day-of-year % 7).
+// राशि वाला base focus वही रहता है, उसके बाद आज का variant जुड़ता है, ताकि
+// focus text कभी भी दो दिन एक जैसा न रहे। Tone: reassuring, hopeful —
+// NO fear (कोई kala jadu / dosha / नुकसान वाली भाषा नहीं)।
+const DAILY_FOCUS_VARIANTS: Record<string, string[]> = {
+  hi: [
+    "आज एक छोटा सा कदम ही काफी है — सबसे आसान काम चुनें और शांत मन से पूरा करें।",
+    "आज खुद के प्रति दयालु रहें; आराम भी तरक्की है, और कल एक नई शुरुआत लाता है।",
+    "किसी भरोसेमंद व्यक्ति से छोटी सी ईमानदार बातचीत पूरे दिन को हल्का बना सकती है।",
+    "आज एक छोटी सी अच्छी बात पर ध्यान दें — आभार मन को स्थिर और आशावान रखता है।",
+    "आज सिर्फ उस पर ध्यान दें जो आपके हाथ में है, बाकी सब कल के लिए छोड़ दें।",
+    "आज किसी से एक मीठा बोल या थोड़ी सी मदद — मन की शांति बनकर लौटेगी।",
+    "धीरे चलें, गहरी सांस लें, और भरोसा रखें कि लगातार मेहनत समय पर अच्छा फल देती है।",
+  ],
+  hinglish: [
+    "Aaj ek chhota sa kadam hi kaafi hai — sabse aasan kaam chunein aur shaant mann se poora karein.",
+    "Aaj khud ke prati dayalu rahein; aaram bhi progress hai, aur kal ek nayi shuruaat laata hai.",
+    "Kisi bharosemand vyakti se chhoti si imandaar baat-cheet poore din ko halka bana sakti hai.",
+    "Aaj ek chhoti si achhi baat par dhyan dein — gratitude mann ko steady aur hopeful rakhta hai.",
+    "Aaj sirf us par dhyan dein jo aapke haath mein hai, baaki sab kal ke liye chhod dein.",
+    "Aaj kisi se ek meetha bol ya thodi si madad — mann ki shaanti bankar lautegi.",
+    "Dheere chalein, gehri saans lein, aur bharosa rakhein ki lagatar mehnat samay par achha phal deti hai.",
+  ],
+  en: [
+    "Today, one small step is enough — pick the easiest task and finish it with a calm mind.",
+    "Be kind to yourself today; rest is also progress, and tomorrow brings a fresh start.",
+    "A short, honest talk with someone you trust can make the whole day feel lighter.",
+    "Notice one small good thing today — gratitude keeps the mind steady and hopeful.",
+    "Focus only on what you can control today, and let the rest wait for tomorrow.",
+    "A kind word or a little help to someone today will come back to you as peace of mind.",
+    "Slow down, breathe deeply, and trust that steady effort brings good results in time.",
+  ],
+  te: [
+    "ఈరోజు ఒక చిన్న అడుగు చాలు — సులభమైన పని ఎంచుకుని ప్రశాంతమైన మనసుతో పూర్తి చేయండి.",
+    "ఈరోజు మీ పట్ల మీరు దయగా ఉండండి; విశ్రాంతి కూడా పురోగతే, రేపు కొత్త ప్రారంభం తెస్తుంది.",
+    "నమ్మకమైన వ్యక్తితో చిన్న నిజాయితీ సంభాషణ రోజంతా తేలికగా మారుస్తుంది.",
+    "ఈరోజు ఒక చిన్న మంచి విషయాన్ని గమనించండి — కృతజ్ఞత మనసును స్థిరంగా, ఆశావాదంగా ఉంచుతుంది.",
+    "ఈరోజు మీ నియంత్రణలో ఉన్నదానిపైనే దృష్టి పెట్టండి, మిగతాది రేపటికి వదిలేయండి.",
+    "ఈరోజు ఎవరికైనా ఒక మంచి మాట లేదా చిన్న సహాయం — మనశ్శాంతిగా తిరిగి వస్తుంది.",
+    "నెమ్మదిగా నడవండి, లోతుగా శ్వాస తీసుకోండి, నిరంతర కృషి సమయానికి మంచి ఫలితం ఇస్తుందని నమ్మండి.",
+  ],
+  ta: [
+    "இன்று ஒரு சிறிய அடி போதும் — எளிதான வேலையை தேர்ந்து அமைதியான மனதுடன் முடியுங்கள்.",
+    "இன்று உங்களிடம் கருணையாக இருங்கள்; ஓய்வும் முன்னேற்றம்தான், நாளை புதிய தொடக்கம் வரும்.",
+    "நம்பிக்கையான ஒருவருடன் சிறிய நேர்மையான உரையாடல் நாள் முழுவதும் இலகுவாக்கும்.",
+    "இன்று ஒரு சிறிய நல்ல விஷயத்தை கவனியுங்கள் — நன்றி மனதை நிலையாகவும் நம்பிக்கையாகவும் வைக்கும்.",
+    "இன்று உங்கள் கட்டுப்பாட்டில் உள்ளதில் மட்டும் கவனம் செலுத்துங்கள், மற்றவை நாளைக்கு.",
+    "இன்று யாருக்காவது ஒரு இனிய சொல் அல்லது சிறு உதவி — மன அமைதியாக திரும்பி வரும்.",
+    "மெதுவாக செல்லுங்கள், ஆழமாக மூச்சு விடுங்கள், தொடர் முயற்சி நேரத்தில் நல்ல பலன் தரும் என்று நம்புங்கள்.",
+  ],
+  kn: [
+    "ಇಂದು ಒಂದು ಸಣ್ಣ ಹೆಜ್ಜೆ ಸಾಕು — ಸುಲಭವಾದ ಕೆಲಸವನ್ನು ಆರಿಸಿ ಶಾಂತ ಮನಸ್ಸಿನಿಂದ ಪೂರ್ಣಗೊಳಿಸಿ.",
+    "ಇಂದು ನಿಮ್ಮ ಬಗ್ಗೆ ದಯೆ ತೋರಿ; ವಿಶ್ರಾಂತಿಯೂ ಪ್ರಗತಿಯೇ, ನಾಳೆ ಹೊಸ ಆರಂಭ ಬರುತ್ತದೆ.",
+    "ನಂಬಿಕೆಯ ವ್ಯಕ್ತಿಯೊಂದಿಗೆ ಸಣ್ಣ ಪ್ರಾಮಾಣಿಕ ಮಾತುಕತೆ ದಿನವಿಡೀ ಹಗುರವಾಗಿಸುತ್ತದೆ.",
+    "ಇಂದು ಒಂದು ಸಣ್ಣ ಒಳ್ಳೆಯ ವಿಷಯವನ್ನು ಗಮನಿಸಿ — ಕೃತಜ್ಞತೆ ಮನಸ್ಸನ್ನು ಸ್ಥಿರವಾಗಿ ಮತ್ತು ಆಶಾವಾದಿಯಾಗಿ ಇಡುತ್ತದೆ.",
+    "ಇಂದು ನಿಮ್ಮ ನಿಯಂತ್ರಣದಲ್ಲಿರುವುದರ ಮೇಲೆ ಮಾತ್ರ ಗಮನ ಕೊಡಿ, ಉಳಿದದ್ದನ್ನು ನಾಳೆಗೆ ಬಿಡಿ.",
+    "ಇಂದು ಯಾರಿಗಾದರೂ ಒಂದು ಸಿಹಿ ಮಾತು ಅಥವಾ ಸಣ್ಣ ಸಹಾಯ — ಮನಃಶಾಂತಿಯಾಗಿ ಹಿಂತಿರುಗುತ್ತದೆ.",
+    "ನಿಧಾನವಾಗಿ ನಡೆಯಿರಿ, ಆಳವಾಗಿ ಉಸಿರಾಡಿ, ನಿರಂತರ ಶ್ರಮ ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ ಒಳ್ಳೆಯ ಫಲ ನೀಡುತ್ತದೆ ಎಂದು ನಂಬಿರಿ.",
+  ],
+  bn: [
+    "আজ একটি ছোট পদক্ষেপই যথেষ্ট — সবচেয়ে সহজ কাজটি বেছে নিন এবং শান্ত মনে শেষ করুন।",
+    "আজ নিজের প্রতি দয়ালু থাকুন; বিশ্রামও অগ্রগতি, আর কাল নতুন শুরু নিয়ে আসবে।",
+    "বিশ্বস্ত কারো সাথে ছোট্ট একটি আন্তরিক কথা পুরো দিনটাকে হালকা করে দিতে পারে।",
+    "আজ একটি ছোট ভালো জিনিস লক্ষ্য করুন — কৃতজ্ঞতা মনকে স্থির ও আশাবাদী রাখে।",
+    "আজ শুধু সেটাতেই মন দিন যা আপনার নিয়ন্ত্রণে আছে, বাকিটা কালকের জন্য রেখে দিন।",
+    "আজ কাউকে একটি মিষ্টি কথা বা ছোট্ট সাহায্য — মনের শান্তি হয়ে ফিরে আসবে।",
+    "ধীরে চলুন, গভীর শ্বাস নিন, এবং বিশ্বাস রাখুন যে অবিরাম পরিশ্রম সময়মতো ভালো ফল দেবে।",
+  ],
+  mr: [
+    "आज एक छोटे पाऊल पुरेसे आहे — सर्वात सोपे काम निवडा आणि शांत मनाने पूर्ण करा.",
+    "आज स्वतःशी दयाळू राहा; विश्रांती हीसुद्धा प्रगती आहे, आणि उद्या नवी सुरुवात घेऊन येईल.",
+    "विश्वासू व्यक्तीशी छोटीशी प्रामाणिक चर्चा संपूर्ण दिवस हलका करू शकते.",
+    "आज एका छोट्या चांगल्या गोष्टीकडे लक्ष द्या — कृतज्ञता मन स्थिर आणि आशावादी ठेवते.",
+    "आज फक्त त्यावर लक्ष द्या जे तुमच्या हातात आहे, बाकीचे उद्यासाठी सोडा.",
+    "आज कोणाला एक गोड शब्द किंवा थोडीशी मदत — मनःशांती म्हणून परत येईल.",
+    "हळू चाला, खोल श्वास घ्या, आणि विश्वास ठेवा की सतत मेहनत वेळेवर चांगले फळ देते.",
+  ],
+  gu: [
+    "આજે એક નાનું પગલું જ પૂરતું છે — સૌથી સહેલું કામ પસંદ કરો અને શાંત મનથી પૂરું કરો.",
+    "આજે તમારી જાત પ્રત્યે દયાળુ રહો; આરામ પણ પ્રગતિ છે, અને કાલે નવી શરૂઆત આવશે.",
+    "વિશ્વાસુ વ્યક્તિ સાથેની નાની પ્રામાણિક વાતચીત આખો દિવસ હળવો બનાવી શકે છે.",
+    "આજે એક નાની સારી વાત પર ધ્યાન આપો — કૃતજ્ઞતા મનને સ્થિર અને આશાવાદી રાખે છે.",
+    "આજે ફક્ત તેના પર ધ્યાન આપો જે તમારા હાથમાં છે, બાકીનું કાલે માટે છોડી દો.",
+    "આજે કોઈને એક મીઠો શબ્દ કે થોડી મદદ — મનની શાંતિ બનીને પાછી આવશે.",
+    "ધીમે ચાલો, ઊંડો શ્વાસ લો, અને વિશ્વાસ રાખો કે સતત મહેનત સમયસર સારું ફળ આપે છે.",
+  ],
+  ml: [
+    "ഇന്ന് ഒരു ചെറിയ ചുവട് മതി — ഏറ്റവും എളുപ്പമുള്ള ജോലി തിരഞ്ഞെടുത്ത് ശാന്തമായ മനസ്സോടെ പൂർത്തിയാക്കുക.",
+    "ഇന്ന് നിങ്ങളോട് ദയ കാണിക്കുക; വിശ്രമവും പുരോഗതിയാണ്, നാളെ പുതിയ തുടക്കം വരും.",
+    "വിശ്വസ്തനായ ഒരാളുമായുള്ള ചെറിയ സത്യസന്ധമായ സംഭാഷണം ദിവസം മുഴുവൻ ഭാരം കുറയ്ക്കും.",
+    "ഇന്ന് ഒരു ചെറിയ നല്ല കാര്യം ശ്രദ്ധിക്കുക — നന്ദി മനസ്സിനെ സ്ഥിരവും പ്രതീക്ഷയുള്ളതുമാക്കുന്നു.",
+    "ഇന്ന് നിങ്ങളുടെ നിയന്ത്രണത്തിലുള്ള കാര്യത്തിൽ മാത്രം ശ്രദ്ധിക്കുക, ബാക്കിയെല്ലാം നാളത്തേക്ക് മാറ്റിവെക്കുക.",
+    "ഇന്ന് ആർക്കെങ്കിലും ഒരു നല്ല വാക്കോ ചെറിയ സഹായമോ — മനസ്സമാധാനമായി തിരികെ വരും.",
+    "പതുക്കെ നടക്കുക, ആഴത്തിൽ ശ്വാസം എടുക്കുക, തുടർച്ചയായ പ്രയത്നം സമയത്ത് നല്ല ഫലം നൽകുമെന്ന് വിശ്വസിക്കുക.",
+  ],
+};
+
+// Lucky colour भी पहले हर दिन एक ही रहता था — अब 7 रंगों की palette से
+// date seed के साथ rotate होता है। नाम वही हैं जो FALLBACK_DATA में पहले से
+// हैं (हर भाषा में), hex भी वही।
+const LUCKY_COLOURS: Record<string, { name: string; hex: string }[]> = {
+  hi: [
+    { name: "लाल", hex: "#EF4444" },
+    { name: "सफ़ेद", hex: "#FFFFFF" },
+    { name: "हरा", hex: "#22C55E" },
+    { name: "चांदी", hex: "#C0C0C0" },
+    { name: "सुनहरा", hex: "#F59E0B" },
+    { name: "नीला", hex: "#3B82F6" },
+    { name: "पीला", hex: "#EAB308" },
+  ],
+  hinglish: [
+    { name: "Laal", hex: "#EF4444" },
+    { name: "Safed", hex: "#FFFFFF" },
+    { name: "Hara", hex: "#22C55E" },
+    { name: "Chandi", hex: "#C0C0C0" },
+    { name: "Sunehra", hex: "#F59E0B" },
+    { name: "Neela", hex: "#3B82F6" },
+    { name: "Peela", hex: "#EAB308" },
+  ],
+  en: [
+    { name: "Red", hex: "#EF4444" },
+    { name: "White", hex: "#FFFFFF" },
+    { name: "Green", hex: "#22C55E" },
+    { name: "Silver", hex: "#C0C0C0" },
+    { name: "Golden", hex: "#F59E0B" },
+    { name: "Blue", hex: "#3B82F6" },
+    { name: "Yellow", hex: "#EAB308" },
+  ],
+  te: [
+    { name: "ఎరుపు", hex: "#EF4444" },
+    { name: "తెలుపు", hex: "#FFFFFF" },
+    { name: "ఆకుపచ్చ", hex: "#22C55E" },
+    { name: "వెండి", hex: "#C0C0C0" },
+    { name: "బంగారు", hex: "#F59E0B" },
+    { name: "నీలం", hex: "#3B82F6" },
+    { name: "పసుపు", hex: "#EAB308" },
+  ],
+  ta: [
+    { name: "சிவப்பு", hex: "#EF4444" },
+    { name: "வெள்ளை", hex: "#FFFFFF" },
+    { name: "பச்சை", hex: "#22C55E" },
+    { name: "வெள்ளி", hex: "#C0C0C0" },
+    { name: "தங்கம்", hex: "#F59E0B" },
+    { name: "நீலம்", hex: "#3B82F6" },
+    { name: "மஞ்சள்", hex: "#EAB308" },
+  ],
+  kn: [
+    { name: "ಕೆಂಪು", hex: "#EF4444" },
+    { name: "ಬಿಳಿ", hex: "#FFFFFF" },
+    { name: "ಹಸಿರು", hex: "#22C55E" },
+    { name: "ಬೆಳ್ಳಿ", hex: "#C0C0C0" },
+    { name: "ಚಿನ್ನದ", hex: "#F59E0B" },
+    { name: "ನೀಲಿ", hex: "#3B82F6" },
+    { name: "ಹಳದಿ", hex: "#EAB308" },
+  ],
+  bn: [
+    { name: "লাল", hex: "#EF4444" },
+    { name: "সাদা", hex: "#FFFFFF" },
+    { name: "সবুজ", hex: "#22C55E" },
+    { name: "রুপালি", hex: "#C0C0C0" },
+    { name: "সোনালী", hex: "#F59E0B" },
+    { name: "নীল", hex: "#3B82F6" },
+    { name: "হলুদ", hex: "#EAB308" },
+  ],
+  mr: [
+    { name: "लाल", hex: "#EF4444" },
+    { name: "पांढरा", hex: "#FFFFFF" },
+    { name: "हिरवा", hex: "#22C55E" },
+    { name: "चांदी", hex: "#C0C0C0" },
+    { name: "सोनेरी", hex: "#F59E0B" },
+    { name: "निळा", hex: "#3B82F6" },
+    { name: "पिवळा", hex: "#EAB308" },
+  ],
+  gu: [
+    { name: "લાલ", hex: "#EF4444" },
+    { name: "સફેદ", hex: "#FFFFFF" },
+    { name: "લીલો", hex: "#22C55E" },
+    { name: "ચાંદી", hex: "#C0C0C0" },
+    { name: "સોનેરી", hex: "#F59E0B" },
+    { name: "વાદળી", hex: "#3B82F6" },
+    { name: "પીળો", hex: "#EAB308" },
+  ],
+  ml: [
+    { name: "ചുവപ്പ്", hex: "#EF4444" },
+    { name: "വെള്ള", hex: "#FFFFFF" },
+    { name: "പച്ച", hex: "#22C55E" },
+    { name: "വെള്ളി", hex: "#C0C0C0" },
+    { name: "സ്വർണ്ണ", hex: "#F59E0B" },
+    { name: "നീല", hex: "#3B82F6" },
+    { name: "മഞ്ഞ", hex: "#EAB308" },
+  ],
+};
+
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const signParam = searchParams.get("sign");
@@ -202,8 +395,34 @@ export async function GET(request: Request) {
     for (const ch of `${todayStr}:${formattedSign}`) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
     const moon = currentMoonSign(new Date());
 
+    // Focus रोज़ बदले: साल का कौन-सा दिन है (Asia/Kolkata date से),
+    // उसी से % 7 variant चुना जाता है — उसी दिन सभी users को एक ही text।
+    const [yearNum, monthNum, dayNum] = todayStr.split("-").map(Number);
+    const dayOfYear = Math.floor(
+      (Date.UTC(yearNum, monthNum - 1, dayNum) - Date.UTC(yearNum, 0, 0)) / 86400000
+    );
+    const focusVariants = DAILY_FOCUS_VARIANTS[safeLang] || DAILY_FOCUS_VARIANTS.en;
+    const dailyFocus = focusVariants[dayOfYear % focusVariants.length];
+
+    // luckyColour rotate करें (focus से अलग offset +2)। luckyNumber पहले
+    // से ही date-seeded है, इसलिए उसे छुआ नहीं गया।
+    const colourPalette = LUCKY_COLOURS[safeLang] || LUCKY_COLOURS.en;
+    const luckyColour = colourPalette[(dayOfYear + 2) % colourPalette.length];
+
+    // Affirmation भी रोज़ बदले: उस भाषा के 12 राशियों के affirmations में
+    // से एक (सब generic, hopeful वाक्य हैं) — sign के हिसाब से offset।
+    const signIndex = Object.keys(FALLBACK_DATA).indexOf(formattedSign);
+    const affirmationPool = Object.values(FALLBACK_DATA).map(
+      (bucket) => (bucket[safeLang] || bucket.en).affirmation
+    );
+    const affirmation =
+      affirmationPool[(dayOfYear + Math.max(signIndex, 0) * 5) % affirmationPool.length];
+
     const reading = {
       ...base,
+      focus: `${base.focus} ${dailyFocus}`,
+      luckyColour,
+      affirmation,
       luckyNumber: (seed % 9) + 1,
       signName: signParam,
       date: todayStr,

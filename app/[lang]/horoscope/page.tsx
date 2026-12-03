@@ -6,15 +6,20 @@ export async function generateMetadata({
 }: {
   params: { lang: string };
 }): Promise<Metadata> {
+  // SEO: hi/en title + description — pehle har lang par ek hi English
+  // title/description tha (duplicate metadata).
+  const isHindi = params.lang === "hi";
+  const title = isHindi ? "मुफ्त दैनिक राशिफल" : "Daily Horoscope Free";
+  const description = isHindi ? "सभी राशियों का मुफ्त दैनिक राशिफल — मार्गदर्शन, शुभ रंग और शुभ अंक।" : "Free daily horoscope for all zodiac signs — guidance, lucky colour and lucky number.";
   return {
-    title: "Daily Horoscope Free",
+    title: title,
     description:
-      "Free daily horoscope for all zodiac signs — guidance, lucky colour and lucky number.",
+      description,
     alternates: { canonical: `https://www.gitatalk.in/${params.lang}/horoscope` },
     openGraph: {
-      title: "Daily Horoscope Free",
+      title: title,
       description:
-        "Free daily horoscope for all zodiac signs — guidance, lucky colour and lucky number.",
+        description,
       url: `https://www.gitatalk.in/${params.lang}/horoscope`,
       siteName: "GitaTalk",
       type: "website",

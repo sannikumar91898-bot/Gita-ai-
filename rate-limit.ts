@@ -26,6 +26,41 @@ export function rateLimit(key: string, limit: number, windowMs: number): boolean
 }
 
 /**
+ * Peek without recording: true when the key has already hit the limit
+ * inside the window. Use this to ENFORCE a lockout before doing any
+ * work (a locked-out user must not get in even with a valid token).
+ */
+export function isRateLimited(key: string, limit: number, windowMs: number): boolean {
+  const now = Date.now();
+  const arr = (buckets.get(key) ?? []).filter((t) => now - t < windowMs);
+  return arr.length >= limit;
+}
+
+/**
+ * Clear the counter for a key (e.g. after a successful login, so one
+ * old typo does not keep counting against the user).
+ */
+export function resetRateLimit(key: string): void {
+  buckets.delete(key);
+}
+
+/**
+ * Best-effort client IP for rate-limit keys. Reads x-forwarded-for
+ * (first entry = real client behind a proxy / Vercel) with a safe
+ * fallback — never throws, never returns an empty string.
+ */
+export function getClientIp(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) {
+    const first = forwarded.split(",")[0]?.trim();
+    if (first) return first;
+  }
+  const realIp = request.headers.get("x-real-ip")?.trim();
+  if (realIp) return realIp;
+  return "unknown";
+}
+
+/**
  * High-level orchestration check specifically mapped to the Gita AI fair-use rules.
  * Evaluates both 12 messages/min and 120 messages/hour sequentially.
  * 

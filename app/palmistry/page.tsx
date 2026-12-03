@@ -5,10 +5,12 @@ import { useEffect, useRef, useState, ChangeEvent } from "react";
 import { useRouter } from "next/navigation";
 import {
   ArrowLeft, Hand, MessageCircle, Upload, X,
-  Sun, Home, User, AlertCircle, CheckCircle, Sparkles, ShieldCheck,
+  AlertCircle, CheckCircle, Sparkles, ShieldCheck,
 } from "lucide-react";
 import Link from "next/link";
 import { useApp } from "../Providers";
+import SiteHeader from "../../components/SiteHeader";
+import SiteBottomNav from "../../components/SiteBottomNav";
 import {
   buildChatSummary,
   saveChatContext,
@@ -156,7 +158,7 @@ export default function PalmistryPage() {
   const ghostBtn = isDark ? "border-slate-700 text-slate-200 hover:bg-slate-800" : "border-gray-300 text-gray-700 hover:bg-gray-100";
   const tintBox = isDark ? "bg-[#0A0F19] border-slate-800" : "bg-orange-50 border-orange-100";
   const rowBg = isDark ? "bg-[#0A0F19]" : "bg-orange-50";
-  const backBtn = isDark ? "bg-slate-800 hover:bg-slate-700 text-orange-400" : "bg-orange-50 hover:bg-orange-100 text-orange-600";
+  const backBtn = isDark ? "bg-slate-800 hover:bg-slate-700 text-[#ff8a00]" : "bg-orange-50 hover:bg-orange-100 text-[#ff6b00]";
   const navClass = isDark ? "bg-[#0A0F19] border-slate-800 text-slate-400" : "bg-white border-orange-100 text-gray-500";
 
   const [gender, setGender] = useState<"male" | "female" | "other">("male");
@@ -357,6 +359,7 @@ export default function PalmistryPage() {
 
   return (
     <div className={`min-h-screen w-full ${pageClass} flex flex-col pb-32`}>
+      <SiteHeader />
       {/* FULL-WIDTH MAIN CONTAINER */}
       <main className="w-full px-3 sm:px-5 pt-3 space-y-3.5">
         {/* TOP HEADER CARD */}
@@ -481,7 +484,7 @@ export default function PalmistryPage() {
           {!imagePreview ? (
             <div className="w-full pt-3 pb-2 flex flex-col items-center text-center space-y-4">
               {/* Champagne Gold Circle Palm Icon */}
-              <div className="w-16 h-16 rounded-full bg-gradient-to-b from-orange-400 to-orange-600 flex items-center justify-center shadow-[0_0_24px_rgba(255,107,0,0.3)]">
+              <div className="w-16 h-16 rounded-full bg-gradient-to-b from-[#ff8a00] to-[#ff6b00] flex items-center justify-center shadow-[0_0_24px_rgba(255,107,0,0.3)]">
                 <Hand className="w-8 h-8 text-white" />
               </div>
 
@@ -566,7 +569,7 @@ export default function PalmistryPage() {
               {palmData && !loading && (
                 <div className="w-full space-y-3.5">
                   {/* Reassurance first — before any score or line */}
-                  <div className="w-full bg-orange-500/5 border border-orange-500/20 rounded-xl p-4">
+                  <div className="w-full bg-[#ff6b00]/5 border border-[#ff6b00]/20 rounded-xl p-4">
                     <p className={`text-xs sm:text-sm ${body2} leading-relaxed`}>
                       {getUIText(lang, "reassure")}
                     </p>
@@ -611,7 +614,7 @@ export default function PalmistryPage() {
 
                   {/* 2. Warm Insights */}
                   {Array.isArray(palmData.barnumLines) && palmData.barnumLines.length > 0 && (
-                    <div className="w-full bg-orange-500/5 border border-orange-500/20 rounded-xl p-4 space-y-2">
+                    <div className="w-full bg-[#ff6b00]/5 border border-[#ff6b00]/20 rounded-xl p-4 space-y-2">
                       <h3 className="text-sm font-bold text-[#ff6b00]">
                         {getUIText(lang, "secInsights")}
                       </h3>
@@ -674,7 +677,7 @@ export default function PalmistryPage() {
 
                   {/* 6. Free Vedic Upay & Mantra */}
                   {(palmData.freeUpay || palmData.mantra) && (
-                    <div className="w-full bg-orange-500/5 border border-orange-500/20 rounded-xl p-4 space-y-3">
+                    <div className="w-full bg-[#ff6b00]/5 border border-[#ff6b00]/20 rounded-xl p-4 space-y-3">
                       {palmData.freeUpay && (
                         <div className="space-y-1">
                           <h3 className="text-sm font-bold text-[#ff6b00] flex items-center gap-1.5">
@@ -785,9 +788,9 @@ export default function PalmistryPage() {
       </main>
 
       {/* BOTTOM STICKY ASTROLOGER BANNER (Deep Burgundy / Night Indigo + Gold Glow) */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 w-full">
+      <div className="fixed bottom-14 left-0 right-0 z-40 w-full">
         <Link
-          href="/chat"
+          href={`/${lang}/chat`}
           className="w-full bg-gradient-to-r from-[#FF6B00] to-[#FF8A00] px-4 py-2.5 flex items-center justify-between border-t border-white/30 shadow-[0_-4px_18px_rgba(255,107,0,0.15)]"
         >
           <div className="flex items-center gap-2.5">
@@ -808,26 +811,8 @@ export default function PalmistryPage() {
           </span>
         </Link>
 
-        {/* Bottom Tab Bar */}
-        <nav className={`w-full ${navClass} border-t grid grid-cols-4 py-2 text-[11px]`}>
-          <Link href="/" className="flex flex-col items-center gap-1 hover:text-[#ff6b00]">
-            <Home className="w-4 h-4" />
-            <span>{getUIText(lang, "home")}</span>
-          </Link>
-          <Link href="/chat" className="flex flex-col items-center gap-1 hover:text-[#ff6b00]">
-            <MessageCircle className="w-4 h-4" />
-            <span>{getUIText(lang, "chat")}</span>
-          </Link>
-          <Link href="/daily" className="flex flex-col items-center gap-1 hover:text-[#ff6b00]">
-            <Sun className="w-4 h-4" />
-            <span>{getUIText(lang, "daily")}</span>
-          </Link>
-          <Link href="/profile" className="flex flex-col items-center gap-1 hover:text-[#ff6b00]">
-            <User className="w-4 h-4" />
-            <span>{getUIText(lang, "profile")}</span>
-          </Link>
-        </nav>
       </div>
+      <SiteBottomNav />
 
     </div>
   );

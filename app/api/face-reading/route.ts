@@ -186,6 +186,24 @@ If the image IS a clear face, return ONLY a valid JSON object with isFace: true,
       }
     }
 
+    // SECURITY (P0): Agar NE free scan bacha NE wallet se kata — jaise
+    // do requests ne ek saath aakar aakhri free scan ke liye race ki —
+    // to result FREE mein mat do. 402 bhejo; client user ko /wallet par
+    // bhej deta hai (reason=face_limit). Bina charge ke result dena hi
+    // double-click free-result bug tha.
+    if (!isPremium && charged === "none") {
+      return NextResponse.json(
+        {
+          code: "INSUFFICIENT_BALANCE",
+          error: "INSUFFICIENT_BALANCE",
+          freeLeft: 0,
+          pricePaise: COST_PER_FACE_SCAN_PAISE,
+          priceRupees: TOOL_PRICE_RUPEES["face-reading"],
+        },
+        { status: 402 }
+      );
+    }
+
     return NextResponse.json({
       success: true,
       result: { title, insight, hook, suggestedChatPrompt: typeof result.suggestedChatPrompt === "string" ? result.suggestedChatPrompt : "" },

@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, MessageSquare } from "lucide-react";
 import { useApp } from "../Providers"; // 🔥 Theme aur Language ke liye import kiya
+import SiteHeader from "../../components/SiteHeader";
+import SiteBottomNav from "../../components/SiteBottomNav";
 
 export default function SupportPage() {
   const { lang, theme } = useApp(); // 🔥 useApp hook use kiya
@@ -87,29 +89,31 @@ export default function SupportPage() {
   const pageClass = isDark ? "bg-[#0A0F19] text-white" : "bg-[#FEF8EF] text-slate-900";
   const cardClass = isDark ? "border-slate-800 bg-[#151d2c]" : "border-orange-200 bg-white shadow-xl";
   const inputClass = isDark 
-    ? "mt-2 w-full rounded-xl border border-slate-700 bg-[#0A0F19] px-4 py-3 text-white placeholder:text-slate-500 focus:border-orange-500 focus:outline-none"
-    : "mt-2 w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-orange-500 focus:outline-none";
+    ? "mt-2 w-full rounded-xl border border-slate-700 bg-[#0A0F19] px-4 py-3 text-white placeholder:text-slate-500 focus:border-[#ff6b00] focus:outline-none"
+    : "mt-2 w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-[#ff6b00] focus:outline-none";
 
   return (
-    <main className={`min-h-screen px-4 py-8 ${pageClass}`}>
+    <>
+      <SiteHeader />
+      <main className={`min-h-screen px-4 py-8 ${pageClass}`}>
       <section className={`mx-auto max-w-xl rounded-3xl border p-6 shadow-2xl sm:p-8 ${cardClass}`}>
         
         {/* Header Navigation */}
         <div className="flex items-center gap-3">
           <Link
-            href="/settings"
-            className={`rounded-xl p-2 ${isDark ? "bg-slate-800 text-orange-400" : "bg-orange-50 text-orange-600"}`}
+            href={`/${lang}/settings`}
+            className={`rounded-xl p-2 ${isDark ? "bg-slate-800 text-[#ff8a00]" : "bg-orange-50 text-[#ff6b00]"}`}
           >
             <ArrowLeft size={18} />
           </Link>
-          <span className={`text-sm font-semibold ${isDark ? "text-orange-400" : "text-orange-600"}`}>
+          <span className={`text-sm font-semibold ${isDark ? "text-[#ff8a00]" : "text-[#ff6b00]"}`}>
             {t("सेटिंग्स पर वापस जाएं", "Back to Settings", "Back to Settings")}
           </span>
         </div>
 
         {/* Title Section */}
         <div className="mt-6">
-          <div className={`flex h-12 w-12 items-center justify-center rounded-2xl ${isDark ? "bg-orange-500/10 text-orange-400" : "bg-orange-100 text-orange-600"}`}>
+          <div className={`flex h-12 w-12 items-center justify-center rounded-2xl ${isDark ? "bg-[#ff6b00]/10 text-[#ff8a00]" : "bg-orange-100 text-[#ff6b00]"}`}>
             <MessageSquare size={24} />
           </div>
           <h1 className="mt-3 text-2xl font-bold">
@@ -215,7 +219,7 @@ export default function SupportPage() {
             className={`w-full rounded-xl px-4 py-3 font-semibold transition-all ${
               isDark
                 ? "bg-gradient-to-r from-[#ff6b00] to-[#ff8a00] text-white hover:opacity-90 disabled:opacity-60"
-                : "bg-orange-600 text-white hover:bg-orange-700 disabled:opacity-60"
+                : "bg-[#ff6b00] text-white hover:bg-[#e65c00] disabled:opacity-60"
             }`}
           >
             {busy
@@ -233,5 +237,7 @@ export default function SupportPage() {
         </form>
       </section>
     </main>
+      <SiteBottomNav />
+    </>
   );
 }

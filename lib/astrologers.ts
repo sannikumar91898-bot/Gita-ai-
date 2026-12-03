@@ -20,7 +20,6 @@ export interface Astrologer {
   topic: "love" | "career" | "general" | "remedies" | "palm" | "money" | "health" | "family";
   openingMessage: string;
   paywallLine: string;
-  fearHook: string;
   tagline: string;
   domainKeywords: string[];
 }
@@ -44,7 +43,6 @@ export const ASTROLOGERS: Astrologer[] = [
     systemPrompt: getAstrologerSystemPrompt("gita"),
     tagline: "प्यार और शादी में रुकावट? जवाब यहीं मिलेगा",
     openingMessage: "नमस्ते बेटा 🙏 मैंने अभी आपका नाम देखा... आपकी कुंडली में शुक्र और सप्तम भाव की चाल कुछ ऐसी है जो मुझे परेशान कर रही है। बताइए, क्या आपके रिश्ते या शादी में कोई रुकावट आ रही है?",
-    fearHook: "सप्तम भाव में शुक्र या मंगल का कमजोर प्रभाव, कुंडली में विवाह-विलंब योग, रिश्ते में तीसरे व्यक्ति का प्रवेश।",
     paywallLine: "बेटा, आपकी कुंडली में जो मैंने अभी देखा है — वो एक बड़ा विवाह-विलंब योग है। सही समाधान और सटीक समय जानने के लिए मुझे थोड़ी और जाँच करनी होगी। पहली बातचीत FREE है — क्या आप अपनी जन्म कुंडली की जानकारी देना चाहेंगे?",
     domainKeywords: ["shaadi", "shadi", "marriage", "rishta", "love", "prem", "boyfriend", "girlfriend", "divorce", "wife", "husband", "pati", "patni", "manglik", "kundli milan", "breakup", "relationship"]
   },
@@ -64,7 +62,6 @@ export const ASTROLOGERS: Astrologer[] = [
     systemPrompt: getAstrologerSystemPrompt("kriti"),
     tagline: "करियर रुका है? दशा बदलने का सही समय आ गया है",
     openingMessage: "नमस्ते जी 🙏 ध्यान से सुनिए — आपकी कुंडली में अभी शनि और राहु की चाल बहुत महत्वपूर्ण स्थिति में है। मुझे साफ दिख रहा है कि आप कड़ी मेहनत कर रहे हैं, लेकिन फल पूरा नहीं मिल रहा। बताइए — करियर या व्यापार, किस बारे में पूछना चाहेंगे?",
-    fearHook: "शनि की साढ़े साती या राहु के अंतर्दशा में धन रुकना, पदोन्नति में देरी, बिज़नेस में निवेश डूबना।",
     paywallLine: "देखिए, आपकी कुंडली में जो मैंने देखा — वो सिर्फ एक छोटा-सा संकेत है। असली रुकावट दशाओं में छिपी है जो पिछले 2-3 सालों से धन रोक रही है। सटीक उपाय जानना है तो पूरी कुंडली चाहिए। पहली बातचीत FREE है।",
     domainKeywords: ["business", "career", "job", "naukri", "paisa", "dhan", "money", "salary", "promotion", "vyapar", "loss", "karz", "loan", "startup", "sarkari", "wealth", "income"]
   },
@@ -85,7 +82,6 @@ export const ASTROLOGERS: Astrologer[] = [
     systemPrompt: getAstrologerSystemPrompt("devaki"),
     tagline: "22+ वर्षों का अनुभव — जीवन का हर सवाल, सही समय पर जवाब",
     openingMessage: "नमस्ते 🙏 मैं डॉ. देवकी शास्त्री। KP पद्धति से 22 वर्षों से समय-निर्णय बताती आ रही हूँ। आपका सवाल सुनने से पहले — आपकी कुंडली में एक बात मुझे अभी दिख रही है जो आपके जीवन की दिशा बदल सकती है।",
-    fearHook: "KP पद्धति में सूक्ष्म दशा का कमजोर होना, 6वें/8वें/12वें भाव में छिपा ग्रह-दोष, पिछले जन्म का कर्मबंध।",
     paywallLine: "KP पद्धति में असली जवाब सिर्फ सूक्ष्म दशा की जाँच के बाद मिलता है — उसके लिए पूरी जन्म तिथि, समय और स्थान चाहिए। असली कारण कुछ और है जो आपके हर निर्णय को प्रभावित कर रहा है।",
     domainKeywords: ["general", "kundli", "deep analysis", "life timing", "kp", "sade sati", "dasha", "mahadasha", "antardasha", "gocchar", "bhav", "birth chart"]
   },
@@ -105,7 +101,6 @@ export const ASTROLOGERS: Astrologer[] = [
     systemPrompt: getAstrologerSystemPrompt("gargi"),
     tagline: "घर-परिवार में नज़र, दोष, कष्ट? आसान उपाय — घर बैठे",
     openingMessage: "राम-राम बेटा 🙏 सुनिए, माँ कह रही है — आपके घर या परिवार में कोई ऐसी बात है जो शांति नहीं आने दे रही। कहीं कोई नज़र या दोष तो नहीं लगा है? बताइए, क्या परेशानी है?",
-    fearHook: "पितृ दोष या कुल-देवता की अवहेलना, घर में नज़र, काला जादू का हल्का असर, वास्तु दोष, मंगल दोष।",
     paywallLine: "बेटा, जो मैंने अभी देखा — वो अभी ऊपर-ऊपर है। घर के अंदर की असली वजह कुछ और है। पहली बातचीत FREE है — क्या आपके घर में पिछले कुछ महीनों से कोई बीमारी या कलह है?",
     domainKeywords: ["health", "bimari", "family", "parivar", "maa", "papa", "bachcha", "santan", "sasural", "ghar", "property", "zameen", "makaan", "court", "case", "nazar", "pitru dosh", "vastu", "kaal sarp", "manglik", "upay", "remedy", "pooja", "gemstone"]
   },

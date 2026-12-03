@@ -4,12 +4,14 @@
 import { useState, useEffect } from "react";
 import { 
   ArrowLeft, Globe, ChevronRight, Clock, 
-  Wallet, Headphones, Home, MessageCircle, Scroll, 
-  HelpCircle, FileText, List, Shield, Mail, LogOut, Moon, Sun, PhoneCall, Check, Trash2, X, Loader2, Crown, User
+  Wallet, Headphones, Home, MessageCircle, Scroll, RefreshCw, 
+  HelpCircle, FileText, List, Shield, Mail, LogOut, Moon, Sun, PhoneCall, Check, Trash2, X, Loader2, Crown
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useApp } from "../Providers";
+import SiteHeader from "../../components/SiteHeader";
+import SiteBottomNav from "../../components/SiteBottomNav";
 import { firebaseLogout } from "../../lib/firebase";
 import { LANGUAGES } from "../../i18n"; 
 
@@ -29,7 +31,7 @@ export default function SettingsPage() {
       hi: {
         header: "सेटिंग्स", edit: "एडिट", myOrders: "मेरे ऑर्डर्स", wallet: "वॉलेट", support: "सपोर्ट",
         explore: "एक्सप्लोर", home: "होम", chatGita: "ज्योतिषी से चैट करें", myKundli: "मेरी कुंडली",
-        account: "अकाउंट", helpCenter: "हेल्प सेंटर (FAQ)", supportTicket: "सपोर्ट टिकट", walletTx: "वॉलेट ट्रांजैक्शन", orderHistory: "ऑर्डर हिस्ट्री",
+        account: "अकाउंट", helpCenter: "हेल्प सेंटर (FAQ)", supportTicket: "सपोर्ट टिकट", walletTx: "वॉलेट ट्रांजैक्शन", orderHistory: "ऑर्डर हिस्ट्री", autoRecharge: "Auto Recharge", autoRechargeOn: "ON है", autoRechargeOff: "बंद है",
         legalSupport: "कानूनी और सपोर्ट", privacy: "प्राइवेसी पॉलिसी", terms: "नियम और शर्तें", contactUs: "संपर्क करें",
         appSettings: "ऐप सेटिंग्स", theme: "थीम", light: "लाइट", dark: "डार्क", language: "भाषा", 
         logout: "लॉगआउट", loggingOut: "लॉगआउट हो रहा है...", deleteAccount: "अकाउंट डिलीट करें", deleting: "डिलीट हो रहा है...",
@@ -40,7 +42,7 @@ export default function SettingsPage() {
       hinglish: {
         header: "SETTINGS", edit: "EDIT", myOrders: "My Orders", wallet: "Wallet", support: "Support",
         explore: "EXPLORE", home: "Home", chatGita: "Chat with Astrologer", myKundli: "My Kundli",
-        account: "ACCOUNT", helpCenter: "Help Center (FAQ)", supportTicket: "Support Ticket", walletTx: "Wallet Transactions", orderHistory: "Order History",
+        account: "ACCOUNT", helpCenter: "Help Center (FAQ)", supportTicket: "Support Ticket", walletTx: "Wallet Transactions", orderHistory: "Order History", autoRecharge: "Auto Recharge", autoRechargeOn: "On", autoRechargeOff: "Off",
         legalSupport: "LEGAL & SUPPORT", privacy: "Privacy Policy", terms: "Terms of Service", contactUs: "Contact Us",
         appSettings: "APP SETTINGS", theme: "Theme", light: "Light", dark: "Dark", language: "Language", 
         logout: "Logout", loggingOut: "Logging out...", deleteAccount: "Delete Account", deleting: "Deleting...",
@@ -51,7 +53,7 @@ export default function SettingsPage() {
       en: {
         header: "SETTINGS", edit: "EDIT", myOrders: "My Orders", wallet: "Wallet", support: "Support",
         explore: "EXPLORE", home: "Home", chatGita: "Chat with Astrologer", myKundli: "My Kundli",
-        account: "ACCOUNT", helpCenter: "Help Center (FAQ)", supportTicket: "Support Ticket", walletTx: "Wallet Transactions", orderHistory: "Order History",
+        account: "ACCOUNT", helpCenter: "Help Center (FAQ)", supportTicket: "Support Ticket", walletTx: "Wallet Transactions", orderHistory: "Order History", autoRecharge: "Auto Recharge", autoRechargeOn: "On", autoRechargeOff: "Off",
         legalSupport: "LEGAL & SUPPORT", privacy: "Privacy Policy", terms: "Terms of Service", contactUs: "Contact Us",
         appSettings: "APP SETTINGS", theme: "Theme", light: "Light", dark: "Dark", language: "Language", 
         logout: "Logout", loggingOut: "Logging out...", deleteAccount: "Delete Account", deleting: "Deleting...",
@@ -151,6 +153,20 @@ export default function SettingsPage() {
       if (a) setSavedAvatar(a);
     } catch {}
   }, []);
+
+  // Auto Recharge status (SANNI 2026-12-03 10:52 IST): DEFAULT OFF.
+  // Read-only here — the toggle lives on the Wallet page.
+  const [autoPayOn, setAutoPayOn] = useState<boolean | null>(null);
+  useEffect(() => {
+    if (!me?.user || me.user.isGuest) { setAutoPayOn(null); return; }
+    (async () => {
+      try {
+        const res = await fetch("/api/wallet/autopay", { cache: "no-store" });
+        const data = await res.json();
+        if (data && typeof data.enabled === "boolean") setAutoPayOn(data.enabled);
+      } catch {}
+    })();
+  }, [me?.user?.id, me?.user?.isGuest]);
   const userAvatar = savedAvatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(me?.user?.email || me?.user?.id || "Guest")}&backgroundColor=FBBF24`;
   
   const currentLangLabel = LANGUAGES.find((l) => l.code === lang)?.native || "English";
@@ -207,13 +223,15 @@ export default function SettingsPage() {
   };
 
   return (
-    <main className={`min-h-[100dvh] w-full font-sans pb-36 transition-colors duration-300 ${pageClass}`}>
+    <>
+      <SiteHeader />
+      <main className={`min-h-[100dvh] w-full font-sans pb-36 transition-colors duration-300 ${pageClass}`}>
       
       <div className="w-full max-w-2xl mx-auto px-4 pt-4 space-y-5">
         
         {/* HEADER */}
         <header className={`rounded-2xl flex items-center p-3 border ${cardClass}`}>
-          <Link href="/" className={`p-2 rounded-full transition-colors ${isDark ? "bg-[#0A0F19] text-slate-400" : "bg-gray-100 text-gray-600"}`}>
+          <Link href={`/${lang}`} className={`p-2 rounded-full transition-colors ${isDark ? "bg-[#0A0F19] text-slate-400" : "bg-gray-100 text-gray-600"}`}>
             <ArrowLeft size={20} />
           </Link>
           <h1 className="text-[15px] font-black text-[#ff6b00] ml-4 tracking-wider uppercase">{t("header")}</h1>
@@ -231,14 +249,14 @@ export default function SettingsPage() {
             </div>
           </div>
           
-          <Link href="/profile/edit" className="bg-[#ff6b00]/10 text-[#ff6b00] text-[10px] font-bold px-3.5 py-2 rounded-lg hover:bg-[#ff6b00]/20 transition-colors">
+          <Link href={`/${lang}/profile/edit`} className="bg-[#ff6b00]/10 text-[#ff6b00] text-[10px] font-bold px-3.5 py-2 rounded-lg hover:bg-[#e65c00]/20 transition-colors">
             {t("edit")}
           </Link>
         </div>
 
         {/* QUICK ACTIONS */}
         <div className="grid grid-cols-3 gap-3">
-          <Link href="/orders" className={`rounded-2xl p-4 flex flex-col items-center justify-center gap-2 border transition-colors ${cardClass}`}>
+          <Link href={`/${lang}/orders`} className={`rounded-2xl p-4 flex flex-col items-center justify-center gap-2 border transition-colors ${cardClass}`}>
             <Clock size={22} className="text-[#ff6b00]" />
             <span className={`text-[11px] font-semibold text-center ${textColorClass}`}>{t("myOrders")}</span>
           </Link>
@@ -246,7 +264,7 @@ export default function SettingsPage() {
             <Wallet size={22} className="text-[#ff6b00]" />
             <span className={`text-[11px] font-semibold text-center ${textColorClass}`}>{t("wallet")}</span>
           </Link>
-          <Link href="/support" className={`rounded-2xl p-4 flex flex-col items-center justify-center gap-2 border transition-colors ${cardClass}`}>
+          <Link href={`/${lang}/support`} className={`rounded-2xl p-4 flex flex-col items-center justify-center gap-2 border transition-colors ${cardClass}`}>
             <Headphones size={22} className="text-[#ff6b00]" />
             <span className={`text-[11px] font-semibold text-center ${textColorClass}`}>{t("support")}</span>
           </Link>
@@ -256,15 +274,15 @@ export default function SettingsPage() {
         <section>
           <h3 className={`text-[10px] font-bold uppercase tracking-widest mb-2 px-1 ${subTextClass}`}>{t("explore")}</h3>
           <div className={`rounded-2xl border overflow-hidden ${cardClass}`}>
-            <Link href="/" className={`flex items-center justify-between p-4 border-b transition-colors ${listItemClass}`}>
+            <Link href={`/${lang}`} className={`flex items-center justify-between p-4 border-b transition-colors ${listItemClass}`}>
               <div className="flex items-center gap-3"><Home size={18} className={iconColorClass} /><span className={`text-[13px] font-medium ${textColorClass}`}>{t("home")}</span></div>
               <ChevronRight size={16} className={subTextClass} />
             </Link>
-            <Link href="/chat" className={`flex items-center justify-between p-4 border-b transition-colors ${listItemClass}`}>
+            <Link href={`/${lang}/chat`} className={`flex items-center justify-between p-4 border-b transition-colors ${listItemClass}`}>
               <div className="flex items-center gap-3"><MessageCircle size={18} className={iconColorClass} /><span className={`text-[13px] font-medium ${textColorClass}`}>{t("chatGita")}</span></div>
               <ChevronRight size={16} className={subTextClass} />
             </Link>
-            <Link href="/kundli" className={`flex items-center justify-between p-4 transition-colors ${listItemClass}`}>
+            <Link href={`/${lang}/kundli`} className={`flex items-center justify-between p-4 transition-colors ${listItemClass}`}>
               <div className="flex items-center gap-3"><Scroll size={18} className={iconColorClass} /><span className={`text-[13px] font-medium ${textColorClass}`}>{t("myKundli")}</span></div>
               <ChevronRight size={16} className={subTextClass} />
             </Link>
@@ -275,11 +293,11 @@ export default function SettingsPage() {
         <section>
           <h3 className={`text-[10px] font-bold uppercase tracking-widest mb-2 px-1 ${subTextClass}`}>{t("account")}</h3>
           <div className={`rounded-2xl border overflow-hidden ${cardClass}`}>
-            <Link href="/help" className={`flex items-center justify-between p-4 border-b transition-colors ${listItemClass}`}>
+            <Link href={`/${lang}/help`} className={`flex items-center justify-between p-4 border-b transition-colors ${listItemClass}`}>
               <div className="flex items-center gap-3"><HelpCircle size={18} className={iconColorClass} /><span className={`text-[13px] font-medium ${textColorClass}`}>{t("helpCenter")}</span></div>
               <ChevronRight size={16} className={subTextClass} />
             </Link>
-            <Link href="/support" className={`flex items-center justify-between p-4 border-b transition-colors ${listItemClass}`}>
+            <Link href={`/${lang}/support`} className={`flex items-center justify-between p-4 border-b transition-colors ${listItemClass}`}>
               <div className="flex items-center gap-3"><Headphones size={18} className={iconColorClass} /><span className={`text-[13px] font-medium ${textColorClass}`}>{t("supportTicket")}</span></div>
               <ChevronRight size={16} className={subTextClass} />
             </Link>
@@ -287,7 +305,16 @@ export default function SettingsPage() {
               <div className="flex items-center gap-3"><FileText size={18} className={iconColorClass} /><span className={`text-[13px] font-medium ${textColorClass}`}>{t("walletTx")}</span></div>
               <ChevronRight size={16} className={subTextClass} />
             </Link>
-            <Link href="/orders" className={`flex items-center justify-between p-4 transition-colors ${listItemClass}`}>
+            <Link href="/wallet#auto-recharge" className={`flex items-center justify-between p-4 border-b transition-colors ${listItemClass}`}>
+              <div className="flex items-center gap-3"><RefreshCw size={18} className={iconColorClass} /><span className={`text-[13px] font-medium ${textColorClass}`}>{t("autoRecharge")}</span></div>
+              <span className="flex items-center gap-2">
+                {autoPayOn !== null && (
+                  <span className={`text-[12px] font-bold ${autoPayOn ? "text-[#ff6b00]" : subTextClass}`}>{autoPayOn ? t("autoRechargeOn") : t("autoRechargeOff")}</span>
+                )}
+                <ChevronRight size={16} className={subTextClass} />
+              </span>
+            </Link>
+            <Link href={`/${lang}/orders`} className={`flex items-center justify-between p-4 transition-colors ${listItemClass}`}>
               <div className="flex items-center gap-3"><List size={18} className={iconColorClass} /><span className={`text-[13px] font-medium ${textColorClass}`}>{t("orderHistory")}</span></div>
               <ChevronRight size={16} className={subTextClass} />
             </Link>
@@ -298,15 +325,15 @@ export default function SettingsPage() {
         <section>
           <h3 className={`text-[10px] font-bold uppercase tracking-widest mb-2 px-1 ${subTextClass}`}>{t("legalSupport")}</h3>
           <div className={`rounded-2xl border overflow-hidden ${cardClass}`}>
-            <Link href="/privacy" className={`flex items-center justify-between p-4 border-b transition-colors ${listItemClass}`}>
+            <Link href={`/${lang}/privacy-policy`} className={`flex items-center justify-between p-4 border-b transition-colors ${listItemClass}`}>
               <div className="flex items-center gap-3"><Shield size={18} className={iconColorClass} /><span className={`text-[13px] font-medium ${textColorClass}`}>{t("privacy")}</span></div>
               <ChevronRight size={16} className={subTextClass} />
             </Link>
-            <Link href="/terms" className={`flex items-center justify-between p-4 border-b transition-colors ${listItemClass}`}>
+            <Link href={`/${lang}/terms`} className={`flex items-center justify-between p-4 border-b transition-colors ${listItemClass}`}>
               <div className="flex items-center gap-3"><FileText size={18} className={iconColorClass} /><span className={`text-[13px] font-medium ${textColorClass}`}>{t("terms")}</span></div>
               <ChevronRight size={16} className={subTextClass} />
             </Link>
-            <Link href="/contact" className={`flex items-center justify-between p-4 transition-colors ${listItemClass}`}>
+            <Link href={`/${lang}/contact`} className={`flex items-center justify-between p-4 transition-colors ${listItemClass}`}>
               <div className="flex items-center gap-3"><Mail size={18} className={iconColorClass} /><span className={`text-[13px] font-medium ${textColorClass}`}>{t("contactUs")}</span></div>
               <ChevronRight size={16} className={subTextClass} />
             </Link>
@@ -325,7 +352,7 @@ export default function SettingsPage() {
                 <span className={`text-[13px] font-semibold ${textColorClass}`}>{t("theme")}</span>
               </div>
               <div className={`flex p-1 rounded-xl border ${isDark ? "bg-[#0A0F19] border-slate-800" : "bg-gray-100 border-gray-200"}`}>
-                <button onClick={() => setTheme("light")} className={`flex-1 flex items-center justify-center gap-1.5 py-2 text-[12px] font-medium rounded-lg transition-colors ${!isDark ? "bg-white text-orange-600 shadow-sm" : "text-slate-400 hover:text-white"}`}>
+                <button onClick={() => setTheme("light")} className={`flex-1 flex items-center justify-center gap-1.5 py-2 text-[12px] font-medium rounded-lg transition-colors ${!isDark ? "bg-white text-[#ff6b00] shadow-sm" : "text-slate-400 hover:text-white"}`}>
                   <Sun size={14} /> {t("light")}
                 </button>
                 <button onClick={() => setTheme("dark")} className={`flex-1 flex items-center justify-center gap-1.5 py-2 text-[12px] font-medium rounded-lg transition-colors ${isDark ? "bg-[#2e3a4e] text-white shadow-sm" : "text-gray-500 hover:text-black"}`}>
@@ -418,10 +445,10 @@ export default function SettingsPage() {
       )}
 
       {/* 🔥 STICKY BOTTOM BANNER & NAVIGATION */}
-      <div className="fixed bottom-0 left-0 right-0 z-50 flex flex-col w-full">
+      <div className="fixed bottom-14 left-0 right-0 z-50 flex flex-col w-full">
         
-        {/* Pink Banner */}
-        <div className="bg-gradient-to-r from-[#d81b60] via-[#e91e63] to-[#c2185b] px-4 py-2.5 flex items-center justify-between shadow-[0_-4px_20px_rgba(233,30,99,0.3)]">
+        {/* Orange Banner — site theme */}
+        <div className="bg-gradient-to-r from-[#FF6B00] to-[#FF8A00] px-4 py-2.5 flex items-center justify-between shadow-[0_-4px_20px_rgba(255,107,0,0.3)]">
           <div className="flex items-center gap-3">
              <div className="h-8 w-8 rounded-full border border-white/50 flex items-center justify-center shrink-0 bg-white/10">
                <Crown size={16} className="text-white" />
@@ -431,28 +458,15 @@ export default function SettingsPage() {
                <p className="text-[13px] font-extrabold text-white leading-tight">{t("bannerSub")}</p>
              </div>
           </div>
-          <Link href="/chat/gita" className="h-8 w-8 rounded-full bg-white flex items-center justify-center shrink-0 shadow-md">
-               <Crown size={16} className="text-[#d81b60]" fill="currentColor" />
+          <Link href={`/${lang}/chat/gita`} className="h-8 w-8 rounded-full bg-white flex items-center justify-center shrink-0 shadow-md">
+               <Crown size={16} className="text-[#ff6b00]" fill="currentColor" />
           </Link>
         </div>
 
-        {/* Bottom Navigation Bar */}
-        <nav className={`flex justify-around border-t py-2.5 ${isDark ? "border-slate-800 bg-[#0A0F19]/95" : "border-amber-100 bg-white/95"} backdrop-blur`}>
-          <Link href="/" className={`flex flex-col items-center gap-0.5 px-3 ${isDark ? "text-slate-400" : "text-gray-500"}`}>
-            <Home size={18} /><span className="text-[9.5px] font-bold">{t("home")}</span>
-          </Link>
-          <Link href="/chat" className={`flex flex-col items-center gap-0.5 px-3 ${isDark ? "text-slate-400" : "text-gray-500"}`}>
-            <MessageCircle size={18} /><span className="text-[9.5px] font-bold">{t("chatBtn")}</span>
-          </Link>
-          <Link href="/daily" className={`flex flex-col items-center gap-0.5 px-3 ${isDark ? "text-slate-400" : "text-gray-500"}`}>
-            <Sun size={18} /><span className="text-[9.5px] font-bold">{t("daily")}</span>
-          </Link>
-          <Link href="/profile" className={`flex flex-col items-center gap-0.5 px-3 ${isDark ? "text-slate-400" : "text-gray-500"}`}>
-            <User size={18} /><span className="text-[9.5px] font-bold">{t("profile")}</span>
-          </Link>
-        </nav>
       </div>
 
     </main>
+      <SiteBottomNav />
+    </>
   );
 }

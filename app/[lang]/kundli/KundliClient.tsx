@@ -5,6 +5,8 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useApp } from "@/app/Providers";
+import SiteHeader from "../../../components/SiteHeader";
+import SiteBottomNav from "../../../components/SiteBottomNav";
 import CitySearchInput from "@/components/CitySearchInput";
 import { buildChatSummary, saveChatContext } from "@/lib/chat-context";
 import {
@@ -562,16 +564,7 @@ export default function KundliClient() {
   // ---------- Render ----------
   return (
     <div className={`min-h-screen ${bg} ${text} pb-24`}>
-      {/* Top nav — only links that work */}
-      <nav className={`sticky top-0 z-10 ${card} border-b ${border}`}>
-        <div className="max-w-7xl mx-auto px-4 py-3 flex items-center gap-5 overflow-x-auto text-sm">
-          <Link href={`/${lang}`} className="font-bold text-orange-500 shrink-0">GitaTalk</Link>
-          <Link href={`/${lang}/kundli`} className="font-semibold shrink-0">{t("title")}</Link>
-          <Link href={`/${lang}/panchang`} className={`${muted} shrink-0`}>Panchang</Link>
-          <Link href="/daily" className={`${muted} shrink-0`}>Rashifal</Link>
-          <Link href="/chat" className={`${muted} shrink-0`}>Chat</Link>
-        </div>
-      </nav>
+      <SiteHeader />
 
       <div className="max-w-7xl mx-auto px-4 py-6">
         {/* Header */}
@@ -586,7 +579,7 @@ export default function KundliClient() {
                 {t("freeLeft")}: {freeLeft}/2
               </span>
             )}
-            <span className="text-xs px-3 py-1.5 rounded-full bg-orange-500/10 text-orange-600 font-semibold">
+            <span className="text-xs px-3 py-1.5 rounded-full bg-[#ff6b00]/10 text-[#ff6b00] font-semibold">
               {t("paid")}
             </span>
           </div>
@@ -610,8 +603,8 @@ export default function KundliClient() {
                   aria-pressed={worry === w}
                   className={`px-4 py-2 rounded-full border text-sm font-medium transition ${
                     worry === w
-                      ? "bg-orange-600 text-white border-orange-600"
-                      : `${card} ${border} hover:border-orange-400`
+                      ? "bg-[#ff6b00] text-white border-[#ff6b00]"
+                      : `${card} ${border} hover:border-[#ff8a00]`
                   }`}
                 >
                   {kundliWorryLabel(w, lang)}
@@ -629,7 +622,7 @@ export default function KundliClient() {
             <button
               type="button"
               onClick={goLogin}
-              className="mt-3 px-5 py-2.5 rounded-xl bg-orange-600 text-white text-sm font-semibold"
+              className="mt-3 px-5 py-2.5 rounded-xl bg-[#ff6b00] text-white text-sm font-semibold"
             >
               {t("needLogin")}
             </button>
@@ -639,12 +632,12 @@ export default function KundliClient() {
         {/* Free limit over — show it BEFORE Generate, with a direct
             Wallet button, so the button never looks dead. */}
         {!chart && freeLeft === 0 && (
-          <div className="mt-5 p-4 rounded-2xl border border-orange-400/50 bg-orange-500/10">
+          <div className="mt-5 p-4 rounded-2xl border border-[#ff8a00]/50 bg-[#ff6b00]/10">
             <p className="text-sm font-semibold leading-relaxed">{t("limitOver")}</p>
             <button
               type="button"
               onClick={goWallet}
-              className="mt-3 px-5 py-2.5 rounded-xl bg-orange-600 text-white text-sm font-semibold"
+              className="mt-3 px-5 py-2.5 rounded-xl bg-[#ff6b00] text-white text-sm font-semibold"
             >
               {t("goWallet")}
             </button>
@@ -704,7 +697,7 @@ export default function KundliClient() {
                 type="checkbox"
                 checked={formData.timeUnknown}
                 onChange={(e) => setFormData({ ...formData, timeUnknown: e.target.checked })}
-                className="mt-1 accent-orange-600"
+                className="mt-1 accent-[#ff6b00]"
               />
               <span>{t("timeUnknown")}</span>
             </label>
@@ -717,7 +710,7 @@ export default function KundliClient() {
                   setConsent(e.target.checked);
                   if (e.target.checked) setConsentError("");
                 }}
-                className="mt-1 accent-orange-600"
+                className="mt-1 accent-[#ff6b00]"
               />
               <span>{t("consent")}</span>
             </label>
@@ -741,7 +734,7 @@ export default function KundliClient() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-semibold disabled:opacity-60"
+              className="w-full py-3.5 rounded-xl bg-[#ff6b00] hover:bg-[#e65c00] text-white font-semibold disabled:opacity-60"
             >
               {loading ? t("generating") : t("generate")}
             </button>
@@ -755,7 +748,7 @@ export default function KundliClient() {
             <div className={`p-5 rounded-2xl border ${border} ${card}`}>
               <p className="text-base sm:text-lg leading-relaxed">{kundliReassurance(lang)}</p>
               {worry && (
-                <span className="inline-block mt-3 text-xs px-3 py-1.5 rounded-full bg-orange-500/10 text-orange-600 font-semibold">
+                <span className="inline-block mt-3 text-xs px-3 py-1.5 rounded-full bg-[#ff6b00]/10 text-[#ff6b00] font-semibold">
                   {t("worryChip")}: {kundliWorryLabel(worry, lang)}
                 </span>
               )}
@@ -865,7 +858,7 @@ export default function KundliClient() {
             )}
 
             {/* One next step only */}
-            <div className="p-5 rounded-2xl border border-orange-400/40 bg-orange-500/10">
+            <div className="p-5 rounded-2xl border border-[#ff8a00]/40 bg-[#ff6b00]/10">
               <p className="font-semibold mb-1">{t("oneNextStep")}</p>
               <p className="text-sm leading-relaxed">{kundliNextStepFor(worry, lang)}</p>
             </div>
@@ -873,7 +866,7 @@ export default function KundliClient() {
             <div className="flex flex-wrap gap-3">
               <button
                 onClick={handleChatNow}
-                className="flex-1 min-w-[220px] py-3.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-semibold"
+                className="flex-1 min-w-[220px] py-3.5 rounded-xl bg-[#ff6b00] hover:bg-[#e65c00] text-white font-semibold"
               >
                 {t("talkAstro")} — {t("freeChat")}
               </button>
@@ -914,6 +907,7 @@ export default function KundliClient() {
           <span className="ml-auto">© 2026 GitaTalk</span>
         </footer>
       </div>
+      <SiteBottomNav active={null} />
     </div>
   );
 }
