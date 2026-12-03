@@ -7,7 +7,7 @@
 import { NextResponse } from "next/server";
 import { eq, and, desc } from "drizzle-orm";
 import { db } from "@/index";
-import { users, charts, pushSubscriptions, notificationLog } from "@/schema";
+import { charts, pushSubscriptions, notificationLog } from "@/schema";
 import {
   getDailyReading,
   buildDailyNotification,

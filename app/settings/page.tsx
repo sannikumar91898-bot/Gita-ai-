@@ -11,7 +11,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useApp } from "../Providers";
 import { firebaseLogout } from "../../lib/firebase";
-import { LANGUAGES } from "../../i18n"; 
+import { LANGUAGES } from "../../i18n";
+import NotificationSettings from "../../components/NotificationSettings";
 
 export default function SettingsPage() {
   const { lang, setLanguage, theme, setTheme, me } = useApp();
@@ -348,6 +349,9 @@ export default function SettingsPage() {
                 <ChevronRight size={16} className="text-[#ff6b00]" />
               </button>
             </div>
+
+            {/* Daily Rashifal Notifications — on/off, samay, rashi (10 bhasha) */}
+            <NotificationSettings lang={lang} />
 
           </div>
         </section>

@@ -81,7 +81,12 @@ Phase 1 isliye pehle: Daily Rashifal ka text **static** hai (sirf lucky number d
 ## 6. Kya ready hai, kya baaki hai
 
 - ✅ Design, saara code, 10-bhasha texts, DB schema + migration, API routes, Settings UI, test checklist — is pack me taiyaar.
+- ✅ **Wiring ho gayi (2026-12-03, SANNI ki haan ke baad):** `schema.ts` me dono tables append, Settings page me `<NotificationSettings>` render, `app/layout.tsx` me `<NotificationBootstrap>` (app kholne par local notification refresh), `package.json` me `@capacitor/push-notifications` + `@capacitor/local-notifications` add (+ `package-lock.json` update). Branch me commit hone wala hai.
 - ✅ Logic check: rashi map, dedupe, on/off, deep link — code padhkar verify kiya.
-- ⏳ **Branch push:** `notifications/daily-rashifal` branch par push karna — ek approval chahiye (main ko chhooaa nahi jayega). Is pack ke files ko repo me daalna + `npm install` + migration + Firebase steps (§5) — ye SANNI / parent agent ke approval ke baad.
+- ✅ **Verification ho gaya (2026-12-03, `~/workspace/gita-notif` me):**
+  - `npx tsc --noEmit` → **PASS, zero errors** (ek doc snippet me `@ts-nocheck` lagana pada — woh copy-paste snippet hai, code nahi).
+  - `npm run build` → **PASS (exit 0)** — saare routes bane, `/api/notifications/*` ke 4 routes + `/settings` (159 kB) build output me hain. Pehle build `DATABASE_URL is required` se fail hua tha — ye pehle se maujood env kami thi (koi real DB nahi), notification code ki galti nahi; dummy `DATABASE_URL` se module import karke build pass hua (koi real DB touch nahi hua).
+  - **Smoke test (local production server):** `/api/daily?sign=Mesh&lang=hi` → 200 sahi Hindi reading; `Kanya` + Tamil → 200; `/api/notifications/preferences` bina login → 401; `/api/notifications/send-daily` bina secret → 401; `/api/notifications/test` bina login → 401; `/settings` → 307 (locale redirect, normal hai).
+  - `/tmp` (512 MB tmpfs) full hone se pehla install corrupt hua tha (typescript package.json toota) — kaam `~/workspace/gita-notif` me shift karke dobara install kiya, wahan sab clean hai.
 - ⏳ **Live test:** koi real user ko notification **nahi bheja gaya**. Test sirf SANNI ke apne device par `/api/notifications/test` se hoga (checklist §16).
 - ⚠️ **Note:** `charts.data` ka exact JSON shape code me defensive likha hai (kai shapes try karta hai); agar kundli ka moon-sign field alag naam se ho to Settings me user ki chuni hui rashi hi primary source hai — notification galat rashi ko kabhi nahi jayega, worst case user ko ek baar rashi chunni padegi.

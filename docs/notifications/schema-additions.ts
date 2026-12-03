@@ -1,3 +1,5 @@
+// @ts-nocheck — copy-paste snippet: schema.ts me append karne ke liye hai,
+// standalone file nahi. Isliye typecheck se bahar rakha gaya hai.
 // ─── Notifications — schema additions ───────────────────────────────
 // Destination: append to `schema.ts` (after `walletTransactions`).
 // Migration SQL: drizzle/0003_notifications.sql (same tables).

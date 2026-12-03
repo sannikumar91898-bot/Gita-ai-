@@ -6,7 +6,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Bell, BellOff, Clock, Sparkles } from "lucide-react";
+import { Bell, BellOff, Sparkles } from "lucide-react";
 import { RASHI_NAMES, type KundliLang } from "@/lib/kundli-i18n";
 import { DAILY_SIGN_KEYS, type DailySignKey } from "@/lib/daily-notify";
 
@@ -57,7 +57,8 @@ export default function NotificationSettings({
     // Local (Phase 1) schedule bhi sync karein — patch ki nayi values use karein
     // (React state abhi purani ho sakti hai).
     try {
-      const { saveLocalPrefs, scheduleLocalDaily, cancelLocalDaily } = await import("@/lib/push-client");
+      const { saveLocalPrefs, scheduleLocalDaily, cancelLocalDaily, registerRemotePush } =
+        await import("@/lib/push-client");
       const prefs = {
         enabled: typeof patch.enabled === "boolean" ? patch.enabled : enabled,
         rashi: (typeof patch.rashi === "string" ? patch.rashi : rashi) || null,
@@ -66,7 +67,12 @@ export default function NotificationSettings({
       };
       saveLocalPrefs(prefs);
       if (prefs.enabled === false) await cancelLocalDaily();
-      else if (prefs.rashi) await scheduleLocalDaily(prefs);
+      else {
+        if (prefs.rashi) await scheduleLocalDaily(prefs);
+        // Phase 2: user ne abhi ON kiya ho to FCM token server par save karein
+        // (app band ho tab bhi notification aayega). Permission yahin maanga jaata hai.
+        if (patch.enabled === true) await registerRemotePush(prefs);
+      }
     } catch { /* web par local schedule nahi — server push hi kaafi */ }
   }
 

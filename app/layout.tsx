@@ -1,7 +1,8 @@
 // app/layout.tsx
 import "./globals.css";
-import { AppProvider } from "./Providers"; 
+import { AppProvider } from "./Providers";
 import ServiceWorkerRegister from "./ServiceWorkerRegister";
+import NotificationBootstrap from "@/components/NotificationBootstrap";
 import type { Metadata, Viewport } from "next";
 
 export const metadata: Metadata = {
@@ -48,6 +49,7 @@ export default function RootLayout({
       <body>
         <AppProvider>
           <ServiceWorkerRegister />
+          <NotificationBootstrap />
           {children}
         </AppProvider>
       </body>
