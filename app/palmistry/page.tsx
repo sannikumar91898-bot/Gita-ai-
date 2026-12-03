@@ -498,8 +498,8 @@ export default function PalmistryPage() {
             </div>
           ) : (
             <div className="w-full space-y-4">
-              {/* Square/Contained Image Preview */}
-              <div className="relative w-full h-64 sm:h-80 rounded-xl overflow-hidden bg-[#080A16] border border-[#302741]">
+              {/* Photo preview — light card like Face Reading, so a dark palm photo stays clearly visible (dark frame made it blend in). Whole palm stays visible: object-contain, not cover. */}
+              <div className="relative w-full max-w-md mx-auto h-80 rounded-2xl overflow-hidden bg-[#F4EAD7] border border-[#E4B15A]/50 shadow-md">
                 <img
                   src={imagePreview}
                   alt="Uploaded Palm"
