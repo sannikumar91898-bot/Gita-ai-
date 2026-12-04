@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next';
-import { ZODIAC_SIGNS } from '@/lib/seo-index-data';
+import { ZODIAC_SIGNS, ASTROLOGERS } from '@/lib/seo-index-data';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.gitatalk.in';
@@ -100,9 +100,55 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
-  // 3. /terms अब 10-locale versions में ऊपर infoRoutes में है — bare
+  // 3. Astrologer pages (SEO Phase 1, PR-2) — list 1 x 10 + profiles 4 x 10 = 50 URLs.
+// Data lib/seo-index-data.ts (ASTROLOGERS) se aati hai, taaki sitemap aur
+// pages sync rahen. Language rule PR-1 jaisa: en + hi me poora asli content;
+// baaki 8 locale me naam + facts usi page par + English guidance (saaf
+// fallback label ke saath). Profiles AI personas hain — koi fake review,
+// rating ya count sitemap/page me nahi hai.
+locales.forEach((locale) => {
+  const languages: Record<string, string> = {};
+
+  hreflangLocales.forEach((l) => {
+    languages[hreflangTag(l)] = `${baseUrl}/${l}/astrologers`;
+  });
+  languages["x-default"] = `${baseUrl}/en/astrologers`;
+
+  sitemapEntries.push({
+    url: `${baseUrl}/${locale}/astrologers`,
+    lastModified: fixedDate,
+    changeFrequency: "monthly",
+    priority: 0.7,
+    alternates: {
+      languages: languages,
+    },
+  });
+});
+
+ASTROLOGERS.forEach((a) => {
+  locales.forEach((locale) => {
+    const languages: Record<string, string> = {};
+
+    hreflangLocales.forEach((l) => {
+      languages[hreflangTag(l)] = `${baseUrl}/${l}/astrologers/${a.slug}`;
+    });
+    languages["x-default"] = `${baseUrl}/en/astrologers/${a.slug}`;
+
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}/astrologers/${a.slug}`,
+      lastModified: fixedDate,
+      changeFrequency: "monthly",
+      priority: 0.7,
+      alternates: {
+        languages: languages,
+      },
+    });
+  });
+});
+
+  // 4. /terms अब 10-locale versions में ऊपर infoRoutes में है — bare
   // /en/terms entry हटाई गई (duplicate entry बनती थी)।
 
-  // Total: 180 + 120 = 300 URLs
+  // Total: 180 + 120 + 50 = 350 URLs
   return sitemapEntries;
 }
