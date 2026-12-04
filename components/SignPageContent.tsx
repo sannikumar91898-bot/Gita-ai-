@@ -38,6 +38,8 @@ const UI = {
     allSigns: "All 12 zodiac signs",
     kundliCta: "Make your free kundli",
     kundliSub: "Lagna, planet positions and Vimshottari Dasha — free.",
+    matchingCta: "Check Kundli Matching",
+    matchingSub: "36 Guna Milan score — free.",
     chatCta: "Chat with an astrologer",
     chatSub: "First chat FREE — no per-minute meter, 100% private.",
     prevSign: "Previous sign",
@@ -57,6 +59,8 @@ const UI = {
     allSigns: "सभी 12 राशियाँ",
     kundliCta: "अपनी मुफ्त कुंडली बनाएँ",
     kundliSub: "लग्न, ग्रहों की स्थिति और विंशोत्तरी दशा — मुफ्त।",
+    matchingCta: "कुंडली मिलान देखें",
+    matchingSub: "36 गुण मिलान स्कोर — फ्री।",
     chatCta: "ज्योतिषी से चैट करें",
     chatSub: "पहली चैट FREE — कोई प्रति-मिनट चार्ज नहीं, 100% प्राइवेट।",
     prevSign: "पिछली राशि",
@@ -216,7 +220,11 @@ export default function SignPageContent({
           </Link>
         </section>
 
-        <section className="mt-8 grid gap-3 sm:grid-cols-2">
+        <section className="mt-8 grid gap-3 sm:grid-cols-3">
+          <Link href={`/${lang}/matching`} className={`rounded-2xl border-2 border-[#ff6b00] p-5 text-[#ff6b00] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6b00] ${isDark ? "bg-[#151d2c] hover:bg-[#1f2937]" : "bg-white hover:bg-orange-50"}`}>
+            <span className="block text-[16px] font-extrabold">{t.matchingCta}</span>
+            <span className="mt-1 block text-[13px] opacity-90">{t.matchingSub}</span>
+          </Link>
           <Link href={`/${lang}/kundli`} className="rounded-2xl bg-gradient-to-r from-[#ff6b00] to-[#ff8a00] p-5 text-white shadow-md transition-transform active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6b00]">
             <span className="block text-[16px] font-extrabold">{t.kundliCta}</span>
             <span className="mt-1 block text-[13px] opacity-90">{t.kundliSub}</span>
