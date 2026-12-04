@@ -244,7 +244,16 @@ export async function POST(request: Request) {
   let userLang = "hinglish";
 
   try {
-    const user = await getUser();
+    // LOGIN-FIRST fix: a getUser() failure must be a 401, never a 500
+    // AI_ERROR — getUser() now returns null on DB errors, but stay
+    // safe if it ever throws again.
+    let user;
+    try {
+      user = await getUser();
+    } catch (getUserError) {
+      console.error("[chat.POST] getUser failed:", getUserError);
+      return NextResponse.json({ code: "LOGIN_REQUIRED", error: "Please login to continue." }, { status: 401 });
+    }
     if (!user) return NextResponse.json({ error: "Session not found." }, { status: 401 });
 
     if (user.isGuest) {
