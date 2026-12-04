@@ -36,9 +36,14 @@ export async function getUser(): Promise<User | null> {
 
     return rows[0]?.user ?? null;
   } catch (error: any) {
-    // 🔥 FIX: Asli error log karo aur wapas throw karo (chhupao mat)
+    // LOGIN-FIRST fix: never throw here. A DB error used to bubble up
+    // as a 500 from /api/me, which collapsed the whole login UI (no
+    // login buttons on the homepage, infinite spinner in chat). Return
+    // null so callers treat it as "no session" — /api/me then returns
+    // { user: null }, the app shows the login CTA, and /api/chat
+    // answers 401 LOGIN_REQUIRED instead of 500 AI_ERROR.
     console.error("Database error in getUser:", error);
-    throw error; 
+    return null;
   }
 }
 
