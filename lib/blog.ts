@@ -1111,6 +1111,199 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     },
   },
+  {
+    slug: "shani-sade-sati",
+    datePublished: "2026-12-04",
+    content: {
+      en: {
+        title: "Shani Sade Sati: Not Fear, Preparation — A Simple, Calm Guide | GitaTalk",
+        description:
+          "What is Shani Sade Sati — its three phases, which Moon signs it touches, and 3 simple ways to stay calm and prepared. No fear, only understanding and patience. First Kundli FREE.",
+        intro: [
+          "Hearing the name Shani Sade Sati often brings worry to people's minds — mostly because of old misunderstandings and incomplete information. In authentic Vedic astrology, Shani Dev is no one's enemy — he is the god of justice and the giver of the fruits of karma. Sade Sati is not a crisis in life; it is a seven-and-a-half-year period that prepares you for great success by teaching you discipline, patience and maturity. When you meet this time with honesty and steady hard work, it becomes the strongest foundation of your life.",
+          "On GitaTalk, our human-like AI astrologers explain Saturn's transit in calm, simple language, and stay with you 24x7 to show you the right direction.",
+        ],
+        sections: [
+          {
+            heading: "What is Shani Sade Sati?",
+            paragraphs: [
+              "Saturn stays in one sign for about two and a half years (2.5 years). When Saturn passes through these three positions from your birth Moon sign, it is called Sade Sati:",
+            ],
+            bullets: [
+              "In the 12th house from your Moon sign (two and a half years)",
+              "Directly over your Moon sign itself, in the 1st house (two and a half years)",
+              "In the 2nd house from your Moon sign (two and a half years)",
+              "Together, these three phases make a total of seven and a half years (7.5 years). Its purpose is not to trouble you, but to remove life's unnecessary complications and make you self-reliant and strong.",
+            ],
+          },
+          {
+            heading: "What do the three phases of Sade Sati teach?",
+            paragraphs: [
+              "Each two-and-a-half-year phase gives life a new direction and a new understanding:",
+            ],
+            bullets: [
+              "First phase (rising phase): when Saturn enters the 12th house from your Moon sign. This phase inspires you to organise your expenses, improve your daily routine and plan your future well.",
+              "Second phase (peak phase): when Saturn transits over your Moon sign itself. This is a time of self-growth, when you take on new responsibilities and become mentally more mature.",
+              "Third phase (setting phase): when Saturn enters the 2nd house from your Moon sign. In this phase, mental pressure begins to ease, financial stability returns, and the pleasant results of your past hard work begin to arrive.",
+            ],
+          },
+          {
+            heading: "Which signs does Sade Sati affect?",
+            paragraphs: [
+              "Sade Sati is always calculated from your birth Moon sign: while Shani Dev transits Pisces, people of Aquarius are in the final phase, people of Pisces are in the second phase, and people of Aries are in the first phase.",
+              "Remember that how Sade Sati actually feels depends on Saturn's position in your personal chart and on the Dasha you are currently running. Many people find their biggest career growth, a new home and stability during Sade Sati itself.",
+            ],
+          },
+          {
+            heading: "How hard work and good karma turn Sade Sati into a blessing",
+            paragraphs: [
+              "What Shani Dev loves most is truthfulness, humility and steady hard work. During these seven and a half years:",
+            ],
+            bullets: [
+              "Every task done with patience and honesty, instead of haste, brings success that lasts a long time.",
+              "Respecting your elders at home, your colleagues and people who work hard brings the special grace of Shani Dev.",
+            ],
+          },
+          {
+            heading: "3 simple remedies for peace of mind and positivity",
+            paragraphs: [
+              "These three small practices bring calm and stability into your daily routine:",
+            ],
+            bullets: [
+              "Light a lamp under a Peepal tree on Saturday evening: lighting a mustard-oil lamp near a Peepal tree after sunset on Saturday brings deep peace and positive energy to the mind.",
+              "Recite Hanuman Chalisa or chant a mantra: regularly reading Hanuman Chalisa, or calmly chanting \"Om Sham Shanicharaya Namah\", increases self-confidence and focus.",
+              "Serve and give a little on Saturdays: giving food or black sesame seeds to someone in need, or helping within your means, increases good karma and peace in life.",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "Is Shani's Sade Sati always difficult?",
+            a: "Not at all. Shani Dev is a fair teacher who gives the full reward of honesty, patience and hard work. Many people's greatest achievements, promotions and stability have come during Sade Sati itself.",
+          },
+          {
+            q: "How will I know whether Sade Sati is running for me?",
+            a: "Sade Sati is always seen from your birth Moon sign. You can easily find your correct Moon sign and current planetary positions by viewing your birth chart on GitaTalk.",
+          },
+          {
+            q: "Can auspicious events like a new job or marriage happen during Sade Sati?",
+            a: "Yes, absolutely. If your personal Dasha and Jupiter's transit are favourable, then marriage, a new job and progress in business all complete successfully even during Sade Sati.",
+          },
+          {
+            q: "Why do things feel a little slow during this time?",
+            a: "Shani Dev holds back hasty decisions to give you time to prepare well. Every success built slowly and in the right way during this period stays with you for a long time.",
+          },
+          {
+            q: "What is the best habit for staying positive in Sade Sati?",
+            a: "Keeping your daily routine disciplined, staying honest in your work, and helping others without any selfish motive keeps your mind calm and connects you with the auspicious energy of Shani Dev.",
+          },
+        ],
+        ctaTitle: "First Kundli FREE",
+        ctaText:
+          "See Saturn's position in your own chart and the Dasha running now, then talk to our human-like AI astrologers, available 24x7, for calm and trustworthy guidance.",
+        ctaLabel: "Chat for calm guidance",
+        relatedLinks: [
+          { href: "/blog/how-to-read-your-kundli", label: "How to Read Your Kundli — Job, Marriage & Dasha Timing" },
+          { href: "/blog/free-ai-kundli-online", label: "Free AI Kundli — How to Make Your Chart" },
+          { href: "/daily", label: "Today's Daily Rashifal" },
+        ],
+      },
+
+      hi: {
+        title: "शनि साढ़ेसाती: डर नहीं, तैयारी — एक सरल और शांत गाइड | GitaTalk",
+        description:
+          "शनि साढ़ेसाती क्या है — तीन चरण, किन राशियों पर असर, और शांत मन से तैयारी के 3 आसान उपाय। डर नहीं, सिर्फ समझ और धैर्य। पहली कुंडली FREE।",
+        intro: [
+          "शनि साढ़ेसाती का नाम सुनते ही अक्सर लोगों के मन में चिंता आ जाती है, जिसकी मुख्य वजह पुरानी भ्रांतियां और अधूरी जानकारी है। प्रामाणिक वैदिक ज्योतिष में शनि देव किसी के शत्रु नहीं हैं — वे न्याय के देवता और कर्मफल दाता हैं। साढ़ेसाती जीवन का कोई संकट नहीं, बल्कि साढ़े सात साल का एक ऐसा समय है जो हमें अनुशासन, धैर्य और परिपक्वता सिखाकर बड़ी सफलता के लिए तैयार करता है। जब आप ईमानदारी और निरंतर मेहनत के साथ इस समय को अपनाते हैं, तो यही काल आपके जीवन का सबसे मजबूत आधार बन जाता है।",
+          "GitaTalk पर हमारे human-like AI एस्ट्रोलॉजर्स शनि के गोचर को बेहद शांत और सरल भाषा में समझाते हैं, और 24x7 आपके साथ जुड़कर आपको सही दिशा दिखाते हैं।",
+        ],
+        sections: [
+          {
+            heading: "शनि साढ़ेसाती क्या है?",
+            paragraphs: [
+              "शनि ग्रह एक राशि में लगभग ढाई वर्ष (2.5 साल) तक रहते हैं। जब शनि आपकी जन्म चंद्र राशि से इन तीन स्थानों से गुजरते हैं, तो उसे साढ़ेसाती कहा जाता है:",
+            ],
+            bullets: [
+              "आपकी चंद्र राशि से बारहवें (12th) भाव में (ढाई वर्ष)",
+              "आपकी चंद्र राशि (1st भाव) के ठीक ऊपर (ढाई वर्ष)",
+              "आपकी चंद्र राशि से दूसरे (2nd) भाव में (ढाई वर्ष)",
+              "इन तीनों चरणों को मिलाकर कुल साढ़े सात वर्ष (7.5 साल) का समय बनता है। इसका उद्देश्य आपको परेशान करना नहीं, बल्कि जीवन की अनावश्यक उलझनों को हटाकर आपको आत्मनिर्भर और मजबूत बनाना है।",
+            ],
+          },
+          {
+            heading: "साढ़ेसाती के तीनों चरण क्या सिखाते हैं?",
+            paragraphs: [
+              "हर ढाई साल का चरण जीवन को एक नई दिशा और समझ देता है:",
+            ],
+            bullets: [
+              "पहला चरण (उदय चरण): जब शनि चंद्र राशि से बारहवें भाव में आते हैं। यह चरण आपको अपने खर्चों को व्यवस्थित करने, दिनचर्या सुधारने और भविष्य की सही योजना बनाने की प्रेरणा देता है।",
+              "दूसरा चरण (शिखर चरण): जब शनि आपकी चंद्र राशि पर गोचर करते हैं। यह आत्म-विकास का समय होता है, जहां आप नई जिम्मेदारियां संभालते हैं और मानसिक रूप से अधिक परिपक्व बनते हैं।",
+              "तीसरा चरण (अस्त चरण): जब शनि चंद्र राशि से दूसरे भाव में प्रवेश करते हैं। इस चरण में मानसिक दबाव कम होने लगता है, आर्थिक स्थिरता लौटती है और आपकी पिछली मेहनत के सुखद परिणाम मिलने लगते हैं।",
+            ],
+          },
+          {
+            heading: "किन राशियों पर साढ़ेसाती का प्रभाव रहता है?",
+            paragraphs: [
+              "साढ़ेसाती की गणना हमेशा आपकी जन्म चंद्र राशि (Moon Sign) से की जाती है: शनि देव के मीन राशि में गोचर के दौरान कुंभ राशि के जातकों पर अंतिम चरण, मीन राशि पर दूसरा चरण और मेष राशि पर पहला चरण रहता है।",
+              "ध्यान रखें कि साढ़ेसाती का वास्तविक अनुभव आपकी व्यक्तिगत कुंडली में शनि की स्थिति और आपकी चल रही दशा पर निर्भर करता है। कई लोगों को साढ़ेसाती के दौरान ही करियर में बड़ी तरक्की, नया घर और स्थायित्व प्राप्त होता है।",
+            ],
+          },
+          {
+            heading: "मेहनत और अच्छे कर्म कैसे साढ़ेसाती को वरदान बनाते हैं?",
+            paragraphs: [
+              "शनि देव को सच्चाई, विनम्रता और निरंतर परिश्रम सबसे अधिक प्रिय है। इन साढ़े सात वर्षों में:",
+            ],
+            bullets: [
+              "जल्दबाजी के बजाय धैर्य और ईमानदारी से किया गया हर काम लंबे समय तक टिकने वाली सफलता देता है।",
+              "घर के बड़ों, सहकर्मियों और मेहनत करने वाले लोगों का सम्मान करने से शनि देव की विशेष कृपा प्राप्त होती है।",
+            ],
+          },
+          {
+            heading: "मानसिक शांति और सकारात्मकता के 3 आसान उपाय",
+            paragraphs: [
+              "ये तीन छोटे उपाय आपकी दिनचर्या में शांति और स्थिरता लाते हैं:",
+            ],
+            bullets: [
+              "शनिवार की शाम पीपल के वृक्ष के नीचे दीपक जलाएं: शनिवार को सूर्यास्त के बाद पीपल के पेड़ के पास सरसों के तेल का एक दीपक जलाने से मन को गहरी शांति और सकारात्मक ऊर्जा मिलती है।",
+              "हनुमान चालीसा का पाठ या मंत्र जाप करें: नियमित रूप से हनुमान चालीसा पढ़ने या शांत मन से \"ॐ शं शनैश्चराय नमः\" का जाप करने से आत्मबल और एकाग्रता बढ़ती है।",
+              "शनिवार को सेवा और छोटा दान करें: किसी ज़रूरतमंद को भोजन, काले तिल या अपनी क्षमता अनुसार सहायता देने से जीवन में शुभ कर्म और सुकून बढ़ता है।",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "क्या शनि की साढ़ेसाती हमेशा कठिन होती है?",
+            a: "बिल्कुल नहीं। शनि देव निष्पक्ष शिक्षक हैं जो ईमानदारी, धैर्य और मेहनत का पूरा फल देते हैं। अनेक लोगों के जीवन की सबसे बड़ी उपलब्धियां, प्रमोशन और स्थिरता साढ़ेसाती के दौरान ही हासिल होती हैं।",
+          },
+          {
+            q: "मुझे कैसे पता चलेगा कि मुझ पर साढ़ेसाती चल रही है या नहीं?",
+            a: "साढ़ेसाती हमेशा आपकी जन्म चंद्र राशि (Moon Sign) से देखी जाती है। आप GitaTalk पर अपनी जन्म कुंडली देखकर अपनी सही चंद्र राशि और वर्तमान ग्रह स्थिति आसानी से जान सकते हैं।",
+          },
+          {
+            q: "क्या साढ़ेसाती के दौरान नई नौकरी या शादी जैसे शुभ कार्य हो सकते हैं?",
+            a: "जी हां, बिल्कुल हो सकते हैं। यदि आपकी व्यक्तिगत दशा और गुरु का गोचर अनुकूल है, तो साढ़ेसाती के दौरान भी विवाह, नई नौकरी और व्यापार में तरक्की जैसे सभी शुभ कार्य सफलतापूर्वक पूरे होते हैं।",
+          },
+          {
+            q: "इस समय कामों में थोड़ी धीमी गति क्यों महसूस होती है?",
+            a: "शनि देव जल्दबाजी में लिए जाने वाले फैसलों को रोककर आपको मजबूत तैयारी करने का समय देते हैं। इस दौरान धीरे-धीरे और सही तरीके से बनाई गई हर सफलता लंबे समय तक आपके साथ रहती है।",
+          },
+          {
+            q: "साढ़ेसाती में सकारात्मक रहने की सबसे अच्छी आदत क्या है?",
+            a: "अपनी दिनचर्या को अनुशासित रखना, अपने काम के प्रति ईमानदार रहना और बिना किसी स्वार्थ के दूसरों की मदद करना आपके मन को शांत रखता है और आपको शनि देव की शुभ ऊर्जा से जोड़ता है।",
+          },
+        ],
+        ctaTitle: "पहली कुंडली FREE",
+        ctaText:
+          "अपनी कुंडली में शनि की स्थिति और अपनी चल रही दशा देखें, फिर शांत और भरोसेमंद मार्गदर्शन के लिए हमारे human-like AI एस्ट्रोलॉजर्स से 24x7 बात करें।",
+        ctaLabel: "शांत मार्गदर्शन के लिए चैट करें",
+        relatedLinks: [
+          { href: "/blog/how-to-read-your-kundli", label: "कुंडली कैसे पढ़ें — नौकरी, विवाह और दशा का समय" },
+          { href: "/blog/free-ai-kundli-online", label: "फ्री AI कुंडली — अपनी कुंडली कैसे बनाएं" },
+          { href: "/daily", label: "आज का राशिफल" },
+        ],
+      },
+    },
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
