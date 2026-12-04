@@ -866,6 +866,382 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     },
   },
+  {
+    slug: "palmistry-lines-explained",
+    datePublished: "2026-12-04",
+    content: {
+      en: {
+        title: "The Truth About Your Palm: 4 Major Lines Explained (No Fear) | GitaTalk",
+        description:
+          "Palmistry explained calmly — the 4 major lines of your palm, Life, Heart, Head and Fate, what they mean, and the myths they do not prove. Try Free AI Palmistry on GitaTalk.",
+        intro: [
+          "Palmistry (Hast Rekha) is an ancient art of reading the lines of the hand — but it is often misunderstood. It is not about a fixed destiny written in advance, and it is not a reason to be afraid. Read well, palmistry is a way to look at your own strengths, your emotional patterns and the way you handle life's changes. This guide explains the four major lines of the palm, what tradition says each one means, and the myths that are simply not true — so you can look at your own hand with curiosity instead of fear. If you want to see it on your own hand, try GitaTalk's Free AI Palmistry tool.",
+          "Before the lines, one practical question: which hand should you read? Tradition reads both hands — the hand you write with is usually read as your present path, the choices and habits you live by now, and the other hand as what you were born with. If you are not sure, start with the hand you write with. The free tool works the same way: upload a clear photo of your palm, and it explains the four lines below in the context of your own hand.",
+        ],
+        sections: [
+          {
+            heading: "The Life Line (Jeevan Rekha) — energy, not lifespan",
+            paragraphs: [
+              "The Life Line arcs around the base of the thumb, and it is the line people ask about first — usually with worry. In tradition it is read as vitality and energy: how much stamina you bring to your days, and the rhythm of your life, steady or intense.",
+              "The myth to drop first: a short Life Line does not mean a short life. This is the most widespread misunderstanding in palmistry, and every serious guide today rejects it. A short line is read as energy used sparingly — a quieter, more peaceful way of living. A break in the line is read as a change of direction — a move, a new chapter, a fresh start — not as an ending.",
+            ],
+            bullets: [
+              "Deep and clear — strong, steady energy.",
+              "Close to the thumb — energy kept in reserve; a need for calm.",
+              "Broken or doubled — a change of direction, not a danger sign.",
+            ],
+          },
+          {
+            heading: "The Heart Line (Hriday Rekha) — how you love",
+            paragraphs: [
+              "The Heart Line runs across the top of the palm, under the fingers. It is read as your emotional world — how you show affection, how steady your feelings are, and what you need from the people closest to you.",
+              "A long, clear line is read as steady, open affection. A short line is read as reserve — feelings shown slowly, through actions rather than words. And a break in the line is not a broken heart forever: tradition reads it as an emotional change you learned from — a disappointment that taught you to trust again, not a lifetime of sadness.",
+            ],
+            bullets: [
+              "Long and clear — steady emotions, heart and head in balance.",
+              "Short — reserved; affection shown through actions.",
+              "Ending below the index finger — idealistic about love, high expectations.",
+              "Ending below the middle finger — practical affection, shown by doing.",
+            ],
+          },
+          {
+            heading: "The Head Line (Mastishk Rekha) — how you think",
+            paragraphs: [
+              "The Head Line crosses the middle of the palm. It is read as your thinking style — how you decide, how you learn, and how you solve problems. A straight line is read as practical, logical thinking that likes facts. A line that curves down is read as imagination and creativity.",
+              "The myth here is about depth: a faint Head Line does not mean a weak mind. Everyone thinks differently, and a faint line is read as intuition — relying on gut feeling and the whole picture rather than rigid logic. That is a strength, not a shortcoming, and it is often the mark of people who decide well under pressure.",
+            ],
+          },
+          {
+            heading: "The Fate Line (Bhagya Rekha) — direction, not destiny",
+            paragraphs: [
+              "The Fate Line runs up the middle of the palm toward the middle finger, and it is the line people search for most — usually because they cannot find theirs. It is read as your relationship with work: direction, ambition, and how outside circumstances shape your path.",
+              "Here is the honest part: many hands barely show a Fate Line at all, and that is normal. A missing or faint Fate Line does not mean you have no career or no destiny. Traditional palmistry reads it as the mark of a self-made person — someone who is not bound to one set path, and who creates direction through their own choices. Your work is shaped by what you do, not by whether a line is visible.",
+            ],
+            bullets: [
+              "Clear and deep — a steady sense of direction in work.",
+              "Faint or missing — normal; read as a self-made path.",
+              "Breaking and restarting — a career that changes direction more than once.",
+            ],
+          },
+          {
+            heading: "What palmistry cannot tell you",
+            paragraphs: [
+              "Palmistry is a traditional art of self-reflection, not an exact science and not a medical tool. No line can predict a specific event, a date, or an outcome — and no honest reading claims otherwise. Lines are read as tendencies of character, and they change as your habits, mindset and life change.",
+              "So read your palm the way you would read a letter from an old friend: for what it says about who you are and how you meet life, not as a verdict on what will happen. If a line worries you, the answer is not fear — it is understanding what the tradition actually says, which is almost always kinder than the rumour. And if a question is about your health, palmistry is the wrong place to ask it: it never diagnoses illness. If you have a real medical emergency or a serious medical condition, see a doctor first — GitaTalk is not a doctor.",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "Is palmistry a science?",
+            a: "No. Palmistry is a cultural and traditional art of self-reflection, not an exact science and not a medical diagnosis. Its value is in what it helps you notice about yourself — your energy, your emotions, your way of thinking — not in predicting events.",
+          },
+          {
+            q: "Can the lines on my palm change over time?",
+            a: "Yes. The lines are creases that shift as your habits, mindset and life experiences change. That is also why a reading is a snapshot of now, not a fixed fate: the hand you read in five years may tell a slightly different story.",
+          },
+          {
+            q: "Which hand should I read — left or right?",
+            a: "Tradition reads both. The hand you write with is usually read as your present path, and the other hand as what you were born with. Start with the hand you write with — and if you use the free tool, upload a clear photo of that palm first.",
+          },
+          {
+            q: "Does a 'bad' line mean bad luck?",
+            a: "Never. GitaTalk does not believe in fear. Every line shows a trait or a phase of life — energy, emotion, thinking, direction — not a curse. A break is a change, a faint line is a different strength, and a missing line is simply a different kind of path.",
+          },
+          {
+            q: "Can my palm tell me about my health?",
+            a: "No. Palmistry never diagnoses illness and it is not a medical tool. If you have a real medical emergency or a serious medical condition, see a doctor first — GitaTalk is not a doctor.",
+          },
+        ],
+        ctaTitle: "Free AI Palmistry",
+        ctaText:
+          "See your own four lines explained calmly — upload a photo of your palm and try the Free AI Palmistry tool. Your first 2 uses of every tool are free, with no card and no per-minute meter. 100% private.",
+        ctaLabel: "Try Free AI Palmistry",
+        relatedLinks: [
+          { href: "/palmistry", label: "Free AI Palmistry tool" },
+          { href: "/face-reading", label: "Free AI Face Reading tool" },
+          { href: "/blog/face-reading-explained", label: "Face Reading: forehead, eyes and moles" },
+          { href: "/blog/free-ai-kundli-online", label: "Free AI Kundli — how to make your chart" },
+          { href: "/blog/talk-to-astrologer-for-free", label: "Talk to an astrologer for free" },
+          { href: "/astrologers/gita", label: "Gita — Tarot and love astrologer" },
+          { href: "/astrologers/acharya-kriti", label: "Acharya Kriti — Vedic and Kundli specialist" },
+        ],
+      },
+      hi: {
+        title: "आपकी हथेली का सच: 4 मुख्य रेखाएं (बिना किसी डर के) | GitaTalk",
+        description:
+          "हस्तरेखा को शांति से समझें — हथेली की 4 मुख्य रेखाएं: जीवन, हृदय, मस्तिष्क और भाग्य रेखा, उनका मतलब और वे मिथक जो सच नहीं हैं। GitaTalk पर Free AI Palmistry आज़माएं।",
+        intro: [
+          "हस्तरेखा (Palmistry) हाथ की रेखाओं को पढ़ने की एक प्राचीन कला है — लेकिन इसे लेकर अक्सर गलतफहमियाँ होती हैं। यह पहले से लिखी हुई पक्की किस्मत के बारे में नहीं है, और यह डरने की वजह भी नहीं है। सही तरीके से पढ़ी जाए तो हस्तरेखा आपकी ताकत, आपकी भावनाओं और जीवन के बदलावों से निपटने के आपके तरीके को समझने का ज़रिया है। इस लेख में हथेली की चार मुख्य रेखाएँ, परंपरा के अनुसार उनका मतलब, और वे मिथक बताए गए हैं जो सच नहीं हैं — ताकि आप अपने हाथ को डर से नहीं, जिज्ञासा से देख सकें। अपने हाथ पर इसे देखना हो तो GitaTalk का Free AI Palmistry टूल आज़माएं।",
+          "रेखाओं से पहले एक व्यावहारिक सवाल: कौन सा हाथ पढ़ें? परंपरा दोनों हाथ पढ़ती है — जिस हाथ से आप लिखते हैं, उसे आमतौर पर आपका वर्तमान रास्ता माना जाता है, वे चुनाव और आदतें जिनसे आप अभी जीते हैं, और दूसरे हाथ को जन्म से मिला हुआ स्वभाव। अगर समझ न आए, तो लिखने वाले हाथ से शुरू करें। फ्री टूल भी ऐसे ही काम करता है: अपनी हथेली की साफ फोटो अपलोड करें, और यह नीचे दी गई चारों रेखाएँ आपकी अपनी हथेली के संदर्भ में समझाएगा।",
+        ],
+        sections: [
+          {
+            heading: "जीवन रेखा (Jeevan Rekha) — ऊर्जा, उम्र नहीं",
+            paragraphs: [
+              "जीवन रेखा अँगूठे के आधार के चारों ओर घूमती है, और यही वह रेखा है जिसके बारे में लोग सबसे पहले पूछते हैं — आमतौर पर चिंता के साथ। परंपरा में इसे जीवन-शक्ति और ऊर्जा माना जाता है: आप अपने दिनों में कितनी ताकत लगाते हैं, और आपके जीवन की लय कैसी है — स्थिर या तेज़।",
+              "सबसे पहले यह मिथक छोड़ दें: छोटी जीवन रेखा का मतलब कम उम्र नहीं है। यह हस्तरेखा की सबसे फैली हुई गलतफहमी है, और आज की हर गंभीर गाइड इसे खारिज करती है। छोटी रेखा का मतलब है ऊर्जा को सँभालकर इस्तेमाल करना — शांत और सुकून भरी ज़िंदगी। रेखा का टूटना किसी अंत का संकेत नहीं है — यह दिशा बदलने का संकेत है: कोई तबादला, कोई नया अध्याय, कोई नई शुरुआत।",
+            ],
+            bullets: [
+              "गहरी और साफ — मज़बूत, स्थिर ऊर्जा।",
+              "अँगूठे के करीब — ऊर्जा सँभालकर इस्तेमाल; शांति की ज़रूरत।",
+              "टूटी या दोहरी — दिशा में बदलाव, खतरे का संकेत नहीं।",
+            ],
+          },
+          {
+            heading: "हृदय रेखा (Hriday Rekha) — आप कैसे प्रेम करते हैं",
+            paragraphs: [
+              "हृदय रेखा हथेली के ऊपरी हिस्से में, उँगलियों के नीचे चलती है। इसे आपकी भावनात्मक दुनिया माना जाता है — आप प्रेम कैसे जताते हैं, आपकी भावनाएँ कितनी स्थिर हैं, और अपने करीबियों से आपको क्या चाहिए।",
+              "लंबी और साफ रेखा स्थिर, खुले प्रेम की निशानी मानी जाती है। छोटी रेखा संयम की निशानी है — भावनाएँ धीरे-धीरे, शब्दों से ज़्यादा कामों से जताई जाती हैं। और रेखा का टूटना हमेशा के लिए टूटा हुआ दिल नहीं है: परंपरा इसे एक भावनात्मक बदलाव मानती है जिससे आपने कुछ सीखा — एक निराशा जिसने आपको दोबारा भरोसा करना सिखाया, जीवन भर का दुख नहीं।",
+            ],
+            bullets: [
+              "लंबी और साफ — स्थिर भावनाएँ, दिल और दिमाग का संतुलन।",
+              "छोटी — संयम; प्रेम कामों से जताया जाता है।",
+              "तर्जनी के नीचे खत्म — प्रेम के बारे में आदर्शवादी, ऊँची उम्मीदें।",
+              "मध्यमा के नीचे खत्म — व्यावहारिक प्रेम, करके दिखाया जाता है।",
+            ],
+          },
+          {
+            heading: "मस्तिष्क रेखा (Mastishk Rekha) — आप कैसे सोचते हैं",
+            paragraphs: [
+              "मस्तिष्क रेखा हथेली के बीच से गुज़रती है। इसे आपकी सोचने की शैली माना जाता है — आप कैसे फैसला लेते हैं, कैसे सीखते हैं, और समस्याएँ कैसे सुलझाते हैं। सीधी रेखा व्यावहारिक, तार्किक सोच की निशानी मानी जाती है जिसे तथ्य पसंद हैं। नीचे की ओर मुड़ी हुई रेखा कल्पना और रचनात्मकता की निशानी है।",
+              "यहाँ मिथक गहराई को लेकर है: हल्की मस्तिष्क रेखा का मतलब कमज़ोर दिमाग नहीं है। हर कोई अलग तरह से सोचता है, और हल्की रेखा अंतर्ज्ञान की निशानी मानी जाती है — कठोर तर्क के बजाय भीतरी आवाज़ और पूरी तस्वीर पर भरोसा करना। यह कमज़ोरी नहीं, ताकत है, और यह अक्सर उन लोगों की निशानी होती है जो दबाव में अच्छा फैसला लेते हैं।",
+            ],
+          },
+          {
+            heading: "भाग्य रेखा (Bhagya Rekha) — दिशा, किस्मत नहीं",
+            paragraphs: [
+              "भाग्य रेखा हथेली के बीच से ऊपर मध्यमा की ओर जाती है, और यही वह रेखा है जिसे लोग सबसे ज़्यादा खोजते हैं — आमतौर पर इसलिए क्योंकि उन्हें अपनी मिलती ही नहीं। इसे काम से आपके रिश्ते के रूप में पढ़ा जाता है: दिशा, महत्वाकांक्षा, और बाहरी हालात आपके रास्ते को कैसे आकार देते हैं।",
+              "यहाँ ईमानदार बात यह है: कई हाथों में भाग्य रेखा मुश्किल से ही दिखती है, और यह सामान्य है। भाग्य रेखा का न होना या हल्का होना का मतलब यह नहीं है कि आपका कोई करियर नहीं है या कोई किस्मत नहीं है। पारंपरिक हस्तरेखा इसे अपने दम पर बने हुए (self-made) इंसान की निशानी मानती है — कोई ऐसा इंसान जो किसी एक तय रास्ते से बँधा नहीं है, और अपने फैसलों से अपनी दिशा खुद बनाता है। आपका काम इस बात से तय होता है कि आप क्या करते हैं, इस बात से नहीं कि कोई रेखा दिख रही है या नहीं।",
+            ],
+            bullets: [
+              "साफ और गहरी — काम में दिशा का स्थिर एहसास।",
+              "हल्की या न होना — सामान्य; अपने दम पर बना रास्ता।",
+              "टूटकर फिर शुरू होना — करियर जिसकी दिशा एक से ज़्यादा बार बदली।",
+            ],
+          },
+          {
+            heading: "हस्तरेखा क्या नहीं बता सकती",
+            paragraphs: [
+              "हस्तरेखा खुद को समझने की एक पारंपरिक कला है, कोई सटीक विज्ञान नहीं और मेडिकल टूल तो बिल्कुल नहीं। कोई भी रेखा किसी खास घटना, तारीख या नतीजे की भविष्यवाणी नहीं कर सकती — और कोई भी ईमानदार विवेचन ऐसा दावा नहीं करता। रेखाएँ स्वभाव की प्रवृत्तियों के रूप में पढ़ी जाती हैं, और वे आपकी आदतों, सोच और जीवन के साथ बदलती हैं।",
+              "इसलिए अपनी हथेली को ऐसे पढ़ें जैसे किसी पुराने दोस्त का पत्र पढ़ रहे हों: इस बात के लिए कि यह आपके बारे में क्या कहती है और आप जीवन से कैसे मिलते हैं, इस बात के फैसले के लिए नहीं कि क्या होगा। अगर कोई रेखा आपको चिंतित करती है, तो जवाब डर नहीं है — जवाब यह समझना है कि परंपरा असल में क्या कहती है, जो अफवाह से लगभग हमेशा ज़्यादा दयालु होती है। और अगर सवाल सेहत का है, तो हस्तरेखा पूछने की सही जगह नहीं है: यह कभी बीमारी का पता नहीं लगाती। अगर कोई असली मेडिकल इमरजेंसी हो या कोई गंभीर मेडिकल कंडीशन हो, तो पहले डॉक्टर से मिलें — GitaTalk डॉक्टर नहीं है।",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "क्या हस्तरेखा विज्ञान है?",
+            a: "नहीं। हस्तरेखा खुद को समझने की एक सांस्कृतिक और पारंपरिक कला है, कोई सटीक विज्ञान नहीं और मेडिकल जाँच भी नहीं। इसका मूल्य इसमें है कि यह आपको अपने बारे में क्या देखने में मदद करती है — आपकी ऊर्जा, आपकी भावनाएँ, आपकी सोच — घटनाओं की भविष्यवाणी करने में नहीं।",
+          },
+          {
+            q: "क्या मेरी हथेली की रेखाएं समय के साथ बदल सकती हैं?",
+            a: "हाँ। रेखाएँ वे सिलवटें हैं जो आपकी आदतों, सोच और जीवन के अनुभवों के साथ बदलती हैं। इसीलिए कोई भी विवेचन अभी का एक चित्र है, पक्की किस्मत नहीं: पाँच साल बाद पढ़ा गया हाथ थोड़ी अलग कहानी सुना सकता है।",
+          },
+          {
+            q: "कौन सा हाथ पढ़ें — दायाँ या बायाँ?",
+            a: "परंपरा दोनों हाथ पढ़ती है। जिस हाथ से आप लिखते हैं, उसे आमतौर पर आपका वर्तमान रास्ता माना जाता है, और दूसरे हाथ को जन्म से मिला हुआ स्वभाव। लिखने वाले हाथ से शुरू करें — और अगर आप फ्री टूल इस्तेमाल करते हैं, तो पहले उसी हथेली की साफ फोटो अपलोड करें।",
+          },
+          {
+            q: "क्या 'खराब' रेखा का मतलब बुरी किस्मत है?",
+            a: "कभी नहीं। GitaTalk डर में विश्वास नहीं रखता। हर रेखा जीवन का कोई गुण या कोई चरण दिखाती है — ऊर्जा, भावना, सोच, दिशा — कोई श्राप नहीं। टूटना एक बदलाव है, हल्की रेखा एक अलग ताकत है, और न होना सिर्फ एक अलग तरह का रास्ता है।",
+          },
+          {
+            q: "क्या मेरी हथेली से मेरी सेहत का पता चल सकता है?",
+            a: "नहीं। हस्तरेखा कभी बीमारी का पता नहीं लगाती और यह मेडिकल टूल नहीं है। अगर कोई असली मेडिकल इमरजेंसी हो या कोई गंभीर मेडिकल कंडीशन हो, तो पहले डॉक्टर से मिलें — GitaTalk डॉक्टर नहीं है।",
+          },
+        ],
+        ctaTitle: "फ्री AI पामिस्ट्री",
+        ctaText:
+          "अपनी चारों रेखाएँ शांति से समझें — अपनी हथेली की फोटो अपलोड करें और Free AI Palmistry टूल आज़माएं। हर टूल के पहले 2 उपयोग फ्री हैं, कोई कार्ड नहीं और कोई प्रति-मिनट मीटर नहीं। 100% निजी।",
+        ctaLabel: "फ्री AI पामिस्ट्री आज़माएं",
+        relatedLinks: [
+          { href: "/palmistry", label: "फ्री AI पामिस्ट्री टूल" },
+          { href: "/face-reading", label: "फ्री AI फेस रीडिंग टूल" },
+          { href: "/blog/face-reading-explained", label: "फेस रीडिंग: माथा, आँखें और तिल" },
+          { href: "/blog/free-ai-kundli-online", label: "फ्री AI कुंडली — अपनी कुंडली कैसे बनाएं" },
+          { href: "/blog/talk-to-astrologer-for-free", label: "ज्योतिषी से फ्री में बात करें" },
+          { href: "/astrologers/gita", label: "गीता — टैरो और प्रेम ज्योतिषी" },
+          { href: "/astrologers/acharya-kriti", label: "आचार्य कृति — वैदिक और कुंडली विशेषज्ञ" },
+        ],
+      },
+    },
+  },
+  {
+    slug: "face-reading-explained",
+    datePublished: "2026-12-04",
+    content: {
+      en: {
+        title: "Face Reading Secrets: What Your Forehead and Eyes Say About You | GitaTalk",
+        description:
+          "Face reading (Chehra Vachan) explained calmly — face shapes, forehead, eyes and moles (til) in Samudrik Shastra, and what they traditionally say about you. Try Free AI Face Reading on GitaTalk.",
+        intro: [
+          "Face reading (Physiognomy, or Chehra Vachan in the Indian tradition of Samudrik Shastra) is an ancient way of understanding a person — their nature, their strengths, and how they meet the world — by looking at their face. It is not about judging anyone, and it is not about predicting a frightening future. Read well, it is a calm way to understand human psychology: how the face reflects the inner life. This guide looks at what your face shape, forehead, eyes and moles traditionally say about you — positively, and without fear. If you are curious about your own face, try GitaTalk's Free AI Face Reading tool.",
+          "One honest note before we begin: face reading is a cultural and traditional art, not an exact science. Nothing below is a verdict on your life. A feature is read as a tendency — one thread in a whole personality — and your actions, your karma, shape your life far more than any single feature.",
+        ],
+        sections: [
+          {
+            heading: "Face shapes — a first impression, not a verdict",
+            paragraphs: [
+              "The shape of the face is where most readings begin, because it is the first thing anyone sees. Tradition reads it as a general temperament — the way you come across before you say a word. Remember as you read: a shape describes a tendency, not a fate.",
+            ],
+            bullets: [
+              "Round face — friendly and adaptable; you put people at ease and handle stress with a smile.",
+              "Square face — determined and strong-willed; a natural leader who does not give up easily.",
+              "Oval face — balanced and calm; often the peacemaker in a family or a group.",
+            ],
+          },
+          {
+            heading: "The forehead (Maatha) — wisdom and career",
+            paragraphs: [
+              "In face reading, the forehead represents wisdom, intellect and career potential. A broad, clear forehead is traditionally read as a strategic thinker — someone who plans well and sees the whole picture before acting. A slightly rounded forehead is read as creativity and a good imagination.",
+              "And the lines on the forehead are not something bad. They are read as a sign of deep thinking and wisdom gained over the years — the marks of a mind that has worked hard and learned. If your forehead has lines, tradition reads them as experience, not as trouble.",
+            ],
+          },
+          {
+            heading: "The eyes (Aankhein) — emotional depth and focus",
+            paragraphs: [
+              "Eyes are often called the windows to the soul, and in face reading they show emotional depth and focus. Big eyes are read as expressive, open and curious — a nature that takes the world in eagerly. Deep-set eyes are read as thoughtful, observant and private — a nature that watches carefully before speaking.",
+              "What matters is the spirit of the reading: the shape or size of your eyes does not decide your destiny. It only shows how you take in the world around you — openly and quickly, or quietly and deeply. Both are strengths, in different situations.",
+            ],
+          },
+          {
+            heading: "Moles on the face (til) — the most asked-about marks",
+            paragraphs: [
+              "Moles (til) are the part of face reading people ask about most, and Samudrik Shastra reads them by position. A mole in the centre of the forehead is traditionally read as clarity and calm judgment. A mole on the right side of the forehead is read as practical ambition. A mole on the cheek is read as warmth and charm, and a mole on the chin as a strong will and determination to succeed.",
+              "Read all of this positively, and read it lightly: one mark never decides a life, and a mole is one small sign among many. A mole is a medical matter only when it changes. If a mole changes shape, colour or size, bleeds, or itches persistently, get it checked by a doctor promptly — that is dermatology, not astrology, and it is the one case where a mark on your face genuinely needs a professional.",
+            ],
+          },
+          {
+            heading: "What face reading cannot tell you",
+            paragraphs: [
+              "Face reading is a traditional art of self-reflection, not an exact science and not a medical or mental-health tool. It cannot predict a specific event, a date, or an outcome — and no honest reading claims otherwise. A feature is read as a tendency, and your life is shaped by what you do with it.",
+              "So use face reading the way it was meant to be used: as a mirror, not a verdict. If something in this guide describes you well, take the strength from it. If it does not, let it go — no single feature, and no single reading, is the whole of who you are.",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "Is face reading an exact science?",
+            a: "No. It is a cultural and psychological art of understanding personality traits, not a hard science. Its value is self-reflection — noticing your own strengths — not prediction.",
+          },
+          {
+            q: "Can my face shape change my destiny?",
+            a: "No. Your destiny is shaped by your karma — your actions — not by your face shape. Face reading only describes natural strengths; what you do with them is yours.",
+          },
+          {
+            q: "Are moles on the face bad?",
+            a: "Not at all. In Samudrik Shastra they are mostly read as positive signs of nature and good fortune, and one mole never decides a life. The only time a mole needs attention is medical: if it changes shape, colour or size, bleeds or itches persistently, get it checked by a doctor promptly.",
+          },
+          {
+            q: "Can AI do face reading?",
+            a: "Yes. GitaTalk's AI analyses your facial features from the same traditional framework and gives you a calm, positive report. Your first 2 uses of every tool are free.",
+          },
+          {
+            q: "Does face reading replace medical or mental-health advice?",
+            a: "Never. Face reading is for self-reflection only. If you have a real medical emergency or a serious medical condition, see a doctor first — GitaTalk is not a doctor.",
+          },
+        ],
+        ctaTitle: "Free AI Face Reading",
+        ctaText:
+          "Curious about your own face? Try the Free AI Face Reading tool and see your features explained calmly and positively. Your first 2 uses of every tool are free, with no card and no per-minute meter. 100% private.",
+        ctaLabel: "Try Free AI Face Reading",
+        relatedLinks: [
+          { href: "/face-reading", label: "Free AI Face Reading tool" },
+          { href: "/palmistry", label: "Free AI Palmistry tool" },
+          { href: "/blog/palmistry-lines-explained", label: "Palmistry: the 4 major lines, without fear" },
+          { href: "/blog/free-ai-kundli-online", label: "Free AI Kundli — how to make your chart" },
+          { href: "/blog/talk-to-astrologer-for-free", label: "Talk to an astrologer for free" },
+          { href: "/astrologers/gita", label: "Gita — Tarot and love astrologer" },
+          { href: "/astrologers/acharya-kriti", label: "Acharya Kriti — Vedic and Kundli specialist" },
+        ],
+      },
+      hi: {
+        title: "चेहरा वाचन के रहस्य: आपका माथा और आंखें आपके बारे में क्या कहते हैं | GitaTalk",
+        description:
+          "चेहरा वाचन (Chehra Vachan) को शांति से समझें — चेहरे का आकार, माथा, आँखें और तिल, सामुद्रिक शास्त्र में, और परंपरा के अनुसार वे आपके बारे में क्या कहते हैं। GitaTalk पर Free AI Face Reading आज़माएं।",
+        intro: [
+          "चेहरा वाचन (Physiognomy, या भारतीय परंपरा में सामुद्रिक शास्त्र) इंसान को समझने का एक प्राचीन तरीका है — उसका स्वभाव, उसकी ताकत, और वह दुनिया से कैसे मिलता है — उसका चेहरा देखकर। यह किसी को जज करने के लिए नहीं है, और यह कोई डरावना भविष्य बताने के लिए भी नहीं है। सही तरीके से पढ़ा जाए तो यह इंसानी मनोविज्ञान को समझने का एक शांत तरीका है: चेहरा भीतरी जीवन को कैसे दिखाता है। इस लेख में बताया गया है कि आपके चेहरे का आकार, माथा, आँखें और तिल परंपरा के अनुसार आपके बारे में क्या कहते हैं — सकारात्मक रूप से, और बिना डर के। अपने चेहरे के बारे में जानना हो तो GitaTalk का Free AI Face Reading टूल आज़माएं।",
+          "शुरू करने से पहले एक ईमानदार बात: चेहरा वाचन एक सांस्कृतिक और पारंपरिक कला है, कोई सटीक विज्ञान नहीं। नीचे लिखी कोई भी बात आपके जीवन पर फैसला नहीं है। किसी भी लक्षण को एक प्रवृत्ति के रूप में पढ़ा जाता है — पूरी शख्सियत का एक धागा — और आपके कर्म, आपके काम, आपके जीवन को किसी एक लक्षण से कहीं ज़्यादा आकार देते हैं।",
+        ],
+        sections: [
+          {
+            heading: "चेहरे का आकार — पहली छाप, फैसला नहीं",
+            paragraphs: [
+              "चेहरे का आकार वह जगह है जहाँ ज़्यादातर विवेचन शुरू होता है, क्योंकि यह पहली चीज़ है जो कोई भी देखता है। परंपरा इसे सामान्य स्वभाव के रूप में पढ़ती है — आप कुछ कहने से पहले कैसे लगते हैं। पढ़ते समय यह याद रखें: आकार एक प्रवृत्ति बताता है, किस्मत नहीं।",
+            ],
+            bullets: [
+              "गोल चेहरा — मिलनसार और लचीला; आप लोगों को सहज महसूस कराते हैं और तनाव को मुस्कान के साथ सँभाल लेते हैं।",
+              "चौकोर चेहरा — दृढ़ निश्चयी और मज़बूत इरादों वाला; एक स्वाभाविक लीडर जो आसानी से हार नहीं मानता।",
+              "अंडाकार चेहरा — संतुलित और शांत; अक्सर परिवार या समूह में शांति बनाने वाला।",
+            ],
+          },
+          {
+            heading: "माथा (Maatha) — बुद्धि और करियर",
+            paragraphs: [
+              "चेहरा वाचन में माथा बुद्धि, ज्ञान और करियर की क्षमता को दर्शाता है। चौड़ा और साफ माथा परंपरा में एक रणनीतिक विचारक की निशानी माना जाता है — कोई ऐसा इंसान जो काम करने से पहले अच्छी योजना बनाता है और पूरी तस्वीर देखता है। थोड़ा गोल माथा रचनात्मकता और अच्छी कल्पना की निशानी माना जाता है।",
+              "और माथे की रेखाएँ कोई बुरी बात नहीं हैं। उन्हें गहरी सोच और सालों में हासिल ज्ञान की निशानी माना जाता है — एक ऐसे दिमाग के निशान जिसने मेहनत की है और सीखा है। अगर आपके माथे पर रेखाएँ हैं, तो परंपरा उन्हें अनुभव मानती है, परेशानी नहीं।",
+            ],
+          },
+          {
+            heading: "आंखें (Aankhein) — भावनात्मक गहराई और फोकस",
+            paragraphs: [
+              "आँखों को अक्सर आत्मा की खिड़कियाँ कहा जाता है, और चेहरा वाचन में वे भावनात्मक गहराई और फोकस दिखाती हैं। बड़ी आँखें अभिव्यक्तिपूर्ण, खुली और जिज्ञासु प्रकृति की निशानी मानी जाती हैं — एक ऐसा स्वभाव जो दुनिया को उत्सुकता से ग्रहण करता है। गहरी धँसी हुई आँखें विचारशील, देखने वाली और निजी प्रकृति की निशानी मानी जाती हैं — एक ऐसा स्वभाव जो बोलने से पहले ध्यान से देखता है।",
+              "यहाँ भावना मायने रखती है: आँखों का आकार या आकृति आपकी किस्मत तय नहीं करता। यह सिर्फ यह दिखाता है कि आप अपने आस-पास की दुनिया को कैसे ग्रहण करते हैं — खुले तौर पर और जल्दी, या शांति से और गहराई से। दोनों ही अलग-अलग हालात में ताकत हैं।",
+            ],
+          },
+          {
+            heading: "चेहरे पर तिल — सबसे ज़्यादा पूछे जाने वाले निशान",
+            paragraphs: [
+              "तिल चेहरे के उन निशानों में से हैं जिनके बारे में लोग सबसे ज़्यादा पूछते हैं, और सामुद्रिक शास्त्र उन्हें स्थिति के हिसाब से पढ़ता है। माथे के बीच में तिल परंपरा में स्पष्टता और शांत निर्णय की निशानी माना जाता है। माथे के दाईं ओर तिल व्यावहारिक महत्वाकांक्षा की निशानी है। गाल पर तिल गर्मजोशी और आकर्षण की निशानी है, और ठुड्डी पर तिल मज़बूत इच्छाशक्ति और सफल होने के दृढ़ संकल्प की निशानी है।",
+              "यह सब सकारात्मक रूप से पढ़ें, और हल्के में पढ़ें: कोई एक निशान कभी पूरा जीवन तय नहीं करता, और तिल कई निशानों में से एक छोटा सा संकेत है। तिल मेडिकल मामला सिर्फ तब होता है जब वह बदलता है। अगर कोई तिल आकार, रंग या साइज़ में बदलता है, उससे खून निकलता है, या उसमें लगातार खुजली होती है, तो उसे तुरंत डॉक्टर से जँचवाएं — यह त्वचा रोग (dermatology) का मामला है, ज्योतिष का नहीं, और यह वह एक मामला है जहाँ चेहरे के निशान को सच में किसी पेशेवर की ज़रूरत होती है।",
+            ],
+          },
+          {
+            heading: "चेहरा वाचन क्या नहीं बता सकता",
+            paragraphs: [
+              "चेहरा वाचन खुद को समझने की एक पारंपरिक कला है, कोई सटीक विज्ञान नहीं और मेडिकल या मानसिक स्वास्थ्य का टूल तो बिल्कुल नहीं। यह किसी खास घटना, तारीख या नतीजे की भविष्यवाणी नहीं कर सकता — और कोई भी ईमानदार विवेचन ऐसा दावा नहीं करता। किसी लक्षण को प्रवृत्ति के रूप में पढ़ा जाता है, और आपका जीवन इस बात से बनता है कि आप उसके साथ क्या करते हैं।",
+              "इसलिए चेहरा वाचन का इस्तेमाल उसी तरह करें जैसे इसे इस्तेमाल किया जाना चाहिए: एक आईने की तरह, फैसले की तरह नहीं। अगर इस लेख में कुछ आपको सही लगता है, तो उससे ताकत लें। अगर कुछ सही नहीं लगता, तो उसे छोड़ दें — कोई एक लक्षण, और कोई एक विवेचन, पूरे आप नहीं हैं।",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "क्या चेहरा वाचन एक सटीक विज्ञान है?",
+            a: "नहीं। यह स्वभाव को समझने की एक सांस्कृतिक और मनोवैज्ञानिक कला है, कोई हार्ड साइंस नहीं। इसका मूल्य आत्म-चिंतन में है — अपनी ताकत को पहचानने में — भविष्यवाणी में नहीं।",
+          },
+          {
+            q: "क्या मेरे चेहरे का आकार मेरी किस्मत बदल सकता है?",
+            a: "नहीं। आपकी किस्मत आपके कर्मों से बनती है — आपके कामों से — चेहरे के आकार से नहीं। चेहरा वाचन सिर्फ प्राकृतिक ताकत बताता है; आप उसके साथ क्या करते हैं, यह आपका है।",
+          },
+          {
+            q: "क्या चेहरे पर तिल होना बुरा है?",
+            a: "बिल्कुल नहीं। सामुद्रिक शास्त्र में इन्हें ज़्यादातर स्वभाव और सौभाग्य के सकारात्मक संकेत के रूप में पढ़ा जाता है, और कोई एक तिल कभी पूरा जीवन तय नहीं करता। तिल पर ध्यान देने की ज़रूरत सिर्फ मेडिकल होती है: अगर वह आकार, रंग या साइज़ में बदलता है, उससे खून निकलता है या उसमें लगातार खुजली होती है, तो उसे तुरंत डॉक्टर से जँचवाएं।",
+          },
+          {
+            q: "क्या AI चेहरा वाचन कर सकता है?",
+            a: "हाँ। GitaTalk का AI उसी पारंपरिक ढाँचे से आपके चेहरे के लक्षणों का विश्लेषण करके एक शांत, सकारात्मक रिपोर्ट देता है। हर टूल के पहले 2 उपयोग फ्री हैं।",
+          },
+          {
+            q: "क्या चेहरा वाचन डॉक्टर की सलाह का विकल्प है?",
+            a: "कभी नहीं। चेहरा वाचन सिर्फ खुद को समझने के लिए है। अगर कोई असली मेडिकल इमरजेंसी हो या कोई गंभीर मेडिकल कंडीशन हो, तो पहले डॉक्टर से मिलें — GitaTalk डॉक्टर नहीं है।",
+          },
+        ],
+        ctaTitle: "फ्री AI फेस रीडिंग",
+        ctaText:
+          "अपने चेहरे के बारे में जानना है? Free AI Face Reading टूल आज़माएं और अपने लक्षणों को शांति और सकारात्मकता से समझें। हर टूल के पहले 2 उपयोग फ्री हैं, कोई कार्ड नहीं और कोई प्रति-मिनट मीटर नहीं। 100% निजी।",
+        ctaLabel: "फ्री AI फेस रीडिंग आज़माएं",
+        relatedLinks: [
+          { href: "/face-reading", label: "फ्री AI फेस रीडिंग टूल" },
+          { href: "/palmistry", label: "फ्री AI पामिस्ट्री टूल" },
+          { href: "/blog/palmistry-lines-explained", label: "हस्तरेखा: 4 मुख्य रेखाएं, बिना डर के" },
+          { href: "/blog/free-ai-kundli-online", label: "फ्री AI कुंडली — अपनी कुंडली कैसे बनाएं" },
+          { href: "/blog/talk-to-astrologer-for-free", label: "ज्योतिषी से फ्री में बात करें" },
+          { href: "/astrologers/gita", label: "गीता — टैरो और प्रेम ज्योतिषी" },
+          { href: "/astrologers/acharya-kriti", label: "आचार्य कृति — वैदिक और कुंडली विशेषज्ञ" },
+        ],
+      },
+    },
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

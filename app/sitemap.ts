@@ -150,6 +150,45 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
+
+  // 8. Blog post: palmistry-lines-explained (Palmistry article)
+  // — sirf en + hi = 2 URLs.
+  const blogPalmistryPath = "/blog/palmistry-lines-explained";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogPalmistryPath}`,
+      lastModified: new Date("2026-12-04"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogPalmistryPath}`,
+          hi: `${baseUrl}/hi${blogPalmistryPath}`,
+          "x-default": `${baseUrl}/en${blogPalmistryPath}`,
+        },
+      },
+    });
+  });
+
+  // 9. Blog post: face-reading-explained (Face Reading article)
+  // — sirf en + hi = 2 URLs.
+  const blogFaceReadingPath = "/blog/face-reading-explained";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogFaceReadingPath}`,
+      lastModified: new Date("2026-12-04"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogFaceReadingPath}`,
+          hi: `${baseUrl}/hi${blogFaceReadingPath}`,
+          "x-default": `${baseUrl}/en${blogFaceReadingPath}`,
+        },
+      },
+    });
+  });
+
   // 2. Rashi sign pages (SEO Phase 1) — 12 signs x 10 locales = 120 URLs.
   // List lib/seo-index-data.ts se aati hai, taaki sitemap aur pages sync rahen.
   // Language rule: en + hi me poora asli content; baaki 8 locale me naam,
@@ -227,6 +266,6 @@ ASTROLOGERS.forEach((a) => {
   // 7. /terms अब 10-locale versions में ऊपर infoRoutes में है — bare
   // /en/terms entry हटाई गई (duplicate entry बनती थी)।
 
-  // Total: 180 + 120 + 50 + 10 (blog list) + 2 (Kundli blog post) + 2 (chat blog post) + 2 (how-to-read-your-kundli) = 366 URLs
+  // Total: 180 + 120 + 50 + 10 (blog list) + 2 (Kundli blog post) + 2 (chat blog post) + 2 (how-to-read-your-kundli) + 2 (palmistry-lines-explained) + 2 (face-reading-explained) = 370 URLs
   return sitemapEntries;
 }
