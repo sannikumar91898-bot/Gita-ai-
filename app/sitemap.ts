@@ -187,6 +187,6 @@ ASTROLOGERS.forEach((a) => {
   // 6. /terms अब 10-locale versions में ऊपर infoRoutes में है — bare
   // /en/terms entry हटाई गई (duplicate entry बनती थी)।
 
-  // Total: 180 + 120 + 50 + 10 (blog list) + 2 (blog post) = 362 URLs
+  // Total: 180 + 120 + 50 = 350 URLs  (blog +12 pending: total becomes 362 once PR #7 merges)
   return sitemapEntries;
 }
