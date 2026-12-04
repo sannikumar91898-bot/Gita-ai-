@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next';
-import { ZODIAC_SIGNS } from '@/lib/seo-index-data';
+import { ZODIAC_SIGNS, ASTROLOGERS } from '@/lib/seo-index-data';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.gitatalk.in';
@@ -100,7 +100,53 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
-  // 3. Blog list (SEO Phase 1, Kundli article) — /blog, 10 locales = 10 URLs.
+  // 3. Astrologer pages (SEO Phase 1, PR-2) — list 1 x 10 + profiles 4 x 10 = 50 URLs.
+// Data lib/seo-index-data.ts (ASTROLOGERS) se aati hai, taaki sitemap aur
+// pages sync rahen. Language rule PR-1 jaisa: en + hi me poora asli content;
+// baaki 8 locale me naam + facts usi page par + English guidance (saaf
+// fallback label ke saath). Profiles AI personas hain — koi fake review,
+// rating ya count sitemap/page me nahi hai.
+locales.forEach((locale) => {
+  const languages: Record<string, string> = {};
+
+  hreflangLocales.forEach((l) => {
+    languages[hreflangTag(l)] = `${baseUrl}/${l}/astrologers`;
+  });
+  languages["x-default"] = `${baseUrl}/en/astrologers`;
+
+  sitemapEntries.push({
+    url: `${baseUrl}/${locale}/astrologers`,
+    lastModified: fixedDate,
+    changeFrequency: "monthly",
+    priority: 0.7,
+    alternates: {
+      languages: languages,
+    },
+  });
+});
+
+ASTROLOGERS.forEach((a) => {
+  locales.forEach((locale) => {
+    const languages: Record<string, string> = {};
+
+    hreflangLocales.forEach((l) => {
+      languages[hreflangTag(l)] = `${baseUrl}/${l}/astrologers/${a.slug}`;
+    });
+    languages["x-default"] = `${baseUrl}/en/astrologers/${a.slug}`;
+
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}/astrologers/${a.slug}`,
+      lastModified: fixedDate,
+      changeFrequency: "monthly",
+      priority: 0.7,
+      alternates: {
+        languages: languages,
+      },
+    });
+  });
+});
+
+  // 4. Blog list (SEO Phase 1, Kundli article) — /blog, 10 locales = 10 URLs.
   // Article sirf en + hi me hai, isliye list ki hreflang 10 locales ki hai.
   const blogListPath = "/blog";
   locales.forEach((locale) => {
@@ -118,7 +164,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
-  // 4. Blog post: free-ai-kundli-online — sirf en + hi = 2 URLs.
+  // 5. Blog post: free-ai-kundli-online — sirf en + hi = 2 URLs.
   // hreflang me sirf maujood versions (en, hi) + x-default — aisi locale
   // kabhi mat likho jiska article page hai hi nahi.
   const blogPostPath = "/blog/free-ai-kundli-online";
@@ -138,9 +184,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
-  // 5. /terms अब 10-locale versions में ऊपर infoRoutes में है — bare
+  // 6. /terms अब 10-locale versions में ऊपर infoRoutes में है — bare
   // /en/terms entry हटाई गई (duplicate entry बनती थी)।
 
-  // Total: 180 + 120 + 10 (blog list) + 2 (blog post) = 312 URLs
+  // Total: 180 + 120 + 50 + 10 (blog list) + 2 (blog post) = 362 URLs
   return sitemapEntries;
 }
