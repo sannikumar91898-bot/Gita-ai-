@@ -1,4 +1,5 @@
-// lib/blog.ts — GitaTalk blog posts ka shared data (SEO Phase 1, Kundli article).
+// lib/blog.ts — GitaTalk blog posts ka shared data (SEO Phase 1: Kundli +
+// Free Astrologer Chat articles, PR #7 + PR #8 rebased on main).
 // Ek hi file se aata hai: blog list page, article page, sitemap.
 // Isliye sitemap aur pages kabhi out-of-sync nahi hote.
 // Content GitaTalk ka apna hai — kisi competitor ka text copy nahi kiya gaya.
@@ -15,6 +16,9 @@ export type BlogSection = {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  // Generic 2-col comparison table (chat article: GitaTalk vs per-minute apps).
+  // Kundli article apna 4-col `comparison` (neeche) use karta hai — wo alag hai.
+  table?: { headers: string[]; rows: string[][] };
 };
 
 export type BlogComparisonRow = {
@@ -35,6 +39,9 @@ export type BlogPostContent = {
   faqs: BlogFaq[];
   ctaTitle: string;
   ctaText: string;
+  // Optional CTA button label (chat article: "Start Free Chat").
+  // Na ho to article page default label dikhata hai.
+  ctaLabel?: string;
 };
 
 export type BlogPost = {
@@ -321,6 +328,284 @@ export const BLOG_POSTS: BlogPost[] = [
         ctaTitle: "पहली कुंडली FREE",
         ctaText:
           "हर टूल के पहले 2 उपयोग फ्री हैं — कोई कार्ड नहीं, कोई प्रति-मिनट मीटर नहीं, 100% निजी। कुंडली बनाएं, फिर अपनी पहली फ्री चैट में आचार्य कृति से इसके बारे में पूछें।",
+      },
+    },
+  },
+  // Free Astrologer Chat article (PR #8, talk-to-astrologer-for-free) —
+  // GSC query #2 "talk to astrologer for free". en + hi full content.
+  {
+    slug: "talk-to-astrologer-for-free",
+    datePublished: "2026-12-04",
+    content: {
+      en: {
+        title: "Talk to Astrologer for Free — First Chat FREE, No Per-Minute Charges | GitaTalk",
+        description:
+          "Talk to an astrologer for free on GitaTalk. Your first chat is FREE, with no per-minute meter, no forced auto-pay and 100% private details. Ask about career, marriage, love and your kundli — in 10 languages.",
+        intro: [
+          "You can talk to an astrologer for free on GitaTalk — your first chat is FREE, and there is no per-minute meter running while you talk. Ask your question, read the answer calmly, and ask a follow-up if you need one. Nobody is counting the minutes, and nobody is trying to hurry you into a payment.",
+          "This is a chat with an AI Vedic astrologer that reads your actual kundli — calculated from real astronomical ephemeris (Swiss Ephemeris) with Lahiri ayanamsha and Vimshottari Dasha — not a generic horoscope copied for everyone. In this article you will learn what free astrology chat is, how to start your first free chat in three steps, which astrologer to choose for your question, what you can ask, and how GitaTalk's free chat is different from the per-minute apps most people have tried before.",
+        ],
+        sections: [
+          {
+            heading: "What Is Free Astrology Chat? (And How It Is Different From Rashifal)",
+            paragraphs: [
+              "A daily rashifal is written for everyone born under one sign. It is the same for thousands of people, so it can only be general guidance. A free astrology chat is the opposite: it is a conversation about you. You share your birth details once, and the astrologer answers in the context of your own kundli — your Lagna, your Moon sign, the dasha you are currently running, and the transits touching your chart right now.",
+              "That personal context is what makes a chat useful. Instead of reading that this is a good week for Taurus, you can ask whether changing your job during your current dasha is a sensible step, or what the next few months look like for a marriage proposal your family is considering. The answer is still guidance, not a guarantee — astrology can show timing and tendencies, but it cannot promise an outcome. Any astrologer who guarantees a result is selling certainty that astrology does not offer.",
+              "GitaTalk's chat is designed on a human basis: calm, respectful and in Hinglish or your own language. There is no frightening language about doshas, no pressure, and no attempt to scare you into buying something. If your chart shows a difficult period, the chat explains what it means, what to be careful about, and what practical steps — upaya, routine, patience — are traditionally suggested. Fear is not a feature here.",
+            ],
+          },
+          {
+            heading: "How to Start Your Free Chat — 3 Steps",
+            paragraphs: [
+              "Starting is simple, and the first chat is free. There is one honest condition you should know before you begin: on GitaTalk, guests log in first, and then the chat opens. We do not hide this, because it protects you — once you log in, your birth details are saved, so you never have to type your date, time and place of birth again in every conversation.",
+              "Step one, log in to your GitaTalk account. Step two, choose your astrologer from the four personas below, or simply write your question directly — the chat will guide you from there. Step three, share your name, gender, date of birth, time of birth and place of birth once. If you do not know your exact time of birth, say so; the chat will explain what can still be read from your chart and what becomes uncertain without it, such as the exact Lagna.",
+              "After that, just talk. Write your question the way you would say it to a family astrologer — in Hindi, Hinglish or English, whichever feels natural. Your first chat is FREE, and the first two uses of every tool on GitaTalk are FREE as well, so you can make your kundli first and then discuss it in the chat without paying anything for that first experience.",
+            ],
+            bullets: [
+              "Step 1 — Log in first (guests log in before the chat opens; your details stay saved).",
+              "Step 2 — Choose your astrologer (Gita, Acharya Kriti, Dr Devaki Shastri or Gargi Maa) or write your question directly.",
+              "Step 3 — Share name, gender, date, time and place of birth once — then ask anything.",
+            ],
+          },
+          {
+            heading: "Choose Your Astrologer — 4 Personas",
+            paragraphs: [
+              "GitaTalk has four astrologer personas, and each one has a different strength. Picking the right one is less about the title and more about your question. If you are unsure, start with the persona closest to your topic — you can always ask the same question again to another astrologer later.",
+              "Gita is your Tarot and love astrologer. She is the right choice for questions of the heart — a relationship that feels stuck, someone you like and cannot read, a marriage that needs understanding more than advice. Her tone is soft and calm, and she explains what the cards and your chart suggest without drama and without judgement.",
+              "Acharya Kriti is the Vedic and kundli specialist. Bring her your kundli questions: your dasha and antardasha, yogas and doshas in your chart, career timing, marriage timing, and the deeper reading of your Lagna and Moon sign. Her answers are detailed and grounded in the classical Vedic method — Swiss Ephemeris calculations with Lahiri ayanamsha and Vimshottari Dasha.",
+              "Dr Devaki Shastri works with the Vedic and KP systems, and is the choice for career and public-life questions that need a fine-grained analysis — a promotion, a business decision, a move abroad, or a question about recognition and reputation. Her style is thorough: she will look at the same question from more than one angle before answering.",
+              "Gargi Maa is the spiritual and Vastu guide. Talk to her about peace of mind, spiritual practice, the energy of your home, remedies and mantras, and the questions that are not really about dates and timings at all. Her answers are gentle and practical — a small daily practice, a change in the home, a mantra to sit with — rather than grand promises.",
+            ],
+            bullets: [
+              "Gita — Tarot / Love: relationships, love, matters of the heart; soft and calm.",
+              "Acharya Kriti — Vedic / Kundli: kundli, dasha, yoga-dosha, career and marriage timing.",
+              "Dr Devaki Shastri — Vedic / KP / Celebrity: KP method, career, fame and detailed analysis.",
+              "Gargi Maa — Spiritual / Vastu: spirituality, peace, home and Vastu, remedies and mantras.",
+            ],
+          },
+          {
+            heading: "What Can You Ask in the Chat? (Topics With Example Questions)",
+            paragraphs: [
+              "Almost any life question can be asked, as long as it is asked clearly. The chat is at its best when your question has a real situation behind it. Vague questions get vague answers; a question with a date, a choice or a deadline gets an answer you can actually use.",
+              "Career and job change is the most common topic: whether this is the right time to switch, what your current dasha says about stability versus risk, or how to prepare for an interview in the coming weeks. Marriage and love come next — the timing of marriage, compatibility with a specific person, or how to handle a difficult phase in an existing relationship. Money and finance questions are welcome too, as general guidance about timing and caution, never as investment advice.",
+              "You can also ask about education and exams, children, foreign settlement, an auspicious muhurat for an important event, Sade Sati and your running dasha, doshas in your kundli, and remedies and mantras. Health questions are answered only as general guidance — the chat is not a doctor, and it will never replace medical advice. If a health question is serious, the right answer is always to see a doctor first.",
+            ],
+            bullets: [
+              "Career — “Is changing my job in my current dasha a sensible step?”",
+              "Marriage — “Is this a favourable time for my marriage proposal?”",
+              "Love — “Why does this relationship feel stuck, and what can I do?”",
+              "Money — “Should I be cautious with a big expense this year?”",
+              "Education — “Which field suits my chart for higher studies?”",
+              "Foreign settlement — “Does my chart support moving abroad?”",
+              "Muhurat — “Which date is auspicious for starting my new work?”",
+              "Dasha and Sade Sati — “What does my current dasha mean for me?”",
+              "Dosha and remedies — “Is Mangal Dosha really present in my chart, and what is the remedy?”",
+            ],
+          },
+          {
+            heading: "GitaTalk Free Chat vs Typical Paid Apps",
+            paragraphs: [
+              "Most astrology apps sell time by the minute. You pay to start, the meter runs while you type, and a slow answer costs you money. GitaTalk is built the other way round: the first chat is free as a whole chat, not a free sample of a few minutes, and there is no per-minute meter at all. The difference matters most when you are thinking carefully — a good question deserves a slow, honest answer, not a rushed one.",
+              "The table below compares the two models honestly. Where GitaTalk's own pricing after the free uses is concerned, the exact details live on the pricing and wallet pages of the site — this article does not guess at them, and you should always read them there before paying for anything.",
+            ],
+            table: {
+              headers: ["", "GitaTalk", "Typical per-minute apps"],
+              rows: [
+                ["First chat", "FREE — the whole first chat", "Often only the first few minutes free"],
+                ["After the free chat", "No per-minute meter", "Charged per minute, often ₹5–₹50/min"],
+                ["Card for the first chat", "Not needed", "Often needed to start"],
+                ["Your details", "100% private, never sold", "Varies — read the privacy policy"],
+                ["Languages", "10 languages, including Hindi and Hinglish", "Usually 1–2 languages"],
+                ["Basis of answers", "Your kundli — Swiss Ephemeris + Lahiri + Vimshottari Dasha", "Varies; often Sun-sign only"],
+                ["Pressure to pay", "No forced auto-pay", "Recharge prompts during the chat are common"],
+              ],
+            },
+          },
+          {
+            heading: "5 Tips for a Good Chat — How to Get the Right Answer",
+            paragraphs: [
+              "First, ask one question at a time, and write it clearly. “Should I change my job now?” is a better question than “tell me about my future”, because it has a decision inside it. If there are two questions, ask them one after the other — the second answer is usually better once the first one is understood.",
+              "Second, give correct birth details. A wrong time of birth changes the Lagna, and a wrong Lagna changes the whole reading. If you are not sure of the time, say so honestly instead of guessing — the astrologer can tell you what is still reliable and what is not.",
+              "Third, ask “how should I prepare?” along with “when will it happen?”. Timing without preparation is only half an answer. A dasha that favours a job change still needs a CV, a skill and a plan; the chat can help you think through all three.",
+              "Fourth, mention the dasha and the time frame. “In the next six months” is far more useful than “someday”. And fifth, do not hesitate to ask follow-up questions. There is no meter running, so a second question costs you nothing but a little patience — and it is usually the follow-up that turns a general answer into a personal one.",
+            ],
+            bullets: [
+              "One clear question at a time — with a decision or a date inside it.",
+              "Correct birth details; if the time is unknown, say so instead of guessing.",
+              "Ask “how to prepare” as well as “when it will happen”.",
+              "Give a time frame — “in the next six months” beats “someday”.",
+              "Ask follow-up questions freely — no meter is running.",
+            ],
+          },
+          {
+            heading: "Privacy and Honesty — Your Words Stay Yours",
+            paragraphs: [
+              "Your birth details, your questions and your chat history are 100% private on GitaTalk. They are never sold, and they are not shown to anyone else. This is not a marketing line — it is the condition on which a personal conversation about your life can happen at all.",
+              "There is also no fear-based selling here. A dosha in your chart is explained, not used to frighten you into buying something, and there is no forced auto-pay: nothing is charged automatically, and no payment is taken without your clear permission. Astrology is guidance — a way to think about timing, choices and preparation — not a replacement for medical, legal or financial advice. If a decision affects your health, your money or your legal rights, a qualified professional is the right person to ask, and the chat will say so.",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "Is it really free to talk to an astrologer on GitaTalk?",
+            a: "Yes — your first chat is FREE, and the first two uses of every tool on GitaTalk are FREE as well. You log in first, then the chat opens. What comes after the free uses is written clearly on the pricing and wallet pages of the site — read those before paying for anything.",
+          },
+          {
+            q: "How long can I talk in the free chat? Is it a free 5 minutes astrology chat?",
+            a: "No — GitaTalk does not use a 5-minute free model. Your first chat is free as a whole chat, so you can think, write clearly and ask follow-up questions without a timer. There is no per-minute meter, so a slow, careful conversation does not cost extra.",
+          },
+          {
+            q: "Can I chat without signing up?",
+            a: "No. On GitaTalk, guests log in first and then the chat opens. This is a deliberate rule: once you log in, your kundli and birth details are saved, so you never have to enter your date, time and place of birth again in every conversation.",
+          },
+          {
+            q: "Is the astrologer a real person or AI?",
+            a: "GitaTalk's astrologers are AI personas — Gita, Acharya Kriti, Dr Devaki Shastri and Gargi Maa — who answer from your real kundli, calculated with Swiss Ephemeris and Lahiri ayanamsha. They are a thoughtful guide, not a replacement for an experienced family astrologer or a qualified professional.",
+          },
+          {
+            q: "Which languages can I chat in?",
+            a: "GitaTalk supports 10 languages, including Hindi and Hinglish. Write in the language you are most comfortable in, and you will be answered in that language. If a word or phrase is unclear, just ask — the chat will explain it in simpler words.",
+          },
+        ],
+        ctaTitle: "Start Your First Free Chat",
+        ctaText:
+          "Ask Gita about love, Acharya Kriti about your kundli, Dr Devaki Shastri about your career, or Gargi Maa about peace and Vastu — your first chat is FREE, with no per-minute meter.",
+        ctaLabel: "Start Free Chat",
+      },
+      hi: {
+        title: "ज्योतिषी से Free में बात करें — पहली Chat FREE, कोई Per-Minute Charge नहीं | GitaTalk",
+        description:
+          "GitaTalk पर ज्योतिषी से फ्री में बात करें। पहली चैट FREE है, कोई पर-मिनट मीटर नहीं, कोई ज़बरदस्ती ऑटो-पे नहीं और आपकी जानकारी 100% प्राइवेट। करियर, विवाह, प्रेम और कुंडली के बारे में पूछें — 10 भाषाओं में।",
+        intro: [
+          "GitaTalk पर आप ज्योतिषी से फ्री में बात कर सकते हैं — आपकी पहली चैट FREE है, और बात करते समय कोई पर-मिनट मीटर नहीं चल रहा होता। अपना सवाल पूछें, जवाब को आराम से पढ़ें, और ज़रूरत हो तो फॉलो-अप सवाल भी पूछें। कोई मिनट नहीं गिन रहा, और कोई आपको जल्दी में भुगतान करने के लिए दबाव नहीं डाल रहा।",
+          "यह एक AI वैदिक ज्योतिषी से बातचीत है, जो आपकी असली कुंडली पढ़ता है — असली खगोलीय गणना (Swiss Ephemeris), लाहिरी अयनांश और विंशोत्तरी दशा के आधार पर — सबके लिए कॉपी किया गया सामान्य राशिफल नहीं। इस लेख में आप जानेंगे कि फ्री ज्योतिष चैट क्या है, पहली फ्री चैट तीन कदमों में कैसे शुरू करें, अपने सवाल के लिए कौन से ज्योतिषी को चुनें, क्या-क्या पूछ सकते हैं, और GitaTalk की फ्री चैट उन पर-मिनट ऐप्स से कैसे अलग है जिन्हें ज़्यादातर लोगों ने पहले आज़माया है।",
+        ],
+        sections: [
+          {
+            heading: "Free Astrology Chat क्या है? (और यह राशिफल से कैसे अलग है)",
+            paragraphs: [
+              "दैनिक राशिफल एक राशि के तहत जन्मे हर व्यक्ति के लिए लिखा जाता है। यह हज़ारों लोगों के लिए एक जैसा होता है, इसलिए यह सिर्फ सामान्य मार्गदर्शन हो सकता है। फ्री ज्योतिष चैट इसके बिल्कुल उलट है — यह आपके बारे में बातचीत है। आप अपनी जन्म जानकारी एक बार देते हैं, और ज्योतिषी आपकी अपनी कुंडली के संदर्भ में जवाब देता है — आपका लग्न, आपकी चंद्र राशि, आपकी वर्तमान दशा, और इस समय आपकी कुंडली को छू रहे गोचर।",
+              "यही व्यक्तिगत संदर्भ चैट को उपयोगी बनाता है। यह पढ़ने के बजाय कि वृषभ राशि के लिए यह हफ़्ता अच्छा है, आप पूछ सकते हैं कि वर्तमान दशा में नौकरी बदलना समझदारी है या नहीं, या परिवार जिस विवाह प्रस्ताव पर विचार कर रहा है उसके लिए आने वाले कुछ महीने कैसे दिखते हैं। जवाब फिर भी मार्गदर्शन है, गारंटी नहीं — ज्योतिष समय और प्रवृत्तियाँ दिखा सकता है, लेकिन परिणाम का वादा नहीं कर सकता। जो ज्योतिषी परिणाम की गारंटी देता है, वह वह निश्चितता बेच रहा है जो ज्योतिष देता ही नहीं।",
+              "GitaTalk की चैट मानवीय आधार पर बनाई गई है — शांत, सम्मानजनक और हिंग्लिश या आपकी अपनी भाषा में। इसमें दोषों के बारे में डराने वाली भाषा नहीं है, कोई दबाव नहीं है, और आपको डराकर कुछ बेचने की कोशिश नहीं है। अगर आपकी कुंडली में कठिन समय दिखता है, तो चैट समझाती है कि इसका क्या मतलब है, किन बातों में सावधानी रखें, और परंपरागत रूप से कौन से व्यावहारिक कदम — उपाय, दिनचर्या, धैर्य — सुझाए जाते हैं। डर यहाँ कोई फीचर नहीं है।",
+            ],
+          },
+          {
+            heading: "Free Chat कैसे शुरू करें — 3 कदम",
+            paragraphs: [
+              "शुरुआत आसान है, और पहली चैट फ्री है। एक ईमानदार शर्त है जो आपको शुरू करने से पहले जान लेनी चाहिए — GitaTalk पर मेहमान पहले लॉगिन करते हैं, फिर चैट खुलती है। हम इसे छिपाते नहीं, क्योंकि यह आपकी रक्षा करता है — एक बार लॉगिन करने पर आपकी जन्म जानकारी सहेज ली जाती है, इसलिए हर बातचीत में आपको अपनी जन्म तारीख, समय और स्थान दोबारा नहीं लिखना पड़ता।",
+              "पहला कदम — अपने GitaTalk खाते में लॉगिन करें। दूसरा कदम — नीचे दिए गए चार व्यक्तित्वों में से अपने ज्योतिषी को चुनें, या सीधे अपना सवाल लिखें — चैट वहाँ से आपका मार्गदर्शन करेगी। तीसरा कदम — अपना नाम, लिंग, जन्म तारीख, जन्म समय और जन्म स्थान एक बार दें। अगर आपको अपना सही जन्म समय नहीं पता, तो बता दें; चैट समझाएगी कि आपकी कुंडली से क्या पढ़ा जा सकता है और क्या अनिश्चित हो जाता है, जैसे सही लग्न।",
+              "उसके बाद बस बात करें। अपना सवाल उसी तरह लिखें जैसे आप किसी पारिवारिक ज्योतिषी से कहते — हिंदी, हिंग्लिश या अंग्रेज़ी में, जो भी सहज लगे। आपकी पहली चैट FREE है, और GitaTalk के हर टूल के पहले 2 उपयोग भी FREE हैं, इसलिए आप पहले अपनी कुंडली बना सकते हैं और फिर उस पर चैट में चर्चा कर सकते हैं — उस पहले अनुभव के लिए कुछ भी भुगतान किए बिना।",
+            ],
+            bullets: [
+              "कदम 1 — पहले लॉगिन करें (मेहमान चैट खुलने से पहले लॉगिन करते हैं; आपकी जानकारी सहेजी रहती है)।",
+              "कदम 2 — अपने ज्योतिषी को चुनें (गीता, आचार्य कृति, डॉ. देवकी शास्त्री या गार्गी माँ) या सीधे सवाल लिखें।",
+              "कदम 3 — नाम, लिंग, तारीख, समय और जन्म स्थान एक बार दें — फिर कुछ भी पूछें।",
+            ],
+          },
+          {
+            heading: "अपने ज्योतिषी को चुनें — 4 व्यक्तित्व",
+            paragraphs: [
+              "GitaTalk में चार ज्योतिषी व्यक्तित्व हैं, और हर एक की अलग ताकत है। सही चुनाव उपाधि से कम, आपके सवाल से ज़्यादा जुड़ा है। अगर आप अनिश्चित हैं, तो अपने विषय के सबसे करीब वाले व्यक्तित्व से शुरू करें — आप बाद में वही सवाल किसी दूसरे ज्योतिषी से भी पूछ सकते हैं।",
+              "गीता आपकी टैरो और प्रेम ज्योतिषी हैं। वे दिल के सवालों के लिए सही चुनाव हैं — कोई रिश्ता जो अटका हुआ लगे, कोई जिसे आप पसंद करते हैं और समझ नहीं पा रहे, या कोई विवाह जिसे सलाह से ज़्यादा समझ की ज़रूरत है। उनका लहजा नरम और शांत है, और वे बिना नाटक और बिना किसी निर्णय के समझाती हैं कि कार्ड और आपकी कुंडली क्या सुझाते हैं।",
+              "आचार्य कृति वैदिक और कुंडली विशेषज्ञ हैं। उनके पास अपने कुंडली के सवाल लाएँ — आपकी दशा और अंतर्दशा, आपकी कुंडली के योग और दोष, करियर का समय, विवाह का समय, और आपके लग्न व चंद्र राशि की गहरी व्याख्या। उनके जवाब विस्तृत और शास्त्रीय वैदिक पद्धति पर आधारित होते हैं — Swiss Ephemeris गणना, लाहिरी अयनांश और विंशोत्तरी दशा।",
+              "डॉ. देवकी शास्त्री वैदिक और केपी पद्धति से काम करती हैं, और करियर व सार्वजनिक जीवन के उन सवालों के लिए सही चुनाव हैं जिनमें बारीक विश्लेषण चाहिए — तरक्की, व्यापार का फैसला, विदेश जाना, या पहचान व प्रतिष्ठा का सवाल। उनकी शैली गहन है — वे जवाब देने से पहले एक ही सवाल को एक से ज़्यादा नज़रिए से देखेंगी।",
+              "गार्गी माँ आध्यात्मिक और वास्तु मार्गदर्शक हैं। उनसे मन की शांति, आध्यात्मिक साधना, अपने घर की ऊर्जा, उपाय और मंत्र, और उन सवालों के बारे में बात करें जो असल में तारीखों और समय के बारे में नहीं हैं। उनके जवाब सौम्य और व्यावहारिक होते हैं — एक छोटी दैनिक साधना, घर में एक बदलाव, साथ बैठने के लिए एक मंत्र — बड़े वादों के बजाय।",
+            ],
+            bullets: [
+              "गीता — टैरो / प्रेम: रिश्ते, प्रेम, दिल के सवाल; नरम और शांत।",
+              "आचार्य कृति — वैदिक / कुंडली: कुंडली, दशा, योग-दोष, करियर और विवाह का समय।",
+              "डॉ. देवकी शास्त्री — वैदिक / केपी / सेलिब्रिटी: केपी पद्धति, करियर, प्रसिद्धि और विस्तृत विश्लेषण।",
+              "गार्गी माँ — आध्यात्मिक / वास्तु: आध्यात्म, शांति, घर और वास्तु, उपाय और मंत्र।",
+            ],
+          },
+          {
+            heading: "Chat में क्या-क्या पूछ सकते हैं? (विषय और उदाहरण सवाल)",
+            paragraphs: [
+              "लगभग हर जीवन का सवाल पूछा जा सकता है, बशर्ते वह साफ पूछा जाए। चैट तब सबसे अच्छी होती है जब आपके सवाल के पीछे कोई असली स्थिति हो। अस्पष्ट सवालों के जवाब अस्पष्ट मिलते हैं; जिस सवाल में कोई तारीख, कोई चुनाव या कोई समय-सीमा हो, उसका जवाब सच में काम आता है।",
+              "करियर और नौकरी बदलना सबसे आम विषय है — क्या यह बदलने का सही समय है, आपकी वर्तमान दशा स्थिरता के बारे में क्या कहती है या जोखिम के बारे में, या आने वाले हफ़्तों में इंटरव्यू की तैयारी कैसे करें। विवाह और प्रेम इसके बाद आते हैं — विवाह का समय, किसी खास व्यक्ति से अनुकूलता, या मौजूदा रिश्ते के कठिन दौर को कैसे सँभालें। पैसे और वित्त के सवाल भी सामान्य मार्गदर्शन के रूप में पूछे जा सकते हैं — समय और सावधानी के बारे में, निवेश की सलाह के रूप में कभी नहीं।",
+              "आप शिक्षा और परीक्षा, संतान, विदेश में बसना, किसी महत्वपूर्ण काम के लिए शुभ मुहूर्त, साढ़े साती और आपकी चल रही दशा, कुंडली के दोष, और उपाय व मंत्र के बारे में भी पूछ सकते हैं। स्वास्थ्य के सवालों का जवाब सिर्फ सामान्य मार्गदर्शन के रूप में दिया जाता है — चैट डॉक्टर नहीं है, और यह कभी चिकित्सा सलाह की जगह नहीं लेगी। अगर स्वास्थ्य का सवाल गंभीर है, तो सही जवाब हमेशा पहले डॉक्टर से मिलना है।",
+            ],
+            bullets: [
+              "करियर — “मेरी वर्तमान दशा में नौकरी बदलना समझदारी होगी?”",
+              "विवाह — “क्या यह मेरे विवाह प्रस्ताव के लिए अनुकूल समय है?”",
+              "प्रेम — “यह रिश्ता अटका हुआ क्यों लगता है, और मैं क्या कर सकती/सकता हूँ?”",
+              "पैसा — “क्या इस साल किसी बड़े खर्च में सावधानी रखनी चाहिए?”",
+              "शिक्षा — “उच्च शिक्षा के लिए मेरी कुंडली के अनुसार कौन सा क्षेत्र सही है?”",
+              "विदेश में बसना — “क्या मेरी कुंडली विदेश जाने का समर्थन करती है?”",
+              "मुहूर्त — “नया काम शुरू करने के लिए कौन सी तारीख शुभ है?”",
+              "दशा और साढ़े साती — “मेरी वर्तमान दशा मेरे लिए क्या मायने रखती है?”",
+              "दोष और उपाय — “क्या मेरी कुंडली में सच में मंगल दोष है, और इसका उपाय क्या है?”",
+            ],
+          },
+          {
+            heading: "GitaTalk Free Chat बनाम आम Paid Apps",
+            paragraphs: [
+              "ज़्यादातर ज्योतिष ऐप समय को मिनट के हिसाब से बेचते हैं। आप भुगतान करके शुरू करते हैं, आप टाइप करते समय मीटर चलता है, और धीमे जवाब की कीमत भी आपको चुकानी पड़ती है। GitaTalk उल्टे तरीके से बना है — पहली चैट पूरी तरह फ्री है, कुछ मिनटों का फ्री नमूना नहीं, और कोई पर-मिनट मीटर बिल्कुल नहीं है। यह अंतर तब सबसे ज़्यादा मायने रखता है जब आप ध्यान से सोच रहे हों — एक अच्छे सवाल को धीमे और ईमानदार जवाब का हक है, जल्दबाज़ी वाले जवाब का नहीं।",
+              "नीचे दी गई तालिका दोनों मॉडलों की ईमानदार तुलना करती है। फ्री उपयोग के बाद GitaTalk की अपनी कीमत की बात करें तो उसकी सही जानकारी साइट के प्राइसिंग और वॉलेट पेज पर है — यह लेख उसका अंदाज़ा नहीं लगाता, और कुछ भी भुगतान करने से पहले आपको हमेशा वहीं पढ़ना चाहिए।",
+            ],
+            table: {
+              headers: ["", "GitaTalk", "आम पर-मिनट ऐप्स"],
+              rows: [
+                ["पहली चैट", "FREE — पूरी पहली चैट", "अक्सर सिर्फ पहले कुछ मिनट फ्री"],
+                ["फ्री चैट के बाद", "कोई पर-मिनट मीटर नहीं", "प्रति मिनट चार्ज, अक्सर ₹5–₹50/मिनट"],
+                ["पहली चैट के लिए कार्ड", "ज़रूरत नहीं", "शुरू करने के लिए अक्सर ज़रूरी"],
+                ["आपकी जानकारी", "100% प्राइवेट, कभी बेची नहीं जाती", "अलग-अलग — प्राइवेसी पॉलिसी पढ़ें"],
+                ["भाषाएँ", "10 भाषाएँ, हिंदी और हिंग्लिश सहित", "आमतौर पर 1–2 भाषाएँ"],
+                ["जवाब का आधार", "आपकी कुंडली — Swiss Ephemeris + लाहिरी + विंशोत्तरी दशा", "अलग-अलग; अक्सर सिर्फ सूर्य राशि"],
+                ["भुगतान का दबाव", "कोई ज़बरदस्ती ऑटो-पे नहीं", "चैट के दौरान रिचार्ज के संदेश आम हैं"],
+              ],
+            },
+          },
+          {
+            heading: "अच्छी Chat के 5 टिप्स — सही जवाब कैसे पाएँ",
+            paragraphs: [
+              "पहला, एक बार में एक सवाल पूछें, और उसे साफ लिखें। “क्या मुझे अभी नौकरी बदलनी चाहिए?” यह “मुझे मेरे भविष्य के बारे में बताइए” से बेहतर सवाल है, क्योंकि इसमें एक फैसला छिपा है। अगर दो सवाल हैं, तो उन्हें एक के बाद एक पूछें — पहला जवाब समझ आ जाने पर दूसरा जवाब आमतौर पर बेहतर होता है।",
+              "दूसरा, सही जन्म जानकारी दें। गलत जन्म समय लग्न बदल देता है, और गलत लग्न पूरी व्याख्या बदल देता है। अगर समय के बारे में पक्का नहीं हैं, तो अंदाज़ा लगाने के बजाय ईमानदारी से बता दें — ज्योतिषी बता सकता है कि क्या अभी भी भरोसेमंद है और क्या नहीं।",
+              "तीसरा, “कब होगा?” के साथ “कैसे तैयारी करूँ?” भी पूछें। तैयारी के बिना समय सिर्फ आधा जवाब है। नौकरी बदलने के अनुकूल दशा में भी सीवी, हुनर और योजना चाहिए; चैट तीनों पर सोचने में आपकी मदद कर सकती है।",
+              "चौथा, दशा और समय-सीमा बताइए। “अगले छह महीनों में” यह “कभी” से कहीं ज़्यादा उपयोगी है। और पाँचवाँ, फॉलो-अप सवाल पूछने में हिचकें नहीं। कोई मीटर नहीं चल रहा, इसलिए दूसरे सवाल की कीमत सिर्फ थोड़ा धैर्य है — और अक्सर वही फॉलो-अप सामान्य जवाब को व्यक्तिगत जवाब में बदल देता है।",
+            ],
+            bullets: [
+              "एक बार में एक साफ सवाल — जिसमें कोई फैसला या तारीख हो।",
+              "सही जन्म जानकारी; समय पता न हो तो अंदाज़ा लगाने के बजाय बता दें।",
+              "“कब होगा?” के साथ “कैसे तैयारी करूँ?” भी पूछें।",
+              "समय-सीमा दें — “अगले छह महीनों में” यह “कभी” से बेहतर है।",
+              "फॉलो-अप सवाल खुलकर पूछें — कोई मीटर नहीं चल रहा।",
+            ],
+          },
+          {
+            heading: "Privacy और ईमानदारी — आपकी बात, आपकी ही रहेगी",
+            paragraphs: [
+              "आपकी जन्म जानकारी, आपके सवाल और आपकी चैट हिस्ट्री GitaTalk पर 100% प्राइवेट हैं। वे कभी बेची नहीं जातीं, और किसी और को नहीं दिखाई जातीं। यह कोई मार्केटिंग लाइन नहीं है — यह वह शर्त है जिस पर आपके जीवन के बारे में व्यक्तिगत बातचीत हो ही सकती है।",
+              "यहाँ डर पर आधारित बिक्री भी नहीं है। आपकी कुंडली का दोष समझाया जाता है, आपको डराकर कुछ बेचने के लिए इस्तेमाल नहीं किया जाता, और कोई ज़बरदस्ती ऑटो-पे नहीं है — आपकी साफ अनुमति के बिना कुछ भी अपने आप चार्ज नहीं होता। ज्योतिष मार्गदर्शन है — समय, चुनाव और तैयारी के बारे में सोचने का एक तरीका — चिकित्सा, कानूनी या वित्तीय सलाह का विकल्प नहीं। अगर किसी फैसले का असर आपके स्वास्थ्य, पैसे या कानूनी अधिकारों पर पड़ता है, तो योग्य पेशेवर से पूछना ही सही है, और चैट यही कहेगी।",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "क्या GitaTalk पर ज्योतिषी से बात करना सच में फ्री है?",
+            a: "हाँ — आपकी पहली चैट FREE है, और GitaTalk के हर टूल के पहले 2 उपयोग भी FREE हैं। आप पहले लॉगिन करते हैं, फिर चैट खुलती है। फ्री उपयोग के बाद क्या है, यह साइट के प्राइसिंग और वॉलेट पेज पर साफ लिखा है — कुछ भी भुगतान करने से पहले उसे पढ़ें।",
+          },
+          {
+            q: "फ्री चैट में कितनी देर बात कर सकते हैं? क्या यह फ्री 5 मिनट वाली ज्योतिष चैट है?",
+            a: "नहीं — GitaTalk में 5 मिनट वाला फ्री मॉडल नहीं है। आपकी पहली चैट पूरी तरह फ्री है, इसलिए आप सोचकर, साफ लिखकर और फॉलो-अप सवाल पूछकर बात कर सकते हैं, बिना किसी टाइमर के। कोई पर-मिनट मीटर नहीं है, इसलिए धीमी और ध्यान से की गई बातचीत की कोई अतिरिक्त कीमत नहीं है।",
+          },
+          {
+            q: "क्या मैं बिना साइन-अप के चैट कर सकता हूँ?",
+            a: "नहीं। GitaTalk पर मेहमान पहले लॉगिन करते हैं, फिर चैट खुलती है। यह जानबूझकर तय किया गया नियम है — एक बार लॉगिन करने पर आपकी कुंडली और जन्म जानकारी सहेज ली जाती है, इसलिए हर बातचीत में आपको अपनी जन्म तारीख, समय और स्थान दोबारा नहीं देना पड़ता।",
+          },
+          {
+            q: "ज्योतिषी असली इंसान हैं या AI?",
+            a: "GitaTalk के ज्योतिषी AI व्यक्तित्व हैं — गीता, आचार्य कृति, डॉ. देवकी शास्त्री और गार्गी माँ — जो आपकी असली कुंडली से जवाब देते हैं, जिसकी गणना Swiss Ephemeris और लाहिरी अयनांश से की जाती है। वे एक विचारशील मार्गदर्शक हैं, अनुभवी पारिवारिक ज्योतिषी या योग्य पेशेवर की जगह नहीं।",
+          },
+          {
+            q: "चैट में कौन सी भाषा चलेगी?",
+            a: "GitaTalk 10 भाषाओं में काम करता है, जिनमें हिंदी और हिंग्लिश शामिल हैं। जिस भाषा में आप सबसे सहज हैं, उसी में लिखें, और उसी भाषा में जवाब मिलेगा। अगर कोई शब्द या वाक्य समझ न आए, तो बस पूछ लें — चैट उसे आसान शब्दों में समझा देगी।",
+          },
+        ],
+        ctaTitle: "अपनी पहली Free Chat शुरू करें",
+        ctaText:
+          "गीता से प्रेम के बारे में, आचार्य कृति से कुंडली के बारे में, डॉ. देवकी शास्त्री से करियर के बारे में, या गार्गी माँ से शांति और वास्तु के बारे में पूछें — आपकी पहली चैट FREE है, बिना किसी पर-मिनट मीटर के।",
+        ctaLabel: "Free Chat शुरू करें",
       },
     },
   },
