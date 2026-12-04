@@ -100,9 +100,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
-  // 3. /terms अब 10-locale versions में ऊपर infoRoutes में है — bare
+  // 3. Blog post: Talk to Astrologer for Free (SEO Phase 1) — en + hi = 2 URLs.
+// Baaki 8 locale me article ka full content nahi hai, isliye sitemap me sirf
+// en + hi; baaki locale ke blog URLs Google ko tab denge jab unka content ho.
+["en", "hi"].forEach((locale) => {
+  sitemapEntries.push({
+    url: `${baseUrl}/${locale}/blog/talk-to-astrologer-for-free`,
+    lastModified: new Date("2026-12-04"),
+    changeFrequency: "monthly",
+    priority: 0.8,
+    alternates: {
+      languages: {
+        en: `${baseUrl}/en/blog/talk-to-astrologer-for-free`,
+        hi: `${baseUrl}/hi/blog/talk-to-astrologer-for-free`,
+        "x-default": `${baseUrl}/en/blog/talk-to-astrologer-for-free`,
+      },
+    },
+  });
+});
+
+  // 4. /terms अब 10-locale versions में ऊपर infoRoutes में है — bare
   // /en/terms entry हटाई गई (duplicate entry बनती थी)।
 
-  // Total: 180 + 120 = 300 URLs
+  // Total: 180 + 120 + 2 = 302 URLs
   return sitemapEntries;
 }
