@@ -442,6 +442,297 @@ export const ZODIAC_SIGNS: ZodiacSign[] = [
   },
 ];
 
+export type Astrologer = {
+  slug: string;
+  /** Homepage chat id (app/[lang]/chat/[id]) — profile slug se alag hai. */
+  chatId: string;
+  name: string;
+  specialty: string;
+  specialtyHi: string;
+  rating: number;
+  experience: string;
+  experienceHi: string;
+  isCelebrity?: boolean;
+  metaTitleEn: string;
+  metaDescEn: string;
+  metaTitleHi: string;
+  metaDescHi: string;
+  introEn: string;
+  introHi: string;
+  expertiseEn: string[];
+  expertiseHi: string[];
+  bestForEn: string[];
+  bestForHi: string[];
+  faqEn: { q: string; a: string }[];
+  faqHi: { q: string; a: string }[];
+};
+
+// Sirf 4 real personas — facts homepage (components/HomePage.tsx) se verified.
+// Koi fake review, rating ya online-count nahi likha gaya.
+export const ASTROLOGERS: Astrologer[] = [
+  {
+    slug: "gita",
+    chatId: "gita",
+    name: "Gita",
+    specialty: "Tarot • Love & Relationship",
+    specialtyHi: "टैरो • प्रेम और रिश्ते",
+    rating: 4.9,
+    experience: "5 Years",
+    experienceHi: "5 साल",
+    metaTitleEn: "Gita — Tarot & Love Astrologer | Chat Free – GitaTalk",
+    metaDescEn:
+      "Chat with Gita, GitaTalk's AI tarot astrologer for love and relationships. First chat FREE. Calm, honest guidance — no per-minute meter, 100% private.",
+    metaTitleHi: "गीता — टैरो और प्रेम ज्योतिषी | पहली चैट FREE – GitaTalk",
+    metaDescHi:
+      "गीता से चैट करें — प्रेम और रिश्तों के लिए GitaTalk की AI टैरो ज्योतिषी। पहली चैट FREE। शांत, ईमानदार मार्गदर्शन — कोई प्रति-मिनट चार्ज नहीं, 100% प्राइवेट।",
+    introEn:
+      "Gita is GitaTalk's AI tarot astrologer for love and relationships. She reads the cards calmly and explains what they mean in simple words — no fear, no confusion, and no pressure. People come to her when a relationship feels uncertain and they want an honest, gentle conversation about it.",
+    introHi:
+      "गीता प्रेम और रिश्तों के लिए GitaTalk की AI टैरो ज्योतिषी हैं। वे कार्डों को शांति से पढ़ती हैं और उनका मतलब आसान शब्दों में समझाती हैं — न डर, न उलझन, न दबाव। लोग उनके पास तब आते हैं जब रिश्ता अनिश्चित लगे और वे उस पर ईमानदार, सौम्य बातचीत चाहते हों।",
+    expertiseEn: ["Tarot card reading", "Love and relationship guidance", "Clarity after a breakup", "Daily guidance for the heart"],
+    expertiseHi: ["टैरो कार्ड रीडिंग", "प्रेम और रिश्ते का मार्गदर्शन", "ब्रेकअप के बाद स्पष्टता", "दिल के लिए रोज़ का मार्गदर्शन"],
+    bestForEn: [
+      "Will my relationship survive?",
+      "Should I wait or move on?",
+      "What is my partner really feeling?",
+      "How do I heal after a breakup?",
+    ],
+    bestForHi: [
+      "क्या मेरा रिश्ता बचेगा?",
+      "क्या मुझे इंतज़ार करना चाहिए या आगे बढ़ना चाहिए?",
+      "मेरा साथी सच में क्या महसूस कर रहा है?",
+      "ब्रेकअप के बाद मैं कैसे ठीक होऊँ?",
+    ],
+    faqEn: [
+      {
+        q: "Is Gita a real person?",
+        a: "No. Gita is one of GitaTalk's AI astrologer personas — a tarot specialist designed to talk like a calm, caring human astrologer. She gives guidance, not predictions, and she never asks for your private details beyond what you choose to share in chat.",
+      },
+      {
+        q: "Is the first chat with Gita really free?",
+        a: "Yes. Your first chat on GitaTalk is free. You only need to log in first, so your chat stays saved and private to you.",
+      },
+      {
+        q: "What should I ask Gita?",
+        a: "Anything about love and relationships — a confusing situation, a decision you are avoiding, or simply how to feel calmer about it. The clearer your question, the more useful her answer.",
+      },
+    ],
+    faqHi: [
+      {
+        q: "क्या गीता एक असली इंसान हैं?",
+        a: "नहीं। गीता GitaTalk की AI ज्योतिषी पर्सोना में से एक हैं — टैरो विशेषज्ञ, जो शांत और देखभाल करने वाली मानव ज्योतिषी की तरह बात करने के लिए बनाई गई हैं। वे मार्गदर्शन देती हैं, भविष्यवाणी नहीं, और चैट में आप जो साझा करना चुनें उसके अलावा आपकी निजी जानकारी कभी नहीं माँगतीं।",
+      },
+      {
+        q: "क्या गीता से पहली चैट सच में मुफ्त है?",
+        a: "हाँ। GitaTalk पर आपकी पहली चैट मुफ्त है। बस पहले लॉगिन करना होता है, ताकि आपकी चैट सहेजी रहे और सिर्फ आपकी रहे।",
+      },
+      {
+        q: "गीता से मुझे क्या पूछना चाहिए?",
+        a: "प्रेम और रिश्तों के बारे में कुछ भी — कोई उलझी हुई स्थिति, कोई फैसला जिससे आप बच रहे हैं, या बस उसे लेकर शांत कैसे महसूस करें। आपका सवाल जितना साफ होगा, उनका जवाब उतना उपयोगी होगा।",
+      },
+    ],
+  },
+  {
+    slug: "acharya-kriti",
+    chatId: "kriti",
+    name: "Acharya Kriti",
+    specialty: "Vedic • Kundli",
+    specialtyHi: "वैदिक • कुंडली",
+    rating: 4.8,
+    experience: "7 Years",
+    experienceHi: "7 साल",
+    metaTitleEn: "Acharya Kriti — Vedic Kundli Astrologer | Chat Free – GitaTalk",
+    metaDescEn:
+      "Chat with Acharya Kriti, GitaTalk's AI Vedic astrologer for kundli, dasha and career timing. First chat FREE. No per-minute meter, 100% private.",
+    metaTitleHi: "आचार्य कृति — वैदिक कुंडली ज्योतिषी | पहली चैट FREE – GitaTalk",
+    metaDescHi:
+      "आचार्य कृति से चैट करें — कुंडली, दशा और करियर के समय के लिए GitaTalk की AI वैदिक ज्योतिषी। पहली चैट FREE। कोई प्रति-मिनट चार्ज नहीं, 100% प्राइवेट।",
+    introEn:
+      "Acharya Kriti is GitaTalk's AI Vedic astrologer for kundli. She explains your birth chart in plain language — lagna, planet positions and Vimshottari Dasha — and connects it to the question you actually asked, whether it is about career, marriage or the right time for a decision.",
+    introHi:
+      "आचार्य कृति कुंडली के लिए GitaTalk की AI वैदिक ज्योतिषी हैं। वे आपकी जन्म कुंडली को आसान भाषा में समझाती हैं — लग्न, ग्रहों की स्थिति और विंशोत्तरी दशा — और उसे आपके असली सवाल से जोड़ती हैं, चाहे वह करियर, विवाह या किसी फैसले के सही समय के बारे में हो।",
+    expertiseEn: ["Kundli (birth chart) analysis", "Vimshottari Dasha timing", "Career and job guidance", "Marriage and matching basics"],
+    expertiseHi: ["कुंडली (जन्म कुंडली) विश्लेषण", "विंशोत्तरी दशा का समय", "करियर और नौकरी का मार्गदर्शन", "विवाह और मिलान की बुनियादी जानकारी"],
+    bestForEn: [
+      "What does my kundli say about my career?",
+      "When is a good time for a job change?",
+      "Is this a good time for marriage?",
+      "Which dasha am I in, and what does it mean?",
+    ],
+    bestForHi: [
+      "मेरी कुंडली करियर के बारे में क्या कहती है?",
+      "नौकरी बदलने का अच्छा समय कब है?",
+      "क्या विवाह के लिए यह अच्छा समय है?",
+      "मैं किस दशा में हूँ, और इसका क्या मतलब है?",
+    ],
+    faqEn: [
+      {
+        q: "Is Acharya Kriti a real person?",
+        a: "No. Acharya Kriti is one of GitaTalk's AI astrologer personas — a Vedic kundli specialist. She explains Vedic astrology in simple words and never claims a guaranteed prediction.",
+      },
+      {
+        q: "Do I need my kundli ready before chatting?",
+        a: "It helps, but it is not required. You can make a free kundli first on GitaTalk (name, birth date, time and place), or simply describe your question and she will guide you from there.",
+      },
+      {
+        q: "Is the first chat really free?",
+        a: "Yes. Your first chat on GitaTalk is free. You only need to log in first, so your chat stays saved and private to you.",
+      },
+    ],
+    faqHi: [
+      {
+        q: "क्या आचार्य कृति एक असली इंसान हैं?",
+        a: "नहीं। आचार्य कृति GitaTalk की AI ज्योतिषी पर्सोना में से एक हैं — वैदिक कुंडली विशेषज्ञ। वे वैदिक ज्योतिष को आसान शब्दों में समझाती हैं और कभी पक्की भविष्यवाणी का दावा नहीं करतीं।",
+      },
+      {
+        q: "क्या चैट से पहले मेरी कुंडली तैयार होनी चाहिए?",
+        a: "हो तो मदद मिलती है, पर ज़रूरी नहीं है। आप पहले GitaTalk पर मुफ्त कुंडली बना सकते हैं (नाम, जन्म तिथि, समय और स्थान), या बस अपना सवाल बताएँ और वे वहीं से मार्गदर्शन करेंगी।",
+      },
+      {
+        q: "क्या पहली चैट सच में मुफ्त है?",
+        a: "हाँ। GitaTalk पर आपकी पहली चैट मुफ्त है। बस पहले लॉगिन करना होता है, ताकि आपकी चैट सहेजी रहे और सिर्फ आपकी रहे।",
+      },
+    ],
+  },
+  {
+    slug: "dr-devaki-shastri",
+    chatId: "devaki",
+    name: "Dr Devaki Shastri",
+    specialty: "Vedic • KP System • Celebrity",
+    specialtyHi: "वैदिक • केपी पद्धति • सेलिब्रिटी",
+    rating: 4.9,
+    experience: "15 Years",
+    experienceHi: "15 साल",
+    isCelebrity: true,
+    metaTitleEn: "Dr Devaki Shastri — Vedic & KP Astrologer | Chat Free – GitaTalk",
+    metaDescEn:
+      "Chat with Dr Devaki Shastri, GitaTalk's senior AI astrologer for Vedic and KP astrology, detailed readings and marriage timing. First chat FREE, 100% private.",
+    metaTitleHi: "डॉ. देवकी शास्त्री — वैदिक और केपी ज्योतिषी | पहली चैट FREE – GitaTalk",
+    metaDescHi:
+      "डॉ. देवकी शास्त्री से चैट करें — वैदिक और केपी ज्योतिष, विस्तृत रीडिंग और विवाह के समय के लिए GitaTalk की वरिष्ठ AI ज्योतिषी। पहली चैट FREE, 100% प्राइवेट।",
+    introEn:
+      "Dr Devaki Shastri is GitaTalk's senior AI astrologer for Vedic and KP astrology. With the depth of a 15-year practice behind her persona, she is the one to ask when the question is detailed — a marriage decision, a long-running problem, or a reading that needs patience and precision.",
+    introHi:
+      "डॉ. देवकी शास्त्री वैदिक और केपी ज्योतिष के लिए GitaTalk की वरिष्ठ AI ज्योतिषी हैं। उनके पर्सोना के पीछे 15 साल के अभ्यास की गहराई है — वे उन सवालों के लिए हैं जो विस्तृत हों, जैसे विवाह का फैसला, लंबे समय से चली आ रही समस्या, या धैर्य व सटीकता वाली रीडिंग।",
+    expertiseEn: ["KP (Krishnamurti Paddhati) astrology", "Detailed Vedic readings", "Marriage and relationship timing", "Remedies explained simply"],
+    expertiseHi: ["केपी (कृष्णमूर्ति पद्धति) ज्योतिष", "विस्तृत वैदिक रीडिंग", "विवाह और रिश्ते का समय", "आसान भाषा में समझाए गए उपाय"],
+    bestForEn: [
+      "When will I get married?",
+      "My relationship keeps breaking — why?",
+      "What does KP astrology say about my question?",
+      "Which remedy actually suits me?",
+    ],
+    bestForHi: [
+      "मेरा विवाह कब होगा?",
+      "मेरा रिश्ता बार-बार क्यों टूटता है?",
+      "केपी ज्योतिष मेरे सवाल के बारे में क्या कहता है?",
+      "कौन सा उपाय सच में मेरे लिए सही है?",
+    ],
+    faqEn: [
+      {
+        q: "Is Dr Devaki Shastri a real person?",
+        a: "No. Dr Devaki Shastri is one of GitaTalk's AI astrologer personas — a senior Vedic and KP specialist. She gives detailed, patient guidance, not guaranteed predictions.",
+      },
+      {
+        q: "What is KP astrology?",
+        a: "KP (Krishnamurti Paddhati) is a system of Vedic astrology that uses star-lords and sub-lords to time events precisely. You do not need to understand it — ask your question, and she explains the answer in simple words.",
+      },
+      {
+        q: "Is the first chat really free?",
+        a: "Yes. Your first chat on GitaTalk is free. You only need to log in first, so your chat stays saved and private to you.",
+      },
+      {
+        q: "Will she tell me exact dates?",
+        a: "She can discuss favourable periods from your chart, but no astrologer — human or AI — can guarantee an exact date. Treat timing as guidance for planning, not as a promise.",
+      },
+    ],
+    faqHi: [
+      {
+        q: "क्या डॉ. देवकी शास्त्री एक असली इंसान हैं?",
+        a: "नहीं। डॉ. देवकी शास्त्री GitaTalk की AI ज्योतिषी पर्सोना में से एक हैं — वरिष्ठ वैदिक और केपी विशेषज्ञ। वे विस्तृत, धैर्यपूर्ण मार्गदर्शन देती हैं, पक्की भविष्यवाणी नहीं।",
+      },
+      {
+        q: "केपी ज्योतिष क्या है?",
+        a: "केपी (कृष्णमूर्ति पद्धति) वैदिक ज्योतिष की एक पद्धति है जो घटनाओं का समय बताने के लिए नक्षत्र-स्वामी और उप-स्वामी का उपयोग करती है। आपको इसे समझने की ज़रूरत नहीं है — अपना सवाल पूछें, और वे जवाब आसान शब्दों में समझाएँगी।",
+      },
+      {
+        q: "क्या पहली चैट सच में मुफ्त है?",
+        a: "हाँ। GitaTalk पर आपकी पहली चैट मुफ्त है। बस पहले लॉगिन करना होता है, ताकि आपकी चैट सहेजी रहे और सिर्फ आपकी रहे।",
+      },
+      {
+        q: "क्या वे मुझे सटीक तारीख बताएँगी?",
+        a: "वे आपकी कुंडली से अनुकूल समय पर चर्चा कर सकती हैं, लेकिन कोई भी ज्योतिषी — मानव हो या AI — सटीक तारीख की गारंटी नहीं दे सकता। समय को योजना के लिए मार्गदर्शन मानें, वादा नहीं।",
+      },
+    ],
+  },
+  {
+    slug: "gargi-maa",
+    chatId: "gargi",
+    name: "Gargi Maa",
+    specialty: "Spiritual Healing • Vastu",
+    specialtyHi: "आध्यात्मिक उपचार • वास्तु",
+    rating: 4.9,
+    experience: "25+ Years",
+    experienceHi: "25+ साल",
+    metaTitleEn: "Gargi Maa — Spiritual Healing & Vastu | Chat Free – GitaTalk",
+    metaDescEn:
+      "Chat with Gargi Maa, GitaTalk's AI astrologer for spiritual healing, vastu and peace of mind. First chat FREE. No per-minute meter, 100% private.",
+    metaTitleHi: "गार्गी माँ — आध्यात्मिक उपचार और वास्तु | पहली चैट FREE – GitaTalk",
+    metaDescHi:
+      "गार्गी माँ से चैट करें — आध्यात्मिक उपचार, वास्तु और मन की शांति के लिए GitaTalk की AI ज्योतिषी। पहली चैट FREE। कोई प्रति-मिनट चार्ज नहीं, 100% प्राइवेट।",
+    introEn:
+      "Gargi Maa is GitaTalk's AI astrologer for spiritual healing and vastu. She speaks like a wise elder of the family — calm, warm and practical. People come to her when the house feels heavy, the mind feels restless, or life needs a simple, honest direction.",
+    introHi:
+      "गार्गी माँ आध्यात्मिक उपचार और वास्तु के लिए GitaTalk की AI ज्योतिषी हैं। वे परिवार की बुद्धिमान बुज़ुर्ग की तरह बोलती हैं — शांत, गर्मजोशी भरी और व्यावहारिक। लोग उनके पास तब आते हैं जब घर भारी लगे, मन बेचैन हो, या जीवन को सरल, ईमानदार दिशा चाहिए हो।",
+    expertiseEn: ["Spiritual guidance and healing", "Vastu for home and peace", "Simple, practical remedies", "Calm for stress and worry"],
+    expertiseHi: ["आध्यात्मिक मार्गदर्शन और उपचार", "घर और शांति के लिए वास्तु", "सरल, व्यावहारिक उपाय", "तनाव और चिंता में शांति"],
+    bestForEn: [
+      "There is constant tension at home — what can I do?",
+      "What does vastu say about my home?",
+      "I feel restless and worried all the time.",
+      "Give me a simple daily practice for peace.",
+    ],
+    bestForHi: [
+      "घर में लगातार तनाव रहता है — मैं क्या करूँ?",
+      "वास्तु मेरे घर के बारे में क्या कहता है?",
+      "मैं हर समय बेचैन और चिंतित रहता हूँ।",
+      "शांति के लिए मुझे कोई सरल रोज़ का अभ्यास बताएँ।",
+    ],
+    faqEn: [
+      {
+        q: "Is Gargi Maa a real person?",
+        a: "No. Gargi Maa is one of GitaTalk's AI astrologer personas — a spiritual healing and vastu specialist. She speaks with the warmth of an elder, but she is an AI guide, not a human guru.",
+      },
+      {
+        q: "Can vastu really change my home's energy?",
+        a: "Vastu gives practical suggestions about direction, light and arrangement. Treat them as small, doable changes that make a home feel calmer — not as magic that guarantees results.",
+      },
+      {
+        q: "Is the first chat really free?",
+        a: "Yes. Your first chat on GitaTalk is free. You only need to log in first, so your chat stays saved and private to you.",
+      },
+    ],
+    faqHi: [
+      {
+        q: "क्या गार्गी माँ एक असली इंसान हैं?",
+        a: "नहीं। गार्गी माँ GitaTalk की AI ज्योतिषी पर्सोना में से एक हैं — आध्यात्मिक उपचार और वास्तु विशेषज्ञ। वे एक बुज़ुर्ग की गर्मजोशी से बोलती हैं, लेकिन वे AI मार्गदर्शक हैं, मानव गुरु नहीं।",
+      },
+      {
+        q: "क्या वास्तु सच में मेरे घर की ऊर्जा बदल सकता है?",
+        a: "वास्तु दिशा, रोशनी और व्यवस्था के बारे में व्यावहारिक सुझाव देता है। उन्हें छोटे, किए जा सकने वाले बदलाव मानें जो घर को शांत महसूस कराते हैं — नतीजों की गारंटी देने वाला जादू नहीं।",
+      },
+      {
+        q: "क्या पहली चैट सच में मुफ्त है?",
+        a: "हाँ। GitaTalk पर आपकी पहली चैट मुफ्त है। बस पहले लॉगिन करना होता है, ताकि आपकी चैट सहेजी रहे और सिर्फ आपकी रहे।",
+      },
+    ],
+  },
+];
+
+export function getAstrologer(slug: string): Astrologer | undefined {
+  return ASTROLOGERS.find((a) => a.slug === slug);
+}
+
 // ---- 10-locale localized facts (PR-1 language rule) ----
 // Rashi ke naam, tatva aur swami grah — har locale me standard naam.
 // Ye proper nouns / standard jyotish shabd hain, machine translation nahi.
