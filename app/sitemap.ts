@@ -224,9 +224,26 @@ ASTROLOGERS.forEach((a) => {
   });
 });
 
+  // 8. Blog post: aaj-ka-panchang (Panchang article, EN only for now)
+  // — sirf en = 1 URL. Hindi version abhi aaya nahi hai; aate hi hi URL
+  // chhota follow-up hoga. hreflang me sirf maujood version (en) + x-default.
+  const blogPanchangPostPath = "/blog/aaj-ka-panchang";
+  sitemapEntries.push({
+    url: `${baseUrl}/en${blogPanchangPostPath}`,
+    lastModified: new Date("2026-12-04"),
+    changeFrequency: "weekly",
+    priority: 0.8,
+    alternates: {
+      languages: {
+        en: `${baseUrl}/en${blogPanchangPostPath}`,
+        "x-default": `${baseUrl}/en${blogPanchangPostPath}`,
+      },
+    },
+  });
+
   // 7. /terms अब 10-locale versions में ऊपर infoRoutes में है — bare
   // /en/terms entry हटाई गई (duplicate entry बनती थी)।
 
-  // Total: 180 + 120 + 50 + 10 (blog list) + 2 (Kundli blog post) + 2 (chat blog post) + 2 (how-to-read-your-kundli) = 366 URLs
+  // Total: 180 + 120 + 50 + 10 (blog list) + 2 (Kundli blog post) + 2 (chat blog post) + 2 (how-to-read-your-kundli) + 1 (aaj-ka-panchang, en only) = 367 URLs
   return sitemapEntries;
 }
