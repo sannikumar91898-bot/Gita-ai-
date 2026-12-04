@@ -1,5 +1,5 @@
 // lib/blog.ts — GitaTalk blog posts ka shared data (SEO Phase 1: Kundli +
-// Free Astrologer Chat articles, PR #7 + PR #8 rebased on main).
+// Free Astrologer Chat + Kundli Matching articles, PR #7 + PR #8 rebased on main).
 // Ek hi file se aata hai: blog list page, article page, sitemap.
 // Isliye sitemap aur pages kabhi out-of-sync nahi hote.
 // Content GitaTalk ka apna hai — kisi competitor ka text copy nahi kiya gaya.
@@ -42,6 +42,9 @@ export type BlogPostContent = {
   // Optional CTA button label (chat article: "Start Free Chat").
   // Na ho to article page default label dikhata hai.
   ctaLabel?: string;
+  // Optional per-post related links (blog-to-blog + astrologer profiles).
+  // href lang prefix ke bina — page `/${lang}` jodta hai.
+  relatedLinks?: { href: string; label: string }[];
 };
 
 export type BlogPost = {
@@ -191,6 +194,10 @@ export const BLOG_POSTS: BlogPost[] = [
         ctaTitle: "First Kundli FREE",
         ctaText:
           "Your first 2 uses of every tool are free — no card, no per-minute meter, 100% private. Generate your Kundli, then ask Acharya Kriti about it in your first free chat.",
+        relatedLinks: [
+          { href: "/blog/talk-to-astrologer-for-free", label: "Talk to an astrologer for free — first chat FREE" },
+          { href: "/blog/kundli-matching-guna-milan-explained", label: "Kundli Matching — Guna Milan explained: 36 guna" },
+        ],
       },
       hi: {
         title: "Free AI Kundli Online — अपनी जन्म कुंडली फ्री में बनाएं | GitaTalk",
@@ -328,6 +335,10 @@ export const BLOG_POSTS: BlogPost[] = [
         ctaTitle: "पहली कुंडली FREE",
         ctaText:
           "हर टूल के पहले 2 उपयोग फ्री हैं — कोई कार्ड नहीं, कोई प्रति-मिनट मीटर नहीं, 100% निजी। कुंडली बनाएं, फिर अपनी पहली फ्री चैट में आचार्य कृति से इसके बारे में पूछें।",
+        relatedLinks: [
+          { href: "/blog/talk-to-astrologer-for-free", label: "ज्योतिषी से फ्री में बात करें — पहली चैट FREE" },
+          { href: "/blog/kundli-matching-guna-milan-explained", label: "कुंडली मिलान — गुण मिलान समझें: 36 गुण" },
+        ],
       },
     },
   },
@@ -471,6 +482,10 @@ export const BLOG_POSTS: BlogPost[] = [
         ctaText:
           "Ask Gita about love, Acharya Kriti about your kundli, Dr Devaki Shastri about your career, or Gargi Maa about peace and Vastu — your first chat is FREE, with no per-minute meter.",
         ctaLabel: "Start Free Chat",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "Free AI Kundli — how to make your chart" },
+          { href: "/blog/kundli-matching-guna-milan-explained", label: "Kundli Matching — Guna Milan explained: 36 guna" },
+        ],
       },
       hi: {
         title: "ज्योतिषी से Free में बात करें — पहली Chat FREE, कोई Per-Minute Charge नहीं | GitaTalk",
@@ -606,9 +621,243 @@ export const BLOG_POSTS: BlogPost[] = [
         ctaText:
           "गीता से प्रेम के बारे में, आचार्य कृति से कुंडली के बारे में, डॉ. देवकी शास्त्री से करियर के बारे में, या गार्गी माँ से शांति और वास्तु के बारे में पूछें — आपकी पहली चैट FREE है, बिना किसी पर-मिनट मीटर के।",
         ctaLabel: "Free Chat शुरू करें",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "फ्री AI कुंडली — अपनी कुंडली कैसे बनाएं" },
+          { href: "/blog/kundli-matching-guna-milan-explained", label: "कुंडली मिलान — गुण मिलान समझें: 36 गुण" },
+        ],
       },
     },
   },
+  // Kundli Matching / Guna Milan article (Article #2) — GSC + search demand:
+  // marriage is the most-asked topic; "kundli matching" is the #2 Kundli query.
+  // en + hi full content. GitaTalk's own words — no competitor text copied.
+  {
+    slug: "kundli-matching-guna-milan-explained",
+    datePublished: "2026-12-04",
+    content: {
+      en: {
+        title: "Kundli Matching — Guna Milan Explained: 36 Guna, Mangal Dosha & Nadi Dosha | GitaTalk",
+        description:
+          "Kundli Matching (Guna Milan) explained — the 8 kootas, the 36 guna score, what 18+ means, and Mangal Dosha and Nadi Dosha without fear. Free Kundli Matching — check your Guna Milan score.",
+        intro: [
+          "Free Kundli Matching — check your Guna Milan score. Before a marriage is fixed, most Indian families take one step first: they match the two Kundlis. Not because a number can decide a marriage, but because it is the quickest honest way to see where two people are naturally in tune — and where they will need patience with each other.",
+          "This article explains that step in plain language: what Guna Milan is, the eight kootas that add up to 36 guna, what a score of 18 or more actually means, and the two doshas people fear most — Mangal Dosha and Nadi Dosha — with their cancellations, not just their names. GitaTalk's Matching tool does the same calculation from real astronomical positions (Swiss Ephemeris, Lahiri ayanamsha): you enter both birth details, and it shows the score koota by koota, so you can see the reasons, not just the total.",
+        ],
+        sections: [
+          {
+            heading: "What is Kundli Matching (Guna Milan)?",
+            paragraphs: [
+              "Kundli Matching compares the birth charts of two people — usually a prospective bride and groom — before marriage. In North India the standard method is Ashtakoota, also called Guna Milan: eight factors, or kootas, are scored, and the total is out of 36 guna. The comparison is based mainly on the Moon: the Moon sign (Chandra Rashi) and the birth Nakshatra of each person, because the Moon moves slowly enough to describe temperament, and the Nakshatra describes nature in finer detail.",
+              "Other traditions exist — South India also uses the ten Poruthams, and Kerala uses Dasakoota — but the 36-guna Ashtakoota is the method most families ask about first, and it is the one GitaTalk's Matching tool calculates. Whatever the method, remember what matching is and is not: it is a screening input, a way to spot friction early. It is not a verdict on whether two people can be happy together — that depends on the two people, their families, and the whole of both charts, not on one number.",
+              "A match is made from both birth details — date, time and place for each person. The Moon sign and Nakshatra change slowly, so even an approximate birth time usually gives the right Guna Milan score. But the deeper reading — the 7th house of each chart, the Dasha running for each person — needs the exact time, because the Lagna changes with it. If you only know the date, start with the score; if you know the time, read the score together with both 7th houses.",
+            ],
+          },
+          {
+            heading: "The 8 kootas and 36 guna — the full table",
+            paragraphs: [
+              "Each koota checks one thing about the pair, and each has its own maximum. Added together, they make 36. Here is the whole system at a glance:",
+            ],
+            table: {
+              headers: ["Koota", "Points", "What it checks"],
+              rows: [
+                ["Varna", "1", "Temperament and ego — whether the two natures sit comfortably together."],
+                ["Vashya", "2", "Mutual attraction and influence — who leans towards whom."],
+                ["Tara", "3", "Birth-star compatibility — the count between the two Nakshatras, linked to health and wellbeing."],
+                ["Yoni", "4", "Physical and intimate compatibility — the animal symbol of each Nakshatra."],
+                ["Graha Maitri", "5", "Mental compatibility — whether the lords of the two Moon signs are friends."],
+                ["Gana", "6", "Temperament by gana — Deva, Manushya or Rakshasa nature of each Nakshatra."],
+                ["Bhakoot", "7", "The distance between the two Moon signs — harmony of daily life."],
+                ["Nadi", "8", "The largest single koota — the Nadi group of each Nakshatra, traditionally linked to health and children."],
+              ],
+            },
+          },
+          {
+            heading: "What does the score mean? 18+ and the bands",
+            paragraphs: [
+              "The total is read in bands, and the most important line in the whole system is 18 — half of 36. A score of 18 or more is traditionally considered good enough to proceed, and the higher the score, the smoother the match is expected to be. But a band is a guide, not a gate:",
+            ],
+            bullets: [
+              "28–36 — Excellent. The charts agree on most things; expect natural understanding, with small adjustments.",
+              "18–27 — Good and workable. This is where most real marriages sit. Read which kootas scored low — a low Bhakoot is a different conversation from a low Nadi — and talk about those, not the total.",
+              "Below 18 — Needs care, not rejection. Check the two doshas below first, then read both partners' 7th houses and running Dashas. A low score with strong 7th houses and a good Dasha reads very differently from the same score with a weak 7th house.",
+              "0 in Nadi or Bhakoot — Look closer, not away. These two kootas carry the most points, so a zero here pulls the total down hard. But both have classical cancellations — a zero is a prompt to check the full rules, not a final answer.",
+            ],
+          },
+          {
+            heading: "Mangal Dosha (Manglik) — what it is, and when it cancels",
+            paragraphs: [
+              "Mangal Dosha, or being Manglik, means Mars sits in the 1st, 2nd, 4th, 7th, 8th or 12th house of the chart. It is said to bring heat and friction into marriage — quick temper, sharp words, impatience — and it is the single most common reason a match is questioned. It is also the most commonly misunderstood: a Manglik label on a quick check is often not Manglik at all once the full rules are applied.",
+              "Classical texts list many cancellations (parihar). Mars in its own sign or exalted, Mars in certain houses for certain Lagnas, Jupiter's aspect softening Mars, and the partner's chart also carrying Mangal Dosha — each of these can cancel or greatly reduce the dosha. The first step is always to check whether the dosha is truly present and whether a cancellation applies, before anyone worries at all. GitaTalk's Matching tool shows the Manglik check alongside the score, so you can see it in context instead of hearing the word alone.",
+              "If one partner is Manglik and the other is not, do not decide on that fact alone. Read both charts' 7th houses, check the cancellations, and ask in the chat what the combination means in your current Dasha. A dosha explained in context is a tenth as frightening as a dosha named without one.",
+            ],
+          },
+          {
+            heading: "Nadi Dosha — the 8-point koota people fear most",
+            paragraphs: [
+              "Nadi is the largest koota — 8 of the 36 points — so it is the one that moves the total most. Each Nakshatra belongs to one of three Nadi groups (Adi, Madhya, Antya). If both partners fall in the same Nadi, the koota scores 0 out of 8: that is Nadi Dosha. In tradition it is linked to health and children, which is why families take it seriously — and why it frightens people more than any other single koota.",
+              "But Nadi Dosha also has classical exceptions, and they are common: the same Nadi with different Nakshatras, the same Nakshatra with different padas, and several combinations where the Moon signs differ in a way that cancels the dosha. A zero in Nadi is a reason to read the full rules carefully, not a reason to stop. If you are unsure, bring both charts to the free chat and ask directly — a Nadi result explained with its exceptions is a very different thing from a Nadi result stated as one number.",
+            ],
+          },
+          {
+            heading: "What to do after the score — 5 questions for your chat",
+            paragraphs: [
+              "A score is the beginning of the conversation, not the end of it. Take both charts to the chat and ask questions a table cannot answer:",
+            ],
+            bullets: [
+              "Which kootas scored low in our match — and what do those low scores mean in daily life, not just on paper?",
+              "Is the Mangal Dosha in either chart actually present, and is there a cancellation we should know about?",
+              "Our Nadi is the same — does an exception apply to us, and what should we check next?",
+              "Both of our 7th houses together — what do they say about the timing and nature of the marriage?",
+              "What is the one practical step — a habit, a conversation, a small remedy — we can start this week?",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "How many guna should match for marriage?",
+            a: "Traditionally, 18 or more out of 36 is considered good enough to proceed, and 28 or more is considered excellent. Below 18 does not mean the marriage cannot happen — it means check the doshas, both partners' 7th houses and running Dashas before deciding. The score is one input, not a verdict.",
+          },
+          {
+            q: "My score is below 18 — is the marriage impossible?",
+            a: "No. A low total usually comes from one or two kootas scoring zero — most often Nadi or Bhakoot — and both have classical cancellations. Read which kootas pulled the score down, check whether an exception applies, and look at both 7th houses and Dashas. If you are still unsure, ask in the free chat with both charts.",
+          },
+          {
+            q: "One of us is Manglik and the other is not — what now?",
+            a: "Check the cancellation rules first: Mars in its own or exalted sign, Jupiter's aspect, and the Lagna-specific exceptions can cancel Mangal Dosha entirely. Many charts that look Manglik on a quick check are not Manglik under the full rules. Do not decide on the label alone — check the chart, then ask in the chat.",
+          },
+          {
+            q: "Do I need the exact birth time for matching?",
+            a: "For the Guna Milan score itself, usually not — the Moon sign and Nakshatra move slowly, so the birth date alone often gives the right score. For the deeper reading — the Lagna, the 7th house and the Dasha of each person — the exact time matters a lot. Start with the score, then add the time when you can.",
+          },
+          {
+            q: "Does Guna Milan work for love marriage as well as arranged marriage?",
+            a: "Yes — the eight kootas are the same either way, because they compare the two charts, not how the two people met. The 5th house adds the love dimension: a strong 5th house connected to the 7th often points to a love marriage. The score never judges how you met; it only shows where the two charts agree.",
+          },
+        ],
+        ctaTitle: "Free Kundli Matching",
+        ctaText:
+          "Free Kundli Matching — check your Guna Milan score. Your first 2 uses of every tool are free — no card, no per-minute meter. Match the two charts, read the score koota by koota, then ask Acharya Kriti or Gita what it means for you in your first free chat.",
+        ctaLabel: "Ask in your first free chat",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "Free AI Kundli — how to make your chart" },
+          { href: "/blog/talk-to-astrologer-for-free", label: "Talk to an astrologer for free — first chat FREE" },
+          { href: "/astrologers/acharya-kriti", label: "Acharya Kriti — Vedic & Kundli specialist" },
+          { href: "/astrologers/gita", label: "Gita — Tarot & Love astrologer" },
+        ],
+      },
+      hi: {
+        title: "कुंडली मिलान — गुण मिलान समझें: 36 गुण, मंगल दोष और नाड़ी दोष | GitaTalk",
+        description:
+          "कुंडली मिलान (गुण मिलान) समझें — 8 कूट, 36 गुण का स्कोर, 18+ का मतलब, और मंगल दोष व नाड़ी दोष बिना डर के। फ्री कुंडली मिलान — अपना गुण मिलान स्कोर देखें।",
+        intro: [
+          "फ्री कुंडली मिलान — अपना गुण मिलान स्कोर देखें। शादी तय होने से पहले ज़्यादातर भारतीय परिवार एक कदम पहले उठाते हैं: दोनों की कुंडलियों का मिलान। इसलिए नहीं कि कोई संख्या शादी तय कर सकती है, बल्कि इसलिए कि यह जानने का सबसे तेज़ ईमानदार तरीका है कि दोनों में स्वाभाविक तालमेल कहाँ है — और कहाँ एक-दूसरे के साथ धैर्य रखना होगा।",
+          "इस लेख में वह कदम सरल भाषा में समझाया गया है: गुण मिलान क्या है, वे आठ कूट जो मिलकर 36 गुण बनते हैं, 18 या उससे ज़्यादा का स्कोर असल में क्या मतलब रखता है, और वे दो दोष जिनसे लोग सबसे ज़्यादा डरते हैं — मंगल दोष और नाड़ी दोष — उनके परिहार के साथ, सिर्फ उनके नाम के साथ नहीं। GitaTalk का मिलान टूल वही गणना असली खगोलीय स्थितियों (Swiss Ephemeris, लाहिरी अयनांश) से करता है: दोनों की जन्म जानकारी डालें, और वह स्कोर कूटा दर कूटा दिखाता है, ताकि आप कारण देख सकें, सिर्फ कुल अंक नहीं।",
+        ],
+        sections: [
+          {
+            heading: "कुंडली मिलान (गुण मिलान) क्या है?",
+            paragraphs: [
+              "कुंडली मिलान में दो लोगों की जन्म कुंडलियों की तुलना की जाती है — आमतौर पर होने वाले दूल्हा-दुल्हन की — शादी से पहले। उत्तर भारत में मानक विधि अष्टकूट है, जिसे गुण मिलान भी कहते हैं: आठ कारकों, या कूटों, को अंक दिए जाते हैं, और कुल 36 गुणों में से होता है। तुलना मुख्य रूप से चंद्रमा पर आधारित है: हर व्यक्ति की चंद्र राशि और जन्म नक्षत्र, क्योंकि चंद्रमा धीरे-धीरे चलता है और स्वभाव बताता है, और नक्षत्र स्वभाव को और बारीकी से बताता है।",
+              "दूसरी परंपराएँ भी हैं — दक्षिण भारत में दस पोरुथम भी इस्तेमाल होते हैं, और केरल में दशकूट — पर 36 गुणों वाला अष्टकूट वह विधि है जिसके बारे में ज़्यादातर परिवार पहले पूछते हैं, और यही वह विधि है जिसकी गणना GitaTalk का मिलान टूल करता है। विधि कोई भी हो, याद रखें कि मिलान क्या है और क्या नहीं: यह एक जाँच का साधन है, टकराव को जल्दी पहचानने का तरीका। यह फैसला नहीं है कि दो लोग साथ खुश रह सकते हैं या नहीं — यह दोनों लोगों, उनके परिवारों और दोनों कुंडलियों के पूरे योग पर निर्भर करता है, किसी एक संख्या पर नहीं।",
+              "मिलान दोनों की जन्म जानकारी से बनता है — हर व्यक्ति की तारीख, समय और स्थान। चंद्र राशि और नक्षत्र धीरे-धीरे बदलते हैं, इसलिए अंदाज़े वाला जन्म समय भी आमतौर पर सही गुण मिलान स्कोर देता है। पर गहरी व्याख्या — हर कुंडली का 7वां भाव, हर व्यक्ति की चल रही दशा — के लिए सटीक समय चाहिए, क्योंकि लग्न उसी से बदलता है। अगर सिर्फ तारीख पता है, तो स्कोर से शुरू करें; अगर समय पता है, तो स्कोर को दोनों के 7वें भावों के साथ पढ़ें।",
+            ],
+          },
+          {
+            heading: "8 कूट और 36 गुण — पूरी तालिका",
+            paragraphs: [
+              "हर कूट दो लोगों के बारे में एक चीज़ जाँचता है, और हर एक का अपना अधिकतम अंक है। सब मिलकर 36 बनते हैं। पूरी प्रणाली एक नज़र में:",
+            ],
+            table: {
+              headers: ["कूट", "अंक", "यह क्या जाँचता है"],
+              rows: [
+                ["वर्ण", "1", "स्वभाव और अहं — दोनों के स्वभाव साथ में आराम से बैठते हैं या नहीं।"],
+                ["वश्य", "2", "आपसी आकर्षण और प्रभाव — कौन किसकी ओर झुकता है।"],
+                ["तारा", "3", "जन्म नक्षत्रों की अनुकूलता — दोनों नक्षत्रों के बीच की गिनती, स्वास्थ्य और सुख से जुड़ी।"],
+                ["योनि", "4", "शारीरिक और दांपत्य अनुकूलता — हर नक्षत्र का पशु प्रतीक।"],
+                ["ग्रह मैत्री", "5", "मानसिक अनुकूलता — दोनों चंद्र राशियों के स्वामी मित्र हैं या नहीं।"],
+                ["गण", "6", "गण के अनुसार स्वभाव — हर नक्षत्र का देव, मनुष्य या राक्षस गण।"],
+                ["भकूट", "7", "दोनों चंद्र राशियों के बीच की दूरी — रोज़मर्रा के जीवन का सामंजस्य।"],
+                ["नाड़ी", "8", "सबसे बड़ा एकल कूट — हर नक्षत्र का नाड़ी समूह, परंपरा में स्वास्थ्य और संतान से जुड़ा।"],
+              ],
+            },
+          },
+          {
+            heading: "स्कोर का मतलब क्या है? 18+ और उसके स्तर",
+            paragraphs: [
+              "कुल अंक स्तरों में पढ़ा जाता है, और पूरी प्रणाली की सबसे अहम रेखा 18 है — 36 का आधा। 18 या उससे ज़्यादा का स्कोर परंपरा में आगे बढ़ने के लिए अच्छा माना जाता है, और जितना ऊँचा स्कोर, उतना सहज मिलान। पर स्तर एक मार्गदर्शक है, दरवाज़ा नहीं:",
+            ],
+            bullets: [
+              "28–36 — उत्तम। कुंडलियाँ ज़्यादातर बातों पर सहमत हैं; छोटे-मोटे समायोजन के साथ स्वाभाविक समझ की उम्मीद करें।",
+              "18–27 — अच्छा और चलने लायक। ज़्यादातर असली विवाह यहीं बैठते हैं। देखें कि कौन से कूट कम आए — कम भकूट और कम नाड़ी अलग-अलग बातचीत हैं — और कुल अंक पर नहीं, उन पर बात करें।",
+              "18 से कम — सावधानी चाहिए, ठुकराना नहीं। पहले नीचे वाले दोनों दोष देखें, फिर दोनों के 7वें भाव और चल रही दशाएँ पढ़ें। मज़बूत 7वें भाव और अच्छी दशा वाला कम स्कोर, कमज़ोर 7वें भाव वाले उसी स्कोर से बहुत अलग पढ़ा जाता है।",
+              "नाड़ी या भकूट में 0 — दूर नहीं, गौर से देखें। इन दोनों कूटों में सबसे ज़्यादा अंक हैं, इसलिए यहाँ शून्य कुल अंक को ज़ोर से नीचे खींचता है। पर दोनों के शास्त्रीय परिहार हैं — शून्य पूरे नियम जाँचने का संकेत है, अंतिम जवाब नहीं।",
+            ],
+          },
+          {
+            heading: "मंगल दोष (मांगलिक) — यह क्या है, और कब इसका परिहार होता है",
+            paragraphs: [
+              "मंगल दोष, या मांगलिक होना, का मतलब है कि मंगल कुंडली के 1ले, 2रे, 4थे, 7वें, 8वें या 12वें भाव में बैठा है। कहा जाता है कि यह विवाह में गर्मी और टकराव लाता है — जल्दी गुस्सा, तीखे शब्द, अधीरता — और यही सबसे आम वजह है कि मिलान पर सवाल उठता है। यह सबसे ज़्यादा गलत समझा जाने वाला दोष भी है: जल्दी वाली जाँच पर मांगलिक लगा लेबल पूरे नियम लगाने पर अक्सर मांगलिक ही नहीं निकलता।",
+              "शास्त्रीय ग्रंथों में कई परिहार लिखे हैं। मंगल का अपनी राशि में या उच्च का होना, कुछ लग्नों के लिए कुछ भावों में मंगल, गुरु की दृष्टि से मंगल का नरम पड़ना, और साथी की कुंडली में भी मंगल दोष होना — इनमें से हर एक दोष को रद्द कर सकता है या बहुत कम कर सकता है। पहला कदम हमेशा यह जाँचना है कि दोष सच में है भी या नहीं, और परिहार लागू होता है या नहीं — चिंता करने से पहले। GitaTalk का मिलान टूल मांगलिक जाँच को स्कोर के साथ दिखाता है, ताकि आप उसे संदर्भ में देख सकें, अकेले शब्द सुनकर नहीं।",
+              "अगर एक साथी मांगलिक है और दूसरा नहीं, तो सिर्फ इस बात पर फैसला न लें। दोनों कुंडलियों के 7वें भाव पढ़ें, परिहार जाँचें, और चैट में पूछें कि आपकी वर्तमान दशा में इस योग का क्या मतलब है। संदर्भ में समझाया गया दोष, बिना संदर्भ के बताए गए दोष से दस गुना कम डरावना होता है।",
+            ],
+          },
+          {
+            heading: "नाड़ी दोष — वह 8 अंकों वाला कूट जिससे लोग सबसे ज़्यादा डरते हैं",
+            paragraphs: [
+              "नाड़ी सबसे बड़ा कूट है — 36 में से 8 अंक — इसलिए यह कुल अंक को सबसे ज़्यादा हिलाता है। हर नक्षत्र तीन नाड़ी समूहों (आदि, मध्य, अंत्य) में से एक में आता है। अगर दोनों साथी एक ही नाड़ी में पड़ें, तो इस कूट में 0 में से 8 अंक मिलते हैं: यही नाड़ी दोष है। परंपरा में यह स्वास्थ्य और संतान से जुड़ा है, इसीलिए परिवार इसे गंभीरता से लेते हैं — और इसीलिए यह किसी भी एक कूट से ज़्यादा डराता है।",
+              "पर नाड़ी दोष के भी शास्त्रीय अपवाद हैं, और वे आम हैं: एक ही नाड़ी पर अलग नक्षत्र, एक ही नक्षत्र पर अलग चरण (पाद), और कई योग जहाँ चंद्र राशियाँ अलग तरह से होने पर दोष रद्द हो जाता है। नाड़ी में शून्य पूरे नियमों को ध्यान से पढ़ने की वजह है, रुकने की वजह नहीं। अगर शक हो, तो दोनों कुंडलियाँ फ्री चैट में ले जाएं और सीधे पूछें — अपवादों के साथ समझाया गया नाड़ी परिणाम, एक संख्या के रूप में बताए गए नाड़ी परिणाम से बहुत अलग चीज़ है।",
+            ],
+          },
+          {
+            heading: "स्कोर के बाद क्या करें — चैट के लिए 5 सवाल",
+            paragraphs: [
+              "स्कोर बातचीत की शुरुआत है, उसका अंत नहीं। दोनों कुंडलियाँ चैट में ले जाएं और वे सवाल पूछें जिनका जवाब कोई तालिका नहीं दे सकती:",
+            ],
+            bullets: [
+              "हमारे मिलान में कौन से कूट कम आए — और कागज़ पर नहीं, रोज़मर्रा की ज़िंदगी में उन कम अंकों का क्या मतलब है?",
+              "किसी भी कुंडली में मंगल दोष सच में है भी या नहीं, और क्या कोई परिहार है जो हमें जानना चाहिए?",
+              "हमारी नाड़ी एक ही है — क्या हम पर कोई अपवाद लागू होता है, और आगे क्या जाँचना चाहिए?",
+              "हम दोनों के 7वें भाव साथ में — विवाह के समय और स्वभाव के बारे में वे क्या कहते हैं?",
+              "वह एक व्यावहारिक कदम क्या है — कोई आदत, कोई बातचीत, कोई छोटा उपाय — जो हम इस हफ़्ते शुरू कर सकते हैं?",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "शादी के लिए कितने गुण मिलने चाहिए?",
+            a: "परंपरा में 36 में से 18 या उससे ज़्यादा आगे बढ़ने के लिए अच्छा माना जाता है, और 28 या उससे ज़्यादा उत्तम माना जाता है। 18 से कम का मतलब यह नहीं है कि शादी नहीं हो सकती — इसका मतलब है कि फैसला लेने से पहले दोष, दोनों के 7वें भाव और चल रही दशाएँ देखें। स्कोर एक साधन है, फैसला नहीं।",
+          },
+          {
+            q: "मेरा स्कोर 18 से कम है — क्या शादी असंभव है?",
+            a: "नहीं। कम कुल अंक आमतौर पर एक या दो कूटों के शून्य आने से होता है — सबसे अक्सर नाड़ी या भकूट — और दोनों के शास्त्रीय परिहार हैं। देखें कि किन कूटों ने स्कोर नीचे खींचा, जाँचें कि कोई अपवाद लागू होता है या नहीं, और दोनों के 7वें भाव व दशाएँ देखें। अगर फिर भी शक हो, तो दोनों कुंडलियों के साथ फ्री चैट में पूछें।",
+          },
+          {
+            q: "हम में से एक मांगलिक है और दूसरा नहीं — अब क्या करें?",
+            a: "पहले परिहार के नियम जाँचें: मंगल का अपनी या उच्च राशि में होना, गुरु की दृष्टि, और लग्न के अनुसार अपवाद मंगल दोष को पूरी तरह रद्द कर सकते हैं। जल्दी वाली जाँच पर मांगलिक दिखने वाली कई कुंडलियाँ पूरे नियमों से मांगलिक नहीं निकलतीं। सिर्फ लेबल पर फैसला न लें — कुंडली जाँचें, फिर चैट में पूछें।",
+          },
+          {
+            q: "मिलान के लिए सटीक जन्म समय चाहिए क्या?",
+            a: "गुण मिलान स्कोर के लिए आमतौर पर नहीं — चंद्र राशि और नक्षत्र धीरे-धीरे बदलते हैं, इसलिए सिर्फ जन्म तारीख से भी अक्सर सही स्कोर मिल जाता है। गहरी व्याख्या — लग्न, 7वां भाव और हर व्यक्ति की दशा — के लिए सटीक समय बहुत मायने रखता है। स्कोर से शुरू करें, फिर जब समय मिले तो उसे जोड़ें।",
+          },
+          {
+            q: "क्या गुण मिलान प्रेम विवाह में भी काम करता है, जैसे तयशुदा विवाह में?",
+            a: "हाँ — आठों कूट दोनों तरह से एक ही हैं, क्योंकि वे दोनों कुंडलियों की तुलना करते हैं, यह नहीं कि दोनों कैसे मिले। 5वां भाव प्रेम का आयाम जोड़ता है: मज़बूत 5वां भाव जो 7वें से जुड़ा हो, वह अक्सर प्रेम विवाह की ओर इशारा करता है। स्कोर कभी यह नहीं आँकता कि आप कैसे मिले; वह सिर्फ दिखाता है कि दोनों कुंडलियाँ कहाँ सहमत हैं।",
+          },
+        ],
+        ctaTitle: "फ्री कुंडली मिलान",
+        ctaText:
+          "फ्री कुंडली मिलान — अपना गुण मिलान स्कोर देखें। हर टूल के पहले 2 उपयोग फ्री हैं — कोई कार्ड नहीं, कोई प्रति-मिनट मीटर नहीं। दोनों कुंडलियों का मिलान करें, स्कोर कूटा दर कूटा पढ़ें, फिर अपनी पहली फ्री चैट में आचार्य कृति या गीता से पूछें कि आपके लिए इसका क्या मतलब है।",
+        ctaLabel: "अपनी पहली फ्री चैट में पूछें",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "फ्री AI कुंडली — अपनी कुंडली कैसे बनाएं" },
+          { href: "/blog/talk-to-astrologer-for-free", label: "ज्योतिषी से फ्री में बात करें — पहली चैट FREE" },
+          { href: "/astrologers/acharya-kriti", label: "आचार्य कृति — वैदिक और कुंडली विशेषज्ञ" },
+          { href: "/astrologers/gita", label: "गीता — टैरो और प्रेम ज्योतिषी" },
+        ],
+      },
+    },
+  },
+
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

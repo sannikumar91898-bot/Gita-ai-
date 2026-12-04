@@ -196,6 +196,11 @@ export default function BlogArticlePage({
                 {isHi ? "आज का राशिफल देखें" : "See today's horoscope"}
               </Link>
             </li>
+            {content.relatedLinks?.map((link) => (
+              <li key={link.href}>
+                <Link href={`/${lang}${link.href}`}>{link.label}</Link>
+              </li>
+            ))}
           </ul>
         </nav>
       </article>
