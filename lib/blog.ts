@@ -1,5 +1,5 @@
 // lib/blog.ts — GitaTalk blog posts ka shared data (SEO Phase 1: Kundli +
-// Free Astrologer Chat articles, PR #7 + PR #8 rebased on main).
+// Free Astrologer Chat + How to Read Your Kundli articles, PR #7 + PR #8 rebased on main).
 // Ek hi file se aata hai: blog list page, article page, sitemap.
 // Isliye sitemap aur pages kabhi out-of-sync nahi hote.
 // Content GitaTalk ka apna hai — kisi competitor ka text copy nahi kiya gaya.
@@ -42,6 +42,9 @@ export type BlogPostContent = {
   // Optional CTA button label (chat article: "Start Free Chat").
   // Na ho to article page default label dikhata hai.
   ctaLabel?: string;
+  // Optional per-post related links (this article: Kundli blog + astrologer
+  // profiles). href lang prefix ke bina — page `/${lang}` jodta hai.
+  relatedLinks?: { href: string; label: string }[];
 };
 
 export type BlogPost = {
@@ -606,6 +609,260 @@ export const BLOG_POSTS: BlogPost[] = [
         ctaText:
           "गीता से प्रेम के बारे में, आचार्य कृति से कुंडली के बारे में, डॉ. देवकी शास्त्री से करियर के बारे में, या गार्गी माँ से शांति और वास्तु के बारे में पूछें — आपकी पहली चैट FREE है, बिना किसी पर-मिनट मीटर के।",
         ctaLabel: "Free Chat शुरू करें",
+      },
+    },
+  },
+
+  {
+    slug: "how-to-read-your-kundli",
+    datePublished: "2026-12-04",
+    content: {
+      en: {
+        title: "How to Read Your Kundli — Job, Marriage & Dasha Timing | GitaTalk",
+        description:
+          "Learn how to read your Kundli step by step — Lagna, Moon sign, 10th house for job, 7th house for marriage, and Vimshottari Dasha timing. Calculated with Swiss Ephemeris and Lahiri ayanamsha. First Kundli FREE.",
+        intro: [
+          "First Kundli FREE — make your Kundli, then learn to read it. Most people who get a Kundli made stop at the first page: a square chart full of numbers and abbreviations they cannot read. This article is the second half of that first step — how to read the chart you already have, so you can answer the two questions almost everyone asks first: when will I get a job, and when will I get married?",
+          "You do not need to memorise hundreds of rules. Read in the right order — Lagna first, then the Moon, then the house of your question, then the Dasha running now — and the chart starts to make sense. Everything below is written in GitaTalk's own words, from your own chart's logic: calm, practical, and honest about what astrology can and cannot say. No fear, no guaranteed dates, and nothing to buy.",
+        ],
+        sections: [
+          {
+            heading: "What your Kundli actually is",
+            paragraphs: [
+              "A Kundli is a map of the sky at the exact moment you were born — your date of birth, your time of birth, and your place of birth. Change any one of the three and the map changes: the time sets your Lagna, the place sets the exact rising point, and the date sets where the planets stood. That is why a Kundli made from the right details is personal in a way a newspaper horoscope can never be — it is your sky, not everyone's sky for that month.",
+              "Four things make up the map. The Lagna, or ascendant, is the sign rising on the eastern horizon at your birth — it is the starting point of the whole chart, and the first house. The twelve houses (bhavas) are the twelve areas of life — career, marriage, money, health, family, education — each one a lens on one part of your life. The nine grahas — Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu and Ketu — are the actors, each one placed in a sign and a house. And your Moon sign (Chandra Rashi) with its Nakshatra is the lunar mansion the Moon was passing through — the basis of your emotional nature and of most name and nature readings.",
+              "GitaTalk calculates all of this from real astronomical positions — the Swiss Ephemeris — corrected with the Lahiri ayanamsha, the standard of Indian Vedic astrology. The calculation is deterministic, which means it can be checked: the same birth details in any correct ephemeris give the same planetary positions. What you are reading here is how to understand that map — the interpretation is traditional Jyotish, written as guidance and possibility, never as a fixed prediction.",
+            ],
+          },
+          {
+            heading: "Read your Kundli in this order",
+            paragraphs: [
+              "A chart looks complicated only when you try to read everything at once. Read it in this order, and each step narrows the next one:",
+            ],
+            bullets: [
+              "Lagna first. The ascendant sets the whole chart — which sign rules each house, and which planet is your chart's lord. Everything else is read relative to the Lagna.",
+              "Then your Moon sign and Nakshatra. This is your emotional nature — how you feel, react and need reassurance. It is also what your daily rashifal is loosely based on, so knowing it tells you which rashifal is actually yours.",
+              "Then houses before planets. Go to the house of your question first — the 10th for career, the 7th for marriage — and only then look at which planets sit there and which planet rules that house. A planet matters because of the house it touches, not on its own.",
+              "Then the Navamsa (D9) check. The D9 chart is the divisional chart of marriage and inner strength: a planet that looks weak in the main chart but strong in D9 is steadier than it first appears, and the reverse is also true. For marriage questions especially, read the main chart and the D9 together.",
+            ],
+          },
+          {
+            heading: "Job: 'Job kab milegi?' — read the 10th house",
+            paragraphs: [
+              "Career questions are the most common reason people open a Kundli, and the 10th house is where they are answered. The 10th house (Karma Bhava) is the house of career, profession and public standing. Read three things, in this order: the 10th house itself — which sign is there, and which planets sit in it; the 10th lord — the planet that rules that sign, and where it sits in the chart; and the D10 chart (Dashamsa), the divisional chart of career, which shows the same question at a finer grain.",
+              "A strong 10th lord placed well, supported by a favourable Dasha, is the classic combination for a stable career rise. A 10th lord in the 6th, 8th or 12th house does not mean 'no job' — it usually means the path is indirect: service roles, research, work behind the scenes, or a career that grows after a delay. Saturn's influence on the 10th often means slow, steady building rather than a quick break. Read the combination, not a single placement.",
+              "And the timing question — 'job kab milegi?' — is answered by the Dasha, not by one planet. A good 10th house in a difficult Dasha still moves slowly; an average 10th house in a strong Jupiter or Venus period can open doors faster than the chart alone suggests. That is why the timing section below matters more than any single house: the Dasha tells you when the chart's promises are switched on.",
+            ],
+          },
+          {
+            heading: "Marriage: 'Shaadi kab hogi?' — read the 7th house",
+            paragraphs: [
+              "Marriage is read from the 7th house (Kalatra Bhava) — the house of partnership. As with career, read three things: the 7th house itself, the 7th lord and where it sits, and the two planets that colour marriage most — Venus, which shows love, attraction and harmony, and Jupiter, which shows the blessing and wisdom of the partnership. Then check the Navamsa (D9): in classical reading, the D9 is the final word on how a marriage actually feels, beyond what the main chart promises.",
+              "For timing, the same rule applies as for jobs: the Dasha of the 7th lord, or of Venus or Jupiter, is usually when marriage-related events gather momentum — a proposal, a meeting, a decision. The 5th house adds the love dimension: a strong 5th house with a connected 7th often points to a love marriage; a strong 7th with a quiet 5th usually points to an arranged one. Neither is better — they are two different roads to the same house.",
+              "If you are checking compatibility with a specific person, the Kundli Matching tool compares the two charts — Guna Milan across 36 points — and shows you, koota by koota, where the match is strong and where it needs care. A matching score is a screening input, not a verdict on the marriage; read it together with both partners' 7th houses and Dashas, not instead of them.",
+            ],
+          },
+          {
+            heading: "Timing: Vimshottari Dasha — what it says, and what it cannot promise",
+            paragraphs: [
+              "The Vimshottari Dasha is the timing system of Vedic astrology: your life is divided into planetary periods, each ruled by one planet, and each period is divided again into Antardashas — periods within periods. The planet ruling your current Mahadasha sets the theme of this phase of your life; the Antardasha sets the flavour inside it. A job question, a marriage question and a dosha question all change their answer depending on which Dasha is running — that is why the first thing a good reading does is check the Dasha.",
+              "The nine Mahadashas, in their classical order and length, are:",
+            ],
+            table: {
+              headers: ["Mahadasha lord", "Length (years)", "What this period usually brings"],
+              rows: [
+                ["Ketu", "7", "Detachment, endings, spiritual turning points; a time to let go of what no longer fits."],
+                ["Venus", "20", "Comfort, love, marriage, art and luxury; often the most materially pleasant period."],
+                ["Sun", "6", "Authority, recognition, father and career visibility; a time to be seen."],
+                ["Moon", "10", "Emotions, home, mother and public favour; feelings run the show."],
+                ["Mars", "7", "Energy, courage, property and competition; a time to act and to push."],
+                ["Rahu", "18", "Ambition, foreign things, sudden change; big swings, up and down."],
+                ["Jupiter", "16", "Wisdom, growth, children and good fortune; often the steadiest period for progress."],
+                ["Saturn", "19", "Hard work, discipline, delays that teach; slow but lasting results."],
+                ["Mercury", "17", "Learning, business, communication and skill; a time to study and to trade."],
+              ],
+            },
+          },
+          {
+            heading: "Doshas without fear — Mangal, Kaal Sarp, Sade Sati",
+            paragraphs: [
+              "Three words frighten more Kundli owners than anything else in astrology — Mangal Dosha, Kaal Sarp and Sade Sati. All three are real combinations in classical astrology. None of them is a verdict on your life, and all three have rules, exceptions and cancellations that a quick check usually ignores.",
+            ],
+            bullets: [
+              "Mangal Dosha — Mars placed in the 1st, 2nd, 4th, 7th, 8th or 12th house. It is said to bring heat and friction into marriage. But it is cancelled in many cases — when Mars is in its own sign or exalted, when the partner's chart also carries it, or when Jupiter's aspect softens it. First check whether it is actually present, and whether a cancellation applies, before worrying at all.",
+              "Kaal Sarp — all seven planets hemmed between Rahu and Ketu. It is read as a life of struggle followed by a late rise — but the classical texts list many exceptions, and its effect depends heavily on which houses Rahu and Ketu occupy and which Dasha is running.",
+              "Sade Sati — Saturn's seven-and-a-half-year transit over your Moon sign. It is a period of hard work, responsibility and testing — not a curse. Many people look back on their Sade Sati as the period that built them. Read it with your running Dasha: the same transit feels very different in a Jupiter period than in a Saturn period.",
+            ],
+          },
+          {
+            heading: "What to ask next — 5 questions for your chat",
+            paragraphs: [
+              "Now that you can read the basics, take your chart to the chat and ask questions a general article cannot answer — questions about your chart, your Dasha, your timing. These five are a good start:",
+            ],
+            bullets: [
+              "Which Dasha am I in now, and when does it change — and what should I prepare for in the next one?",
+              "My 10th lord sits in this house — what kind of work suits me best, and when is a good time to change?",
+              "Is the dosha in my chart actually present, and is there a cancellation I should know about?",
+              "My 7th house and D9 together — what do they say about the timing and nature of my marriage?",
+              "What is the one practical step — a habit, a routine, a small remedy — I can start this week?",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "What if I don't know my birth time?",
+            a: "You can still make a Kundli — choose the 'I don't know my birth time' option. Your Moon sign, Nakshatra and Dasha will still be broadly right, because they move slowly. But your Lagna and the houses will be uncertain, and the Lagna is the starting point of the whole chart — so job and marriage readings from the houses will be approximate. If you can find the time later, from a birth certificate or a family member, make the chart again with it. You can also ask in the free chat how rectification works.",
+          },
+          {
+            q: "Moon sign vs Sun sign — which one is 'my rashi'?",
+            a: "In Vedic astrology, your rashi is your Moon sign (Chandra Rashi) — the sign the Moon was in at your birth. Your Sun sign is the sign the Sun was in, and it is what Western newspaper horoscopes use. That is why your daily rashifal on GitaTalk follows your Moon sign, and why it can differ from the Sun-sign horoscope you read elsewhere. If you know your birth time, your Kundli shows your Moon sign directly; if you only know your birth date, the Moon sign is usually still right, because the Moon stays in one sign for about two and a half days.",
+          },
+          {
+            q: "North Indian vs South Indian chart — which one is right?",
+            a: "Both show the same chart — the same Lagna, the same planets in the same signs and houses. Only the drawing is different: the North Indian style keeps the houses fixed and moves the signs, while the South Indian style keeps the signs fixed and moves the houses. GitaTalk shows the North Indian style. If you grew up reading a South Indian chart, the placements are identical — only the boxes look different.",
+          },
+          {
+            q: "One dosha in my chart — should I worry?",
+            a: "Not on the name alone. Check three things first: whether the dosha is truly present under the full classical rules, whether it has a cancellation (parihar), and which Dasha is running — a dosha in a favourable Dasha behaves very differently from the same dosha in a hard one. If you are still unsure, ask in the free chat with your chart — a dosha explained in context is a tenth as frightening as a dosha named without one.",
+          },
+          {
+            q: "Can I read my own Kundli, or do I need an astrologer?",
+            a: "You can learn the basics from this article — Lagna, Moon sign, the house of your question, and your running Dasha. That is enough to understand your chart and to ask good questions. For the finer reading — combinations, cancellations, and timing across Dashas — a second pair of eyes helps, whether that is an experienced astrologer or the free chat, which reads your actual chart. Think of it this way: this article teaches you to read the map; the chat helps you plan the route.",
+          },
+        ],
+        ctaTitle: "Make your Kundli, then learn to read it",
+        ctaText:
+          "First Kundli FREE — make your Kundli, then learn to read it. Your first 2 uses of every tool are free, with no card and no per-minute meter. Generate your chart, check your Lagna, Moon sign and running Dasha, then ask Acharya Kriti about your job and marriage timing in your first free chat.",
+        ctaLabel: "Ask in your first free chat",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "Free AI Kundli — how to make your chart" },
+          { href: "/astrologers/gita", label: "Gita — Tarot & Love astrologer" },
+          { href: "/astrologers/acharya-kriti", label: "Acharya Kriti — Vedic & Kundli specialist" },
+        ],
+      },
+
+      hi: {
+        title: "कुंडली कैसे पढ़ें — नौकरी, विवाह और दशा का समय | GitaTalk",
+        description:
+          "अपनी कुंडली पढ़ना सीखें — लग्न, चंद्र राशि, नौकरी के लिए 10वां भाव, विवाह के लिए 7वां भाव, और विंशोत्तरी दशा का समय। Swiss Ephemeris और लाहिरी अयनांश से गणना। पहली कुंडली FREE।",
+        intro: [
+          "पहली कुंडली FREE — कुंडली बनाओ, फिर उसे पढ़ना सीखो। ज़्यादातर लोग कुंडली बनवाकर पहले पन्ने पर ही रुक जाते हैं — संख्याओं और संक्षिप्त अक्षरों से भरा एक चौकोर चार्ट जिसे वे पढ़ नहीं पाते। यह लेख उस पहले कदम का दूसरा हिस्सा है — अपनी कुंडली को पढ़ना कैसे है, ताकि आप उन दो सवालों का जवाब पा सकें जो लगभग हर कोई सबसे पहले पूछता है: नौकरी कब मिलेगी, और शादी कब होगी?",
+          "आपको सैकड़ों नियम याद करने की ज़रूरत नहीं है। सही क्रम में पढ़ें — पहले लग्न, फिर चंद्रमा, फिर अपने सवाल वाला भाव, फिर अभी चल रही दशा — और कुंडली समझ में आने लगती है। नीचे सब कुछ GitaTalk के अपने शब्दों में लिखा है, आपकी अपनी कुंडली के तर्क से: शांत, व्यावहारिक, और इस बारे में ईमानदार कि ज्योतिष क्या कह सकता है और क्या नहीं। न डर, न पक्की तारीखों की गारंटी, और न कुछ खरीदने की बात।",
+        ],
+        sections: [
+          {
+            heading: "आपकी कुंडली असल में है क्या?",
+            paragraphs: [
+              "कुंडली आपके जन्म के ठीक उसी क्षण आकाश का नक्शा है — आपकी जन्म तारीख, जन्म समय और जन्म स्थान। इन तीनों में से कोई एक भी बदल जाए तो नक्शा बदल जाता है: समय लग्न तय करता है, स्थान सटीक उदय बिंदु तय करता है, और तारीख तय करती है कि ग्रह कहाँ थे। इसीलिए सही जानकारी से बनी कुंडली अखबार के राशिफल से कहीं ज़्यादा व्यक्तिगत होती है — यह आपका आकाश है, उस महीने जन्मे हर व्यक्ति का नहीं।",
+              "इस नक्शे के चार हिस्से हैं। लग्न वह राशि है जो आपके जन्म के समय पूर्वी क्षितिज पर उदय हो रही थी — यह पूरी कुंडली का शुरुआती बिंदु है, और पहला भाव है। बारह भाव जीवन के बारह क्षेत्र हैं — करियर, विवाह, पैसा, स्वास्थ्य, परिवार, शिक्षा — हर भाव जीवन के एक हिस्से पर रौशनी डालता है। नौ ग्रह — सूर्य, चंद्र, मंगल, बुध, गुरु, शुक्र, शनि, राहु और केतु — वे अभिनेता हैं, जिनमें से हर एक किसी राशि और किसी भाव में बैठा है। और आपकी चंद्र राशि अपने नक्षत्र के साथ — वह चंद्र हवेली जिससे जन्म के समय चंद्रमा गुज़र रहा था — आपके भावनात्मक स्वभाव की नींव है, और नाम व स्वभाव के ज़्यादातर विवेचन इसी पर आधारित होते हैं।",
+              "GitaTalk यह सब असली खगोलीय स्थितियों से निकालता है — Swiss Ephemeris — जिसे भारतीय वैदिक ज्योतिष के मानक लाहिरी अयनांश से ठीक किया जाता है। गणना निश्चित है, इसलिए इसे जाँचा जा सकता है: एक ही जन्म जानकारी को किसी भी सही पंचांग में डालने पर ग्रहों की वही स्थिति मिलेगी। यहाँ आप उस नक्शे को समझना सीख रहे हैं — व्याख्या पारंपरिक ज्योतिष है, जिसे मार्गदर्शन और संभावना के रूप में लिखा जाता है, पक्की भविष्यवाणी के रूप में कभी नहीं।",
+            ],
+          },
+          {
+            heading: "कुंडली इस क्रम में पढ़ें",
+            paragraphs: [
+              "चार्ट तभी मुश्किल लगता है जब आप सब कुछ एक साथ पढ़ने की कोशिश करते हैं। इसे इस क्रम में पढ़ें, तो हर कदम अगले कदम को सँकरा कर देता है:",
+            ],
+            bullets: [
+              "पहले लग्न। लग्न पूरी कुंडली तय करता है — कौन सी राशि किस भाव पर शासन करती है, और कौन सा ग्रह आपकी कुंडली का स्वामी है। बाकी सब कुछ लग्न के सापेक्ष पढ़ा जाता है।",
+              "फिर अपनी चंद्र राशि और नक्षत्र। यह आपका भावनात्मक स्वभाव है — आप कैसे महसूस करते हैं, कैसे प्रतिक्रिया देते हैं, और किस बात से आपको सुकून मिलता है। दैनिक राशिफल मोटे तौर पर इसी पर आधारित होता है, इसलिए इसे जानने से पता चलता है कि कौन सा राशिफल सच में आपका है।",
+              "फिर ग्रहों से पहले भाव। पहले अपने सवाल वाले भाव पर जाएं — करियर के लिए 10वां, विवाह के लिए 7वां — और उसके बाद ही देखें कि वहाँ कौन से ग्रह बैठे हैं और उस भाव का स्वामी कौन है। ग्रह इसलिए मायने रखता है क्योंकि वह किसी भाव को छूता है, अकेले नहीं।",
+              "फिर नवमांश (D9) की जाँच। D9 विवाह और भीतरी शक्ति का विभागीय चार्ट है: जो ग्रह मुख्य कुंडली में कमज़ोर दिखे पर D9 में मज़बूत हो, वह पहली नज़र से ज़्यादा स्थिर होता है — और इसका उल्टा भी सच है। विवाह के सवालों में तो मुख्य कुंडली और D9 को साथ पढ़ना ही चाहिए।",
+            ],
+          },
+          {
+            heading: "नौकरी: 'नौकरी कब मिलेगी?' — 10वां भाव पढ़ें",
+            paragraphs: [
+              "करियर के सवाल ही सबसे आम वजह हैं कि लोग कुंडली खोलते हैं, और 10वां भाव वहीं है जहाँ इनका जवाब मिलता है। 10वां भाव (कर्म भाव) करियर, पेशे और सार्वजनिक प्रतिष्ठा का भाव है। तीन चीज़ें इस क्रम में पढ़ें: खुद 10वां भाव — वहाँ कौन सी राशि है, और कौन से ग्रह बैठे हैं; 10वें भाव का स्वामी — उस राशि पर शासन करने वाला ग्रह, और वह कुंडली में कहाँ बैठा है; और D10 चार्ट (दशमांश), करियर का विभागीय चार्ट, जो उसी सवाल को और बारीकी से दिखाता है।",
+              "अच्छी स्थिति में बैठा मज़बूत 10वां भाव स्वामी, अनुकूल दशा के साथ, स्थिर करियर उन्नति का शास्त्रीय योग है। 6ठे, 8वें या 12वें भाव में बैठा 10वां भाव स्वामी का मतलब 'नौकरी नहीं मिलेगी' नहीं है — इसका मतलब आमतौर पर यह है कि रास्ता टेढ़ा है: सेवा से जुड़े काम, शोध, पर्दे के पीछे का काम, या देरी के बाद बढ़ने वाला करियर। 10वें भाव पर शनि का प्रभाव अक्सर तेज़ सफलता के बजाय धीरे-धीरे, मज़बूती से बनने की ओर इशारा करता है। एक अकेले स्थान को नहीं, पूरे योग को पढ़ें।",
+              "और समय का सवाल — 'नौकरी कब मिलेगी?' — इसका जवाब दशा देती है, कोई एक ग्रह नहीं। कठिन दशा में अच्छा 10वां भाव भी धीरे चलता है; मज़बूत गुरु या शुक्र की दशा में औसत 10वां भाव भी कुंडली के अकेले संकेत से ज़्यादा तेज़ी से दरवाज़े खोल सकता है। इसीलिए नीचे वाला समय-वाला हिस्सा किसी एक भाव से ज़्यादा मायने रखता है: दशा बताती है कि कुंडली के वादे कब 'चालू' होते हैं।",
+            ],
+          },
+          {
+            heading: "विवाह: 'शादी कब होगी?' — 7वां भाव पढ़ें",
+            paragraphs: [
+              "विवाह 7वें भाव (कलत्र भाव) से पढ़ा जाता है — साझेदारी का भाव। करियर की तरह ही तीन चीज़ें पढ़ें: खुद 7वां भाव, 7वें भाव का स्वामी और वह कहाँ बैठा है, और वे दो ग्रह जो विवाह को सबसे ज़्यादा रंग देते हैं — शुक्र, जो प्रेम, आकर्षण और सामंजस्य दिखाता है, और गुरु, जो साझेदारी का आशीर्वाद और समझ दिखाता है। फिर नवमांश (D9) देखें: शास्त्रीय विवेचन में D9 ही बताता है कि विवाह असल में कैसा महसूस होगा, मुख्य कुंडली के वादे से परे।",
+              "समय के लिए वही नियम है जो नौकरी के लिए है: 7वें भाव के स्वामी, या शुक्र या गुरु की दशा में ही विवाह से जुड़ी घटनाएँ गति पकड़ती हैं — कोई प्रस्ताव, कोई मुलाकात, कोई फैसला। 5वां भाव प्रेम का आयाम जोड़ता है: मज़बूत 5वां भाव जो 7वें से जुड़ा हो, वह अक्सर प्रेम विवाह की ओर इशारा करता है; शांत 5वें के साथ मज़बूत 7वां भाव आमतौर पर तयशुदा (arranged) विवाह की ओर। दोनों में कोई बेहतर नहीं है — ये एक ही भाव तक जाने के दो अलग रास्ते हैं।",
+              "अगर आप किसी खास व्यक्ति से अनुकूलता जाँच रहे हैं, तो कुंडली मिलान टूल दोनों कुंडलियों की तुलना करता है — 36 अंकों का गुण मिलान — और कूटा दर कूटा दिखाता है कि मिलान कहाँ मज़बूत है और कहाँ सावधानी चाहिए। मिलान का अंक एक जाँच का साधन है, विवाह पर फैसला नहीं; इसे दोनों की 7वें भाव की कुंडलियों और दशाओं के साथ पढ़ें, उनकी जगह नहीं।",
+            ],
+          },
+          {
+            heading: "समय: विंशोत्तरी दशा — यह क्या कहती है, और क्या नहीं कह सकती",
+            paragraphs: [
+              "विंशोत्तरी दशा वैदिक ज्योतिष की समय-प्रणाली है: आपका जीवन ग्रहों की अवधियों में बँटा है, हर अवधि पर एक ग्रह का शासन है, और हर अवधि फिर अंतर्दशाओं में बँटती है — अवधियों के अंदर अवधियाँ। आपकी वर्तमान महादशा का स्वामी ग्रह जीवन के इस चरण का विषय तय करता है; अंतर्दशा उसके अंदर का स्वाद तय करती है। नौकरी का सवाल, विवाह का सवाल और दोष का सवाल — तीनों का जवाब इस बात पर बदल जाता है कि कौन सी दशा चल रही है — इसीलिए अच्छी व्याख्या सबसे पहले दशा देखती है।",
+              "नौ महादशाएँ, उनके शास्त्रीय क्रम और अवधि के साथ, ये हैं:",
+            ],
+            table: {
+              headers: ["महादशा स्वामी", "अवधि (वर्ष)", "यह अवधि आमतौर पर क्या लाती है"],
+              rows: [
+                ["केतु", "7", "विरक्ति, अंत, आध्यात्मिक मोड़; जो अब ठीक नहीं बैठता, उसे छोड़ने का समय।"],
+                ["शुक्र", "20", "सुख, प्रेम, विवाह, कला और वैभव; अक्सर सबसे सुखद भौतिक अवधि।"],
+                ["सूर्य", "6", "अधिकार, पहचान, पिता और करियर में दिखना; देखे जाने का समय।"],
+                ["चंद्र", "10", "भावनाएँ, घर, माँ और जनता का स्नेह; भावनाएँ हावी रहती हैं।"],
+                ["मंगल", "7", "ऊर्जा, साहस, संपत्ति और प्रतिस्पर्धा; काम करने और आगे बढ़ने का समय।"],
+                ["राहु", "18", "महत्वाकांक्षा, विदेशी चीज़ें, अचानक बदलाव; बड़े उतार-चढ़ाव।"],
+                ["गुरु", "16", "ज्ञान, विकास, संतान और सौभाग्य; तरक्की के लिए अक्सर सबसे स्थिर अवधि।"],
+                ["शनि", "19", "मेहनत, अनुशासन, सिखाने वाली देरी; धीमे पर टिकाऊ नतीजे।"],
+                ["बुध", "17", "पढ़ाई, व्यापार, बातचीत और हुनर; सीखने और व्यापार का समय।"],
+              ],
+            },
+          },
+          {
+            heading: "दोष बिना डर के — मंगल, काल सर्प, साढ़े साती",
+            paragraphs: [
+              "तीन शब्द कुंडली वालों को ज्योतिष की किसी भी और बात से ज़्यादा डराते हैं — मंगल दोष, काल सर्प और साढ़े साती। तीनों शास्त्रीय ज्योतिष के असली योग हैं। तीनों में से कोई भी आपके जीवन पर फैसला नहीं है, और तीनों के नियम, अपवाद और परिहार हैं जिन्हें जल्दी वाली जाँच आमतौर पर नज़रअंदाज़ कर देती है।",
+            ],
+            bullets: [
+              "मंगल दोष — मंगल का 1ले, 2रे, 4थे, 7वें, 8वें या 12वें भाव में बैठना। कहा जाता है कि यह विवाह में गर्मी और टकराव लाता है। पर कई मामलों में इसका परिहार हो जाता है — जब मंगल अपनी राशि में हो या उच्च का हो, जब साथी की कुंडली में भी यह हो, या जब गुरु की दृष्टि इसे नरम कर दे। चिंता करने से पहले जाँचें कि यह सच में है भी या नहीं, और परिहार लागू होता है या नहीं।",
+              "काल सर्प — सभी सात ग्रहों का राहु और केतु के बीच फँसा होना। इसे संघर्ष के बाद देर से उदय वाला जीवन माना जाता है — पर शास्त्रीय ग्रंथों में इसके कई अपवाद हैं, और इसका असर इस बात पर बहुत निर्भर करता है कि राहु और केतु किन भावों में हैं और कौन सी दशा चल रही है।",
+              "साढ़े साती — शनि का आपकी चंद्र राशि पर साढ़े सात साल का गोचर। यह मेहनत, ज़िम्मेदारी और परीक्षा की अवधि है — कोई श्राप नहीं। कई लोग अपनी साढ़े साती को वह अवधि मानते हैं जिसने उन्हें बनाया। इसे अपनी चल रही दशा के साथ पढ़ें: गुरु की अवधि में वही गोचर शनि की अवधि से बहुत अलग महसूस होता है।",
+            ],
+          },
+          {
+            heading: "आगे क्या पूछें — चैट के लिए 5 सवाल",
+            paragraphs: [
+              "अब जब आप बुनियादी बातें पढ़ सकते हैं, तो अपनी कुंडली चैट में ले जाएं और वे सवाल पूछें जिनका जवाब कोई सामान्य लेख नहीं दे सकता — आपकी कुंडली, आपकी दशा, आपके समय के बारे में सवाल। ये पाँच एक अच्छी शुरुआत हैं:",
+            ],
+            bullets: [
+              "मैं अभी किस दशा में हूँ, और वह कब बदलेगी — और अगली दशा में मुझे किसकी तैयारी करनी चाहिए?",
+              "मेरा 10वां भाव स्वामी इस भाव में बैठा है — मेरे लिए किस तरह का काम सबसे अच्छा है, और बदलने का अच्छा समय कब है?",
+              "मेरी कुंडली का दोष सच में है भी या नहीं, और क्या कोई परिहार है जो मुझे जानना चाहिए?",
+              "मेरा 7वां भाव और D9 साथ में — विवाह के समय और स्वभाव के बारे में वे क्या कहते हैं?",
+              "वह एक व्यावहारिक कदम क्या है — कोई आदत, कोई दिनचर्या, कोई छोटा उपाय — जो मैं इस हफ़्ते शुरू कर सकती/सकता हूँ?",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "जन्म का समय न पता हो तो क्या करें?",
+            a: "फिर भी कुंडली बन सकती है — 'मुझे अपना जन्म समय नहीं पता' वाला विकल्प चुनें। आपकी चंद्र राशि, नक्षत्र और दशा तब भी मोटे तौर पर सही रहेंगी, क्योंकि वे धीरे-धीरे बदलती हैं। पर आपका लग्न और भाव अनिश्चित होंगे, और लग्न ही पूरी कुंडली का शुरुआती बिंदु है — इसलिए भावों से पढ़ा गया नौकरी और विवाह का विवेचन अनुमानित होगा। अगर आप बाद में समय पता कर लें — जन्म प्रमाण पत्र या परिवार के किसी सदस्य से — तो उसी समय के साथ कुंडली दोबारा बनाएं। फ्री चैट में यह भी पूछ सकते हैं कि rectification कैसे काम करता है।",
+          },
+          {
+            q: "चंद्र राशि या सूर्य राशि — मेरी राशि कौन सी है?",
+            a: "वैदिक ज्योतिष में आपकी राशि आपकी चंद्र राशि है — वह राशि जिसमें जन्म के समय चंद्रमा था। सूर्य राशि वह है जिसमें सूर्य था, और यही पश्चिमी अखबारों के राशिफल में इस्तेमाल होती है। इसीलिए GitaTalk पर आपका दैनिक राशिफल आपकी चंद्र राशि के हिसाब से होता है, और यह कहीं और पढ़े गए सूर्य-राशि राशिफल से अलग हो सकता है। अगर आपको जन्म का समय पता है, तो आपकी कुंडली सीधे आपकी चंद्र राशि दिखाती है; अगर सिर्फ जन्म तारीख पता है, तो भी चंद्र राशि आमतौर पर सही रहती है, क्योंकि चंद्रमा एक राशि में लगभग ढाई दिन रहता है।",
+          },
+          {
+            q: "उत्तर भारतीय या दक्षिण भारतीय कुंडली — कौन सी सही है?",
+            a: "दोनों एक ही कुंडली दिखाती हैं — वही लग्न, वही ग्रह, वही राशियाँ और वही भाव। सिर्फ बनाने का तरीका अलग है: उत्तर भारतीय शैली में भाव स्थिर रहते हैं और राशियाँ चलती हैं, जबकि दक्षिण भारतीय शैली में राशियाँ स्थिर रहती हैं और भाव चलते हैं। GitaTalk उत्तर भारतीय शैली दिखाता है। अगर आप दक्षिण भारतीय कुंडली पढ़ते आए हैं, तो स्थान वही हैं — सिर्फ डिब्बे अलग दिखते हैं।",
+          },
+          {
+            q: "मेरी कुंडली में एक दोष है — क्या चिंता करनी चाहिए?",
+            a: "सिर्फ नाम सुनकर नहीं। पहले तीन चीज़ें जाँचें: क्या दोष पूरे शास्त्रीय नियमों से सच में है, क्या उसका परिहार है, और कौन सी दशा चल रही है — अनुकूल दशा में वही दोष कठिन दशा से बहुत अलग व्यवहार करता है। अगर फिर भी शक हो, तो अपनी कुंडली के साथ फ्री चैट में पूछें — संदर्भ में समझाया गया दोष बिना संदर्भ के बताए गए दोष से दस गुना कम डरावना होता है।",
+          },
+          {
+            q: "क्या मैं अपनी कुंडली खुद पढ़ सकती/सकता हूँ, या ज्योतिषी चाहिए?",
+            a: "बुनियादी बातें आप इस लेख से सीख सकते हैं — लग्न, चंद्र राशि, अपने सवाल वाला भाव, और अपनी चल रही दशा। यह अपनी कुंडली समझने और अच्छे सवाल पूछने के लिए काफी है। बारीक विवेचन के लिए — योग, परिहार, और दशाओं के बीच का समय — दूसरी नज़र मदद करती है, चाहे वह अनुभवी ज्योतिषी हो या फ्री चैट, जो आपकी असली कुंडली पढ़ती है। इसे ऐसे समझें: यह लेख आपको नक्शा पढ़ना सिखाता है; चैट रास्ता तय करने में मदद करती है।",
+          },
+        ],
+        ctaTitle: "कुंडली बनाएं, फिर उसे पढ़ना सीखें",
+        ctaText:
+          "पहली कुंडली FREE — कुंडली बनाओ, फिर उसे पढ़ना सीखो। हर टूल के पहले 2 उपयोग फ्री हैं, कोई कार्ड नहीं और कोई पर-मिनट मीटर नहीं। अपनी कुंडली बनाएं, अपना लग्न, चंद्र राशि और चल रही दशा देखें, फिर नौकरी और विवाह के समय के बारे में अपनी पहली फ्री चैट में आचार्य कृति से पूछें।",
+        ctaLabel: "पहली फ्री चैट में पूछें",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "फ्री AI कुंडली — अपनी कुंडली कैसे बनाएं" },
+          { href: "/astrologers/gita", label: "गीता — टैरो और प्रेम ज्योतिषी" },
+          { href: "/astrologers/acharya-kriti", label: "आचार्य कृति — वैदिक और कुंडली विशेषज्ञ" },
+        ],
       },
     },
   },
