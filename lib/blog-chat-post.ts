@@ -84,7 +84,6 @@ export const CHAT_POST: BlogPost = {
           "Gargi Maa — Spiritual / Vastu: spirituality, peace, home and Vastu, remedies and mantras.",
         ],
       },
-    ],
       {
         heading: "What Can You Ask in the Chat? (Topics With Example Questions)",
         paragraphs: [
