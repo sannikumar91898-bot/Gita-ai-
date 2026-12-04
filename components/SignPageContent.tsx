@@ -92,8 +92,8 @@ export default function SignPageContent({
     year: "numeric",
   });
   const faq = SIGN_FAQ[sign.slug][cl];
-  // Aaj ka margdarshan — sirf hi/mr me, aur sirf un rashiyon me jinka
-  // draft mila hai (9 rashiyan; Dhanu pending). Baaki locale me kuch nahi
+  // Aaj ka margdarshan — sirf hi/mr me, 10 ki 10 rashiyon me (Dhanu
+  // follow-up me juda). Baaki locale me kuch nahi
   // badalta: English guidance + fallback note waisa ka waisa rehta hai.
   const daily = lang === "hi" ? sign.dailyHi : lang === "mr" ? sign.dailyMr : undefined;
   const dailyLabels = lang === "hi" ? DAILY_LABELS.hi : lang === "mr" ? DAILY_LABELS.mr : undefined;

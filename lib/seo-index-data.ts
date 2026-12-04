@@ -7,8 +7,7 @@ import { SEO_LOCALES } from "@/lib/seo-meta";
 export const SITE_URL = "https://www.gitatalk.in";
 
 // Ek rashi ka "aaj ka margdarshan" — Hindi + Marathi drafts (Google, 2026-12-04).
-// Sirf un 9 rashiyon me hai jinka draft mila hai; Dhanu (Sagittarius) abhi
-// pending hai — uska draft aate hi chhota follow-up commit aayega.
+// 10 ki 10 rashiyon me hai (Dhanu/Sagittarius follow-up me juda).
 export type DailyGuidance = {
   mood: string;
   work: string;
@@ -447,6 +446,22 @@ export const ZODIAC_SIGNS: ZodiacSign[] = [
       "Your hips, thighs and legs carry your restlessness — move them. A brisk walk, a stretch, a game: your body needs play, not punishment. Eat at regular times; skipping meals and then overeating is your usual trap.",
     healthHi:
       "आपके कूल्हे, जाँघें और पैर आपकी बेचैनी को ढोते हैं — उन्हें हिलाएँ। तेज़ सैर, स्ट्रेच, कोई खेल — आपके शरीर को खेल चाहिए, सज़ा नहीं। समय पर खाएँ; खाना छोड़कर फिर ज़्यादा खाना आपकी आम गलती है।",
+    dailyHi: {
+      mood: "आज आपका मन नई उम्मीदों और सकारात्मक सोच से भरा रहेगा। भविष्य को लेकर आपके अंदर एक नया उत्साह और विश्वास जागेगा।",
+      work: "कामकाज में कुछ नया सीखने या नई जिम्मेदारी संभालने का मौका मिल सकता है। आपकी मेहनत सही दिशा में आगे बढ़ रही है।",
+      money: "आर्थिक रूप से दिन शुभ और संतुलित है। भविष्य के लिए की गई छोटी बचत आज मन को संतोष देगी।",
+      family: "घर में सकारात्मक चर्चाएं होंगी। बड़ों के अनुभव और सलाह से आपको किसी उलझन का आसान हल मिल सकता है।",
+      health: "आप खुद को तरोताज़ा और सक्रिय महसूस करेंगे। सुबह की सैर आपके पूरे दिन की ऊर्जा को बनाए रखेगी।",
+      remedy: "आज केले के वृक्ष या पीपल के पेड़ को जल अर्पित करें और माथे पर हल्दी या केसर का तिलक लगाएं।",
+    },
+    dailyMr: {
+      mood: "आज तुमचे मन नवीन आशेने आणि सकारात्मक विचारांनी भरलेले राहील. भविष्याबद्दल तुमच्या मनात नवा उत्साह आणि विश्वास निर्माण होईल.",
+      work: "कामाच्या ठिकाणी काहीतरी नवीन शिकण्याची किंवा नवीन जबाबदारी पार पाडण्याची संधी मिळेल. तुमचे प्रयत्न योग्य दिशेने सुरू आहेत.",
+      money: "आर्थिकदृष्ट्या आजचा दिवस शुभ आणि समाधानी आहे. भविष्यासाठी केलेली छोटी बचत मनाला शांतता देईल.",
+      family: "घरात आनंदी आणि सकारात्मक चर्चा होतील. वडीलधाऱ्यांच्या सल्ल्यामुळे एखाद्या प्रश्नावर सोपा मार्ग सापडेल.",
+      health: "तुम्ही स्वतःला ताजेतवाने आणि उत्साही अनुभवाल. सकाळी थोडा वेळ चालणे दिवसभर ऊर्जा टिकवून ठेवेल.",
+      remedy: "आज केळीच्या किंवा पिंपळाच्या झाडाला पाणी अर्पण करा आणि कपाळावर हळदीचा टिळा लावा.",
+    },
   },
   {
     slug: "capricorn",
