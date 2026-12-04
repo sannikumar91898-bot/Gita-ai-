@@ -5,6 +5,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import SignPageContent from "@/components/SignPageContent";
+import { computeDailyTransits } from "@/lib/daily-transits";
 import { hreflangForPath } from "@/lib/seo-meta";
 import { ZODIAC_SIGNS, getSign, SITE_URL } from "@/lib/seo-index-data";
 
@@ -41,5 +42,7 @@ export async function generateMetadata({
 export default function SignBarePage({ params }: { params: { sign: string } }) {
   const sign = getSign(params.sign);
   if (!sign) notFound();
-  return <SignPageContent lang="en" sign={sign} />;
+  // Same real transits as the locale pages (see app/[lang]/daily/[sign]).
+  const transits = computeDailyTransits();
+  return <SignPageContent lang="en" sign={sign} transits={transits} />;
 }

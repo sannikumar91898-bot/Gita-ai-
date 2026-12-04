@@ -770,6 +770,8 @@ export const PLANET_NAMES: Record<string, Record<string, string>> = {
   Sun: { en: "Sun", hi: "सूर्य", hinglish: "Surya", te: "సూర్యుడు", ta: "சூரியன்", kn: "ಸೂರ್ಯ", bn: "সূর্য", mr: "सूर्य", gu: "સૂર્ય", ml: "സൂര്യൻ" },
   Jupiter: { en: "Jupiter", hi: "गुरु", hinglish: "Guru", te: "గురువు", ta: "குரு", kn: "ಗುರು", bn: "বৃহস্পতি", mr: "गुरु", gu: "ગુરુ", ml: "വ്യാഴം" },
   Saturn: { en: "Saturn", hi: "शनि", hinglish: "Shani", te: "శని", ta: "சனி", kn: "ಶನಿ", bn: "শনি", mr: "शनी", gu: "શનિ", ml: "ശനി" },
+  Rahu: { en: "Rahu", hi: "राहु", hinglish: "Rahu", te: "రాహువు", ta: "ராகு", kn: "ರಾಹು", bn: "রাহু", mr: "राहू", gu: "રાહુ", ml: "രാഹു" },
+  Ketu: { en: "Ketu", hi: "केतु", hinglish: "Ketu", te: "కేతువు", ta: "கேது", kn: "ಕೇತು", bn: "কেতু", mr: "केतू", gu: "કેતુ", ml: "കേതു" },
 };
 
 // "Aaj ka Rashifal" heading — lib/seo-meta.ts ke daily titles se liya gaya.

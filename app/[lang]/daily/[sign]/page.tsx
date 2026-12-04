@@ -5,6 +5,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import SignPageContent from "@/components/SignPageContent";
+import { computeDailyTransits } from "@/lib/daily-transits";
 import { SEO_LOCALES, hreflangForPath } from "@/lib/seo-meta";
 import { ZODIAC_SIGNS, getSign, contentLangFor, SITE_URL } from "@/lib/seo-index-data";
 
@@ -48,5 +49,9 @@ export default function SignLangPage({
   if (!sign || !SEO_LOCALES.includes(params.lang as (typeof SEO_LOCALES)[number])) {
     notFound();
   }
-  return <SignPageContent lang={params.lang} sign={sign} />;
+  // Real planetary positions for today (astronomy-engine + Lahiri
+  // ayanamsa, same engine as the Kundli chart). Computed at render /
+  // revalidation time (revalidate 86400), so the section changes daily.
+  const transits = computeDailyTransits();
+  return <SignPageContent lang={params.lang} sign={sign} transits={transits} />;
 }
