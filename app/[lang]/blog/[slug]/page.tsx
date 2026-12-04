@@ -1,0 +1,182 @@
+// app/[lang]/blog/[slug]/page.tsx — ek blog article, sirf en + hi.
+// generateStaticParams en+hi: baaki locale me ye route 404 deta hai
+// (list page baaki locale se English article par link karta hai).
+// Canonical + hreflang sirf maujood versions (en, hi) ke liye.
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { BLOG_LOCALES, BLOG_POSTS, getBlogPost, getBlogContent, SITE_URL } from "@/lib/blog";
+
+export const dynamicParams = false;
+
+export async function generateStaticParams() {
+  return BLOG_LOCALES.flatMap((lang) =>
+    BLOG_POSTS.map((post) => ({ lang, slug: post.slug }))
+  );
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: { lang: string; slug: string };
+}): Promise<Metadata> {
+  const post = getBlogPost(params.slug);
+  if (!post || !BLOG_LOCALES.includes(params.lang as (typeof BLOG_LOCALES)[number])) {
+    return {};
+  }
+  const content = getBlogContent(post, params.lang);
+  const url = `${SITE_URL}/${params.lang}/blog/${post.slug}`;
+  return {
+    title: content.title,
+    description: content.description,
+    alternates: {
+      canonical: url,
+      languages: {
+        en: `${SITE_URL}/en/blog/${post.slug}`,
+        hi: `${SITE_URL}/hi/blog/${post.slug}`,
+        "x-default": `${SITE_URL}/en/blog/${post.slug}`,
+      },
+    },
+    openGraph: {
+      title: content.title,
+      description: content.description,
+      url,
+      siteName: "GitaTalk",
+      type: "article",
+    },
+  };
+}
+
+export default function BlogArticlePage({
+  params,
+}: {
+  params: { lang: string; slug: string };
+}) {
+  const post = getBlogPost(params.slug);
+  if (!post || !BLOG_LOCALES.includes(params.lang as (typeof BLOG_LOCALES)[number])) {
+    notFound();
+  }
+  const lang = params.lang;
+  const content = getBlogContent(post, lang);
+  const isHi = lang === "hi";
+  const url = `${SITE_URL}/${lang}/blog/${post.slug}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: content.title,
+    description: content.description,
+    datePublished: post.datePublished,
+    author: { "@type": "Organization", name: "GitaTalk", url: SITE_URL },
+    publisher: { "@type": "Organization", name: "GitaTalk", url: SITE_URL },
+    mainEntityOfPage: url,
+    inLanguage: lang,
+  };
+
+  return (
+    <main className="mx-auto max-w-3xl px-4 py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <article>
+        <h1>{content.title}</h1>
+        <p>
+          <time dateTime={post.datePublished}>{post.datePublished}</time>
+          {" — GitaTalk"}
+        </p>
+        {content.intro.map((p, i) => (
+          <p key={i}>{p}</p>
+        ))}
+        <p>
+          <Link href={`/${lang}/kundli`}>
+            {isHi ? "अपनी फ्री AI कुंडली बनाएं" : "Make your free AI Kundli"}
+          </Link>
+        </p>
+        {content.sections.map((section) => (
+          <section key={section.heading}>
+            <h2>{section.heading}</h2>
+            {section.paragraphs.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+            {section.bullets && (
+              <ul>
+                {section.bullets.map((b, i) => (
+                  <li key={i}>{b}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+        {content.comparison && (
+          <section>
+            <h2>{content.comparison.heading}</h2>
+            <p>{content.comparison.intro}</p>
+            <table>
+              <thead>
+                <tr>
+                  {content.comparison.headers.map((h) => (
+                    <th key={h}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {content.comparison.rows.map((row) => (
+                  <tr key={row.aspect}>
+                    <th scope="row">{row.aspect}</th>
+                    <td>{row.aiKundli}</td>
+                    <td>{row.pandit}</td>
+                    <td>{row.sunSign}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+        )}
+        <section>
+          <h2>{isHi ? "अक्सर पूछे जाने वाले सवाल" : "Frequently asked questions"}</h2>
+          {content.faqs.map((faq) => (
+            <div key={faq.q}>
+              <h3>{faq.q}</h3>
+              <p>{faq.a}</p>
+            </div>
+          ))}
+        </section>
+        <section>
+          <h2>{content.ctaTitle}</h2>
+          <p>{content.ctaText}</p>
+          <p>
+            <Link href={`/${lang}/kundli`}>
+              {isHi ? "अपनी फ्री AI कुंडली बनाएं" : "Make your free AI Kundli"}
+            </Link>
+            {" · "}
+            <Link href={`/${lang}/chat`}>
+              {isHi ? "पहली फ्री चैट शुरू करें" : "Start your first free chat"}
+            </Link>
+          </p>
+        </section>
+        <nav aria-label={isHi ? "संबंधित पेज" : "Related pages"}>
+          <h2>{isHi ? "आगे पढ़ें" : "Keep reading"}</h2>
+          <ul>
+            <li>
+              <Link href={`/${lang}/kundli`}>
+                {isHi ? "फ्री AI कुंडली टूल" : "Free AI Kundli tool"}
+              </Link>
+            </li>
+            <li>
+              <Link href={`/${lang}/chat`}>
+                {isHi ? "ज्योतिषी से फ्री चैट" : "Free chat with an astrologer"}
+              </Link>
+            </li>
+            <li>
+              <Link href={`/${lang}/matching`}>
+                {isHi ? "कुंडली मिलान देखें" : "Check Kundli matching"}
+              </Link>
+            </li>
+            <li>
+              <Link href={`/${lang}/daily`}>
+                {isHi ? "आज का राशिफल देखें" : "See today's horoscope"}
+              </Link>
+            </li>
+          </ul>
+        </nav>
+      </article>
+    </main>
+  );
+}

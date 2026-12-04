@@ -100,9 +100,47 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
-  // 3. /terms अब 10-locale versions में ऊपर infoRoutes में है — bare
+  // 3. Blog list (SEO Phase 1, Kundli article) — /blog, 10 locales = 10 URLs.
+  // Article sirf en + hi me hai, isliye list ki hreflang 10 locales ki hai.
+  const blogListPath = "/blog";
+  locales.forEach((locale) => {
+    const languages: Record<string, string> = {};
+    hreflangLocales.forEach((l) => {
+      languages[hreflangTag(l)] = `${baseUrl}/${l}${blogListPath}`;
+    });
+    languages["x-default"] = `${baseUrl}/en${blogListPath}`;
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogListPath}`,
+      lastModified: new Date("2026-12-04"),
+      changeFrequency: "weekly",
+      priority: 0.7,
+      alternates: { languages },
+    });
+  });
+
+  // 4. Blog post: free-ai-kundli-online — sirf en + hi = 2 URLs.
+  // hreflang me sirf maujood versions (en, hi) + x-default — aisi locale
+  // kabhi mat likho jiska article page hai hi nahi.
+  const blogPostPath = "/blog/free-ai-kundli-online";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogPostPath}`,
+      lastModified: new Date("2026-12-04"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogPostPath}`,
+          hi: `${baseUrl}/hi${blogPostPath}`,
+          "x-default": `${baseUrl}/en${blogPostPath}`,
+        },
+      },
+    });
+  });
+
+  // 5. /terms अब 10-locale versions में ऊपर infoRoutes में है — bare
   // /en/terms entry हटाई गई (duplicate entry बनती थी)।
 
-  // Total: 180 + 120 = 300 URLs
+  // Total: 180 + 120 + 10 (blog list) + 2 (blog post) = 312 URLs
   return sitemapEntries;
 }
