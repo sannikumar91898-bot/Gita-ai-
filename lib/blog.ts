@@ -181,7 +181,7 @@ export const BLOG_POSTS: BlogPost[] = [
             a: "Yes. Your birth details are used only to generate your Kundli, and GitaTalk keeps them 100% private — they are not sold, and nothing is charged to you automatically. There is no forced auto-pay and no per-minute meter on GitaTalk.",
           },
         ],
-        ctaTitle: "Make your free AI Kundli now",
+        ctaTitle: "First Kundli FREE",
         ctaText:
           "Your first 2 uses of every tool are free — no card, no per-minute meter, 100% private. Generate your Kundli, then ask Acharya Kriti about it in your first free chat.",
       },
@@ -318,7 +318,7 @@ export const BLOG_POSTS: BlogPost[] = [
             a: "हाँ। आपकी जन्म जानकारी का उपयोग सिर्फ आपकी कुंडली बनाने के लिए किया जाता है, और GitaTalk इसे 100% निजी रखता है — इसे बेचा नहीं जाता, और आपसे अपने आप कुछ भी नहीं लिया जाता। GitaTalk पर कोई forced auto-pay नहीं है और कोई प्रति-मिनट मीटर नहीं है।",
           },
         ],
-        ctaTitle: "अपनी फ्री AI कुंडली अभी बनाएं",
+        ctaTitle: "पहली कुंडली FREE",
         ctaText:
           "हर टूल के पहले 2 उपयोग फ्री हैं — कोई कार्ड नहीं, कोई प्रति-मिनट मीटर नहीं, 100% निजी। कुंडली बनाएं, फिर अपनी पहली फ्री चैट में आचार्य कृति से इसके बारे में पूछें।",
       },
