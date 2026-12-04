@@ -146,7 +146,7 @@ ASTROLOGERS.forEach((a) => {
   });
 });
 
-  // 4. Blog list (SEO Phase 1, Kundli article) — /blog, 10 locales = 10 URLs.
+  // Blog list (SEO Phase 1, Kundli article) — /blog, 10 locales = 10 URLs.
   // Article sirf en + hi me hai, isliye list ki hreflang 10 locales ki hai.
   const blogListPath = "/blog";
   locales.forEach((locale) => {
@@ -164,7 +164,7 @@ ASTROLOGERS.forEach((a) => {
     });
   });
 
-  // 5. Blog post: free-ai-kundli-online — sirf en + hi = 2 URLs.
+  // Blog post: free-ai-kundli-online — sirf en + hi = 2 URLs.
   // hreflang me sirf maujood versions (en, hi) + x-default — aisi locale
   // kabhi mat likho jiska article page hai hi nahi.
   const blogPostPath = "/blog/free-ai-kundli-online";
@@ -184,7 +184,7 @@ ASTROLOGERS.forEach((a) => {
     });
   });
 
-  // 6. /terms अब 10-locale versions में ऊपर infoRoutes में है — bare
+  // 4. /terms अब 10-locale versions में ऊपर infoRoutes में है — bare
   // /en/terms entry हटाई गई (duplicate entry बनती थी)।
 
   // Total: 180 + 120 + 50 = 350 URLs
