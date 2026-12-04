@@ -470,7 +470,8 @@ export default function KundliClient() {
           dateOfBirth: formData.dob,
           timeOfBirth: effectiveTime,
           placeOfBirth: formData.place,
-          timeUnknown: formData.timeUnknown,
+          isBirthTimeUnknown: formData.timeUnknown,
+          consent,
           language: lang,
         }),
       });

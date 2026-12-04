@@ -41,7 +41,7 @@ function createMessageId(): string {
 export default function AstrologerChatPage() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
-  const { lang, theme, me, loading, refresh } = useApp(); 
+  const { lang, theme, me, loading, refresh, sessionError } = useApp(); 
 
   const isDark = theme === "dark";
   // 2 free messages per user (FREE_MESSAGE_LIMIT in /api/chat). Premium
@@ -50,6 +50,9 @@ export default function AstrologerChatPage() {
   const freeUsed = me?.user?.freeMessagesUsed ?? 0;
   const freeLeft = Math.max(0, 2 - freeUsed);
   const isPremiumUser = Boolean(me?.user?.premiumUntil && new Date(me.user.premiumUntil) > new Date());
+  // LOGIN FIRST (approved flow): a guest — or a session that failed to
+  // load — must log in before filling details or sending a message.
+  const isGuest = !me?.user || me.user.isGuest;
   const id = typeof params?.id === "string" ? params.id : "";
   const astrologer = getAstrologerById(id);
   const validId = VALID_PERSONAS.has(id);
@@ -186,7 +189,9 @@ export default function AstrologerChatPage() {
 
   // 🔥 FIX: REDIRECT TO PREMIUM ONBOARDING PAGE IF DETAILS MISSING
   useEffect(() => {
-    if (me?.user && !me?.birth) {
+    // Logged-in users without birth details go to the generic chat
+    // onboarding; guests stay here and get the login CTA below.
+    if (me?.user && !me.user.isGuest && !me?.birth) {
       router.replace(`/chat?redirect=/chat/${id}`);
     }
   }, [me, router, id]);
@@ -278,14 +283,14 @@ export default function AstrologerChatPage() {
   };
 
   async function sendMessage(text: string, imageFile?: File | null) {
-    if (typeof window !== "undefined" && localStorage.getItem("is_guest_user") === "true") {
-      // Guest typed a message before login: keep it as a draft so it is
-      // still in the input after they come back from /login (same key the
-      // restore effect on mount reads).
+    // LOGIN FIRST: guests (or an unknown session) go to login BEFORE
+    // any message is sent — the API rejects guests with 401 anyway.
+    // The typed text is kept as a draft for after login.
+    if (isGuest) {
       const draftText = text.trim();
       if (draftText) { try { localStorage.setItem("gitalk_chat_draft", draftText); } catch {} }
       router.push(`/login?redirect=/chat/${id}`);
-      return; 
+      return;
     }
 
     if ((!text.trim() && !imageFile) || loadingChat || !astrologer || !validId || historyLoading || requestInProgress.current) return;
@@ -387,6 +392,24 @@ export default function AstrologerChatPage() {
       <div className={`flex h-[100dvh] flex-col items-center justify-center gap-4 px-6 text-center ${isDark ? "bg-[#0B0F19] text-slate-200" : "bg-[#FEF8EF] text-slate-700"}`}>
         <Sparkles className="animate-spin text-[#ff6b00]" size={32} />
         <p className="text-sm font-bold">{getChatText("loadingChat")}</p>
+        <Link href={`/${lang}`} className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#ff6b00] px-5 py-2.5 text-[13.5px] font-extrabold text-[#ff6b00] transition-transform active:scale-95">
+          <ArrowLeft size={16} strokeWidth={3} /> {getChatText("backHome")}
+        </Link>
+      </div>
+    );
+  }
+
+  // LOGIN FIRST: guests (or a failed session) see a login button
+  // instead of the "preparing" spinner — without login, chat cannot
+  // start at all, and spend cannot be tracked.
+  if (!loading && (!me?.user || sessionError || me.user.isGuest)) {
+    return (
+      <div className={`flex h-[100dvh] flex-col items-center justify-center gap-4 px-6 text-center ${isDark ? "bg-[#0B0F19] text-slate-200" : "bg-[#FEF8EF] text-slate-700"}`}>
+        <p className="text-[18px] font-black">Chat shuru karne ke liye pehle login karein</p>
+        <p className="text-sm font-medium">Login ke baad aap isi jyotishi se chat kar sakte hain — aapke 2 free messages milenge.</p>
+        <Link href={`/login?redirect=/chat/${id}`} className="rounded-full bg-gradient-to-r from-[#ff6b00] to-[#ff8a00] px-6 py-3 text-[14px] font-bold text-white shadow-md active:scale-95 transition-transform">
+          Login karein — Google / Email / Phone OTP
+        </Link>
         <Link href={`/${lang}`} className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#ff6b00] px-5 py-2.5 text-[13.5px] font-extrabold text-[#ff6b00] transition-transform active:scale-95">
           <ArrowLeft size={16} strokeWidth={3} /> {getChatText("backHome")}
         </Link>
