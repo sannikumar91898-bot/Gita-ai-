@@ -137,7 +137,7 @@ export default function SignPageContent({
         <section aria-label={TODAY_HEADING[lang] || TODAY_HEADING.en} className={`mt-6 rounded-2xl border p-5 ${card}`}>
           <h2 className="text-[19px] font-extrabold">{TODAY_HEADING[lang] || TODAY_HEADING.en}</h2>
           <div className="mt-3">
-            <DailyReadingBox hindiName={sign.hindiName} lang={lang} />
+            <DailyReadingBox apiName={sign.apiName} lang={lang} />
           </div>
         </section>
 

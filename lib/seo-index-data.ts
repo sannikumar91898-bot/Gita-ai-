@@ -9,6 +9,7 @@ export const SITE_URL = "https://www.gitatalk.in";
 export type ZodiacSign = {
   slug: string;
   hindiName: string;
+  apiName: string; // /api/daily ke FALLBACK_DATA ki Roman key (Mesh, Vrishabh...). Devanagari hindiName API ko nahi bhejna.
   dateRange: string;
   element: "Fire" | "Earth" | "Air" | "Water";
   elementHi: string;
@@ -34,6 +35,7 @@ export const ZODIAC_SIGNS: ZodiacSign[] = [
   {
     slug: "aries",
     hindiName: "मेष",
+    apiName: "Mesh",
     dateRange: "Mar 21 – Apr 19",
     element: "Fire",
     elementHi: "अग्नि",
@@ -67,6 +69,7 @@ export const ZODIAC_SIGNS: ZodiacSign[] = [
   {
     slug: "taurus",
     hindiName: "वृषभ",
+    apiName: "Vrishabh",
     dateRange: "Apr 20 – May 20",
     element: "Earth",
     elementHi: "पृथ्वी",
@@ -100,6 +103,7 @@ export const ZODIAC_SIGNS: ZodiacSign[] = [
   {
     slug: "gemini",
     hindiName: "मिथुन",
+    apiName: "Mithun",
     dateRange: "May 21 – Jun 20",
     element: "Air",
     elementHi: "वायु",
@@ -133,6 +137,7 @@ export const ZODIAC_SIGNS: ZodiacSign[] = [
   {
     slug: "cancer",
     hindiName: "कर्क",
+    apiName: "Karka",
     dateRange: "Jun 21 – Jul 22",
     element: "Water",
     elementHi: "जल",
@@ -166,6 +171,7 @@ export const ZODIAC_SIGNS: ZodiacSign[] = [
   {
     slug: "leo",
     hindiName: "सिंह",
+    apiName: "Simha",
     dateRange: "Jul 23 – Aug 22",
     element: "Fire",
     elementHi: "अग्नि",
@@ -199,6 +205,7 @@ export const ZODIAC_SIGNS: ZodiacSign[] = [
   {
     slug: "virgo",
     hindiName: "कन्या",
+    apiName: "Kanya",
     dateRange: "Aug 23 – Sep 22",
     element: "Earth",
     elementHi: "पृथ्वी",
@@ -232,6 +239,7 @@ export const ZODIAC_SIGNS: ZodiacSign[] = [
   {
     slug: "libra",
     hindiName: "तुला",
+    apiName: "Tula",
     dateRange: "Sep 23 – Oct 22",
     element: "Air",
     elementHi: "वायु",
@@ -265,6 +273,7 @@ export const ZODIAC_SIGNS: ZodiacSign[] = [
   {
     slug: "scorpio",
     hindiName: "वृश्चिक",
+    apiName: "Vrishchik",
     dateRange: "Oct 23 – Nov 21",
     element: "Water",
     elementHi: "जल",
@@ -298,6 +307,7 @@ export const ZODIAC_SIGNS: ZodiacSign[] = [
   {
     slug: "sagittarius",
     hindiName: "धनु",
+    apiName: "Dhanu",
     dateRange: "Nov 22 – Dec 21",
     element: "Fire",
     elementHi: "अग्नि",
@@ -331,6 +341,7 @@ export const ZODIAC_SIGNS: ZodiacSign[] = [
   {
     slug: "capricorn",
     hindiName: "मकर",
+    apiName: "Makar",
     dateRange: "Dec 22 – Jan 19",
     element: "Earth",
     elementHi: "पृथ्वी",
@@ -364,6 +375,7 @@ export const ZODIAC_SIGNS: ZodiacSign[] = [
   {
     slug: "aquarius",
     hindiName: "कुंभ",
+    apiName: "Kumbh",
     dateRange: "Jan 20 – Feb 18",
     element: "Air",
     elementHi: "वायु",
@@ -397,6 +409,7 @@ export const ZODIAC_SIGNS: ZodiacSign[] = [
   {
     slug: "pisces",
     hindiName: "मीन",
+    apiName: "Meen",
     dateRange: "Feb 19 – Mar 20",
     element: "Water",
     elementHi: "जल",

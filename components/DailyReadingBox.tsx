@@ -1,6 +1,8 @@
 // components/DailyReadingBox.tsx — aaj ki reading /api/daily se.
-// Sign ka Hindi naam (Mesh, Vrishabh...) + locale bhejta hai; API usi bhasha
+// Sign ka Roman API naam (Mesh, Vrishabh...) + locale bhejta hai; API usi bhasha
 // me focus, lucky colour, lucky number aur affirmation deta hai (10 locales).
+// Devanagari naam (मेष...) yahan kabhi nahi bhejna — /api/daily ki FALLBACK_DATA
+// keys Roman hain, Devanagari sign par API 400 "Unknown sign." deta hai.
 // Public GET hai — guest ke liye bhi chalta hai. Reading roz badalti hai,
 // isliye ye client-side fetch hoti hai, static page me baked nahi.
 "use client";
@@ -32,10 +34,10 @@ const LABELS: Record<string, { luckyColour: string; luckyNumber: string; affirma
 };
 
 export default function DailyReadingBox({
-  hindiName,
+  apiName,
   lang,
 }: {
-  hindiName: string;
+  apiName: string;
   lang: string;
 }) {
   const { theme } = useApp();
@@ -58,7 +60,7 @@ export default function DailyReadingBox({
         setError("");
       }
       try {
-        const params = new URLSearchParams({ sign: hindiName, lang });
+        const params = new URLSearchParams({ sign: apiName, lang });
         const response = await fetch(`/api/daily?${params.toString()}`, {
           method: "GET",
           headers: { Accept: "application/json" },
@@ -84,7 +86,7 @@ export default function DailyReadingBox({
       active = false;
       controller.abort();
     };
-  }, [hindiName, lang, attempt]);
+  }, [apiName, lang, attempt]);
 
   if (loading) {
     return <p className={`text-[15px] ${isDark ? "text-slate-400" : "text-slate-500"}`}>{l.loading}</p>;
