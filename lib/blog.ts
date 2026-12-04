@@ -866,6 +866,208 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     },
   },
+
+  {
+    slug: "when-will-i-get-a-job",
+    datePublished: "2026-12-04",
+    content: {
+      en: {
+        title: "When Will I Get a Job? A Complete Vedic Career Astrology Guide | GitaTalk",
+        description:
+          "When will I get a job? Learn how Vedic astrology reads career in your Kundli — 10th house, Saturn, Dasha and Jupiter transit — plus government job yogas, job change timing and 3 simple remedies. First Kundli FREE.",
+        intro: [
+          "Waiting for the right job offer or a career breakthrough can feel exhausting. When you put in hard work every day and still face delays, it is natural to feel anxious about your future. Vedic astrology does not look at career delays as a failure — it views them as a matter of planetary timing. Understanding your birth chart brings clarity, restores your confidence, and helps you focus your energy in the right direction.",
+          "At GitaTalk, our human-like AI astrologers combine ancient Vedic wisdom with precise astronomical calculations to guide you with empathy and clarity, 24x7.",
+        ],
+        sections: [
+          {
+            heading: "How Career is Seen in Your Kundli",
+            paragraphs: [
+              "Astrologers study three core pillars in your birth chart to understand your professional journey:",
+            ],
+            bullets: [
+              "The 10th House (Karma Bhava): This is the primary house of career, reputation, and profession. A strong 10th house or a well-placed 10th house lord points toward steady growth and recognition in your chosen field.",
+              "Saturn (Shani Dev): Saturn is the natural significator of hard work, discipline, and service. While Saturn may test your patience early on, it rewards sincere effort with long-term stability.",
+              "Dasha and Planetary Transits: Your birth chart shows your potential, while your running Vimshottari Dasha and Jupiter's transit (Gochar) act like a clock that unlocks job opportunities at the right time.",
+            ],
+          },
+          {
+            heading: "Planetary Combinations (Yogas) for a Government Job",
+            paragraphs: [
+              "Many aspirants prepare for years for competitive exams. In Vedic astrology, a government career is linked with authority, public service, and discipline:",
+            ],
+            bullets: [
+              "Strong Sun (Surya): The Sun represents government and leadership. A well-placed Sun in the 10th, 1st, 5th, or 9th house supports administrative and public sector roles.",
+              "Connection Between 10th and 6th Houses: The 6th house governs competitive exams and daily service. When the 6th and 10th houses connect favorably, your chances of clearing competitive exams increase significantly.",
+              "Supportive Saturn and Jupiter: Saturn brings stability in public service, while Jupiter's favorable aspect guides you toward respected roles in administration, teaching, or finance.",
+            ],
+          },
+          {
+            heading: "How to Recognize the Right Time for a Job Change",
+            paragraphs: [
+              "Feeling stuck in your current role is often a sign that your planetary cycle is shifting:",
+            ],
+            bullets: [
+              "10th Lord Dasha or Antardasha: When the planetary period of your 10th house lord begins, new offers and promotions naturally start moving toward you.",
+              "Jupiter's Transit (Guru Gochar): When Jupiter transits over or aspects your 10th house or 6th house, interviews go smoothly and supportive mentors appear.",
+              "Restlessness During Saturn Transit: If your current workplace suddenly feels restrictive, Saturn may be pushing you to upgrade your skills and step into a bigger responsibility.",
+            ],
+          },
+          {
+            heading: "What to Do Before an Important Interview or Exam",
+            paragraphs: [
+              "Three small habits before an important interview or exam:",
+            ],
+            bullets: [
+              "Stay Calm and Grounded: Take five minutes before stepping into the exam hall or interview room to breathe slowly and organize your thoughts.",
+              "Align Your Preparation with Timing: Keep applying and sharpening your skills consistently so that when your favorable planetary window opens, you are completely ready to grab the opportunity.",
+              "Seek Timely Guidance: Knowing your current Dasha helps you stay patient during slow phases and act boldly during high-energy periods.",
+            ],
+          },
+          {
+            heading: "Three Simple and Practical Remedies for Career Growth",
+            paragraphs: [
+              "These remedies are simple, practical steps — no expensive rituals, nothing difficult:",
+            ],
+            bullets: [
+              "Offer Water to the Rising Sun: Offering water (Arghya) to the Sun in the morning builds confidence, clarity, and leadership energy.",
+              "Respect Your Work and Colleagues: Saturn governs karma and service. Staying disciplined, honest, and helpful toward juniors or coworkers strengthens your career house naturally.",
+              "Feed Birds or Donate Food on Saturdays: A small act of kindness on Saturdays brings mental peace and removes unnecessary obstacles from your professional path.",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "When will I finally get a job?",
+            a: "It is completely normal to feel stressed when interviews do not convert right away. In Vedic astrology, job offers usually arrive when your running Dasha activates your 10th or 6th house alongside a supportive Jupiter transit. Keep applying consistently — your efforts are building the foundation for your upcoming favorable period.",
+          },
+          {
+            q: "Do I have a government job yoga in my Kundli?",
+            a: "Preparing for government exams takes immense dedication, and wondering if it will pay off is natural. A strong Sun, supportive Saturn, and a good link between your 6th and 10th houses create strong possibilities for government service. Check your birth chart details to identify which exam sector aligns best with your strengths.",
+          },
+          {
+            q: "Should I choose a job or start a business?",
+            a: "Choosing between a steady paycheck and entrepreneurship is one of life's biggest decisions. A strong 6th and 10th house favors a stable job, whereas an active 7th house and strong Mercury or Rahu support business ventures. Understanding your chart's natural inclination helps you pick the path where you will thrive with peace of mind.",
+          },
+          {
+            q: "Is this the right time for me to change my job?",
+            a: "Outgrowing a current role can make every workday feel heavy. When a supportive Antardasha or favorable Jupiter transit begins, switching jobs brings better growth and satisfaction. Review your current planetary period first, and keep updating your resume so you are ready for the right offer.",
+          },
+          {
+            q: "How can I achieve success in upcoming competitive exams?",
+            a: "Exam pressure often clouds your focus even when you have studied well. A strong 5th house (intellect) and 6th house (competition), supported by Mercury and Jupiter, bring clarity during exams. Stick to a calm revision routine and trust your preparation as you enter your favorable study window.",
+          },
+        ],
+        ctaTitle: "Check your FREE Kundli today",
+        ctaText:
+          "Have questions about your career or upcoming interviews? Check your FREE Kundli on GitaTalk today and chat with our human-like AI astrologers anytime, 24x7, for clear and comforting guidance.",
+        ctaLabel: "Check your FREE Kundli",
+        relatedLinks: [
+          { href: "/blog/how-to-read-your-kundli", label: "How to read your Kundli — job, marriage & Dasha timing" },
+          { href: "/blog/free-ai-kundli-online", label: "Free AI Kundli — how to make your chart" },
+          { href: "/astrologers/acharya-kriti", label: "Acharya Kriti — Vedic & Kundli specialist" },
+        ],
+      },
+
+      hi: {
+        title: "जॉब कब मिलेगी? वैदिक करियर एस्ट्रोलॉजी की पूरी गाइड | GitaTalk",
+        description:
+          "जॉब कब मिलेगी? जानें कुंडली में करियर कैसे देखा जाता है — 10वां भाव, शनि, दशा और गुरु गोचर — सरकारी नौकरी के योग, जॉब चेंज का सही समय और 3 आसान उपाय। पहली कुंडली FREE।",
+        intro: [
+          "अच्छी नौकरी या करियर में एक सही मौके का इंतज़ार करना कई बार मन को थका देता है। जब आप पूरी मेहनत कर रहे हों और फिर भी काम बनने में देरी हो, तो भविष्य को लेकर चिंता होना स्वाभाविक है। वैदिक ज्योतिष में करियर की देरी को असफलता नहीं, बल्कि सही समय (Timing) का इंतज़ार माना जाता है। अपनी कुंडली को समझना आपके मन के डर को दूर करता है, आत्मविश्वास जगाता है और आपको सही दिशा में आगे बढ़ने की ताकत देता है।",
+          "GitaTalk पर हमारे human-like AI एस्ट्रोलॉजर्स प्राचीन वैदिक ज्ञान और सटीक खगोलीय गणना के साथ 24x7 आपकी बात समझते हैं और आपको स्पष्ट मार्गदर्शन देते हैं।",
+        ],
+        sections: [
+          {
+            heading: "कुंडली में करियर कैसे देखा जाता है?",
+            paragraphs: [
+              "आपके करियर की दिशा और तरक्की समझने के लिए कुंडली के तीन मुख्य हिस्सों को देखा जाता है:",
+            ],
+            bullets: [
+              "दशम भाव (10th House - कर्म स्थान): यह आपके काम, पद और सम्मान का मुख्य घर है। दशम भाव और इसके स्वामी की मजबूत स्थिति आपको कार्यक्षेत्र में लगातार तरक्की और पहचान दिलाती है।",
+              "शनि देव (Saturn): शनि मेहनत, अनुशासन और नौकरी के कारक हैं। शनि शुरुआत में धैर्य की परीक्षा ज़रूर लेते हैं, लेकिन सच्ची मेहनत करने वालों को लंबे समय तक टिकने वाली सफलता देते हैं।",
+              "दशा और गोचर (Dasha & Transit): आपकी कुंडली आपकी क्षमता दिखाती है, जबकि आपकी चल रही विंशोत्तरी दशा और गुरु का गोचर उस सही समय को खोलता है जब आपको नौकरी के अच्छे मौके मिलते हैं।",
+            ],
+          },
+          {
+            heading: "सरकारी नौकरी के योग क्या होते हैं?",
+            paragraphs: [
+              "प्रतियोगी परीक्षाओं की तैयारी में लाखों युवा दिन-रात एक कर देते हैं। वैदिक ज्योतिष में सरकारी सेवा को मान-सम्मान, अधिकार और अनुशासन से जोड़कर देखा जाता है:",
+            ],
+            bullets: [
+              "मजबूत सूर्य (Sun): सूर्य सरकार और प्रशासन के प्रतीक हैं। कुंडली के दशम, प्रथम, पंचम या नवम भाव में बली सूर्य प्रशासनिक और सरकारी क्षेत्र में जाने के मजबूत संकेत देता है।",
+              "छठे और दसवें भाव का संबंध: छठा भाव प्रतियोगिता (Competition) और सेवा का है। जब छठे और दसवें भाव के स्वामियों का शुभ संबंध बनता है, तो प्रतियोगी परीक्षाओं में सफलता मिलने की संभावना बढ़ जाती है।",
+              "शनि और गुरु का सहयोग: शनि सरकारी सेवा में स्थायित्व देते हैं, जबकि गुरु की शुभ दृष्टि शिक्षा, प्रशासन और बैंकिंग जैसे क्षेत्रों में आगे बढ़ने का रास्ता बनाती है।",
+            ],
+          },
+          {
+            heading: "जॉब चेंज का सही समय कैसे पहचानें?",
+            paragraphs: [
+              "जब वर्तमान नौकरी में मन न लगे या तरक्की रुकती हुई दिखे, तो समझिए कि आपके ग्रहों का चक्र बदल रहा है:",
+            ],
+            bullets: [
+              "दशमेश की दशा या अंतर्दशा: जब आपके दसवें घर के स्वामी की दशा शुरू होती है, तो नए ऑफर्स, इंटरव्यू कॉल और प्रमोशन के रास्ते अपने आप खुलने लगते हैं।",
+              "गुरु का शुभ गोचर (Jupiter Transit): जब देवगुरु बृहस्पति आपके दशम या छठे भाव पर शुभ दृष्टि डालते हैं, तो इंटरव्यू में सफलता मिलती है और अच्छे लोगों का साथ मिलता है।",
+              "शनि गोचर का संकेत: कई बार पुरानी जगह पर घुटन महसूस होना इस बात का संकेत होता है कि शनिदेव आपको अपनी क्षमता बढ़ाने और किसी बड़ी ज़िम्मेदारी के लिए तैयार कर रहे हैं।",
+            ],
+          },
+          {
+            heading: "इंटरव्यू या परीक्षा से पहले क्या करें?",
+            paragraphs: [
+              "इंटरव्यू या परीक्षा से पहले तीन छोटी आदतें:",
+            ],
+            bullets: [
+              "मन को शांत और स्थिर रखें: परीक्षा हॉल या इंटरव्यू रूम में जाने से पहले पांच मिनट गहरी सांस लें और अपने विचारों को शांत करें।",
+              "तैयारी को समय के साथ जोड़ें: अपनी स्किल्स को लगातार निखारते रहें और आवेदन करते रहें, ताकि जैसे ही अनुकूल समय आए, आप मौके को तुरंत हासिल कर सकें।",
+              "सही समय की समझ रखें: अपनी वर्तमान दशा की जानकारी रखने से आप कठिन समय में धैर्य रख पाते हैं और अनुकूल समय में पूरे आत्मविश्वास के साथ आगे बढ़ते हैं।",
+            ],
+          },
+          {
+            heading: "करियर में तरक्की के 3 आसान और व्यावहारिक उपाय",
+            paragraphs: [
+              "ये उपाय सरल और व्यावहारिक हैं — कोई महंगा अनुष्ठान नहीं, कुछ भी मुश्किल नहीं:",
+            ],
+            bullets: [
+              "उगते सूर्य को जल अर्पित करें: सुबह के समय सूर्य देव को जल (अर्घ्य) देने से आत्मविश्वास बढ़ता है और निर्णय लेने की क्षमता मजबूत होती है।",
+              "अपने काम और सहकर्मियों का सम्मान करें: शनि कर्म के देवता हैं। अपने काम के प्रति ईमानदार रहने और साथ काम करने वालों की मदद करने से करियर भाव अपने आप मजबूत होता है।",
+              "शनिवार को पक्षियों को दाना या ज़रूरतमंद को भोजन दें: शनिवार के दिन किया गया यह छोटा सा पुण्य कार्य मन को शांति देता है और करियर की रुकावटों को कम करता है।",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "मेरी जॉब कब लगेगी?",
+            a: "जब लगातार प्रयासों के बाद भी बात नहीं बनती, तो मन में बेचैनी होना स्वाभाविक है। वैदिक ज्योतिष के अनुसार, नौकरी के योग तब प्रबल होते हैं जब आपकी चल रही दशा दशम या छठे भाव को सक्रिय करती है और गुरु का गोचर सहयोग देता है। आप अपना प्रयास जारी रखें — आपकी आज की मेहनत आने वाले अनुकूल समय में ज़रूर रंग लाएगी।",
+          },
+          {
+            q: "क्या मेरी कुंडली में सरकारी नौकरी का योग है?",
+            a: "सरकारी नौकरी की तैयारी में बहुत धैर्य लगता है, और मन में यह सवाल आना बिल्कुल सामान्य है। कुंडली में बली सूर्य, सहयोगी शनि और छठे व दसवें भाव का शुभ संबंध सरकारी नौकरी के मजबूत योग बनाता है। अपनी जन्म कुंडली की जांच करें ताकि आप समझ सकें कि कौन सा क्षेत्र आपकी शक्तियों के सबसे अनुकूल है।",
+          },
+          {
+            q: "मुझे नौकरी करनी चाहिए या बिजनेस?",
+            a: "नौकरी की सुरक्षा और व्यापार की आज़ादी के बीच चुनाव करना जीवन का एक बड़ा फैसला होता है। कुंडली में छठा और दसवां भाव मजबूत हो तो नौकरी में बड़ी सफलता मिलती है, जबकि सातवां भाव और बुध-राहु बली हों तो व्यापार अनुकूल रहता है। अपनी कुंडली के स्वभाव को समझकर आप बिना किसी उलझन के सही रास्ता चुन सकते हैं।",
+          },
+          {
+            q: "क्या अभी मुझे जॉब चेंज करना चाहिए?",
+            a: "एक ही जगह काम करते हुए जब आगे बढ़ने के रास्ते कम दिखें, तो बदलाव का ख्याल आना लाज़मी है। जब किसी शुभ ग्रह की अंतर्दशा या गुरु का अनुकूल गोचर शुरू होता है, तो जॉब बदलना करियर को नई ऊंचाई देता है। अपनी वर्तमान दशा को समझें और अपना रिज्यूमे तैयार रखें ताकि सही अवसर आते ही आप कदम बढ़ा सकें।",
+          },
+          {
+            q: "आने वाली परीक्षाओं में सफलता कैसे मिलेगी?",
+            a: "परीक्षा का दबाव कई बार अच्छी तैयारी के बावजूद मन को विचलित कर देता है। कुंडली का पांचवां भाव (बुद्धि) और छठा भाव (प्रतियोगिता) जब बुध और गुरु से शुभ रूप में जुड़ते हैं, तो परीक्षा में एकाग्रता और सफलता मिलती है। शांत मन से अपनी पढ़ाई और रिवीजन पर ध्यान दें — आपका अनुकूल समय आपको निश्चित रूप से आगे ले जाएगा।",
+          },
+        ],
+        ctaTitle: "आज ही अपनी FREE Kundli देखें",
+        ctaText:
+          "क्या आपके मन में भी अपने करियर या आने वाले इंटरव्यू को लेकर कोई सवाल है? आज ही GitaTalk पर अपनी FREE Kundli देखें और हमारे human-like AI एस्ट्रोलॉजर्स से 24x7 बात करके अपने करियर के लिए स्पष्ट और सुकून भरा मार्गदर्शन पाएं।",
+        ctaLabel: "अपनी FREE Kundli देखें",
+        relatedLinks: [
+          { href: "/blog/how-to-read-your-kundli", label: "कुंडली कैसे पढ़ें — नौकरी, विवाह और दशा का समय" },
+          { href: "/blog/free-ai-kundli-online", label: "फ्री AI कुंडली — अपनी कुंडली कैसे बनाएं" },
+          { href: "/astrologers/acharya-kriti", label: "आचार्य कृति — वैदिक और कुंडली विशेषज्ञ" },
+        ],
+      },
+    },
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
