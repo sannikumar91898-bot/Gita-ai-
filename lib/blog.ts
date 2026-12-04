@@ -865,7 +865,7 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
       },
     },
-  },,
+  },
   {
     slug: "when-will-i-get-married",
     datePublished: "2026-12-04",
