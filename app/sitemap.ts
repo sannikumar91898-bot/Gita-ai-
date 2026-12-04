@@ -72,7 +72,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
-  // 4. Blog list (SEO Phase 1, Kundli article) — /blog, 10 locales = 10 URLs.
+  // 4. Blog list (SEO Phase 1, blog) — /blog, 10 locales = 10 URLs.
   // Article sirf en + hi me hai, isliye list ki hreflang 10 locales ki hai.
   const blogListPath = "/blog";
   locales.forEach((locale) => {
@@ -105,6 +105,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
           en: `${baseUrl}/en${blogPostPath}`,
           hi: `${baseUrl}/hi${blogPostPath}`,
           "x-default": `${baseUrl}/en${blogPostPath}`,
+        },
+      },
+    });
+  });
+
+  // 6. Blog post: talk-to-astrologer-for-free (PR #8, Free Astrologer Chat)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogChatPostPath = "/blog/talk-to-astrologer-for-free";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogChatPostPath}`,
+      lastModified: new Date("2026-12-04"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogChatPostPath}`,
+          hi: `${baseUrl}/hi${blogChatPostPath}`,
+          "x-default": `${baseUrl}/en${blogChatPostPath}`,
         },
       },
     });
@@ -184,9 +204,9 @@ ASTROLOGERS.forEach((a) => {
   });
 });
 
-  // 6. /terms अब 10-locale versions में ऊपर infoRoutes में है — bare
+  // 7. /terms अब 10-locale versions में ऊपर infoRoutes में है — bare
   // /en/terms entry हटाई गई (duplicate entry बनती थी)।
 
-  // Total: 180 + 120 + 50 + 10 (blog list) + 2 (blog post) = 362 URLs
+  // Total: 180 + 120 + 50 + 10 (blog list) + 2 (Kundli blog post) + 2 (chat blog post) = 364 URLs
   return sitemapEntries;
 }

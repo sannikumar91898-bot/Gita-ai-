@@ -1,4 +1,6 @@
 // app/[lang]/blog/[slug]/page.tsx — ek blog article, sirf en + hi.
+// Dono posts (Kundli + Free Astrologer Chat) isi page se render hote hain.
+// Section-level generic `table` bhi render hota hai (chat article).
 // generateStaticParams en+hi: baaki locale me ye route 404 deta hai
 // (list page baaki locale se English article par link karta hai).
 // Canonical + hreflang sirf maujood versions (en, hi) ke liye.
@@ -102,6 +104,26 @@ export default function BlogArticlePage({
                 ))}
               </ul>
             )}
+            {section.table && (
+              <table>
+                <thead>
+                  <tr>
+                    {section.table.headers.map((h, i) => (
+                      <th key={i}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {section.table.rows.map((row, i) => (
+                    <tr key={i}>
+                      {row.map((cell, j) => (
+                        <td key={j}>{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
           </section>
         ))}
         {content.comparison && (
@@ -147,7 +169,7 @@ export default function BlogArticlePage({
             </Link>
             {" · "}
             <Link href={`/${lang}/chat`}>
-              {isHi ? "पहली फ्री चैट शुरू करें" : "Start your first free chat"}
+              {content.ctaLabel ?? (isHi ? "पहली फ्री चैट शुरू करें" : "Start your first free chat")}
             </Link>
           </p>
         </section>
