@@ -1,0 +1,677 @@
+// lib/seo-index-data.ts — SEO Phase 1 ke naye pages ka shared data.
+// Ek hi file se aata hai: sitemap.ts, rashi pages, astrologer pages.
+// Isliye sitemap aur pages kabhi out-of-sync nahi hote.
+// Content GitaTalk ka apna hai — kisi competitor ka text copy nahi kiya gaya.
+import { SEO_LOCALES } from "@/lib/seo-meta";
+
+export const SITE_URL = "https://www.gitatalk.in";
+
+export type ZodiacSign = {
+  slug: string;
+  hindiName: string;
+  dateRange: string;
+  element: "Fire" | "Earth" | "Air" | "Water";
+  elementHi: string;
+  rulingPlanet: string;
+  rulingPlanetHi: string;
+  metaTitleEn: string;
+  metaDescEn: string;
+  metaTitleHi: string;
+  metaDescHi: string;
+  introEn: string;
+  introHi: string;
+  strengthsEn: string[];
+  strengthsHi: string[];
+  careerEn: string;
+  careerHi: string;
+  loveEn: string;
+  loveHi: string;
+  healthEn: string;
+  healthHi: string;
+};
+
+export const ZODIAC_SIGNS: ZodiacSign[] = [
+  {
+    slug: "aries",
+    hindiName: "मेष",
+    dateRange: "Mar 21 – Apr 19",
+    element: "Fire",
+    elementHi: "अग्नि",
+    rulingPlanet: "Mars (Mangal)",
+    rulingPlanetHi: "मंगल",
+    metaTitleEn: "Aries Horoscope Today (Mesh Rashi) | Daily Rashifal – GitaTalk",
+    metaDescEn:
+      "Free Aries (Mesh) horoscope for today — career, love and health guidance, strengths, lucky element and ruling planet Mars. General guidance, not a prediction.",
+    metaTitleHi: "मेष राशिफल आज | Aries Daily Horoscope – GitaTalk",
+    metaDescHi:
+      "मेष राशि का आज का मुफ्त राशिफल — करियर, प्रेम और स्वास्थ्य मार्गदर्शन, खूबियाँ, तत्व और स्वामी ग्रह मंगल। यह सामान्य मार्गदर्शन है, भविष्यवाणी नहीं।",
+    introEn:
+      "Aries is the first sign of the zodiac — direct, energetic and quick to act. Ruled by Mars, Aries natives like a clear goal and an open road, and they would rather begin than wait for perfect conditions. Their honesty is their strength: what you see is what you get.",
+    introHi:
+      "मेष राशि चक्र की पहली राशि है — सीधी, ऊर्जावान और तुरंत काम शुरू करने वाली। इसके स्वामी मंगल हैं, इसलिए मेष राशि वालों को साफ लक्ष्य और खुला रास्ता पसंद होता है; वे सही मौके का इंतज़ार करने के बजाय शुरुआत करना पसंद करते हैं। उनकी ईमानदारी ही उनकी सबसे बड़ी ताकत है।",
+    strengthsEn: ["Courage to start first", "Honest, direct communication", "High energy and drive"],
+    strengthsHi: ["पहले शुरुआत करने का साहस", "ईमानदार और सीधी बातचीत", "ऊँची ऊर्जा और जोश"],
+    careerEn:
+      "You do your best work when the result is visible and the pace is fast. Lead a small task, finish it, and let the result speak. Avoid starting three things at once — one clear win today builds more momentum than three half-finished plans.",
+    careerHi:
+      "आप तब सबसे अच्छा काम करते हैं जब नतीजा साफ दिखे और गति तेज़ हो। कोई छोटा काम अपने हाथ में लें, उसे पूरा करें और नतीजे को बोलने दें। एक साथ तीन काम शुरू करने से बचें — आज एक साफ जीत, तीन अधूरे कामों से ज़्यादा आगे ले जाती है।",
+    loveEn:
+      "You show love by doing, not by long speeches. A small, honest gesture today means more than a grand promise. If something bothers you, say it calmly and early — silence turns a small issue into a big one for Aries.",
+    loveHi:
+      "आप प्यार लंबे भाषणों से नहीं, काम करके दिखाते हैं। आज एक छोटा और ईमानदार इशारा, बड़े वादे से ज़्यादा मायने रखता है। अगर कोई बात खटक रही है तो उसे शांति से और जल्दी कह दें — चुप्पी मेष राशि में छोटी बात को बड़ा बना देती है।",
+    healthEn:
+      "Your energy is high, but it burns fast. Short bursts of exercise suit you better than long, dull routines. Drink enough water, and give your head and eyes rest from screens in the evening.",
+    healthHi:
+      "आपकी ऊर्जा ऊँची है, लेकिन जल्दी खर्च भी होती है। लंबे और उबाऊ व्यायाम से बेहतर है छोटी-छोटी तेज़ कसरत। पर्याप्त पानी पिएँ और शाम को आँखों व सिर को स्क्रीन से आराम दें।",
+  },
+  {
+    slug: "taurus",
+    hindiName: "वृषभ",
+    dateRange: "Apr 20 – May 20",
+    element: "Earth",
+    elementHi: "पृथ्वी",
+    rulingPlanet: "Venus (Shukra)",
+    rulingPlanetHi: "शुक्र",
+    metaTitleEn: "Taurus Horoscope Today (Vrishabh Rashi) | Daily Rashifal – GitaTalk",
+    metaDescEn:
+      "Free Taurus (Vrishabh) horoscope for today — career, love and health guidance, strengths, lucky element and ruling planet Venus. General guidance, not a prediction.",
+    metaTitleHi: "वृषभ राशिफल आज | Taurus Daily Horoscope – GitaTalk",
+    metaDescHi:
+      "वृषभ राशि का आज का मुफ्त राशिफल — करियर, प्रेम और स्वास्थ्य मार्गदर्शन, खूबियाँ, तत्व और स्वामी ग्रह शुक्र। यह सामान्य मार्गदर्शन है, भविष्यवाणी नहीं।",
+    introEn:
+      "Taurus is the steady builder of the zodiac. Ruled by Venus, Taurus natives value comfort, loyalty and things done properly. They move slowly, but once they decide, they rarely turn back — and that patience is exactly what makes their progress last.",
+    introHi:
+      "वृषभ राशि चक्र की स्थिर और मज़बूत नींव बनाने वाली राशि है। इसके स्वामी शुक्र हैं, इसलिए वृषभ राशि वालों को आराम, वफ़ादारी और काम का सही तरीके से होना पसंद है। वे धीरे चलते हैं, लेकिन एक बार फैसला कर लें तो पीछे नहीं हटते — और यही धैर्य उनकी तरक्की को टिकाऊ बनाता है।",
+    strengthsEn: ["Patience and staying power", "Loyalty you can rely on", "A calm, practical eye for money"],
+    strengthsHi: ["धैर्य और टिके रहने की ताकत", "भरोसेमंद वफ़ादारी", "पैसे को लेकर शांत और व्यावहारिक नज़र"],
+    careerEn:
+      "Slow and steady wins your day. Finish one pending task properly instead of chasing something new. Money matters improve when you write the numbers down — a small budget check today prevents a worry next week.",
+    careerHi:
+      "धीरे और स्थिर चलना आज आपका दिन बना देगा। कुछ नया शुरू करने के बजाय एक रुका हुआ काम ठीक से पूरा करें। पैसे के मामले तब सुधरते हैं जब आप हिसाब लिखकर रखते हैं — आज एक छोटी बजट जाँच, अगले हफ़्ते की चिंता बचा लेती है।",
+    loveEn:
+      "You love through consistency — showing up, remembering small things, keeping promises. Today, a quiet meal together or an honest talk does more than a big surprise. If you feel possessive, say what you need instead of holding it in.",
+    loveHi:
+      "आपका प्यार निरंतरता से दिखता है — साथ निभाना, छोटी बातें याद रखना, वादे पूरे करना। आज साथ बैठकर शांति से खाना या ईमानदार बातचीत, किसी बड़े सरप्राइज़ से ज़्यादा असर करती है। अगर मन में अधिकार की भावना आए तो उसे दबाने के बजाय साफ कह दें कि आपको क्या चाहिए।",
+    healthEn:
+      "Your body likes routine: regular meals, regular sleep, regular movement. Avoid heavy, late dinners and give your throat and neck some care — warm water and light stretching help more than you expect.",
+    healthHi:
+      "आपके शरीर को दिनचर्या पसंद है — समय पर खाना, समय पर नींद, नियमित हलचल। देर रात भारी खाना खाने से बचें और गले व गर्दन का ध्यान रखें — गुनगुना पानी और हल्की स्ट्रेचिंग उम्मीद से ज़्यादा मदद करती है।",
+  },
+  {
+    slug: "gemini",
+    hindiName: "मिथुन",
+    dateRange: "May 21 – Jun 20",
+    element: "Air",
+    elementHi: "वायु",
+    rulingPlanet: "Mercury (Budh)",
+    rulingPlanetHi: "बुध",
+    metaTitleEn: "Gemini Horoscope Today (Mithun Rashi) | Daily Rashifal – GitaTalk",
+    metaDescEn:
+      "Free Gemini (Mithun) horoscope for today — career, love and health guidance, strengths, lucky element and ruling planet Mercury. General guidance, not a prediction.",
+    metaTitleHi: "मिथुन राशिफल आज | Gemini Daily Horoscope – GitaTalk",
+    metaDescHi:
+      "मिथुन राशि का आज का मुफ्त राशिफल — करियर, प्रेम और स्वास्थ्य मार्गदर्शन, खूबियाँ, तत्व और स्वामी ग्रह बुध। यह सामान्य मार्गदर्शन है, भविष्यवाणी नहीं।",
+    introEn:
+      "Gemini is the curious communicator of the zodiac. Ruled by Mercury, Gemini natives learn fast, talk well and connect people and ideas. Their mind needs variety — the same routine every day feels like a cage, while one new thing to learn makes the whole day lighter.",
+    introHi:
+      "मिथुन राशि चक्र की जिज्ञासु और बातचीत में माहिर राशि है। इसके स्वामी बुध हैं, इसलिए मिथुन राशि वाले जल्दी सीखते हैं, अच्छा बोलते हैं और लोगों व विचारों को जोड़ते हैं। उनके दिमाग को विविधता चाहिए — हर दिन एक जैसी दिनचर्या उन्हें पिंजरा लगती है, जबकि एक नई चीज़ सीखना पूरा दिन हल्का कर देता है।",
+    strengthsEn: ["Quick learning and curiosity", "Clear, lively communication", "Adapting fast to change"],
+    strengthsHi: ["तेज़ सीखने की क्षमता और जिज्ञासा", "साफ और जीवंत बातचीत", "बदलाव में जल्दी ढल जाना"],
+    careerEn:
+      "Your best work today involves words, people or learning something new. Write the email, make the call, ask the question you have been postponing. Finish one thing before starting the next — your ideas are good, they only need a finish line.",
+    careerHi:
+      "आज आपका सबसे अच्छा काम शब्दों, लोगों या कुछ नया सीखने से जुड़ा है। वह ईमेल लिखें, वह कॉल करें, वह सवाल पूछें जिसे आप टाल रहे थे। अगला काम शुरू करने से पहले एक काम पूरा करें — आपके विचार अच्छे हैं, उन्हें सिर्फ एक मंज़िल चाहिए।",
+    loveEn:
+      "You fall in love with conversation first. Ask a real question today and actually listen to the answer — that is the fastest way to closeness for you. If you feel restless in a relationship, it is usually boredom talking, not the relationship ending.",
+    loveHi:
+      "आपको पहले बातचीत से प्यार होता है। आज एक सच्चा सवाल पूछें और जवाब को सच में सुनें — यही आपके लिए नज़दीकी का सबसे तेज़ रास्ता है। अगर रिश्ते में बेचैनी लगे तो अक्सर वह ऊब होती है, रिश्ते का अंत नहीं।",
+    healthEn:
+      "Your mind races, so your body needs a way to slow it down. A short walk without your phone, or ten slow breaths before bed, works better than another hour of scrolling. Protect your sleep — a tired Gemini overthinks everything.",
+    healthHi:
+      "आपका दिमाग तेज़ दौड़ता है, इसलिए शरीर को उसे धीमा करने का तरीका चाहिए। बिना फ़ोन के छोटी सैर, या सोने से पहले दस धीमी साँसें, एक घंटे की स्क्रॉलिंग से ज़्यादा असर करती हैं। नींद की रक्षा करें — थका हुआ मिथुन हर बात पर ज़्यादा सोचता है।",
+  },
+  {
+    slug: "cancer",
+    hindiName: "कर्क",
+    dateRange: "Jun 21 – Jul 22",
+    element: "Water",
+    elementHi: "जल",
+    rulingPlanet: "Moon (Chandra)",
+    rulingPlanetHi: "चंद्रमा",
+    metaTitleEn: "Cancer Horoscope Today (Kark Rashi) | Daily Rashifal – GitaTalk",
+    metaDescEn:
+      "Free Cancer (Kark) horoscope for today — career, love and health guidance, strengths, lucky element and ruling planet Moon. General guidance, not a prediction.",
+    metaTitleHi: "कर्क राशिफल आज | Cancer Daily Horoscope – GitaTalk",
+    metaDescHi:
+      "कर्क राशि का आज का मुफ्त राशिफल — करियर, प्रेम और स्वास्थ्य मार्गदर्शन, खूबियाँ, तत्व और स्वामी ग्रह चंद्रमा। यह सामान्य मार्गदर्शन है, भविष्यवाणी नहीं।",
+    introEn:
+      "Cancer is the caring protector of the zodiac. Ruled by the Moon, Cancer natives feel deeply and remember everything — especially how people made them feel. Home and family are their anchor, and their intuition is often right long before logic catches up.",
+    introHi:
+      "कर्क राशि चक्र की देखभाल करने वाली और रक्षा करने वाली राशि है। इसके स्वामी चंद्रमा हैं, इसलिए कर्क राशि वाले गहराई से महसूस करते हैं और सब कुछ याद रखते हैं — खासकर यह कि लोगों ने उन्हें कैसा महसूस कराया। घर और परिवार उनका सहारा हैं, और उनकी अंतर्ज्ञान अक्सर तर्क से पहले ही सही होती है।",
+    strengthsEn: ["Deep intuition", "Loyalty to family and home", "A memory that protects others"],
+    strengthsHi: ["गहरी अंतर्ज्ञान", "परिवार और घर के प्रति वफ़ादारी", "दूसरों की रक्षा करने वाली याददाश्त"],
+    careerEn:
+      "You work best when you feel safe and appreciated. Today, protect your focus: say no to one extra demand, and finish the task that actually matters. Quiet, steady effort suits you far more than loud self-promotion.",
+    careerHi:
+      "आप तब सबसे अच्छा काम करते हैं जब आप सुरक्षित और सराहे हुए महसूस करते हैं। आज अपने ध्यान की रक्षा करें — एक अतिरिक्त माँग को ना कहें, और वह काम पूरा करें जो सच में मायने रखता है। शांत और स्थिर मेहनत आपको ज़ोर-शोर से अपनी तारीफ़ करने से कहीं ज़्यादा सूट करती है।",
+    loveEn:
+      "You love by caring in small, daily ways — a cooked meal, a remembered detail, a check-in call. Today, tell your person one thing you appreciate about them. And if you feel hurt, say so gently instead of withdrawing into silence.",
+    loveHi:
+      "आपका प्यार छोटी-छोटी रोज़ की देखभाल से दिखता है — बना हुआ खाना, याद रखी गई छोटी बात, हाल-चाल पूछने वाला कॉल। आज अपने साथी को एक बात बताएँ जो आपको उनमें अच्छी लगती है। और अगर दुख पहुँचा हो तो चुप्पी में जाने के बजाय धीरे से कह दें।",
+    healthEn:
+      "Your mood and your stomach are closely linked, so eat calmly and on time. Warm, simple food and an early night help you more than any supplement. If worry keeps you up, write it down before bed and let the paper hold it.",
+    healthHi:
+      "आपका मन और पेट गहराई से जुड़े हैं, इसलिए शांति से और समय पर खाएँ। गुनगुना, सादा खाना और जल्दी सोना किसी भी दवा से ज़्यादा मदद करता है। अगर चिंता सोने न दे तो सोने से पहले उसे लिख लें और काग़ज़ को सँभालने दें।",
+  },
+  {
+    slug: "leo",
+    hindiName: "सिंह",
+    dateRange: "Jul 23 – Aug 22",
+    element: "Fire",
+    elementHi: "अग्नि",
+    rulingPlanet: "Sun (Surya)",
+    rulingPlanetHi: "सूर्य",
+    metaTitleEn: "Leo Horoscope Today (Singh Rashi) | Daily Rashifal – GitaTalk",
+    metaDescEn:
+      "Free Leo (Singh) horoscope for today — career, love and health guidance, strengths, lucky element and ruling planet Sun. General guidance, not a prediction.",
+    metaTitleHi: "सिंह राशिफल आज | Leo Daily Horoscope – GitaTalk",
+    metaDescHi:
+      "सिंह राशि का आज का मुफ्त राशिफल — करियर, प्रेम और स्वास्थ्य मार्गदर्शन, खूबियाँ, तत्व और स्वामी ग्रह सूर्य। यह सामान्य मार्गदर्शन है, भविष्यवाणी नहीं।",
+    introEn:
+      "Leo is the warm-hearted leader of the zodiac. Ruled by the Sun, Leo natives shine when they can create, lead and be appreciated for it. Their generosity is real — they love making the people around them feel special, and they expect the same warmth back.",
+    introHi:
+      "सिंह राशि चक्र की गर्मजोशी से भरी नेतृत्व वाली राशि है। इसके स्वामी सूर्य हैं, इसलिए सिंह राशि वाले तब चमकते हैं जब वे कुछ रच सकें, नेतृत्व कर सकें और उसके लिए सराहे जाएँ। उनकी उदारता सच्ची होती है — वे अपने आसपास के लोगों को खास महसूस कराना पसंद करते हैं, और बदले में वही गर्मजोशी चाहते हैं।",
+    strengthsEn: ["Natural leadership", "Generosity and warmth", "Courage to stand out"],
+    strengthsHi: ["स्वाभाविक नेतृत्व", "उदारता और गर्मजोशी", "आगे आकर खड़े होने का साहस"],
+    careerEn:
+      "Take the lead on one thing today — a meeting, a decision, a creative idea. People follow your confidence when it is steady, not loud. Share the credit generously; it comes back to you as trust, and trust is what builds your position.",
+    careerHi:
+      "आज एक चीज़ में आगे आकर नेतृत्व करें — कोई मीटिंग, कोई फैसला, कोई रचनात्मक विचार। लोग आपके आत्मविश्वास का अनुसरण तब करते हैं जब वह स्थिर हो, शोर भरा नहीं। श्रेय उदारता से बाँटें; वह भरोसे के रूप में लौटता है, और भरोसा ही आपकी जगह बनाता है।",
+    loveEn:
+      "You love big and you love to be loved back visibly. A genuine compliment today — given or received — can change the whole mood. If you feel ignored, ask for attention directly; hinting and hoping only builds frustration.",
+    loveHi:
+      "आप बड़े दिल से प्यार करते हैं और बदले में साफ तौर पर प्यार पाना चाहते हैं। आज एक सच्ची तारीफ़ — देना या पाना — पूरा माहौल बदल सकती है। अगर अनदेखा महसूस हो तो सीधे ध्यान माँगें; इशारों और उम्मीद में रहना सिर्फ निराशा बढ़ाता है।",
+    healthEn:
+      "Your heart and back ask for attention when you overwork. Stand tall, stretch your spine, and take a real lunch break away from your desk. A little sunshine and movement in the morning sets your energy for the whole day.",
+    healthHi:
+      "जब आप ज़्यादा काम करते हैं तो दिल और पीठ ध्यान माँगते हैं। सीधे खड़े हों, रीढ़ को स्ट्रेच करें और डेस्क से दूर रहकर असली लंच ब्रेक लें। सुबह थोड़ी धूप और हलचल पूरे दिन की ऊर्जा तय कर देती है।",
+  },
+  {
+    slug: "virgo",
+    hindiName: "कन्या",
+    dateRange: "Aug 23 – Sep 22",
+    element: "Earth",
+    elementHi: "पृथ्वी",
+    rulingPlanet: "Mercury (Budh)",
+    rulingPlanetHi: "बुध",
+    metaTitleEn: "Virgo Horoscope Today (Kanya Rashi) | Daily Rashifal – GitaTalk",
+    metaDescEn:
+      "Free Virgo (Kanya) horoscope for today — career, love and health guidance, strengths, lucky element and ruling planet Mercury. General guidance, not a prediction.",
+    metaTitleHi: "कन्या राशिफल आज | Virgo Daily Horoscope – GitaTalk",
+    metaDescHi:
+      "कन्या राशि का आज का मुफ्त राशिफल — करियर, प्रेम और स्वास्थ्य मार्गदर्शन, खूबियाँ, तत्व और स्वामी ग्रह बुध। यह सामान्य मार्गदर्शन है, भविष्यवाणी नहीं।",
+    introEn:
+      "Virgo is the careful craftsperson of the zodiac. Ruled by Mercury, Virgo natives notice what others miss and fix what others leave broken. They are not fussy for the sake of it — they genuinely believe that doing a thing well is a form of respect.",
+    introHi:
+      "कन्या राशि चक्र की सावधानी से काम करने वाली शिल्पकार राशि है। इसके स्वामी बुध हैं, इसलिए कन्या राशि वाले वह देख लेते हैं जो दूसरों से छूट जाता है, और वह ठीक कर देते हैं जो दूसरे टूटा छोड़ देते हैं। वे बेवजह नुक्ताचीनी नहीं करते — वे सच में मानते हैं कि किसी काम को अच्छी तरह करना ही सम्मान है।",
+    strengthsEn: ["An eye for detail", "Practical problem-solving", "Reliability — they finish what they start"],
+    strengthsHi: ["बारीकियों पर नज़र", "व्यावहारिक समस्या सुलझाना", "भरोसा — जो शुरू करते हैं उसे पूरा करते हैं"],
+    careerEn:
+      "Your strength today is order: make a short list, do the hardest item first, and clear one small mess that has been slowing you down. Do not rewrite the whole plan — improve one step and move on. Good enough, finished, beats perfect, pending.",
+    careerHi:
+      "आज आपकी ताकत व्यवस्था है — छोटी सूची बनाएँ, सबसे कठिन काम पहले करें, और एक छोटी गड़बड़ी साफ करें जो आपको धीमा कर रही है। पूरी योजना दोबारा मत लिखें — एक कदम सुधारें और आगे बढ़ें। पूरा हुआ अच्छा काम, रुके हुए परफेक्ट काम से बेहतर है।",
+    loveEn:
+      "You show love by helping — fixing, organising, remembering. Today, say the caring thing out loud too, because your partner cannot always see the love inside the help. And accept help when it is offered; receiving is also part of closeness.",
+    loveHi:
+      "आपका प्यार मदद करके दिखता है — ठीक करना, व्यवस्था करना, याद रखना। आज वह देखभाल वाली बात ज़ुबान से भी कह दें, क्योंकि आपका साथी मदद के अंदर छिपा प्यार हमेशा नहीं देख पाता। और जब मदद मिले तो उसे स्वीकार भी करें; लेना भी नज़दीकी का हिस्सा है।",
+    healthEn:
+      "Your digestion mirrors your mind: when you rush and worry, your stomach complains. Eat slowly, chew properly, and keep one regular walk in your day. Small, consistent habits suit you far better than sudden strict routines.",
+    healthHi:
+      "आपकी पाचन क्रिया आपके मन का आईना है — जब आप जल्दी करते हैं और चिंता करते हैं, तो पेट शिकायत करता है। धीरे खाएँ, ठीक से चबाएँ और दिन में एक नियमित सैर रखें। अचानक सख्त दिनचर्या से बेहतर हैं छोटी, लगातार आदतें।",
+  },
+  {
+    slug: "libra",
+    hindiName: "तुला",
+    dateRange: "Sep 23 – Oct 22",
+    element: "Air",
+    elementHi: "वायु",
+    rulingPlanet: "Venus (Shukra)",
+    rulingPlanetHi: "शुक्र",
+    metaTitleEn: "Libra Horoscope Today (Tula Rashi) | Daily Rashifal – GitaTalk",
+    metaDescEn:
+      "Free Libra (Tula) horoscope for today — career, love and health guidance, strengths, lucky element and ruling planet Venus. General guidance, not a prediction.",
+    metaTitleHi: "तुला राशिफल आज | Libra Daily Horoscope – GitaTalk",
+    metaDescHi:
+      "तुला राशि का आज का मुफ्त राशिफल — करियर, प्रेम और स्वास्थ्य मार्गदर्शन, खूबियाँ, तत्व और स्वामी ग्रह शुक्र। यह सामान्य मार्गदर्शन है, भविष्यवाणी नहीं।",
+    introEn:
+      "Libra is the peacemaker of the zodiac. Ruled by Venus, Libra natives see both sides of every question and genuinely want things to be fair. They are at their best when they bring people together — and at their worst when they delay their own decision to keep everyone else happy.",
+    introHi:
+      "तुला राशि चक्र की शांति बनाने वाली राशि है। इसके स्वामी शुक्र हैं, इसलिए तुला राशि वाले हर सवाल के दोनों पहलू देखते हैं और सच में चाहते हैं कि सब कुछ निष्पक्ष हो। वे तब सबसे अच्छे होते हैं जब वे लोगों को जोड़ते हैं — और तब सबसे कमज़ोर जब वे सबको खुश रखने के लिए अपना फैसला टाल देते हैं।",
+    strengthsEn: ["Fairness and balance", "Diplomacy that calms rooms", "A good eye for beauty and design"],
+    strengthsHi: ["निष्पक्षता और संतुलन", "माहौल शांत करने वाली कूटनीति", "सुंदरता और डिज़ाइन की अच्छी समझ"],
+    careerEn:
+      "Partnerships and people-skills are your advantage today. A difficult conversation goes well if you prepare one fair point instead of ten. Decide one thing yourself, without polling everyone — a decision made calmly is better than a perfect decision made too late.",
+    careerHi:
+      "साझेदारी और लोगों से जुड़ने की कला आज आपकी ताकत है। एक कठिन बातचीत अच्छी जाएगी अगर आप दस बातों के बजाय एक निष्पक्ष बात तैयार करके जाएँ। एक फैसला खुद लें, सबकी राय लिए बिना — शांति से लिया गया फैसला, देर से लिए गए परफेक्ट फैसले से बेहतर है।",
+    loveEn:
+      "You love harmony, but harmony is not the same as silence. Say the small uncomfortable truth today — kindly, clearly — and the relationship gets stronger, not weaker. A shared walk or a meal without phones is your best date right now.",
+    loveHi:
+      "आपको सामंजस्य पसंद है, लेकिन सामंजस्य का मतलब चुप्पी नहीं है। आज वह छोटी असहज सच्चाई कह दें — दयालुता से, साफ तौर पर — और रिश्ता कमज़ोर नहीं, मज़बूत होगा। बिना फ़ोन के साथ सैर या खाना, अभी आपकी सबसे अच्छी डेट है।",
+    healthEn:
+      "Balance is physical for you too: too much sitting stiffens your lower back, too much sugar dulls your energy. Gentle movement, enough water and a regular sleep time keep you even. Skip the extra coffee today.",
+    healthHi:
+      "संतुलन आपके लिए शारीरिक भी है — ज़्यादा बैठने से कमर अकड़ती है, ज़्यादा मीठे से ऊर्जा मंद पड़ती है। हल्की हलचल, पर्याप्त पानी और नियमित नींद आपको संतुलित रखते हैं। आज एक अतिरिक्त कॉफ़ी छोड़ दें।",
+  },
+  {
+    slug: "scorpio",
+    hindiName: "वृश्चिक",
+    dateRange: "Oct 23 – Nov 21",
+    element: "Water",
+    elementHi: "जल",
+    rulingPlanet: "Mars (Mangal)",
+    rulingPlanetHi: "मंगल",
+    metaTitleEn: "Scorpio Horoscope Today (Vrishchik Rashi) | Daily Rashifal – GitaTalk",
+    metaDescEn:
+      "Free Scorpio (Vrishchik) horoscope for today — career, love and health guidance, strengths, lucky element and ruling planet Mars. General guidance, not a prediction.",
+    metaTitleHi: "वृश्चिक राशिफल आज | Scorpio Daily Horoscope – GitaTalk",
+    metaDescHi:
+      "वृश्चिक राशि का आज का मुफ्त राशिफल — करियर, प्रेम और स्वास्थ्य मार्गदर्शन, खूबियाँ, तत्व और स्वामी ग्रह मंगल। यह सामान्य मार्गदर्शन है, भविष्यवाणी नहीं।",
+    introEn:
+      "Scorpio is the most focused sign of the zodiac. Ruled by Mars, Scorpio natives go deep where others stay on the surface — in work, in feelings, in questions. They trust slowly, but once they trust, their loyalty is absolute. Their intensity is not drama; it is concentration.",
+    introHi:
+      "वृश्चिक राशि चक्र की सबसे केंद्रित राशि है। इसके स्वामी मंगल हैं, इसलिए वृश्चिक राशि वाले वहाँ गहराई तक जाते हैं जहाँ दूसरे सतह पर रहते हैं — काम में, भावनाओं में, सवालों में। वे धीरे भरोसा करते हैं, लेकिन एक बार कर लें तो उनकी वफ़ादारी पूरी होती है। उनकी तीव्रता नाटक नहीं है; वह एकाग्रता है।",
+    strengthsEn: ["Deep focus and determination", "Loyalty that does not bend", "Seeing what others hide"],
+    strengthsHi: ["गहरी एकाग्रता और दृढ़ निश्चय", "न झुकने वाली वफ़ादारी", "जो दूसरे छिपाते हैं उसे देख लेना"],
+    careerEn:
+      "Your power today is research and depth: the detail everyone skipped is where your advantage sits. Work quietly on the hard part and show the result, not the effort. One honest conversation about what you need changes more than a week of silent frustration.",
+    careerHi:
+      "आज आपकी ताकत शोध और गहराई है — वह बारीकी जो सबने छोड़ दी, वहीं आपका फायदा है। कठिन हिस्से पर शांति से काम करें और नतीजा दिखाएँ, मेहनत नहीं। अपनी ज़रूरत पर एक ईमानदार बातचीत, एक हफ़्ते की चुप निराशा से ज़्यादा बदल देती है।",
+    loveEn:
+      "You love completely or not at all, and half-measures frustrate you. Today, trust one small vulnerability — telling your person what you actually feel. Real closeness for Scorpio comes from being truly seen, and that needs one honest sentence at a time.",
+    loveHi:
+      "आप या तो पूरी तरह प्यार करते हैं या बिल्कुल नहीं, और आधे-अधूरे रिश्ते आपको निराश करते हैं। आज एक छोटी कमज़ोरी पर भरोसा करें — अपने साथी को बताएँ कि आप सच में क्या महसूस करते हैं। वृश्चिक के लिए असली नज़दीकी सच में देखे जाने से आती है, और उसके लिए एक-एक ईमानदार वाक्य चाहिए।",
+    healthEn:
+      "You hold tension in your body without noticing — jaw, shoulders, stomach. Unclench, stretch, and drink water before you reach for another coffee. Sleep is your reset button; guard it, and your sharp mind stays sharp.",
+    healthHi:
+      "आप तनाव को बिना जाने शरीर में जमा कर लेते हैं — जबड़ा, कंधे, पेट। ढीला छोड़ें, स्ट्रेच करें और एक और कॉफ़ी से पहले पानी पिएँ। नींद आपका रीसेट बटन है; उसकी रक्षा करें, और आपका तेज़ दिमाग तेज़ बना रहेगा।",
+  },
+  {
+    slug: "sagittarius",
+    hindiName: "धनु",
+    dateRange: "Nov 22 – Dec 21",
+    element: "Fire",
+    elementHi: "अग्नि",
+    rulingPlanet: "Jupiter (Guru)",
+    rulingPlanetHi: "गुरु (बृहस्पति)",
+    metaTitleEn: "Sagittarius Horoscope Today (Dhanu Rashi) | Daily Rashifal – GitaTalk",
+    metaDescEn:
+      "Free Sagittarius (Dhanu) horoscope for today — career, love and health guidance, strengths, lucky element and ruling planet Jupiter. General guidance, not a prediction.",
+    metaTitleHi: "धनु राशिफल आज | Sagittarius Daily Horoscope – GitaTalk",
+    metaDescHi:
+      "धनु राशि का आज का मुफ्त राशिफल — करियर, प्रेम और स्वास्थ्य मार्गदर्शन, खूबियाँ, तत्व और स्वामी ग्रह गुरु। यह सामान्य मार्गदर्शन है, भविष्यवाणी नहीं।",
+    introEn:
+      "Sagittarius is the explorer of the zodiac. Ruled by Jupiter, Sagittarius natives need meaning, movement and something to look forward to. They are honest to a fault and optimistic by habit — they would rather aim high and miss than aim low and stay bored.",
+    introHi:
+      "धनु राशि चक्र की खोज करने वाली राशि है। इसके स्वामी गुरु हैं, इसलिए धनु राशि वालों को अर्थ, गति और आगे देखने के लिए कुछ चाहिए होता है। वे हद से ज़्यादा ईमानदार और आदत से आशावादी होते हैं — वे नीचे लक्ष्य करके ऊबे रहने के बजाय ऊँचा लक्ष्य करके चूकना पसंद करते हैं।",
+    strengthsEn: ["Optimism that lifts others", "Honesty without games", "Love of learning and travel"],
+    strengthsHi: ["दूसरों को उठाने वाला आशावाद", "बिना छल की ईमानदारी", "सीखने और यात्रा का प्रेम"],
+    careerEn:
+      "Your best work today has a bigger purpose behind it. Connect the boring task to the goal it serves, and it gets easier. Learn one useful thing — a skill, a fact, a contact — and write it down. Small learning compounds into your biggest career advantage.",
+    careerHi:
+      "आज आपका सबसे अच्छा काम वह है जिसके पीछे कोई बड़ा मकसद हो। उबाऊ काम को उस लक्ष्य से जोड़ें जिसकी वह सेवा करता है, और वह आसान हो जाएगा। एक उपयोगी चीज़ सीखें — कोई हुनर, कोई तथ्य, कोई संपर्क — और उसे लिख लें। छोटी-छोटी सीख जुड़कर आपके करियर का सबसे बड़ा फायदा बनती है।",
+    loveEn:
+      "You love freedom inside togetherness — space to be yourself, plus someone to come home to. Say that plainly today; it is not rejection, it is your nature. A shared plan, a trip, even a small adventure together, brings you closer than a serious talk.",
+    loveHi:
+      "आपको साथ में रहते हुए आज़ादी पसंद है — खुद होने की जगह, और लौटने के लिए कोई अपना। आज यह साफ कह दें; यह ठुकराना नहीं, आपकी प्रकृति है। एक साझा योजना, यात्रा, यहाँ तक कि छोटा सा रोमांच भी आपको गंभीर बातचीत से ज़्यादा करीब लाता है।",
+    healthEn:
+      "Your hips, thighs and legs carry your restlessness — move them. A brisk walk, a stretch, a game: your body needs play, not punishment. Eat at regular times; skipping meals and then overeating is your usual trap.",
+    healthHi:
+      "आपके कूल्हे, जाँघें और पैर आपकी बेचैनी को ढोते हैं — उन्हें हिलाएँ। तेज़ सैर, स्ट्रेच, कोई खेल — आपके शरीर को खेल चाहिए, सज़ा नहीं। समय पर खाएँ; खाना छोड़कर फिर ज़्यादा खाना आपकी आम गलती है।",
+  },
+  {
+    slug: "capricorn",
+    hindiName: "मकर",
+    dateRange: "Dec 22 – Jan 19",
+    element: "Earth",
+    elementHi: "पृथ्वी",
+    rulingPlanet: "Saturn (Shani)",
+    rulingPlanetHi: "शनि",
+    metaTitleEn: "Capricorn Horoscope Today (Makar Rashi) | Daily Rashifal – GitaTalk",
+    metaDescEn:
+      "Free Capricorn (Makar) horoscope for today — career, love and health guidance, strengths, lucky element and ruling planet Saturn. General guidance, not a prediction.",
+    metaTitleHi: "मकर राशिफल आज | Capricorn Daily Horoscope – GitaTalk",
+    metaDescHi:
+      "मकर राशि का आज का मुफ्त राशिफल — करियर, प्रेम और स्वास्थ्य मार्गदर्शन, खूबियाँ, तत्व और स्वामी ग्रह शनि। यह सामान्य मार्गदर्शन है, भविष्यवाणी नहीं।",
+    introEn:
+      "Capricorn is the patient mountain-climber of the zodiac. Ruled by Saturn, Capricorn natives build slowly and surely — reputation, savings, skill — and they are not impressed by shortcuts. Their ambition is quiet, but it outlasts almost everyone else's.",
+    introHi:
+      "मकर राशि चक्र की धैर्यवान पर्वतारोही राशि है। इसके स्वामी शनि हैं, इसलिए मकर राशि वाले धीरे और पक्का बनाते हैं — प्रतिष्ठा, बचत, हुनर — और वे शॉर्टकट से प्रभावित नहीं होते। उनकी महत्वाकांक्षा शांत होती है, लेकिन वह लगभग सबकी महत्वाकांक्षा से ज़्यादा टिकती है।",
+    strengthsEn: ["Patience for the long game", "Discipline that compounds daily", "Responsibility others trust"],
+    strengthsHi: ["लंबे खेल के लिए धैर्य", "रोज़ जुड़ने वाला अनुशासन", "दूसरों का भरोसा जीतने वाली ज़िम्मेदारी"],
+    careerEn:
+      "Today rewards the unglamorous work: the file, the follow-up, the plan. Do the important thing before the urgent noise. One honest conversation about your next step — a raise, a role, a skill — is overdue; prepare your points and have it calmly.",
+    careerHi:
+      "आज बिना चमक-दमक वाला काम फल देता है — फ़ाइल, फॉलो-अप, योजना। ज़रूरी काम को शोर भरी जल्दी से पहले करें। अपने अगले कदम पर एक ईमानदार बातचीत — बढ़ोतरी, भूमिका, हुनर — लंबे समय से बाकी है; अपने बिंदु तैयार करें और शांति से बात करें।",
+    loveEn:
+      "You show love through reliability — being there, providing, keeping your word. Today, add the words too: one warm sentence means as much as a week of quiet care. Let your person in on one worry; sharing the load is not weakness, it is closeness.",
+    loveHi:
+      "आपका प्यार भरोसे से दिखता है — साथ रहना, देना, वादा निभाना। आज शब्द भी जोड़ दें — एक गर्म वाक्य, एक हफ़्ते की शांत देखभाल जितना मायने रखता है। अपनी एक चिंता अपने साथी को बताएँ; बोझ बाँटना कमज़ोरी नहीं, नज़दीकी है।",
+    healthEn:
+      "Your knees, bones and teeth ask for steady care, not sudden fixes. Regular meals, calcium-rich food and a short daily walk protect you more than any intense weekend effort. And rest is productive — a tired Capricorn makes slow decisions.",
+    healthHi:
+      "आपके घुटने, हड्डियाँ और दाँत स्थिर देखभाल माँगते हैं, अचानक उपाय नहीं। नियमित खाना, कैल्शियम वाला भोजन और रोज़ छोटी सैर, हफ़्ते के अंत की ज़ोरदार मेहनत से ज़्यादा रक्षा करते हैं। और आराम भी काम है — थका हुआ मकर धीमे फैसले करता है।",
+  },
+  {
+    slug: "aquarius",
+    hindiName: "कुंभ",
+    dateRange: "Jan 20 – Feb 18",
+    element: "Air",
+    elementHi: "वायु",
+    rulingPlanet: "Saturn (Shani)",
+    rulingPlanetHi: "शनि",
+    metaTitleEn: "Aquarius Horoscope Today (Kumbh Rashi) | Daily Rashifal – GitaTalk",
+    metaDescEn:
+      "Free Aquarius (Kumbh) horoscope for today — career, love and health guidance, strengths, lucky element and ruling planet Saturn. General guidance, not a prediction.",
+    metaTitleHi: "कुंभ राशिफल आज | Aquarius Daily Horoscope – GitaTalk",
+    metaDescHi:
+      "कुंभ राशि का आज का मुफ्त राशिफल — करियर, प्रेम और स्वास्थ्य मार्गदर्शन, खूबियाँ, तत्व और स्वामी ग्रह शनि। यह सामान्य मार्गदर्शन है, भविष्यवाणी नहीं।",
+    introEn:
+      "Aquarius is the original thinker of the zodiac. Ruled by Saturn, Aquarius natives look at the future while others argue about the past. They value friendship, fairness and ideas that help people — and they would rather be right in an unpopular way than wrong in a popular one.",
+    introHi:
+      "कुंभ राशि चक्र की मौलिक विचारक राशि है। इसके स्वामी शनि हैं, इसलिए कुंभ राशि वाले भविष्य की ओर देखते हैं जबकि दूसरे अतीत पर बहस करते हैं। वे दोस्ती, निष्पक्षता और लोगों की मदद करने वाले विचारों को महत्व देते हैं — और वे लोकप्रिय तरीके से गलत होने के बजाय अलोकप्रिय तरीके से सही होना पसंद करते हैं।",
+    strengthsEn: ["Original, future-facing ideas", "Fairness and friendship", "Independence of thought"],
+    strengthsHi: ["मौलिक, भविष्य की ओर देखने वाले विचार", "निष्पक्षता और दोस्ती", "सोच की स्वतंत्रता"],
+    careerEn:
+      "Your idea is good — now give it a shape others can use. Write the one-page version, name the first step, and ask one practical person what could go wrong. Teams need your vision, but they follow it only when it comes with a plan.",
+    careerHi:
+      "आपका विचार अच्छा है — अब उसे ऐसा रूप दें जिसे दूसरे इस्तेमाल कर सकें। एक पेज का संस्करण लिखें, पहला कदम बताएँ और एक व्यावहारिक व्यक्ति से पूछें कि क्या गलत हो सकता है। टीम को आपकी दृष्टि चाहिए, लेकिन वे उसका अनुसरण तभी करते हैं जब उसके साथ योजना हो।",
+    loveEn:
+      "Friendship is the door to your heart — you fall for people you can talk to for hours. Today, share one real feeling instead of one clever idea; your person wants to know you, not just admire you. Small warmth, shown often, matters more than grand gestures.",
+    loveHi:
+      "दोस्ती आपके दिल का दरवाज़ा है — आप उन लोगों से प्यार करते हैं जिनसे घंटों बात कर सकें। आज एक चतुर विचार के बजाय एक सच्ची भावना साझा करें; आपका साथी आपको जानना चाहता है, सिर्फ सराहना नहीं। छोटी गर्मजोशी, बार-बार दिखाना, बड़े इशारों से ज़्यादा मायने रखती है।",
+    healthEn:
+      "Your nervous system runs hot — too many tabs open, in your mind and on your screen. Close some. A walk, cold water on your wrists, and a firm bedtime protect your energy better than any supplement. Ankles and circulation like regular movement.",
+    healthHi:
+      "आपका तंत्रिका तंत्र गरम चलता है — दिमाग में और स्क्रीन पर बहुत सारे टैब खुले हैं। कुछ बंद करें। सैर, कलाई पर ठंडा पानी और पक्का सोने का समय, किसी भी दवा से ज़्यादा आपकी ऊर्जा की रक्षा करते हैं। टखनों और रक्त संचार को नियमित हलचल पसंद है।",
+  },
+  {
+    slug: "pisces",
+    hindiName: "मीन",
+    dateRange: "Feb 19 – Mar 20",
+    element: "Water",
+    elementHi: "जल",
+    rulingPlanet: "Jupiter (Guru)",
+    rulingPlanetHi: "गुरु (बृहस्पति)",
+    metaTitleEn: "Pisces Horoscope Today (Meen Rashi) | Daily Rashifal – GitaTalk",
+    metaDescEn:
+      "Free Pisces (Meen) horoscope for today — career, love and health guidance, strengths, lucky element and ruling planet Jupiter. General guidance, not a prediction.",
+    metaTitleHi: "मीन राशिफल आज | Pisces Daily Horoscope – GitaTalk",
+    metaDescHi:
+      "मीन राशि का आज का मुफ्त राशिफल — करियर, प्रेम और स्वास्थ्य मार्गदर्शन, खूबियाँ, तत्व और स्वामी ग्रह गुरु। यह सामान्य मार्गदर्शन है, भविष्यवाणी नहीं।",
+    introEn:
+      "Pisces is the dreamer and healer of the zodiac. Ruled by Jupiter, Pisces natives feel what others feel, imagine what others cannot, and carry a kindness that is easy to take for granted. Their imagination is not escape — it is how they understand the world.",
+    introHi:
+      "मीन राशि चक्र की स्वप्नदर्शी और मरहम लगाने वाली राशि है। इसके स्वामी गुरु हैं, इसलिए मीन राशि वाले वह महसूस करते हैं जो दूसरे महसूस करते हैं, वह कल्पना करते हैं जो दूसरे नहीं कर सकते, और ऐसी दयालुता रखते हैं जिसे हल्के में लेना आसान है। उनकी कल्पना भागना नहीं है — वह दुनिया को समझने का उनका तरीका है।",
+    strengthsEn: ["Deep empathy", "Imagination and creativity", "Kindness without conditions"],
+    strengthsHi: ["गहरी सहानुभूति", "कल्पना और रचनात्मकता", "बिना शर्त दयालुता"],
+    careerEn:
+      "Your best work today uses imagination: a story, a design, a way of explaining something that helps someone. Write the idea down before it fades. One boundary — saying no to one extra task — protects the energy your good work needs.",
+    careerHi:
+      "आज आपका सबसे अच्छा काम कल्पना से होता है — कोई कहानी, कोई डिज़ाइन, कुछ समझाने का तरीका जो किसी की मदद करे। विचार को मिटने से पहले लिख लें। एक सीमा — एक अतिरिक्त काम को ना कहना — उस ऊर्जा की रक्षा करती है जो आपके अच्छे काम को चाहिए।",
+    loveEn:
+      "You love with your whole heart, and you notice the smallest kindness. Today, receive as gracefully as you give — let your person do something for you without turning it into a debt. A shared quiet moment, music or a walk, says more than a long talk.",
+    loveHi:
+      "आप पूरे दिल से प्यार करते हैं और सबसे छोटी दयालुता भी देख लेते हैं। आज उतनी ही शालीनता से लें जितनी आप देते हैं — अपने साथी को अपने लिए कुछ करने दें, उसे कर्ज़ न बनाएँ। साथ बिताया शांत पल, संगीत या सैर, लंबी बातचीत से ज़्यादा कहता है।",
+    healthEn:
+      "Your feet and your sleep tell the truth about your energy. Rest when you are tired instead of pushing through, and keep one screen-free hour before bed. Gentle water — a bath, a swim, a walk by water — restores you like nothing else.",
+    healthHi:
+      "आपके पैर और आपकी नींद आपकी ऊर्जा का सच बताते हैं। थके हों तो ज़ोर लगाने के बजाय आराम करें, और सोने से एक घंटा पहले स्क्रीन बंद रखें। हल्का पानी — स्नान, तैराकी, पानी के पास सैर — आपको किसी और चीज़ से ज़्यादा तरोताज़ा करता है।",
+  },
+];
+
+// ---- 10-locale localized facts (PR-1 language rule) ----
+// Rashi ke naam, tatva aur swami grah — har locale me standard naam.
+// Ye proper nouns / standard jyotish shabd hain, machine translation nahi.
+// en + hi me upar poora asli content hai (intro, strengths, career/love/health).
+// Baaki 8 locale me: naam + facts + "Aaj ka Rashifal" heading usi bhasha me,
+// daily reading /api/daily se usi bhasha me aati hai, aur guidance sections
+// English fallback hain — saaf label ke saath (FALLBACK_NOTE).
+export const SIGN_NAMES: Record<string, Record<string, string>> = {
+  aries: { en: "Aries", hi: "मेष", hinglish: "Mesh", te: "మేషం", ta: "மேஷம்", kn: "ಮೇಷ", bn: "মেষ", mr: "मेष", gu: "મેષ", ml: "മേടം" },
+  taurus: { en: "Taurus", hi: "वृषभ", hinglish: "Vrishabh", te: "వృషభం", ta: "ரிஷபம்", kn: "ವೃಷಭ", bn: "বৃষ", mr: "वृषभ", gu: "વૃષભ", ml: "ഇടവം" },
+  gemini: { en: "Gemini", hi: "मिथुन", hinglish: "Mithun", te: "మిథునం", ta: "மிதுனம்", kn: "ಮಿಥುನ", bn: "মিথুন", mr: "मिथुन", gu: "મિથુન", ml: "മിഥുനം" },
+  cancer: { en: "Cancer", hi: "कर्क", hinglish: "Kark", te: "కర్కాటకం", ta: "கடகம்", kn: "ಕಟಕ", bn: "কর্কট", mr: "कर्क", gu: "કર્ક", ml: "കർക്കടകം" },
+  leo: { en: "Leo", hi: "सिंह", hinglish: "Singh", te: "సింహం", ta: "சிம்மம்", kn: "ಸಿಂಹ", bn: "সিংহ", mr: "सिंह", gu: "સિંહ", ml: "ചിങ്ങം" },
+  virgo: { en: "Virgo", hi: "कन्या", hinglish: "Kanya", te: "కన్య", ta: "கன்னி", kn: "ಕನ್ಯಾ", bn: "কন্যা", mr: "कन्या", gu: "કન્યા", ml: "കന്നി" },
+  libra: { en: "Libra", hi: "तुला", hinglish: "Tula", te: "తుల", ta: "துலாம்", kn: "ತುಲಾ", bn: "তুলা", mr: "तूळ", gu: "તુલા", ml: "തുലാം" },
+  scorpio: { en: "Scorpio", hi: "वृश्चिक", hinglish: "Vrishchik", te: "వృశ్చికం", ta: "விருச்சிகம்", kn: "ವೃಶ್ಚಿಕ", bn: "বৃশ্চিক", mr: "वृश्चिक", gu: "વૃશ્ચિક", ml: "വൃശ്ചികം" },
+  sagittarius: { en: "Sagittarius", hi: "धनु", hinglish: "Dhanu", te: "ధనుస్సు", ta: "தனுசு", kn: "ಧನು", bn: "ধনু", mr: "धनु", gu: "ધનુ", ml: "ധനു" },
+  capricorn: { en: "Capricorn", hi: "मकर", hinglish: "Makar", te: "మకరం", ta: "மகரம்", kn: "ಮಕರ", bn: "মকর", mr: "मकर", gu: "મકર", ml: "മകരം" },
+  aquarius: { en: "Aquarius", hi: "कुंभ", hinglish: "Kumbh", te: "కుంభం", ta: "கும்பம்", kn: "ಕುಂಭ", bn: "কুম্ভ", mr: "कुंभ", gu: "કુંભ", ml: "കുംഭം" },
+  pisces: { en: "Pisces", hi: "मीन", hinglish: "Meen", te: "మీనం", ta: "மீனம்", kn: "ಮೀನ", bn: "মীন", mr: "मीन", gu: "મીન", ml: "മീനം" },
+};
+
+export const ELEMENT_NAMES: Record<string, Record<string, string>> = {
+  Fire: { en: "Fire", hi: "अग्नि", hinglish: "Agni", te: "అగ్ని", ta: "நெருப்பு", kn: "ಅಗ್ನಿ", bn: "অগ্নি", mr: "अग्नी", gu: "અગ્નિ", ml: "അഗ്നി" },
+  Earth: { en: "Earth", hi: "पृथ्वी", hinglish: "Prithvi", te: "భూమి", ta: "நிலம்", kn: "ಭೂಮಿ", bn: "পৃথিবী", mr: "पृथ्वी", gu: "પૃથ્વી", ml: "ഭൂമി" },
+  Air: { en: "Air", hi: "वायु", hinglish: "Vayu", te: "వాయువు", ta: "காற்று", kn: "ವಾಯು", bn: "বায়ু", mr: "वायू", gu: "વાયુ", ml: "വായു" },
+  Water: { en: "Water", hi: "जल", hinglish: "Jal", te: "నీరు", ta: "நீர்", kn: "ನೀರು", bn: "জল", mr: "जल", gu: "જળ", ml: "ജലം" },
+};
+
+export const PLANET_NAMES: Record<string, Record<string, string>> = {
+  Mars: { en: "Mars", hi: "मंगल", hinglish: "Mangal", te: "కుజుడు", ta: "செவ்வாய்", kn: "ಮಂಗಳ", bn: "মঙ্গল", mr: "मंगळ", gu: "મંગળ", ml: "ചൊവ്വ" },
+  Venus: { en: "Venus", hi: "शुक्र", hinglish: "Shukra", te: "శుక్రుడు", ta: "சுக்கிரன்", kn: "ಶುಕ್ರ", bn: "শুক্র", mr: "शुक्र", gu: "શુક્ર", ml: "ശുക്രൻ" },
+  Mercury: { en: "Mercury", hi: "बुध", hinglish: "Budh", te: "బుధుడు", ta: "புதன்", kn: "ಬುಧ", bn: "বুধ", mr: "बुध", gu: "બુધ", ml: "ബുധൻ" },
+  Moon: { en: "Moon", hi: "चंद्रमा", hinglish: "Chandra", te: "చంద్రుడు", ta: "சந்திரன்", kn: "ಚಂದ್ರ", bn: "চন্দ্র", mr: "चंद्र", gu: "ચંદ્ર", ml: "ചന്ദ്രൻ" },
+  Sun: { en: "Sun", hi: "सूर्य", hinglish: "Surya", te: "సూర్యుడు", ta: "சூரியன்", kn: "ಸೂರ್ಯ", bn: "সূর্য", mr: "सूर्य", gu: "સૂર્ય", ml: "സൂര്യൻ" },
+  Jupiter: { en: "Jupiter", hi: "गुरु", hinglish: "Guru", te: "గురువు", ta: "குரு", kn: "ಗುರು", bn: "বৃহস্পতি", mr: "गुरु", gu: "ગુરુ", ml: "വ്യാഴം" },
+  Saturn: { en: "Saturn", hi: "शनि", hinglish: "Shani", te: "శని", ta: "சனி", kn: "ಶನಿ", bn: "শনি", mr: "शनी", gu: "શનિ", ml: "ശനി" },
+};
+
+// "Aaj ka Rashifal" heading — lib/seo-meta.ts ke daily titles se liya gaya.
+export const TODAY_HEADING: Record<string, string> = {
+  en: "Today's Horoscope",
+  hi: "आज का राशिफल",
+  hinglish: "Aaj Ka Rashifal",
+  te: "నేటి రాశిఫలం",
+  ta: "இன்றைய ராசிபலன்",
+  kn: "ಇಂದಿನ ರಾಶಿಫಲ",
+  bn: "আজকের রাশিফল",
+  mr: "आजचे राशिभविष्य",
+  gu: "આજનું રાશિફળ",
+  ml: "ഇന്നത്തെ രാശിഫലം",
+};
+
+// Facts ke labels — "Element / Ruling planet" usi bhasha me.
+export const FACT_LABELS: Record<string, { element: string; ruler: string; dates: string }> = {
+  en: { element: "Element", ruler: "Ruling planet", dates: "Dates" },
+  hi: { element: "तत्व", ruler: "स्वामी ग्रह", dates: "तारीख" },
+  hinglish: { element: "Tatva", ruler: "Swami Grah", dates: "Dates" },
+  te: { element: "తత్వం", ruler: "అధిపతి", dates: "తేదీలు" },
+  ta: { element: "தத்துவம்", ruler: "அதிபதி", dates: "தேதிகள்" },
+  kn: { element: "ತತ್ವ", ruler: "ಅಧಿಪತಿ", dates: "ದಿನಾಂಕಗಳು" },
+  bn: { element: "তত্ত্ব", ruler: "অধিপতি", dates: "তারিখ" },
+  mr: { element: "तत्व", ruler: "अधिपती", dates: "तारीख" },
+  gu: { element: "તત્વ", ruler: "અધિપતિ", dates: "તારીખ" },
+  ml: { element: "തത്വം", ruler: "അധിപൻ", dates: "തീയതികൾ" },
+};
+
+// English-fallback guidance ke upar dikhne wala saaf label (usi bhasha me).
+export const FALLBACK_NOTE: Record<string, string> = {
+  hinglish: "Neeche diya gaya margdarshan English mein hai. Poora Hindi content yahan padhein.",
+  te: "క్రింది మార్గదర్శకం ఆంగ్లంలో ఉంది. పూర్తి హిందీ కంటెంట్ ఇక్కడ చదవండి.",
+  ta: "கீழே உள்ள வழிகாட்டுதல் ஆங்கிலத்தில் உள்ளது. முழு இந்தி உள்ளடக்கத்தையும் இங்கே படியுங்கள்.",
+  kn: "ಕೆಳಗಿನ ಮಾರ್ಗದರ್ಶನವು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿದೆ. ಪೂರ್ಣ ಹಿಂದಿ ವಿಷಯವನ್ನು ಇಲ್ಲಿ ಓದಿ.",
+  bn: "নিচের নির্দেশনা ইংরেজিতে আছে। সম্পূর্ণ হিন্দি কন্টেন্ট এখানে পড়ুন।",
+  mr: "खालील मार्गदर्शन इंग्रजीत आहे. संपूर्ण हिंदी मजकूर येथे वाचा.",
+  gu: "નીચેનું માર્ગદર્શન અંગ્રેજીમાં છે. સંપૂર્ણ હિન્દી સામગ્રી અહીં વાંચો.",
+  ml: "താഴെയുള്ള മാർഗനിർദേശം ഇംഗ്ലീഷിലാണ്. പൂർണ്ണമായ ഹിന്ദി ഉള്ളടക്കം ഇവിടെ വായിക്കൂ.",
+};
+
+// Har sign ke liye 2 FAQ — en + hi me asli content.
+export const SIGN_FAQ: Record<string, { en: { q: string; a: string }[]; hi: { q: string; a: string }[] }> = {
+  aries: {
+    en: [
+      { q: "What is Aries best at?", a: "Starting things. Aries is the sign of initiative — first to act, first to speak up, first to try. That courage is their biggest asset when it is aimed at one clear goal." },
+      { q: "What should Aries be careful about today?", a: "Impatience. Rushing a decision or a conversation can undo a good morning. Pause, say it once calmly, and let the other person answer." },
+    ],
+    hi: [
+      { q: "मेष राशि सबसे अच्छा किसमें है?", a: "शुरुआत करने में। मेष पहल की राशि है — पहले काम करना, पहले बोलना, पहले कोशिश करना। यही साहस उनकी सबसे बड़ी पूँजी है, जब वह एक साफ लक्ष्य की ओर हो।" },
+      { q: "मेष राशि वालों को आज किस बात से सावधान रहना चाहिए?", a: "अधीरता से। किसी फैसले या बातचीत में जल्दबाज़ी एक अच्छी सुबह को बिगाड़ सकती है। रुकें, एक बार शांति से कहें, और दूसरे को जवाब देने दें।" },
+    ],
+  },
+  taurus: {
+    en: [
+      { q: "What is Taurus best at?", a: "Staying power. Taurus finishes what others abandon — slowly, steadily, and properly. That patience is why their work, money and relationships last." },
+      { q: "What should Taurus be careful about today?", a: "Stubbornness. Holding one position too tightly can cost more than it saves. Listen once fully before deciding that you are right." },
+    ],
+    hi: [
+      { q: "वृषभ राशि सबसे अच्छी किसमें है?", a: "टिके रहने में। वृषभ वह पूरा करता है जिसे दूसरे छोड़ देते हैं — धीरे, स्थिरता से और ठीक से। यही धैर्य उनकी मेहनत, पैसे और रिश्तों को टिकाऊ बनाता है।" },
+      { q: "वृषभ राशि वालों को आज किस बात से सावधान रहना चाहिए?", a: "हठ से। एक बात पर ज़्यादा अड़ने से बचत से ज़्यादा नुकसान हो सकता है। यह तय करने से पहले एक बार पूरी बात सुन लें कि आप सही हैं।" },
+    ],
+  },
+  gemini: {
+    en: [
+      { q: "What is Gemini best at?", a: "Learning and connecting. Gemini picks up new ideas fast and explains them well — the sign of curiosity, conversation and quick thinking." },
+      { q: "What should Gemini be careful about today?", a: "Scattering attention. Five half-started tasks feel busy but finish nothing. Pick one, finish it, then enjoy the next." },
+    ],
+    hi: [
+      { q: "मिथुन राशि सबसे अच्छी किसमें है?", a: "सीखने और जोड़ने में। मिथुन नए विचार जल्दी पकड़ता है और उन्हें अच्छी तरह समझाता है — जिज्ञासा, बातचीत और तेज़ सोच की राशि।" },
+      { q: "मिथुन राशि वालों को आज किस बात से सावधान रहना चाहिए?", a: "ध्यान बिखेरने से। पाँच आधे शुरू किए काम व्यस्त लगते हैं पर कुछ पूरा नहीं करते। एक चुनें, उसे पूरा करें, फिर अगले का आनंद लें।" },
+    ],
+  },
+  cancer: {
+    en: [
+      { q: "What is Cancer best at?", a: "Caring and remembering. Cancer notices how people feel and holds the family together — the sign of intuition, home and loyalty." },
+      { q: "What should Cancer be careful about today?", a: "Taking everything personally. Not every short reply is a rejection. Ask once, gently, before assuming the worst." },
+    ],
+    hi: [
+      { q: "कर्क राशि सबसे अच्छी किसमें है?", a: "देखभाल और याद रखने में। कर्क जानता है कि लोग कैसा महसूस करते हैं और परिवार को जोड़े रखता है — अंतर्ज्ञान, घर और वफ़ादारी की राशि।" },
+      { q: "कर्क राशि वालों को आज किस बात से सावधान रहना चाहिए?", a: "हर बात को दिल पर लेने से। हर छोटा जवाब ठुकराना नहीं होता। सबसे बुरा मानने से पहले एक बार धीरे से पूछ लें।" },
+    ],
+  },
+  leo: {
+    en: [
+      { q: "What is Leo best at?", a: "Leading with warmth. Leo lifts a room — confident, generous and encouraging. People follow Leo because Leo believes in them first." },
+      { q: "What should Leo be careful about today?", a: "Needing applause for everything. Do one good thing quietly today; the respect it earns lasts longer than praise." },
+    ],
+    hi: [
+      { q: "सिंह राशि सबसे अच्छी किसमें है?", a: "गर्मजोशी से नेतृत्व करने में। सिंह माहौल को उठाता है — आत्मविश्वासी, उदार और प्रोत्साहित करने वाला। लोग सिंह का अनुसरण इसलिए करते हैं क्योंकि सिंह पहले उन पर विश्वास करता है।" },
+      { q: "सिंह राशि वालों को आज किस बात से सावधान रहना चाहिए?", a: "हर काम के लिए ताली चाहने से। आज एक अच्छा काम चुपचाप करें; उससे मिलने वाला सम्मान तारीफ़ से ज़्यादा टिकता है।" },
+    ],
+  },
+  virgo: {
+    en: [
+      { q: "What is Virgo best at?", a: "Making things work better. Virgo sees the detail, fixes the flaw and leaves everything tidier than it found it — the sign of craft and care." },
+      { q: "What should Virgo be careful about today?", a: "Perfectionism. A finished good version beats a perfect version that never ships. Improve one step, then stop and move on." },
+    ],
+    hi: [
+      { q: "कन्या राशि सबसे अच्छी किसमें है?", a: "चीज़ों को बेहतर बनाने में। कन्या बारीकी देखती है, खामी ठीक करती है और सब कुछ पहले से साफ-सुथरा छोड़ती है — हुनर और देखभाल की राशि।" },
+      { q: "कन्या राशि वालों को आज किस बात से सावधान रहना चाहिए?", a: "परफेक्शन से। पूरा हुआ अच्छा संस्करण, कभी न आने वाले परफेक्ट संस्करण से बेहतर है। एक कदम सुधारें, फिर रुकें और आगे बढ़ें।" },
+    ],
+  },
+  libra: {
+    en: [
+      { q: "What is Libra best at?", a: "Bringing balance. Libra sees every side, calms arguments and makes people feel heard — the sign of fairness and partnership." },
+      { q: "What should Libra be careful about today?", a: "Delaying decisions to please everyone. A kind, clear no today is better than a resentful yes tomorrow." },
+    ],
+    hi: [
+      { q: "तुला राशि सबसे अच्छी किसमें है?", a: "संतुलन लाने में। तुला हर पहलू देखती है, बहस शांत करती है और लोगों को सुना हुआ महसूस कराती है — निष्पक्षता और साझेदारी की राशि।" },
+      { q: "तुला राशि वालों को आज किस बात से सावधान रहना चाहिए?", a: "सबको खुश करने के लिए फैसले टालने से। आज एक दयालु, साफ ना, कल के नाराज़ हाँ से बेहतर है।" },
+    ],
+  },
+  scorpio: {
+    en: [
+      { q: "What is Scorpio best at?", a: "Going deep. Scorpio focuses completely, sees what others miss, and stays loyal through hard times — the sign of depth and determination." },
+      { q: "What should Scorpio be careful about today?", a: "Holding a grudge. Carrying it costs you more than the other person. Say the honest sentence once, then put it down." },
+    ],
+    hi: [
+      { q: "वृश्चिक राशि सबसे अच्छी किसमें है?", a: "गहराई में जाने में। वृश्चिक पूरी तरह केंद्रित रहता है, जो दूसरे नहीं देखते वह देखता है, और कठिन समय में वफ़ादार रहता है — गहराई और दृढ़ता की राशि।" },
+      { q: "वृश्चिक राशि वालों को आज किस बात से सावधान रहना चाहिए?", a: "द्वेष पालने से। उसे ढोने की कीमत दूसरे से ज़्यादा आपको चुकानी पड़ती है। एक बार ईमानदार वाक्य कहें, फिर उसे छोड़ दें।" },
+    ],
+  },
+  sagittarius: {
+    en: [
+      { q: "What is Sagittarius best at?", a: "Aiming high and staying hopeful. Sagittarius learns fast, travels far in mind and body, and reminds everyone that the future can be bigger than the present." },
+      { q: "What should Sagittarius be careful about today?", a: "Over-promising. Say yes only to what you can actually do today — a kept small promise builds more trust than a grand one." },
+    ],
+    hi: [
+      { q: "धनु राशि सबसे अच्छी किसमें है?", a: "ऊँचा लक्ष्य और आशावाद में। धनु जल्दी सीखता है, मन और शरीर से दूर तक जाता है, और सबको याद दिलाता है कि भविष्य वर्तमान से बड़ा हो सकता है।" },
+      { q: "धनु राशि वालों को आज किस बात से सावधान रहना चाहिए?", a: "ज़्यादा वादा करने से। आज सिर्फ उतना हाँ कहें जितना आप सच में कर सकें — निभाया गया छोटा वादा, बड़े वादे से ज़्यादा भरोसा बनाता है।" },
+    ],
+  },
+  capricorn: {
+    en: [
+      { q: "What is Capricorn best at?", a: "Building slowly and surely. Capricorn plans, works and waits — and the result stands when faster efforts have faded. The sign of patience and responsibility." },
+      { q: "What should Capricorn be careful about today?", a: "Working without rest. A break is not laziness; it is part of the plan. Stop on time today and let tomorrow's work be better for it." },
+    ],
+    hi: [
+      { q: "मकर राशि सबसे अच्छी किसमें है?", a: "धीरे और पक्का बनाने में। मकर योजना बनाता है, काम करता है और इंतज़ार करता है — और नतीजा तब भी खड़ा रहता है जब तेज़ कोशिशें फीकी पड़ जाती हैं। धैर्य और ज़िम्मेदारी की राशि।" },
+      { q: "मकर राशि वालों को आज किस बात से सावधान रहना चाहिए?", a: "बिना आराम के काम करने से। ब्रेक आलस नहीं है; वह योजना का हिस्सा है। आज समय पर रुकें और कल का काम उसके कारण बेहतर होने दें।" },
+    ],
+  },
+  aquarius: {
+    en: [
+      { q: "What is Aquarius best at?", a: "Thinking differently. Aquarius sees the future first and cares about fairness for everyone — the sign of ideas, friendship and independence." },
+      { q: "What should Aquarius be careful about today?", a: "Living only in ideas. One small practical step — a message sent, a page written — turns a good idea into something real." },
+    ],
+    hi: [
+      { q: "कुंभ राशि सबसे अच्छी किसमें है?", a: "अलग सोचने में। कुंभ भविष्य को पहले देखता है और सबके लिए निष्पक्षता की परवाह करता है — विचारों, दोस्ती और स्वतंत्रता की राशि।" },
+      { q: "कुंभ राशि वालों को आज किस बात से सावधान रहना चाहिए?", a: "सिर्फ विचारों में रहने से। एक छोटा व्यावहारिक कदम — भेजा गया संदेश, लिखा गया पेज — अच्छे विचार को हकीकत बना देता है।" },
+    ],
+  },
+  pisces: {
+    en: [
+      { q: "What is Pisces best at?", a: "Feeling and imagining. Pisces understands people without words and creates beauty from feelings — the sign of empathy, dreams and kindness." },
+      { q: "What should Pisces be careful about today?", a: "Saying yes to everything. Protect one hour for yourself today; your kindness works best when you are not exhausted." },
+    ],
+    hi: [
+      { q: "मीन राशि सबसे अच्छी किसमें है?", a: "महसूस करने और कल्पना करने में। मीन बिना शब्दों के लोगों को समझता है और भावनाओं से सुंदरता रचता है — सहानुभूति, सपनों और दयालुता की राशि।" },
+      { q: "मीन राशि वालों को आज किस बात से सावधान रहना चाहिए?", a: "हर बात पर हाँ कहने से। आज अपने लिए एक घंटा बचाएँ; आपकी दयालुता तब सबसे अच्छी काम करती है जब आप थके नहीं होते।" },
+    ],
+  },
+};
+
+// ---- Language rule (SEO Phase 1, user decision 2026-12-04) ----
+// Poora asli static content sirf en + hi me hai. Baaki 8 locale me:
+// naam + facts + heading usi bhasha me, daily reading /api/daily se usi
+// bhasha me, guidance sections English fallback (saaf label ke saath).
+// Punjabi (pa) locale hai hi nahi — uske liye locale + middleware +
+// seo-meta + sitemap me alag se add karna padega (is Phase me nahi).
+// Note: sitemap me URL hona = Google par dikhna nahi hai (indexed sirf 17,
+// avg position 32.8). Isliye unique poori-bhasha content + internal links.
+export const FULL_CONTENT_LOCALES = ["en", "hi"] as const;
+
+export function isFullContentLocale(lang: string): boolean {
+  return lang === "en" || lang === "hi";
+}
+
+/** Static guidance ki bhasha: hi ho to hi, baaki sab me English fallback. */
+export function contentLangFor(lang: string): "en" | "hi" {
+  return lang === "hi" ? "hi" : "en";
+}
+
+export function getSign(slug: string): ZodiacSign | undefined {
+  return ZODIAC_SIGNS.find((s) => s.slug === slug);
+}
+
+export function signIndex(slug: string): number {
+  return ZODIAC_SIGNS.findIndex((s) => s.slug === slug);
+}
+
+/** Padosi rashiyan — internal links ke liye (circular). */
+export function neighbourSigns(slug: string): { prev: ZodiacSign; next: ZodiacSign } {
+  const i = signIndex(slug);
+  const prev = ZODIAC_SIGNS[(i - 1 + ZODIAC_SIGNS.length) % ZODIAC_SIGNS.length];
+  const next = ZODIAC_SIGNS[(i + 1) % ZODIAC_SIGNS.length];
+  return { prev, next };
+}
+
+export function signNameFor(slug: string, lang: string): string {
+  return SIGN_NAMES[slug]?.[lang] || SIGN_NAMES[slug]?.en || slug;
+}
+
+export function planetKeyFor(sign: ZodiacSign): string {
+  // rulingPlanet "Mars (Mangal)" jaisa hai — key pehla shabd hai.
+  return sign.rulingPlanet.split(" ")[0];
+}

@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next';
+import { ZODIAC_SIGNS } from '@/lib/seo-index-data';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.gitatalk.in';
@@ -10,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // है — URL में /hinglish ही रहता है।
   const hreflangLocales = ['en', 'hi', 'hinglish', 'te', 'ta', 'kn', 'bn', 'mr', 'gu', 'ml'];
   const hreflangTag = (l: string) => (l === 'hinglish' ? 'hi-Latn' : l);
-  // lastModified: रोज़ बदलने वाले पेज (home/daily/panchang) ही आज की तारीख
+  // lastModified: रोज़ बदलने वाले पेज (home/daily/panchang/rashi) ही आज की तारीख
   // दिखाते हैं; बाकी पेजों की तारीख fixed रहती है, वरना Google को लगता है
   // हर पेज रोज़ बदला है और वह lastModified पर भरोसा छोड़ देता है।
   const fixedDate = new Date('2026-12-03');
@@ -18,8 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const mainRoutes = [
     { path: '', changeFreq: 'daily' as const, priority: 1.0 },
-    // /chat login-gated है (noindex) — sitemap में priority कम रखी है।
-    { path: '/chat', changeFreq: 'monthly' as const, priority: 0.3 },
+    // /chat hata diya (SEO Phase 1): login-gated + noindex page sitemap me
+    // nahi hona chahiye — Google use crawl karke bhi index nahi karega.
     { path: '/kundli', changeFreq: 'weekly' as const, priority: 0.9 },
     { path: '/matching', changeFreq: 'weekly' as const, priority: 0.9 },
     { path: '/daily', changeFreq: 'daily' as const, priority: 0.9 },
@@ -31,9 +32,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // SEO: ये पेज पहले sitemap में थे ही नहीं (या सिर्फ bare URL थे)।
   // हर एक का app/[lang]/<page> wrapper मौजूद है, इसलिए 10-भाषा versions।
-  // /premium का wrapper /wallet पर redirect करता है — फिर भी यहाँ है, क्योंकि
-  // वह एक असली route है; अगर redirect वाले URL sitemap से हटाने हों तो यह
-  // entry हटाई जा सकती है।
   const infoRoutes = [
     { path: '/compatibility', changeFreq: 'weekly' as const, priority: 0.7 },
     { path: '/career', changeFreq: 'weekly' as const, priority: 0.6 },
@@ -42,7 +40,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/help', changeFreq: 'monthly' as const, priority: 0.6 },
     { path: '/contact', changeFreq: 'monthly' as const, priority: 0.5 },
     { path: '/support', changeFreq: 'monthly' as const, priority: 0.5 },
-    { path: '/premium', changeFreq: 'monthly' as const, priority: 0.5 },
+    // /premium hata diya (SEO Phase 1): /{lang}/premium, /{lang}/wallet par
+    // redirect karta hai — redirect wala URL sitemap me nahi hona chahiye।
     { path: '/privacy-policy', changeFreq: 'yearly' as const, priority: 0.3 },
     { path: '/refund', changeFreq: 'yearly' as const, priority: 0.3 },
     { path: '/terms', changeFreq: 'yearly' as const, priority: 0.3 },
@@ -51,6 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const sitemapEntries: MetadataRoute.Sitemap = [];
 
   // 1. Main + Info Routes (सभी 10 भाषाओं में, hreflang के साथ)
+  // 8 main + 10 info = 18 routes x 10 = 180 URLs
   [...mainRoutes, ...infoRoutes].forEach((route) => {
     locales.forEach((locale) => {
       const languages: Record<string, string> = {};
@@ -72,8 +72,37 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
-  // 2. /terms अब 10-locale versions में ऊपर infoRoutes में है — bare
+  // 2. Rashi sign pages (SEO Phase 1) — 12 signs x 10 locales = 120 URLs.
+  // List lib/seo-index-data.ts se aati hai, taaki sitemap aur pages sync rahen.
+  // Language rule: en + hi me poora asli content; baaki 8 locale me naam,
+  // facts aur heading usi bhasha me + daily reading /api/daily se usi bhasha
+  // me, guidance sections English fallback (page par saaf label ke saath)।
+  // Punjabi (pa) locale hai hi nahi — uske liye locale + middleware +
+  // seo-meta + sitemap me alag se add karna padega।
+  ZODIAC_SIGNS.forEach((sign) => {
+    locales.forEach((locale) => {
+      const languages: Record<string, string> = {};
+
+      hreflangLocales.forEach((l) => {
+        languages[hreflangTag(l)] = `${baseUrl}/${l}/daily/${sign.slug}`;
+      });
+      languages['x-default'] = `${baseUrl}/en/daily/${sign.slug}`;
+
+      sitemapEntries.push({
+        url: `${baseUrl}/${locale}/daily/${sign.slug}`,
+        lastModified: currentDate,
+        changeFrequency: 'daily',
+        priority: 0.8,
+        alternates: {
+          languages: languages,
+        },
+      });
+    });
+  });
+
+  // 3. /terms अब 10-locale versions में ऊपर infoRoutes में है — bare
   // /en/terms entry हटाई गई (duplicate entry बनती थी)।
 
+  // Total: 180 + 120 = 300 URLs
   return sitemapEntries;
 }
