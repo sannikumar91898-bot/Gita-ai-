@@ -130,17 +130,19 @@ const ASTROLOGERS: Astrologer[] = [
 ];
 
 export default function HomePage({ lang: langProp }: { lang?: string } = {}) {
-  const { lang: contextLang, me, refresh, theme } = useApp();
+  const { lang: contextLang, me, refresh, theme, loading } = useApp();
   const lang = langProp || contextLang;
   const isDark = theme === "dark"; 
   const [expandedReview, setExpandedReview] = useState<string | null>(null);
   
   const t = (key: string) => getUIText(lang || "hi", key);
   const walletBalanceRupees = (me?.user?.walletBalancePaise ?? 0) / 100;
-  // Guests (not logged in) are the only ones who need to SEE login:
-  // logged-in users never get the button. me is null until /api/me
-  // loads, so no button flashes for logged-in users.
-  const isGuest = me?.user?.isGuest === true;
+  // LOGIN FIRST: guests (not logged in) are the only ones who need to
+  // SEE login — and an unknown session counts as guest once loading
+  // finishes, so the login buttons (and login-first chat links) still
+  // show when the session failed to load. While loading, keep the old
+  // behaviour (no button) so logged-in users see no flash.
+  const isGuest = !loading && me?.user?.isGuest !== false;
 
   useEffect(() => { refresh(); }, [refresh]);
 
@@ -221,7 +223,7 @@ export default function HomePage({ lang: langProp }: { lang?: string } = {}) {
               {t("heroSub")}
             </p>
             <div className="pt-3">
-              <Link href={`/${lang}/chat`} className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-[13.5px] font-extrabold text-[#ff6b00] shadow-md transition-transform active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              <Link href={isGuest ? `/${lang}/login?redirect=/chat` : `/${lang}/chat`} className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-[13.5px] font-extrabold text-[#ff6b00] shadow-md transition-transform active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                 {t("startFreeChat")} <ChevronRight size={16} strokeWidth={3} />
               </Link>
             </div>
@@ -319,8 +321,8 @@ export default function HomePage({ lang: langProp }: { lang?: string } = {}) {
                           {t("perMessage")}
                         </p>
                         {/* 🔥 FIX 4: Chat Now Button Accessibility */}
-                        <Link 
-                          href={`/${lang}/chat/${astro.id}`} 
+                        <Link
+                          href={isGuest ? `/${lang}/login?redirect=/chat/${astro.id}` : `/${lang}/chat/${astro.id}`}
                           aria-label={`Chat Now with ${astro.name}`} 
                           className="rounded-full bg-gradient-to-r from-[#ff6b00] to-[#ff8a00] px-6 py-2 text-[13.5px] font-bold text-white shadow-md active:scale-95 transition-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6b00]"
                         >
