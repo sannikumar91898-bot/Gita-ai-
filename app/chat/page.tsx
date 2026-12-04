@@ -92,6 +92,16 @@ function ChatPageContent() {
   const freeLeft = Math.max(0, 2 - freeUsed);
   const isPremiumUser = Boolean(me?.user?.premiumUntil && new Date(me.user.premiumUntil) > new Date());
 
+  // LOGIN FIRST (approved flow): a guest — or a session that failed to
+  // load — must log in before filling details or sending a message.
+  const isGuest = !me?.user || me.user.isGuest;
+  // Where to send the user after login: back to the astrologer chat
+  // this page was bounced from (?redirect=/chat/<id>), else /chat.
+  const loginRedirectTarget = (() => {
+    const r = searchParams.get("redirect");
+    return r && r.startsWith("/chat/") ? r : "/chat";
+  })();
+
   // 🔥 FIX 2: अगर यूज़र चैट के अंदर रहते हुए दूसरे ज्योतिषी पर जाए, तो state अपडेट हो
   useEffect(() => {
     const urlPersona = searchParams.get("persona");
@@ -99,6 +109,15 @@ function ChatPageContent() {
       setPersona(urlPersona);
     }
   }, [searchParams]);
+
+  // Honour ?redirect= (e.g. /chat/<astrologer> after the per-astrologer
+  // page bounces a guest here): once the user is logged in and has
+  // birth details, go to the requested chat instead of staying here.
+  useEffect(() => {
+    if (loading || !me?.user || me.user.isGuest || !me?.birth) return;
+    const redirect = searchParams.get("redirect");
+    if (redirect && redirect.startsWith("/chat/")) router.replace(redirect);
+  }, [loading, me, searchParams, router]);
 
   // 🔥 10 LANGUAGES HELPER FOR THIS CHAT PAGE
   const getChatText = (key: string) => {
@@ -215,7 +234,7 @@ function ChatPageContent() {
           gender: draft.gender,
           dateOfBirth: draft.dob,
           timeOfBirth: notSureTime ? "12:00" : draft.time,
-          isTimeUnknown: notSureTime,
+          isBirthTimeUnknown: notSureTime,
           placeOfBirth: draft.place,
           consent: hasConsent,
           isRegistering: isRegistering,
@@ -285,14 +304,18 @@ function ChatPageContent() {
   async function sendToAi(e?: FormEvent, text?: string) {
     e?.preventDefault();
     
-    if (typeof window !== "undefined" && localStorage.getItem("is_guest_user") === "true") {
-      // Guest typed a message before login: keep it as a draft so it is
-      // still in the input after they come back from /login (same key the
-      // restore effect on mount reads).
+    // LOGIN FIRST: guests (or an unknown session) go to login BEFORE
+    // any message is sent — the API rejects guests with 401 anyway, so
+    // sending first only shows an error. The typed text is kept as a
+    // draft so it is still in the input after they come back from
+    // /login. (The old localStorage "is_guest_user" flag is no longer
+    // needed: me.user.isGuest is the source of truth, and it also
+    // covers guests who never completed onboarding.)
+    if (isGuest) {
       const draftText = (text || input.trim());
       if (draftText) { try { localStorage.setItem("gitalk_chat_draft", draftText); } catch {} }
-      router.push("/login?redirect=/chat");
-      return; 
+      router.push(`/login?redirect=${loginRedirectTarget}`);
+      return;
     }
 
     const msg = text || input.trim();
@@ -321,7 +344,7 @@ function ChatPageContent() {
         // answered, so take it back out and keep it as a draft.
         setMessages(prev => prev.filter(m => m.id !== optimisticId));
         try { localStorage.setItem("gitalk_chat_draft", msg); } catch {}
-        router.push("/login?redirect=/chat");
+        router.push(`/login?redirect=${loginRedirectTarget}`);
         return;
       }
 
@@ -351,6 +374,27 @@ function ChatPageContent() {
   }
 
   if (loading) return <ChatLoadingScreen />;
+
+  // LOGIN FIRST: guests (or a failed session) see a login button
+  // instead of the details onboarding — filling name/DOB/time/place
+  // first and only then being sent to login is what made users think
+  // the app is broken. Logged-in users never reach this.
+  if (!loading && (!me?.user || sessionError || me.user.isGuest)) {
+    return (
+      <div className={`min-h-[100dvh] w-full flex flex-col items-center justify-center gap-4 px-6 text-center ${isDark ? "bg-[#0B0F19] text-white" : "bg-[#FEF8EF] text-gray-900"}`}>
+        <h1 className="text-2xl font-black">Chat shuru karne ke liye pehle login karein</h1>
+        <p className={`text-[15px] ${isDark ? "text-slate-400" : "text-gray-500"}`}>
+          Login ke baad aapki 2 free messages milengi — bina login ke chat shuru nahi ho sakta.
+        </p>
+        <Link href={`/login?redirect=${loginRedirectTarget}`} className="rounded-full bg-gradient-to-r from-[#ff6b00] to-[#ff8a00] px-6 py-3.5 text-[15px] font-extrabold text-white shadow-lg active:scale-95 transition-transform">
+          Login karein — Google / Email / Phone OTP
+        </Link>
+        <Link href={`/${lang}`} className={`text-[14px] font-bold ${isDark ? "text-slate-400" : "text-gray-500"}`}>
+          {getChatText("backHome")}
+        </Link>
+      </div>
+    );
+  }
 
   // ==========================================
   // 🔥 PREMIUM ONBOARDING UI
