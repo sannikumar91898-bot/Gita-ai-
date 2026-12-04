@@ -12,6 +12,7 @@ import { useApp } from "@/app/Providers";
 import SiteHeader from "@/components/SiteHeader";
 import SiteBottomNav from "@/components/SiteBottomNav";
 import DailyReadingBox from "@/components/DailyReadingBox";
+import type { DailyTransits } from "@/lib/daily-transits";
 import {
   contentLangFor,
   isFullContentLocale,
@@ -20,6 +21,7 @@ import {
   planetKeyFor,
   ELEMENT_NAMES,
   PLANET_NAMES,
+  SIGN_NAMES,
   TODAY_HEADING,
   FACT_LABELS,
   FALLBACK_NOTE,
@@ -46,6 +48,12 @@ const UI = {
     disclaimerTitle: "Please note",
     disclaimer:
       "This is general guidance based on your sun sign, not a prediction about your life. For a personal reading, your full kundli matters more than your sun sign.",
+    transitsTitle: "Today's Planetary Positions",
+    transitsNote:
+      "Calculated for today from the real ephemeris — Lahiri ayanamsha. The planets move a little every day, so this page is refreshed daily.",
+    transitsTithi: "Tithi",
+    transitsNakshatra: "Nakshatra",
+    transitsRetro: "retrograde",
   },
   hi: {
     overview: "परिचय",
@@ -65,15 +73,24 @@ const UI = {
     disclaimerTitle: "कृपया ध्यान दें",
     disclaimer:
       "यह आपकी सूर्य राशि पर आधारित सामान्य मार्गदर्शन है, आपके जीवन की भविष्यवाणी नहीं। व्यक्तिगत जानकारी के लिए आपकी पूरी कुंडली, सूर्य राशि से ज़्यादा मायने रखती है।",
+    transitsTitle: "आज की ग्रह स्थिति",
+    transitsNote:
+      "आज की सही ग्रह स्थिति — असली खगोलीय गणना (लाहिरी अयनांश) से। ग्रह हर दिन थोड़ा आगे बढ़ते हैं, इसलिए यह पेज रोज़ ताज़ा होता है।",
+    transitsTithi: "तिथि",
+    transitsNakshatra: "नक्षत्र",
+    transitsRetro: "वक्री",
   },
 } as const;
 
 export default function SignPageContent({
   lang,
   sign,
+  transits,
 }: {
   lang: string;
   sign: ZodiacSign;
+  /** Real positions for today, computed on the server (optional — older callers omit it). */
+  transits?: DailyTransits;
 }) {
   const { theme } = useApp();
   const isDark = theme === "dark";
@@ -140,6 +157,44 @@ export default function SignPageContent({
             <DailyReadingBox apiName={sign.apiName} lang={lang} />
           </div>
         </section>
+
+        {transits && (
+          <section aria-label={t.transitsTitle} className={`mt-6 rounded-2xl border p-5 ${card}`}>
+            <h2 className="text-[19px] font-extrabold">{t.transitsTitle}</h2>
+            <p className={`mt-1 text-[14px] ${muted}`}>{t.transitsNote}</p>
+            <div className="mt-4 grid grid-cols-2 gap-2">
+              <div className={`rounded-xl border px-3 py-2.5 ${isDark ? "border-slate-700 bg-slate-800/50" : "border-slate-200 bg-slate-50"}`}>
+                <p className={`text-[12px] font-semibold ${muted}`}>{t.transitsTithi}</p>
+                <p className="mt-0.5 text-[14px] font-bold">
+                  {transits.tithi} {transits.tithiNumber}
+                </p>
+              </div>
+              <div className={`rounded-xl border px-3 py-2.5 ${isDark ? "border-slate-700 bg-slate-800/50" : "border-slate-200 bg-slate-50"}`}>
+                <p className={`text-[12px] font-semibold ${muted}`}>{t.transitsNakshatra}</p>
+                <p className="mt-0.5 text-[14px] font-bold">{transits.nakshatra}</p>
+              </div>
+            </div>
+            <ul className="mt-3 grid grid-cols-3 gap-2">
+              {transits.planets.map((p) => {
+                const signSlug = p.rashiName.toLowerCase();
+                const planetLabel = PLANET_NAMES[p.planet]?.[lang] || p.planet;
+                const signLabel = SIGN_NAMES[signSlug]?.[lang] || p.rashiName;
+                return (
+                  <li
+                    key={p.planet}
+                    className={`rounded-xl border px-3 py-2.5 ${isDark ? "border-slate-700 bg-slate-800/50" : "border-slate-200 bg-slate-50"}`}
+                  >
+                    <span className={`block text-[12px] font-semibold ${muted}`}>{planetLabel}</span>
+                    <span className="mt-0.5 block text-[14px] font-bold">
+                      {signLabel} {p.degreeInSign}°
+                      {p.retrograde ? ` (${t.transitsRetro})` : ""}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
 
         {isFallback && (
           <p className={`mt-6 rounded-xl border px-4 py-3 text-[14px] leading-relaxed ${isDark ? "border-amber-900/50 bg-amber-950/30 text-amber-200" : "border-amber-200 bg-amber-50 text-amber-900"}`}>

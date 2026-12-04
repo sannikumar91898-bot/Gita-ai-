@@ -9,7 +9,8 @@
     "lint": "next lint",
     "db:generate": "drizzle-kit generate",
     "test:wallet-gate": "rm -rf .tmp-wg-test && tsc lib/wallet-gate.ts lib/wallet-gate.test.ts --module commonjs --target es2022 --moduleResolution node --skipLibCheck --esModuleInterop --outDir .tmp-wg-test && node --test .tmp-wg-test/wallet-gate.test.js; RC=$?; rm -rf .tmp-wg-test; exit $RC",
-    "test:seo-meta": "rm -rf .tmp-seo-test && tsc lib/seo-meta.ts lib/seo-meta.test.ts --module commonjs --target es2022 --moduleResolution node --skipLibCheck --esModuleInterop --outDir .tmp-seo-test && node --test .tmp-seo-test/seo-meta.test.js; RC=$?; rm -rf .tmp-seo-test; exit $RC"
+    "test:seo-meta": "rm -rf .tmp-seo-test && tsc lib/seo-meta.ts lib/seo-meta.test.ts --module commonjs --target es2022 --moduleResolution node --skipLibCheck --esModuleInterop --outDir .tmp-seo-test && node --test .tmp-seo-test/seo-meta.test.js; RC=$?; rm -rf .tmp-seo-test; exit $RC",
+    "test:daily-transits": "rm -rf .tmp-dt-test && tsc lib/daily-transits.ts lib/daily-transits.test.ts --module commonjs --target es2022 --moduleResolution node --skipLibCheck --esModuleInterop --outDir .tmp-dt-test && node --test .tmp-dt-test/lib/daily-transits.test.js; RC=$?; rm -rf .tmp-dt-test; exit $RC"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",
