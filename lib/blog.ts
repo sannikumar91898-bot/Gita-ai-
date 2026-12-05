@@ -4496,6 +4496,192 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     },
   },
+  {
+    slug: "naam-rashi",
+    datePublished: "2026-12-05",
+    content: {
+      en: {
+        title: "Naam Rashi: Understand Your Rashi and Nature from the First Letter of Your Name | GitaTalk",
+        description:
+          "Naam Rashi explained simply — what it is, the power of sound and first syllables, Janam Rashi vs Naam Rashi, a quick syllable guide, and how to use it positively in daily life.",
+        intro: [
+          "In Vedic astrology, Naam Rashi refers to the zodiac sign determined by the first syllable or sound of a person's everyday name. When exact birth details — such as birth time or place — are unknown, Naam Rashi serves as a simple, accessible, and comforting guide to understanding one's natural temperament, communication style, and daily planetary energy.",
+          "At GitaTalk, our human-like AI astrologers explain Naam Rashi and your Kundli in simple words, available 24x7 to help you understand what your name's first sound means for you.",
+        ],
+        sections: [
+          {
+            heading: "What is Naam Rashi?",
+            paragraphs: [
+              "In Vedic astrology, Naam Rashi refers to the zodiac sign determined by the first syllable or sound of a person's everyday name. When exact birth details — such as birth time or place — are unknown, Naam Rashi serves as a simple, accessible, and comforting guide to understanding one's natural temperament, communication style, and daily planetary energy.",
+            ],
+          },
+          {
+            heading: "The Power of Sound & First Syllables",
+            paragraphs: [
+              "Vedic philosophy places deep value on sacred sounds (Aksharas) and vibrations:",
+            ],
+            bullets: [
+              "Connection with Nakshatras: Every Sanskrit syllable is traditionally linked to a specific Nakshatra Pada (lunar mansion quarter), which naturally maps to one of the twelve zodiac signs.",
+              "Everyday Vibration: Because your name is spoken and heard hundreds of times every day, its sound gently shapes how you express yourself and interact with the world.",
+            ],
+          },
+          {
+            heading: "Janam Rashi vs. Naam Rashi",
+            paragraphs: [
+              "Both Janam Rashi and Naam Rashi offer valuable perspectives in a person's life:",
+            ],
+            bullets: [
+              "Janam Rashi — Inner Emotional Self: Calculated from the Moon's position at the exact time of birth, reflecting deep emotions, family roots, and inner life.",
+              "Naam Rashi — Social & Practical Life: Based on your daily name, guiding career interactions, travel, friendships, and how people experience your warmth in society.",
+            ],
+          },
+          {
+            heading: "Quick Guide to Syllables and Zodiac Signs",
+            paragraphs: [
+              "While traditional charts map every syllable carefully, here is a helpful overview of common starting sounds across the four elements:",
+            ],
+            bullets: [
+              "Fire Signs: Chu, Che, Cho, La (Aries / मेष); Ma, Mi, Mu, Me (Leo / सिंह); Ye, Yo, Bha, Bhi (Sagittarius / धनु).",
+              "Earth Signs: I, U, E, O, Va (Taurus / वृषभ); To, Pa, Pi, Pu (Virgo / कन्या); Bho, Ja, Ji, Kha (Capricorn / मकर).",
+              "Air Signs: Ka, Ki, Ku, Gha (Gemini / मिथुन); Ra, Ri, Ru, Re (Libra / तुला); Gu, Ge, Go, Sa (Aquarius / कुंभ).",
+              "Water Signs: Hi, Hu, He, Ho, Da (Cancer / कर्क); Na, Ni, Nu, Ne (Scorpio / वृश्चिक); Di, Du, Cha, De (Pisces / मीन).",
+            ],
+          },
+          {
+            heading: "Using Naam Rashi Positively in Daily Life",
+            paragraphs: [
+              "Understanding your Naam Rashi helps bring mindfulness and self-awareness to everyday routines:",
+            ],
+            bullets: [
+              "Self-Understanding: Recognizing your sign's natural strengths — such as patience, creativity, or leadership — helps you lean into what you do best.",
+              "Respecting Your Name: Embracing your name with pride, gratitude, and cheerful confidence turns every daily interaction into a positive experience.",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "What if I do not know my exact birth time — can I use Naam Rashi?",
+            a: "Yes, Naam Rashi is specifically designed as a reliable and helpful guide when birth details are unavailable.",
+          },
+          {
+            q: "Which is more important: Janam Rashi or Naam Rashi?",
+            a: "Both are useful; Janam Rashi reflects inner emotions and major life events, while Naam Rashi guides daily social life, work, and travel.",
+          },
+          {
+            q: "Can a nickname also have a Naam Rashi?",
+            a: "Traditionally, the name by which you are most widely known and called in daily life carries the strongest active vibration.",
+          },
+          {
+            q: "Does Naam Rashi help in understanding personality traits?",
+            a: "Yes, it highlights your natural communication style, strengths, and how you connect with friends and colleagues.",
+          },
+          {
+            q: "Is changing one's name necessary in astrology?",
+            a: "Not at all; appreciating your own name with confidence, kindness, and positive actions brings harmony and success naturally.",
+          },
+        ],
+        ctaTitle: "First Chat FREE",
+        ctaText:
+          "Explore more peaceful Vedic astrology guides and self-discovery insights on GitaTalk — make your Kundli and ask our human-like AI astrologers, 24x7.",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "Free AI Kundli — how to make your Kundli" },
+          { href: "/blog/how-to-read-your-kundli", label: "How to Read Your Kundli — a simple guide" },
+          { href: "/blog/kundli-matching-guna-milan-explained", label: "Kundli Matching — Guna Milan explained simply" },
+          { href: "/astrologers/acharya-kriti", label: "Acharya Kriti — Vedic and Kundli expert" },
+        ],
+      },
+      hi: {
+        title: "नाम राशि: नाम के पहले अक्षर से अपनी राशि और स्वभाव की समझ | GitaTalk",
+        description:
+          "नाम राशि सरल भाषा में — यह क्या है, नाम की ध्वनि और अक्षरों का महत्व, जन्म राशि और नाम राशि में अंतर, अक्षरों से राशि जानने की झलक और दैनिक जीवन में सकारात्मक उपयोग।",
+        intro: [
+          "वैदिक ज्योतिष में नाम राशि उस राशि को कहा जाता है जो व्यक्ति के प्रचलित नाम के पहले अक्षर या ध्वनि के आधार पर जानी जाती है। जब किसी व्यक्ति के पास जन्म का सही समय या स्थान उपलब्ध न हो, तो नाम राशि उसके स्वभाव, व्यवहार और दैनिक ग्रह ऊर्जा को समझने का एक अत्यंत सरल और सहायक माध्यम बनती है।",
+          "GitaTalk पर हमारे human-like AI एस्ट्रोलॉजर्स नाम राशि और आपकी कुंडली को सरल शब्दों में समझाते हैं, ताकि आप 24x7 जान सकें कि आपके नाम की पहली ध्वनि आपके लिए क्या मायने रखती है।",
+        ],
+        sections: [
+          {
+            heading: "नाम राशि क्या है?",
+            paragraphs: [
+              "वैदिक ज्योतिष में नाम राशि उस राशि को कहा जाता है जो व्यक्ति के प्रचलित नाम के पहले अक्षर या ध्वनि के आधार पर जानी जाती है। जब किसी व्यक्ति के पास जन्म का सही समय या स्थान उपलब्ध न हो, तो नाम राशि उसके स्वभाव, व्यवहार और दैनिक ग्रह ऊर्जा को समझने का एक अत्यंत सरल और सहायक माध्यम बनती है।",
+            ],
+          },
+          {
+            heading: "नाम की ध्वनि और अक्षरों का महत्व",
+            paragraphs: [
+              "भारतीय दर्शन में ध्वनि और अक्षरों की तरंगों का विशेष महत्व बताया गया है।",
+            ],
+            bullets: [
+              "नक्षत्रों से जुड़ाव: प्रत्येक अक्षर किसी न किसी नक्षत्र चरण और उसके माध्यम से बारह राशियों में से एक से जुड़ा होता है।",
+              "दैनिक जीवन में नाम की ऊर्जा: चूंकि हमारा नाम प्रतिदिन अनेक बार पुकारा और सुना जाता है, इसलिए उस ध्वनि की सकारात्मक ऊर्जा हमारे आत्मविश्वास, संवाद शैली और व्यक्तित्व को स्वाभाविक रूप से निखारती है।",
+            ],
+          },
+          {
+            heading: "जन्म राशि और नाम राशि में अंतर",
+            paragraphs: [
+              "ज्योतिष शास्त्र में जन्म राशि और नाम राशि दोनों की अपनी-अपनी उपयोगिता है।",
+            ],
+            bullets: [
+              "जन्म राशि - आंतरिक स्वभाव: जन्म राशि जहाँ व्यक्ति के जन्म समय पर चंद्रमा की स्थिति से बनती है और उसके आंतरिक मन व भावनाओं को दर्शाती है।",
+              "नाम राशि - व्यावहारिक और सामाजिक जीवन: नाम राशि व्यक्ति के सामाजिक व्यवहार, कार्यक्षेत्र, यात्राओं और लोगों के साथ उसके तालमेल का मार्गदर्शन करती है।",
+            ],
+          },
+          {
+            heading: "अक्षरों से राशि जानने की सरल झलक",
+            paragraphs: [
+              "पारंपरिक पंचांग में प्रत्येक अक्षर को स्पष्ट रूप से राशियों से जोड़ा गया है। उदाहरण के लिए, अग्नि तत्व की राशियाँ (मेष, सिंह, धनु) उत्साह और नेतृत्व दर्शाती हैं, पृथ्वी तत्व (वृषभ, कन्या, मकर) स्थिरता व व्यावहारिकता से जुड़ी हैं, वायु तत्व (मिथुन, तुला, कुंभ) बुद्धि व संवाद को बढ़ावा देती हैं, और जल तत्व (कर्क, वृश्चिक, मीन) संवेदनशीलता व रचनात्मकता का प्रतीक हैं।",
+            ],
+            bullets: [
+              "अग्नि तत्व: चू, चे, चो, ला (मेष); मा, मि, मु, मे (सिंह); ये, यो, भा, भी (धनु)।",
+              "पृथ्वी तत्व: इ, उ, ए, ओ, वा (वृषभ); टो, पा, पि, पु (कन्या); भो, जा, जि, खा (मकर)।",
+              "वायु तत्व: का, कि, कु, घा (मिथुन); रा, रि, रु, रे (तुला); गु, गे, गो, सा (कुंभ)।",
+              "जल तत्व: हि, हु, हे, हो, दा (कर्क); ना, नि, नु, ने (वृश्चिक); दि, दु, चा, दे (मीन)।",
+            ],
+          },
+          {
+            heading: "दैनिक जीवन में नाम राशि का सकारात्मक उपयोग",
+            paragraphs: [
+              "अपनी नाम राशि को समझना दैनिक जीवन में आत्म-जागरूकता और सकारात्मकता लाने का एक सुंदर तरीका है।",
+            ],
+            bullets: [
+              "आत्म-समझ और विकास: अपनी राशि के स्वाभाविक गुणों — जैसे धैर्य, रचनात्मकता या नेतृत्व क्षमता — को पहचानकर आप अपने कार्यों में और बेहतर प्रदर्शन कर सकते हैं।",
+              "अपने नाम के प्रति सम्मान: अपने नाम को गर्व, कृतज्ञता और प्रसन्नता के साथ अपनाना हर दिन को शुभ और ऊर्जावान बनाता है।",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "यदि मुझे अपना सटीक जन्म समय नहीं पता, तो क्या मैं नाम राशि का उपयोग कर सकता हूँ?",
+            a: "हाँ, जब जन्म का सटीक विवरण उपलब्ध न हो, तब नाम राशि एक अत्यंत विश्वसनीय और सहायक मार्गदर्शक के रूप में काम करती है।",
+          },
+          {
+            q: "जन्म राशि और नाम राशि में क्या अधिक महत्वपूर्ण है?",
+            a: "दोनों ही उपयोगी हैं; जन्म राशि आंतरिक भावनाओं और जीवन के बड़े चरणों को दर्शाती है, जबकि नाम राशि दैनिक सामाजिक जीवन, कार्य और यात्राओं में सहायक होती है।",
+          },
+          {
+            q: "क्या घर के पुकारने वाले नाम से भी नाम राशि देखी जाती है?",
+            a: "पारंपरिक रूप से जिस नाम से आप दैनिक जीवन में सबसे अधिक जाने और पुकारे जाते हैं, उसी नाम की ध्वनि सबसे अधिक सक्रिय मानी जाती है।",
+          },
+          {
+            q: "क्या नाम राशि स्वभाव की विशेषताओं को समझने में मदद करती है?",
+            a: "हाँ, यह आपकी स्वाभाविक संवाद शैली, गुणों और मित्रों व सहकर्मियों के साथ आपके तालमेल को समझने में बहुत मदद करती है।",
+          },
+          {
+            q: "क्या ज्योतिष में नाम बदलना आवश्यक होता है?",
+            a: "बिल्कुल नहीं; अपने नाम को आत्मविश्वास, विनम्रता और सकारात्मक कर्मों के साथ अपनाने से जीवन में स्वतः ही सुख और सफलता आती है।",
+          },
+        ],
+        ctaTitle: "पहली चैट FREE",
+        ctaText:
+          "GitaTalk पर और शांत वैदिक ज्योतिष मार्गदर्शन और आत्म-खोज की झलकियाँ पाएँ — अपनी कुंडली बनाएँ और हमारे human-like AI एस्ट्रोलॉजर्स से 24x7 पूछें।",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "फ्री AI कुंडली — अपनी कुंडली कैसे बनाएं" },
+          { href: "/blog/how-to-read-your-kundli", label: "अपनी कुंडली कैसे पढ़ें — सरल गाइड" },
+          { href: "/blog/kundli-matching-guna-milan-explained", label: "कुंडली मिलान — गुण मिलान सरल भाषा में" },
+          { href: "/astrologers/acharya-kriti", label: "आचार्य कृति — वैदिक और कुंडली विशेषज्ञ" },
+        ],
+      },
+    },
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
