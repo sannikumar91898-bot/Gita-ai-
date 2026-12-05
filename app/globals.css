@@ -360,4 +360,53 @@ html[data-theme="light"] ::selection {
   #kundli-result a {
     text-decoration: none !important;
   }
+
+  /* ---------- Matching print (PDF) — POORA-BLANK-PDF fix (2026-12-05) ----------
+   * SANNI's Matching PDF printed 3 pages with ZERO text: the print rule
+   * above shows ONLY #kundli-result, which does not exist on the Matching
+   * page, so `body * { visibility: hidden }` hid everything and Chrome's
+   * print-to-PDF (Skia) produced an empty 3-page PDF. Same treatment as
+   * Kundli: show only #matching-result (both Matching pages — the
+   * /[lang]/matching client and the legacy /matching page — use this id).
+   * The legacy page's PDF button is window.print() directly; the client
+   * falls back to window.print() if html2pdf.js fails (html2canvas is
+   * known to throw on Tailwind v4 oklch colours), so the print path must
+   * work on its own. No break-inside:avoid on the big cards — the score
+   * card alone is longer than one page, avoiding it would push it whole
+   * onto page 2 and leave page 1 mostly blank; only small list items
+   * are kept together. */
+  #matching-result,
+  #matching-result * {
+    visibility: visible !important;
+  }
+  #matching-result li {
+    break-inside: avoid;
+  }
+  /* Trailing flow that would spill a blank last page: the roots carry
+     pb-36 (client) / pb-28 (legacy) bottom padding and min-height 100dvh. */
+  #matching-page-root {
+    padding-bottom: 0 !important;
+    min-height: 0 !important;
+  }
+  /* Nothing after the result (SEO intro, FAQ, footer) may take space. */
+  #matching-result ~ * {
+    display: none !important;
+  }
+  /* Buttons inside the result (chat / do-again / download) are screen-only. */
+  #matching-result button {
+    display: none !important;
+  }
+  /* Matching result is dark-on-dark on screen (white/slate text, dark
+     cards); print is light-on-white — otherwise white text on white
+     paper would look blank even with visibility fixed. */
+  #matching-result,
+  #matching-result * {
+    background: transparent !important;
+    color: #111827 !important;
+    border-color: #d1d5db !important;
+    box-shadow: none !important;
+  }
+  #matching-result a {
+    text-decoration: none !important;
+  }
 }
