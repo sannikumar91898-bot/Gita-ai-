@@ -11,6 +11,7 @@ import Link from "next/link";
 import { useApp } from "../Providers";
 import SiteHeader from "../../components/SiteHeader";
 import SiteBottomNav from "../../components/SiteBottomNav";
+import LanguageChooser from "../../components/LanguageChooser";
 import {
   buildChatSummary,
   saveChatContext,
@@ -377,6 +378,14 @@ export default function FaceReadingPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-4 space-y-5">
+        {/* Language chooser — on the page itself (SANNI 2026-12-05): one tap,
+            no trip to Settings/Profile. Same global language as Settings, so
+            the choice persists site-wide. Always visible (it never disappears
+            after choosing); the only no-chooser screen is the Kundli result. */}
+        <div className="flex justify-end">
+          <LanguageChooser />
+        </div>
+
         {/* HEADER */}
         <header className={`flex items-center gap-3 rounded-2xl border p-4 sm:p-5 ${cardClass}`}>
           <Link href={`/${lang}`} className={`rounded-xl p-2.5 transition-colors ${isDark ? "bg-[#0A0F19] text-slate-300" : "bg-orange-50 text-[#ff6b00]"}`}>
