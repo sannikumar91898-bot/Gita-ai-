@@ -1,26 +1,31 @@
 // components/AboutContent.tsx — the About Us page content.
-// Rendered by app/[lang]/about/page.tsx. EN + HI full content;
-// other locales see the English version (same pattern as the
-// Privacy Policy page, which is English for all locales).
-// Content direction — SANNI, 2026-12-05 (voice call):
-//  - "Maine banaya, mera naam": GitaTalk ko Sanni Thakur ne banaya —
-//    founder pehle, phir mission poora badhiya se.
-//  - GitaTalk ek AI Astrologer hai, insaan NAHI — lekin jawab dene aur
-//    samajhne me insaan astrologer se behtar; jawab real Vedic astrology
-//    ke according (Lahiri ayanamsha, Vimshottari Dasha).
-//  - Differentiators POSITIVE framing me: no fear-selling, no forced
-//    payment deduction, no per-minute meter, sabse aasan istemal,
-//    real response. Dusron ki burai karke nahi, sirf apni achhai.
-//  - Price: koi specific price nahi, superlative claim bhi nahi — sirf FREE-first line.
-// Founder: Sanni Thakur, Vaishali district, Bihar, India — SANNI ne
-// 2026-12-05 ko khud bataya. Isse zyada personal detail nahi:
+// Rendered by app/[lang]/about/page.tsx. Content = Google ka draft
+// (workspace/google-about-us-draft-2026-12-05.md), SANNI-approved
+// 2026-12-05 ~09:58 IST ("haan jod do") — HI + EN verbatim, sirf
+// 2 fixes ke saath:
+//  1. [आपका नाम] / [Your Name] → Sanni Thakur + location line
+//     (Vaishali district, Bihar, India — SANNI ne khud bataya).
+//  2. Privacy wala "hundred-percent" claim HATA diya
+//     (standing rule: aisa claim nahi) — jagah par
+//     "आपकी जन्म जानकारी और सवाल private रहते हैं" (bina claim ke).
+//  - "Affordable / kam kharch" wali line FREE-first wording me hai —
+//    koi rate/price claim nahi (pehli chat FREE, har tool ke
+//    pehle 2 uses FREE — wahi asli rule hai).
+//  - KP System ka zikr draft jaisa hai — Dr Devaki Shastri persona
+//    (Vedic/KP) se consistent hai.
+//  - Har tool chip par ek clean FREE line (SANNI, 2026-12-05):
+//    FREE har tool par prominent rahe, lekin ek hi line me
+//    "FREE FREE FREE" repeat nahi.
+// Founder ke baare me isse zyada personal detail nahi:
 // no phone, no home address, no village, no email, no DOB,
 // no founding date, no company registration claim.
 "use client";
 
-import { ArrowLeft, Sparkles, Info, Orbit, User, HeartHandshake, Mail, Languages } from "lucide-react";
+import { ArrowLeft, Sparkles, Info, Orbit, User, HeartHandshake, Mail, Languages, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { useApp } from "@/app/Providers";
+
+type WhyBullet = { title: string; body: string };
 
 type AboutCopy = {
   heroTitle: string;
@@ -28,15 +33,16 @@ type AboutCopy = {
   badgeCalc: string;
   badgeFear: string;
   badgeLang: string;
-  s1Title: string;
-  s1Body: string;
-  toolsTitle: string;
-  s2Title: string;
-  s2Body: string;
-  s3Title: string;
-  s3Body: string;
-  s4Title: string;
-  s4Body: string;
+  aboutTitle: string;
+  aboutBody: string;
+  missionTitle: string;
+  missionBody: string;
+  whyTitle: string;
+  whyBullets: WhyBullet[];
+  servicesTitle: string;
+  servicesBody: string;
+  disclaimerTitle: string;
+  disclaimerBody: string;
   freeLine: string;
   contactTitle: string;
   contactBody: string;
@@ -45,24 +51,42 @@ type AboutCopy = {
 
 const CONTENT: Record<"en" | "hi", AboutCopy> = {
   en: {
-    heroTitle: "About Us",
-    heroSub: "Vedic astrology, in your language — without fear.",
+    heroTitle: "About GitaTalk",
+    heroSub: "A modern, reliable AI-powered Vedic Astrology platform.",
     badgeCalc: "Real Astronomical Calculation",
     badgeFear: "No Fear, No Pressure",
     badgeLang: "10 Languages",
-    s1Title: "1. What is GitaTalk?",
-    s1Body:
-      "GitaTalk is a human-like AI Vedic astrology website. You can get a Free Kundli, chat with an AI astrologer, read your Daily Rashifal, check Kundli Matching, Panchang, Remedies, Palmistry and Face Reading — in 10 languages, any time of day.",
-    toolsTitle: "What you can do on GitaTalk",
-    s2Title: "2. Who made GitaTalk?",
-    s2Body:
-      "GitaTalk was built by Sanni Thakur, from Vaishali district, Bihar, India.",
-    s3Title: "3. How does it work?",
-    s3Body:
-      "GitaTalk is an AI astrologer — not a human. But it listens, understands and answers better than a human astrologer: it understands your question in your own words and replies any time, day or night. Your kundli is calculated from real astronomical positions — using the astronomy-engine ephemeris, the Lahiri ayanamsha and the Vimshottari Dasha timeline. Every answer follows real Vedic astrology — as guidance and possibility, never as a fixed prediction. Our astrologers — Gita (Tarot & Love), Acharya Kriti (Vedic & Kundli), Dr Devaki Shastri (Vedic, KP & Celebrity) and Gargi Maa (Spiritual & Vastu) — are human-like AI astrologers, not real people.",
-    s4Title: "4. Our mission",
-    s4Body:
-      "To bring accurate, fear-free and easy-to-understand astrology to everyone. GitaTalk is made to be the easiest to use — no fear-selling, no per-minute meter, no forced payments. You get a real, clear response to your question, and a small next step you can take.",
+    aboutTitle: "About GitaTalk",
+    aboutBody:
+      "GitaTalk is a modern, reliable AI-powered Vedic Astrology platform founded by Sanni Thakur. It was created with a clear vision: to make authentic, accurate, and easy-to-understand astrological guidance accessible to everyone without fear, confusion, or heavy expenses. Sanni Thakur is from Vaishali district, Bihar, India.",
+    missionTitle: "Our Mission",
+    missionBody:
+      "Today, many people face misleading practices, fear-based predictions, and unnecessary financial charges in the name of astrology. GitaTalk was built to put an end to these unfair practices. Our mission is to keep astrology simple, transparent, and affordable for every individual.",
+    whyTitle: "Why Choose GitaTalk?",
+    whyBullets: [
+      {
+        title: "Rooted in Authentic Vedic Astrology",
+        body: "Our AI is trained on genuine Vedic Astrology principles, the KP System, and precise planetary calculations. We strictly stand against superstition, fear-mongering, or misleading practices.",
+      },
+      {
+        title: "Fast, Unbiased, and Accurate Insights",
+        body: "Unlike traditional consultations that may take time or carry human bias, GitaTalk's AI analyzes your birth chart in seconds to deliver clear, practical, and realistic answers.",
+      },
+      {
+        title: "Simple and Transparent",
+        body: "There are no hidden fees or unexpected payment deductions on GitaTalk. You can start your First Chat FREE — and the first 2 uses of every tool are FREE.",
+      },
+      {
+        title: "Privacy",
+        body: "Your birth details and personal questions remain private.",
+      },
+    ],
+    servicesTitle: "What We Offer",
+    servicesBody:
+      "On GitaTalk, you can access free online Kundli generation, Kundli Matching (Guna Milan), Daily Horoscopes, Panchang, Palmistry, Gemstone recommendations, and instant AI chat consultations for career, marriage, and life guidance.",
+    disclaimerTitle: "Disclaimer",
+    disclaimerBody:
+      "The insights provided on GitaTalk are based on traditional Vedic calculations and AI technology for guidance purposes only. They should not be considered a substitute for professional medical, legal, or financial advice.",
     freeLine: "First Chat FREE — and the first 2 uses of every tool FREE.",
     contactTitle: "Questions?",
     contactBody:
@@ -71,23 +95,41 @@ const CONTENT: Record<"en" | "hi", AboutCopy> = {
   },
   hi: {
     heroTitle: "हमारे बारे में",
-    heroSub: "वैदिक ज्योतिष, आपकी भाषा में — बिना डर के।",
+    heroSub: "एक आधुनिक और भरोसेमंद AI-आधारित वैदिक ज्योतिष प्लेटफ़ॉर्म।",
     badgeCalc: "असली खगोलीय गणना",
     badgeFear: "बिना डर, बिना दबाव",
     badgeLang: "10 भाषाएँ",
-    s1Title: "1. GitaTalk क्या है?",
-    s1Body:
-      "GitaTalk एक human-like AI वैदिक ज्योतिष वेबसाइट है। यहाँ आप फ्री कुंडली बना सकते हैं, AI ज्योतिषी से चैट कर सकते हैं, दैनिक राशिफल पढ़ सकते हैं, कुंडली मिलान, पंचांग, उपाय, हस्तरेखा और चेहरा पढ़ना (Face Reading) देख सकते हैं — 10 भाषाओं में, दिन के किसी भी समय।",
-    toolsTitle: "GitaTalk पर आप क्या कर सकते हैं",
-    s2Title: "2. GitaTalk किसने बनाया?",
-    s2Body:
-      "GitaTalk को सन्नी ठाकुर ने बनाया है — वे बिहार के वैशाली जिले, भारत से हैं।",
-    s3Title: "3. यह कैसे काम करता है?",
-    s3Body:
-      "GitaTalk एक AI ज्योतिषी है — इंसान नहीं। लेकिन सुनने, समझने और जवाब देने में यह इंसान ज्योतिषी से बेहतर है: यह आपके सवाल को आपके अपने शब्दों में समझकर, दिन-रात किसी भी समय जवाब देता है। आपकी कुंडली असली खगोलीय स्थितियों से बनती है — astronomy-engine ephemeris, लाहिरी अयनांश और विंशोत्तरी दशा की समय-रेखा से। हर जवाब असली वैदिक ज्योतिष के अनुसार होता है — मार्गदर्शन और संभावना के रूप में, पक्की भविष्यवाणी के रूप में कभी नहीं। हमारे ज्योतिषी — गीता (टैरो और प्रेम), आचार्य कृति (वैदिक और कुंडली), डॉ. देवकी शास्त्री (वैदिक, KP और सेलिब्रिटी) और गार्गी माँ (आध्यात्मिक और वास्तु) — human-like AI ज्योतिषी हैं, असली इंसान नहीं।",
-    s4Title: "4. हमारा मिशन",
-    s4Body:
-      "सही, डर-मुक्त और समझने में आसान ज्योतिष सब तक पहुँचाना। GitaTalk को सबसे आसान बनाया गया है — न डर बेचना, न प्रति-मिनट मीटर, न जबरदस्ती भुगतान। आपको अपने सवाल का असली, साफ जवाब मिलता है, और एक छोटा अगला कदम जो आप उठा सकते हैं।",
+    aboutTitle: "हमारे बारे में (About GitaTalk)",
+    aboutBody:
+      "GitaTalk भारत का एक आधुनिक और भरोसेमंद AI-आधारित वैदिक ज्योतिष (AI Vedic Astrology) प्लेटफ़ॉर्म है। इसकी स्थापना सन्नी ठाकुर द्वारा इस उद्देश्य से की गई है कि हर व्यक्ति को बिना किसी डर, भ्रम या भारी खर्च के सही और सटीक ज्योतिषीय मार्गदर्शन मिल सके। सन्नी ठाकुर, बिहार के वैशाली जिले, भारत से हैं।",
+    missionTitle: "हमारा मकसद (Our Mission)",
+    missionBody:
+      "आज के समय में ज्योतिष के नाम पर कई जगह लोगों को डराया जाता है, महंगे उपायों के नाम पर ठगा जाता है और अनचाहे पेमेंट कटवा लिए जाते हैं। GitaTalk की शुरुआत इसी समस्या को खत्म करने के लिए की गई है। हमारा मकसद ज्योतिष को सबसे आसान, पारदर्शी और हर आम इंसान की पहुँच में लाना है।",
+    whyTitle: "GitaTalk क्यों खास है?",
+    whyBullets: [
+      {
+        title: "सटीक वैदिक गणना (Authentic Vedic Principles)",
+        body: "हमारा AI सिस्टम पारंपरिक वैदिक ज्योतिष, केपी सिस्टम (KP System), कुंडली मिलान और ग्रहों की वास्तविक गणनाओं के आधार पर जवाब तैयार करता है। यह किसी भी तरह की अंधविश्वासी या ठग विद्या को बढ़ावा नहीं देता।",
+      },
+      {
+        title: "इंसान से तेज़ और निष्पक्ष विश्लेषण",
+        body: "जहाँ एक सामान्य ज्योतिषी को कुंडली देखने में समय लग सकता है या मानवीय चूक हो सकती है, वहीं GitaTalk का AI सेकंडों में आपकी कुंडली के हर भाव और ग्रह का सटीक विश्लेषण कर आपको स्पष्ट और व्यावहारिक (Real) जवाब देता है।",
+      },
+      {
+        title: "किफायती और पारदर्शी (Affordable & Transparent)",
+        body: "यहाँ आपसे कोई छिपा हुआ शुल्क या अनचाहा पेमेंट नहीं लिया जाता। आप अपनी पहली चैट बिल्कुल मुफ़्त (First Chat FREE) शुरू कर सकते हैं — और हर टूल के पहले 2 उपयोग FREE हैं।",
+      },
+      {
+        title: "गोपनीयता (Privacy)",
+        body: "आपकी जन्म जानकारी और सवाल private रहते हैं।",
+      },
+    ],
+    servicesTitle: "हमारी सेवाएं",
+    servicesBody:
+      "GitaTalk पर आप मुफ्त ऑनलाइन कुंडली, कुंडली मिलान (Guna Milan), दैनिक राशिफल, पंचांग, हस्तरेखा (Palmistry), रत्न सुझाव और करियर, विवाह या जीवन से जुड़े किसी भी सवाल के लिए तुरंत मार्गदर्शन प्राप्त कर सकते हैं।",
+    disclaimerTitle: "अस्वीकरण (Disclaimer)",
+    disclaimerBody:
+      "GitaTalk पर दी जाने वाली जानकारी पारंपरिक वैदिक गणनाओं और AI तकनीक पर आधारित मार्गदर्शन के लिए है। इसे किसी भी चिकित्सीय, कानूनी या वित्तीय पेशेवर सलाह का विकल्प न माना जाए।",
     freeLine: "पहली चैट FREE — और हर टूल के पहले 2 उपयोग FREE।",
     contactTitle: "कोई सवाल है?",
     contactBody:
@@ -118,6 +160,9 @@ export default function AboutContent() {
 
   const pageClass = isDark ? "bg-[#070B14] text-slate-100" : "bg-[#FEF8EF] text-slate-900";
   const cardClass = isDark ? "border-slate-800/80 bg-[#151D2C]/90 shadow-xl" : "border-orange-100 bg-white shadow-lg";
+  const iconChip = isDark ? "bg-[#ff6b00]/10 text-[#ff8a00]" : "bg-orange-100 text-[#ff6b00]";
+  const headingClass = `text-[16px] font-black ${isDark ? "text-white" : "text-slate-900"}`;
+  const bodyClass = `text-[13.5px] leading-relaxed pl-1 sm:pl-14 ${isDark ? "text-slate-300" : "text-gray-600"}`;
 
   return (
     <main className={`min-h-[100dvh] w-full px-4 pb-24 pt-5 font-sans ${pageClass}`}>
@@ -158,21 +203,56 @@ export default function AboutContent() {
         {/* MAIN CONTENT CARD */}
         <div className={`rounded-[1.5rem] border p-5 sm:p-7 space-y-7 ${cardClass}`}>
 
-          {/* Section 1 — What is GitaTalk */}
+          {/* About */}
           <section className="space-y-3 relative">
             <div className="flex items-center gap-3">
-              <div className={`p-2.5 rounded-xl ${isDark ? "bg-[#ff6b00]/10 text-[#ff8a00]" : "bg-orange-100 text-[#ff6b00]"}`}>
+              <div className={`p-2.5 rounded-xl ${iconChip}`}>
                 <Info size={20} />
               </div>
-              <h2 className={`text-[16px] font-black ${isDark ? "text-white" : "text-slate-900"}`}>
-                {c.s1Title}
-              </h2>
+              <h2 className={headingClass}>{c.aboutTitle}</h2>
             </div>
-            <p className={`text-[13.5px] leading-relaxed pl-1 sm:pl-14 ${isDark ? "text-slate-300" : "text-gray-600"}`}>
-              {c.s1Body}
-            </p>
+            <p className={bodyClass}>{c.aboutBody}</p>
+          </section>
+
+          {/* Mission */}
+          <section className="space-y-3 relative">
+            <div className="flex items-center gap-3">
+              <div className={`p-2.5 rounded-xl ${iconChip}`}>
+                <HeartHandshake size={20} />
+              </div>
+              <h2 className={headingClass}>{c.missionTitle}</h2>
+            </div>
+            <p className={bodyClass}>{c.missionBody}</p>
+          </section>
+
+          {/* Why GitaTalk */}
+          <section className="space-y-3 relative">
+            <div className="flex items-center gap-3">
+              <div className={`p-2.5 rounded-xl ${iconChip}`}>
+                <Sparkles size={20} />
+              </div>
+              <h2 className={headingClass}>{c.whyTitle}</h2>
+            </div>
+            <ul className="pl-1 sm:pl-14 space-y-3">
+              {c.whyBullets.map((b) => (
+                <li key={b.title} className={`text-[13.5px] leading-relaxed ${isDark ? "text-slate-300" : "text-gray-600"}`}>
+                  <strong className="text-[#ff6b00]">• {b.title}: </strong>
+                  {b.body}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* Services + FREE tool chips */}
+          <section className="space-y-3 relative">
+            <div className="flex items-center gap-3">
+              <div className={`p-2.5 rounded-xl ${iconChip}`}>
+                <Orbit size={20} />
+              </div>
+              <h2 className={headingClass}>{c.servicesTitle}</h2>
+            </div>
+            <p className={bodyClass}>{c.servicesBody}</p>
             <div className="pl-1 sm:pl-14 pt-1">
-              <p className={`text-[12px] font-bold mb-2 ${isDark ? "text-slate-400" : "text-gray-500"}`}>{c.toolsTitle}</p>
               <div className="flex flex-wrap gap-2">
                 {TOOLS.map((tool) => (
                   <Link
@@ -187,49 +267,15 @@ export default function AboutContent() {
             </div>
           </section>
 
-          {/* Section 2 — Founder */}
+          {/* Disclaimer */}
           <section className="space-y-3 relative">
             <div className="flex items-center gap-3">
-              <div className={`p-2.5 rounded-xl ${isDark ? "bg-[#ff6b00]/10 text-[#ff8a00]" : "bg-orange-100 text-[#ff6b00]"}`}>
-                <User size={20} />
+              <div className={`p-2.5 rounded-xl ${iconChip}`}>
+                <ShieldCheck size={20} />
               </div>
-              <h2 className={`text-[16px] font-black ${isDark ? "text-white" : "text-slate-900"}`}>
-                {c.s2Title}
-              </h2>
+              <h2 className={headingClass}>{c.disclaimerTitle}</h2>
             </div>
-            <p className={`text-[13.5px] leading-relaxed pl-1 sm:pl-14 ${isDark ? "text-slate-300" : "text-gray-600"}`}>
-              {c.s2Body}
-            </p>
-          </section>
-
-          {/* Section 3 — How it works */}
-          <section className="space-y-3 relative">
-            <div className="flex items-center gap-3">
-              <div className={`p-2.5 rounded-xl ${isDark ? "bg-[#ff6b00]/10 text-[#ff8a00]" : "bg-orange-100 text-[#ff6b00]"}`}>
-                <Orbit size={20} />
-              </div>
-              <h2 className={`text-[16px] font-black ${isDark ? "text-white" : "text-slate-900"}`}>
-                {c.s3Title}
-              </h2>
-            </div>
-            <p className={`text-[13.5px] leading-relaxed pl-1 sm:pl-14 ${isDark ? "text-slate-300" : "text-gray-600"}`}>
-              {c.s3Body}
-            </p>
-          </section>
-
-          {/* Section 4 — Mission */}
-          <section className="space-y-3 relative">
-            <div className="flex items-center gap-3">
-              <div className={`p-2.5 rounded-xl ${isDark ? "bg-[#ff6b00]/10 text-[#ff8a00]" : "bg-orange-100 text-[#ff6b00]"}`}>
-                <HeartHandshake size={20} />
-              </div>
-              <h2 className={`text-[16px] font-black ${isDark ? "text-white" : "text-slate-900"}`}>
-                {c.s4Title}
-              </h2>
-            </div>
-            <p className={`text-[13.5px] leading-relaxed pl-1 sm:pl-14 ${isDark ? "text-slate-300" : "text-gray-600"}`}>
-              {c.s4Body}
-            </p>
+            <p className={bodyClass}>{c.disclaimerBody}</p>
           </section>
 
           {/* FREE LINE */}
@@ -242,16 +288,12 @@ export default function AboutContent() {
           {/* CONTACT CTA */}
           <section className="space-y-3 relative">
             <div className="flex items-center gap-3">
-              <div className={`p-2.5 rounded-xl ${isDark ? "bg-[#ff6b00]/10 text-[#ff8a00]" : "bg-orange-100 text-[#ff6b00]"}`}>
+              <div className={`p-2.5 rounded-xl ${iconChip}`}>
                 <Mail size={20} />
               </div>
-              <h2 className={`text-[16px] font-black ${isDark ? "text-white" : "text-slate-900"}`}>
-                {c.contactTitle}
-              </h2>
+              <h2 className={headingClass}>{c.contactTitle}</h2>
             </div>
-            <p className={`text-[13.5px] leading-relaxed pl-1 sm:pl-14 ${isDark ? "text-slate-300" : "text-gray-600"}`}>
-              {c.contactBody}
-            </p>
+            <p className={bodyClass}>{c.contactBody}</p>
             <div className="pl-1 sm:pl-14">
               <Link
                 href={`/${lang}/contact`}
