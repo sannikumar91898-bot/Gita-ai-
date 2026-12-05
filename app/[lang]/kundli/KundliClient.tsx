@@ -588,9 +588,9 @@ export default function KundliClient() {
         dob: formatDate(formData.dob),
         time: formatTime12h(effectiveTime),
         place: formData.place,
-        lagna: `${displayRashi(chart.lagna.rashiName, lang)} (${chart.lagna.rashiName})`,
+        lagna: displayRashi(chart.lagna.rashiName, lang),
         lagnaDegree: chart.lagna.degreeInSign,
-        moonSign: `${displayRashi(chart.moonSign.rashiName, lang)} (${chart.moonSign.rashiName})`,
+        moonSign: displayRashi(chart.moonSign.rashiName, lang),
         nakshatra: displayNakshatra(chart.nakshatra.name, lang),
         nakshatraPada: chart.nakshatra.pada,
         dashaMaha: chart.currentDasha
@@ -615,8 +615,9 @@ export default function KundliClient() {
 
   // ---------- PDF ----------
   const handleDownloadPdf = () => {
-    // Browsers have no reliable "download this div as PDF" without a
-    // library; printing to PDF is the honest fallback — never an alert.
+    // Print CSS (app/globals.css @media print) shows ONLY #kundli-result:
+    // no header, no bottom nav, no wallet pill, no buttons, no FAQ,
+    // no footer — one clean A4 document, never the whole mobile screen.
     window.print();
   };
 
@@ -645,7 +646,7 @@ export default function KundliClient() {
 
       <div className="max-w-7xl mx-auto px-4 py-6">
         {/* Header */}
-        <div className="flex items-center justify-between gap-4 flex-wrap">
+        <div className="no-print flex items-center justify-between gap-4 flex-wrap">
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold">{t("title")}</h1>
             <p className={`${muted} mt-1 text-sm sm:text-base`}>{t("subtitle")}</p>
@@ -848,14 +849,14 @@ export default function KundliClient() {
                 <div className={`${card2} rounded-xl p-4`}>
                   <p className={`${muted} text-xs`}>{t("lagna")}</p>
                   <p className="font-bold mt-1">
-                    {displayRashi(chart.lagna.rashiName, lang)} ({chart.lagna.rashiName})
+                    {displayRashi(chart.lagna.rashiName, lang)}
                   </p>
                   <p className={`${muted} text-xs mt-1`}>{chart.lagna.degreeInSign}°</p>
                 </div>
                 <div className={`${card2} rounded-xl p-4`}>
                   <p className={`${muted} text-xs`}>{t("moon")}</p>
                   <p className="font-bold mt-1">
-                    {displayRashi(chart.moonSign.rashiName, lang)} ({chart.moonSign.rashiName})
+                    {displayRashi(chart.moonSign.rashiName, lang)}
                   </p>
                 </div>
                 <div className={`${card2} rounded-xl p-4`}>
@@ -903,11 +904,11 @@ export default function KundliClient() {
                     {chart.planets.map((p) => (
                       <tr key={p.planet} className={`border-t ${border}`}>
                         <td className="py-2 pr-3 font-medium">
-                          {displayPlanet(p.planet, lang)} ({p.planet})
+                          {displayPlanet(p.planet, lang)}
                           {p.retrograde ? " (R)" : ""}
                         </td>
                         <td className="py-2 pr-3">
-                          {displayRashi(p.rashiName, lang)} ({p.rashiName})
+                          {displayRashi(p.rashiName, lang)}
                         </td>
                         <td className="py-2 pr-3">{p.house}</td>
                         <td className="py-2">{p.degreeInSign}°</td>
@@ -942,7 +943,7 @@ export default function KundliClient() {
               <p className="text-sm leading-relaxed">{kundliNextStepFor(worry, lang)}</p>
             </div>
 
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-3 no-print">
               <button
                 onClick={handleChatNow}
                 className="flex-1 min-w-[220px] py-3.5 rounded-xl bg-[#ff6b00] hover:bg-[#e65c00] text-white font-semibold"
@@ -966,7 +967,7 @@ export default function KundliClient() {
         )}
 
         {/* FAQ + footer — ALWAYS below the form AND below the result */}
-        <section className="mt-10">
+        <section className="mt-10 no-print">
           <h2 className="text-lg font-bold mb-3">{faq.introTitle}</h2>
           <p className={`${muted} text-sm leading-relaxed mb-4`}>{faq.introBody}</p>
           <div className="space-y-3">
@@ -979,7 +980,7 @@ export default function KundliClient() {
           </div>
         </section>
 
-        <footer className={`mt-10 pt-5 border-t ${border} text-sm ${muted} flex flex-wrap gap-x-6 gap-y-2`}>
+        <footer className={`no-print mt-10 pt-5 border-t ${border} text-sm ${muted} flex flex-wrap gap-x-6 gap-y-2`}>
           <Link href={`/${lang}/privacy-policy`} className="hover:underline">Privacy Policy</Link>
           <Link href={`/${lang}/terms`} className="hover:underline">Terms</Link>
           <Link href={`/${lang}/contact`} className="hover:underline">Contact</Link>

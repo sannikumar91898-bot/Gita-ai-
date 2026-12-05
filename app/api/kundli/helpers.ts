@@ -546,6 +546,10 @@ export async function writeInterpretation(params: {
   const model = process.env.GEMINI_MODEL?.trim() || DEFAULT_MODEL;
 
   if (!apiKey) {
+    // Nothing else logs this: without the key EVERY reading fails
+    // silently and the user only sees "not available". Log it so the
+    // Vercel logs answer "why is the AI reading missing?" next time.
+    console.error("Kundli interpretation: GEMINI_API_KEY is not configured.");
     return { text: null, status: "not_configured" };
   }
 
@@ -614,16 +618,19 @@ export async function writeInterpretation(params: {
     );
 
     if (response.status === 429) {
+      console.error("Kundli interpretation: Gemini quota hit (HTTP 429).");
       return { text: null, status: "quota" };
     }
 
     if (!response.ok) {
+      console.error("Kundli interpretation: Gemini unavailable, HTTP", response.status);
       return { text: null, status: "unavailable" };
     }
 
     const text = extractText(await response.json());
 
     if (!text) {
+      console.error("Kundli interpretation: Gemini returned empty text.");
       return { text: null, status: "empty" };
     }
 
