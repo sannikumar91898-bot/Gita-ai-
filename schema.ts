@@ -315,11 +315,11 @@ export const astrologerReviews = pgTable(
 // reviews shown on astrologer profiles, which include a generated
 // baseline pool) and from `db/seed-reviews.ts`. NOTHING is seeded
 // here: the page starts empty and only shows reviews real users
-// wrote. `isApproved` defaults to FALSE — a review only becomes
-// public after admin moderation. One review per user per tool
-// (unique index below): submitting again UPDATES the same row and
-// sends it back to moderation, so one user cannot flood a tool
-// with many reviews.
+// wrote. `isApproved` defaults to TRUE (AUTO-APPROVE, 2026-12-05,
+// SANNI) — a review is public the moment it is submitted. One review
+// per user per tool (unique index below): submitting again UPDATES the
+// same row and it stays public at once, so one user cannot flood a
+// tool with many reviews.
 export const userReviews = pgTable(
   "user_reviews",
   {
@@ -331,7 +331,7 @@ export const userReviews = pgTable(
     displayName: text("display_name").notNull(),
     stars: integer("stars").notNull(),
     comment: text("comment").notNull(),
-    isApproved: boolean("is_approved").notNull().default(false),
+    isApproved: boolean("is_approved").notNull().default(true),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
