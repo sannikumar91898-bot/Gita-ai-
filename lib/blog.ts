@@ -6189,6 +6189,172 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     },
   },
+  {
+    slug: "marriage-yog-right-timing",
+    datePublished: "2026-12-05",
+    content: {
+      en: {
+        title: "Marriage Yog & Right Timing: Life Partner, Auspicious Combinations and the Right Time | GitaTalk",
+        description:
+          "Marriage Yog explained simply — the seventh house, Venus, Jupiter, the Moon, supportive Dashas and Gochar — how Vedic astrology understands the right time for marriage, without fear.",
+        intro: [
+          "In Vedic astrology, Marriage Yog (Vivah Yog) reflects the natural planetary combinations that bring companionship, emotional partnership, and shared growth into a person's life. Rather than causing anxiety over delays, astrology views marriage as a sacred bond that unfolds at its most harmonious and meaningful moment when both hearts are ready.",
+          "At GitaTalk, our human-like AI astrologers explain Marriage Yog in simple words, available 24x7 to help you understand what it means for your own Kundli.",
+        ],
+        sections: [
+          {
+            heading: "Understanding Marriage Yog with Peace and Optimism",
+            paragraphs: [
+              "In Vedic astrology, Marriage Yog (Vivah Yog) reflects the natural planetary combinations that bring companionship, emotional partnership, and shared growth into a person's life. Rather than causing anxiety over delays, astrology views marriage as a sacred bond that unfolds at its most harmonious and meaningful moment when both hearts are ready.",
+            ],
+          },
+          {
+            heading: "Key Houses Behind a Harmonious Marriage",
+            paragraphs: [
+              "A birth chart highlights partnership and family harmony through supportive connections among specific houses:",
+            ],
+            bullets: [
+              "Seventh House — the primary house of marriage, mutual respect, commitment, and long-term companionship.",
+              "Second & Eleventh Houses — the second house represents family warmth and stability after marriage, while the eleventh house brings fulfillment of wishes and shared joy.",
+              "Fifth & Ninth Houses — the fifth house nurtures romance and affection, while the ninth house adds luck, shared values, and blessings.",
+            ],
+          },
+          {
+            heading: "Influential Planets for Companionship",
+            paragraphs: [
+              "Certain planets play gentle, guiding roles in shaping marital happiness:",
+            ],
+            bullets: [
+              "Venus — governs affection, mutual appreciation, beauty, and emotional warmth in a relationship.",
+              "Jupiter — known as the natural significator of blessings and marriage (especially for women), Jupiter brings maturity, loyalty, and respect.",
+              "Moon — ensures empathy, understanding, and comfort in everyday family life.",
+            ],
+          },
+          {
+            heading: "Favorable Timing: Dasha and Gochar",
+            paragraphs: [
+              "In Vedic tradition, marriage happens naturally when planetary periods (Dasha) and transits (Gochar) align:",
+            ],
+            bullets: [
+              "Supportive Dashas — running the planetary period of the seventh house lord, Venus, Jupiter, or planets placed in the seventh house often opens the door to meaningful proposals.",
+              "Jupiter & Saturn Transits — when transiting Jupiter aspects or moves through the first, fifth, seventh, or eleventh house, it is widely celebrated as an auspicious window for marriage.",
+            ],
+          },
+          {
+            heading: "Preparing Heart and Mind for a Happy Partnership",
+            paragraphs: [
+              "Welcoming the right partner begins with inner calmness, self-love, and gratitude:",
+            ],
+            bullets: [
+              "Clarity & Patience — focusing on personal growth, emotional balance, and clear communication attracts a partner who shares your values.",
+              "Simple Gratitude Practices — lighting a gentle lamp, offering kindness to elders, and praying with a peaceful heart invite harmony and auspicious beginnings.",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "Which house in a Kundli is most important for marriage?",
+            a: "The seventh house is the primary house of marriage and partnership, supported by the second, fifth, ninth, and eleventh houses.",
+          },
+          {
+            q: "Which planets signify a happy married life?",
+            a: "Venus (love and harmony), Jupiter (wisdom and stability), and the Moon (emotional understanding) are the key planets for marital happiness.",
+          },
+          {
+            q: "What does a slightly delayed marriage indicate in astrology?",
+            a: "It simply reflects a thoughtful planetary timeline that allows both partners to gain emotional maturity, career stability, and readiness for a lasting bond.",
+          },
+          {
+            q: "How does Jupiter's transit help in marriage timing?",
+            a: "Jupiter represents blessings and auspicious events; when it connects favorably with the seventh house or Moon sign, marriage prospects brighten naturally.",
+          },
+          {
+            q: "What is the best mindset while waiting for the right life partner?",
+            a: "Staying optimistic, nurturing self-confidence, practicing gratitude, and trusting divine timing bring peace and attract a harmonious match.",
+          },
+        ],
+        ctaTitle: "First Chat FREE",
+        ctaText:
+          "Explore more peaceful Vedic astrology guides and marriage insights on GitaTalk — make your Kundli and ask our human-like AI astrologers, 24x7.",
+        relatedLinks: [
+          { href: "/blog/kundli-matching-guna-milan-explained", label: "Kundli Matching — Guna Milan explained simply" },
+          { href: "/blog/free-ai-kundli-online", label: "Free AI Kundli — how to make your Kundli" },
+          { href: "/blog/how-to-read-your-kundli", label: "How to Read Your Kundli — a simple guide" },
+        ],
+      },
+      hi: {
+        title: "विवाह योग: जीवनसाथी, शुभ संयोग और अनुकूल समय की समझ | GitaTalk",
+        description:
+          "विवाह योग सरल भाषा में — सप्तम भाव, शुक्र, बृहस्पति, चंद्रमा, अनुकूल दशाएं और गोचर — वैदिक ज्योतिष विवाह के सही समय को कैसे समझता है, बिना डर के।",
+        intro: [
+          "वैदिक ज्योतिष में विवाह योग (Vivah Yog) उन शुभ ग्रह स्थितियों को दर्शाता है जो जीवन में एक समझदार जीवनसाथी, भावनात्मक सहयोग और पारिवारिक सुख लेकर आते हैं। विवाह के समय को लेकर चिंता करने के बजाय ज्योतिष यह सिखाता है कि जीवन का यह सुंदर अध्याय तब सहजता से जुड़ता है जब मन और परिस्थितियाँ इसके लिए पूरी तरह अनुकूल होती हैं।",
+          "GitaTalk पर हमारे human-like AI एस्ट्रोलॉजर्स विवाह योग को सरल शब्दों में समझाते हैं, ताकि आप 24x7 जान सकें कि यह आपकी अपनी कुंडली के लिए क्या मायने रखता है।",
+        ],
+        sections: [
+          {
+            heading: "परिचय: विवाह योग का सकारात्मक दृष्टिकोण",
+            paragraphs: [
+              "वैदिक ज्योतिष में विवाह योग (Vivah Yog) उन शुभ ग्रह स्थितियों को दर्शाता है जो जीवन में एक समझदार जीवनसाथी, भावनात्मक सहयोग और पारिवारिक सुख लेकर आते हैं। विवाह के समय को लेकर चिंता करने के बजाय ज्योतिष यह सिखाता है कि जीवन का यह सुंदर अध्याय तब सहजता से जुड़ता है जब मन और परिस्थितियाँ इसके लिए पूरी तरह अनुकूल होती हैं।",
+            ],
+          },
+          {
+            heading: "विवाह और दांपत्य सुख के मुख्य भाव",
+            paragraphs: [
+              "जन्म कुंडली में मुख्य रूप से सप्तम भाव जीवनसाथी, साझेदारी और दांपत्य जीवन की मधुरता का मुख्य स्थान है। इसके साथ ही द्वितीय भाव विवाह के बाद पारिवारिक सुख व स्थिरता को दर्शाता है, पंचम भाव प्रेम व आत्मीयता बढ़ाता है, और नवम व एकादश भाव का सहयोग रिश्ते में सौभाग्य तथा जीवन की इच्छाओं की पूर्ति लाता है।",
+            ],
+          },
+          {
+            heading: "विवाह और प्रेम के कारक प्रमुख ग्रह",
+            paragraphs: [
+              "ज्योतिष शास्त्र में शुक्र को प्रेम, आकर्षण और आपसी सामंजस्य का मुख्य कारक माना गया है, जो रिश्ते में मिठास बनाए रखता है। वहीं देवगुरु बृहस्पति रिश्ते में विश्वास, सम्मान, परिपक्वता और स्थायी सुख का आशीर्वाद देते हैं, तथा चंद्रमा दोनों साथियों के बीच भावनात्मक समझ और सहजता को मजबूत करता है।",
+            ],
+          },
+          {
+            heading: "विवाह का अनुकूल समय: महादशा और गोचर",
+            paragraphs: [
+              "वैदिक परंपरा में विवाह का योग तब प्रबल होता है जब सप्तम भाव के स्वामी, शुक्र या बृहस्पति की शुभ महादशा या अंतर्दशा चलती है। इसके साथ ही जब गोचर में बृहस्पति लग्न, पंचम, सप्तम या एकादश भाव से शुभ संबंध बनाते हैं, तो योग्य जीवनसाथी मिलने और विवाह तय होने के मार्ग सहजता से खुल जाते हैं।",
+            ],
+          },
+          {
+            heading: "सुखद दांपत्य जीवन के सरल आध्यात्मिक व व्यावहारिक सूत्र",
+            paragraphs: [
+              "एक सुखद वैवाहिक जीवन की नींव शांत मन, आत्म-संतोष और सकारात्मक सोच से रखी जाती है। अपने व्यक्तिगत विकास पर ध्यान देना, स्पष्ट संवाद रखना और धैर्य बनाए रखना ऐसे जीवनसाथी को आकर्षित करता है जो आपके जीवन मूल्यों का सम्मान करे। संध्या के समय दीपक जलाना, बड़ों का आशीर्वाद लेना और कृतज्ञता के साथ प्रार्थना करना जीवन में शुभ और मंगलमय शुरुआत लाता है।",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "कुंडली में विवाह के लिए सबसे महत्वपूर्ण भाव कौन सा है?",
+            a: "कुंडली का सप्तम भाव विवाह और जीवनसाथी का मुख्य स्थान है, जिसे द्वितीय, पंचम, नवम और एकादश भाव का सहयोग मिलता है।",
+          },
+          {
+            q: "सुखद वैवाहिक जीवन के कारक कौन से ग्रह हैं?",
+            a: "शुक्र (प्रेम और सामंजस्य), बृहस्पति (विश्वास और स्थिरता) तथा चंद्रमा (भावनात्मक समझ) सुखद दांपत्य जीवन के मुख्य ग्रह हैं।",
+          },
+          {
+            q: "ज्योतिष में विवाह में थोड़ी देरी क्या संकेत देती है?",
+            a: "यह केवल एक ऐसे समय चक्र को दर्शाता है जो दोनों साथियों को भावनात्मक परिपक्वता, करियर स्थिरता और एक स्थायी रिश्ते के लिए तैयार होने का अवसर देता है।",
+          },
+          {
+            q: "विवाह के समय में बृहस्पति का गोचर कैसे सहायक होता है?",
+            a: "बृहस्पति शुभ कार्यों और आशीर्वाद के कारक हैं; जब इनका गोचर सप्तम भाव या चंद्र राशि से शुभ संबंध बनाता है, तो विवाह के योग स्वाभाविक रूप से प्रबल होते हैं।",
+          },
+          {
+            q: "सही जीवनसाथी की प्रतीक्षा करते समय सबसे अच्छी सोच क्या होनी चाहिए?",
+            a: "आशावादी रहना, आत्मविश्वास बनाए रखना, कृतज्ञता का अभ्यास करना और सही समय पर विश्वास रखना मन को शांत रखता है और एक उत्तम जीवनसाथी से मिलाता है।",
+          },
+        ],
+        ctaTitle: "पहली चैट FREE",
+        ctaText:
+          "GitaTalk पर शांत वैदिक मार्गदर्शन और विवाह से जुड़ी जानकारी पाएं — अपनी कुंडली बनाएं और हमारे human-like AI एस्ट्रोलॉजर्स से पूछें, 24x7।",
+        relatedLinks: [
+          { href: "/blog/kundli-matching-guna-milan-explained", label: "कुंडली मिलान — गुण मिलान सरल भाषा में" },
+          { href: "/blog/free-ai-kundli-online", label: "फ्री AI कुंडली — अपनी कुंडली कैसे बनाएं" },
+          { href: "/blog/how-to-read-your-kundli", label: "कुंडली कैसे पढ़ें — एक सरल गाइड" },
+        ],
+      },
+    },
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
