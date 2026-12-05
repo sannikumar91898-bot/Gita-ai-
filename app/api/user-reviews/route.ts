@@ -6,22 +6,23 @@
 // This is SEPARATE from /api/reviews (persona-based reviews on astrologer
 // profiles, which mix DB rows with a generated baseline pool). This route
 // NEVER invents, seeds or generates a review: GET only returns rows real
-// users wrote AND an admin approved; before the first approval the list
-// is empty on purpose.
+// users wrote. AUTO-APPROVE (2026-12-05, SANNI): a review goes public
+// the moment it is submitted — isApproved=true on insert/update, no
+// moderation wait. GET still filters isApproved=true (unchanged).
 //
 // Anti-fake / anti-spam rules (all enforced here, server-side):
 //   - POST needs a real logged-in session (getUser) — guests get 401.
 //   - One review per user per tool (UNIQUE(user_id, tool) in the DB):
-//     submitting again UPDATES the same row and sends it back to
-//     moderation (isApproved=false), so one user cannot flood a tool.
-//   - New/updated reviews are NEVER public at once: isApproved=false
-//     until an admin approves them (no admin UI in this PR — approval
-//     is a DB flag flip for now; see PR body).
+//     submitting again UPDATES the same row and it is public at once
+//     (auto-approved), so one user cannot flood a tool.
 //   - Server-side validation: tool must be in the allowlist, stars an
 //     integer 1-5, comment 10-500 chars, display name max 50 chars.
 //   - Rate limit: 5 submissions per user per hour.
 //   - GET only exposes displayName + stars + comment + tool + date —
 //     never email, user id or any private data.
+//   - RISK (known, SANNI-approved): with auto-approve a wrong/abusive
+//     review is public immediately. Fix is a Report button + admin
+//     hide/delete — a SEPARATE next PR, not this one.
 // Pricing / wallet / AutoPay are NOT touched by this route.
 import { NextRequest, NextResponse } from "next/server";
 import { eq, and, desc, sql } from "drizzle-orm";
@@ -52,7 +53,7 @@ const CREATE_TABLE_SQL = sql`CREATE TABLE IF NOT EXISTS public.user_reviews (
   display_name TEXT NOT NULL,
   stars INTEGER NOT NULL CHECK (stars >= 1 AND stars <= 5),
   comment TEXT NOT NULL,
-  is_approved BOOLEAN NOT NULL DEFAULT FALSE,
+  is_approved BOOLEAN NOT NULL DEFAULT TRUE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 )`;
@@ -86,7 +87,8 @@ function publicReview(row: typeof userReviews.$inferSelect) {
 
 /* GET: only APPROVED real reviews. ?tool=kundli (optional, must be in
    the allowlist) + ?page= + ?limit= (max 50). Empty list until the
-   first real user review is approved — that is correct, not a bug. */
+   first real user review is submitted — with auto-approve it goes
+   public at once, that is correct, not a bug. */
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
@@ -155,7 +157,7 @@ export async function GET(request: NextRequest) {
 }
 
 /* POST: login-gated. Body: { tool, stars, comment, displayName? }.
-   Same user + same tool twice = UPDATE (back to moderation). */
+   Same user + same tool twice = UPDATE (auto-approved at once). */
 export async function POST(request: NextRequest) {
   try {
     const user = await getUser();
@@ -210,25 +212,25 @@ export async function POST(request: NextRequest) {
     if (existing.length > 0) {
       const [updated] = await db
         .update(userReviews)
-        .set({ displayName, stars, comment, isApproved: false, updatedAt: new Date() })
+        .set({ displayName, stars, comment, isApproved: true, updatedAt: new Date() })
         .where(eq(userReviews.id, existing[0].id))
         .returning();
       return NextResponse.json({
         success: true,
         updated: true,
-        message: "Your review was updated and sent for checking. It will appear after approval.",
+        message: "Your review was updated and is now visible to everyone.",
         review: publicReview(updated),
       });
     }
 
     const [inserted] = await db
       .insert(userReviews)
-      .values({ userId: user.id, tool, displayName, stars, comment, isApproved: false })
+      .values({ userId: user.id, tool, displayName, stars, comment, isApproved: true })
       .returning();
     return NextResponse.json({
       success: true,
       updated: false,
-      message: "Thank you! Your review was sent for checking. It will appear after approval.",
+      message: "Thank you! Your review is now visible to everyone.",
       review: publicReview(inserted),
     });
   } catch (error: unknown) {

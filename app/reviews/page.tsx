@@ -8,7 +8,8 @@
 //     first approved review the list is EMPTY on purpose, with an honest
 //     empty state ("pehla review aap likhein").
 //   - Only APPROVED reviews from /api/user-reviews are shown (POST is
-//     login-gated, one review per user per tool, moderation first).
+//     login-gated, one review per user per tool, AUTO-APPROVED on submit —
+//     no moderation wait, SANNI 2026-12-05).
 //   - This page does NOT touch the old persona reviews on astrologer
 //     profiles (/api/reviews) — those stay as they are.
 //   - No pricing, no wallet, no AutoPay, no per-minute talk anywhere.
@@ -54,10 +55,10 @@ const TEXT: Record<LangKey, Record<string, string>> = {
     writeTitle: "अपना अनुभव शेयर करें", yourName: "आपका नाम", namePh: "जैसे — राहुल शर्मा",
     whichTool: "कौन सा टूल इस्तेमाल किया?", yourRating: "आपकी रेटिंग", yourExp: "आपका अनुभव",
     expPh: "अपना अनुभव लिखें — क्या अच्छा लगा, क्या बेहतर हो सकता है? (कम से कम 10 अक्षर)",
-    submit: "रिव्यू भेजें", sending: "भेजा जा रहा है...", sent: "धन्यवाद! आपका रिव्यू जाँच के बाद दिखेगा।",
+    submit: "रिव्यू भेजें", sending: "भेजा जा रहा है...", sent: "धन्यवाद! आपका रिव्यू अब सबको दिख रहा है।",
     loginTitle: "रिव्यू लिखने के लिए लॉगिन करें", loginSub: "सिर्फ लॉगिन किए हुए यूज़र रिव्यू लिख सकते हैं — ताकि हर रिव्यू असली हो।",
     loginBtn: "लॉगिन करें", empty: "अभी तक कोई रिव्यू नहीं है — पहला रिव्यू आप लिखें।",
-    moderation: "हर रिव्यू जाँच के बाद ही दिखता है।", onePerTool: "एक टूल पर एक यूज़र का एक ही रिव्यू रहता है — दोबारा भेजने पर वही रिव्यू अपडेट होता है।",
+    moderation: "आपका रिव्यू भेजते ही सबको दिखता है।", onePerTool: "एक टूल पर एक यूज़र का एक ही रिव्यू रहता है — दोबारा भेजने पर वही रिव्यू अपडेट होता है।",
     reviews: "रिव्यू", loadError: "रिव्यू लोड नहीं हो पाए। कृपया पेज रीफ़्रेश करें।",
   },
   hinglish: {
@@ -65,10 +66,10 @@ const TEXT: Record<LangKey, Record<string, string>> = {
     writeTitle: "Apna Anubhav Share Karein", yourName: "Aapka Naam", namePh: "Jaise — Rahul Sharma",
     whichTool: "Kaun sa tool use kiya?", yourRating: "Aapki Rating", yourExp: "Aapka Anubhav",
     expPh: "Apna anubhav likhein — kya achha laga, kya behtar ho sakta hai? (Kam se kam 10 akshar)",
-    submit: "Review Bhejein", sending: "Bheja ja raha hai...", sent: "Dhanyawad! Aapka review jaanch ke baad dikhega.",
+    submit: "Review Bhejein", sending: "Bheja ja raha hai...", sent: "Dhanyawad! Aapka review ab sabko dikh raha hai.",
     loginTitle: "Review likhne ke liye login karein", loginSub: "Sirf login kiye hue users review likh sakte hain — taaki har review asli ho.",
     loginBtn: "Login Karein", empty: "Abhi tak koi review nahi hai — pehla review aap likhein.",
-    moderation: "Har review jaanch ke baad hi dikhta hai.", onePerTool: "Ek tool par ek user ka ek hi review rehta hai — dobara bhejne par wahi review update hota hai.",
+    moderation: "Aapka review bhejte hi sabko dikhta hai.", onePerTool: "Ek tool par ek user ka ek hi review rehta hai — dobara bhejne par wahi review update hota hai.",
     reviews: "Reviews", loadError: "Reviews load nahi ho paye. Kripya page refresh karein.",
   },
   en: {
@@ -76,10 +77,10 @@ const TEXT: Record<LangKey, Record<string, string>> = {
     writeTitle: "Share Your Experience", yourName: "Your Name", namePh: "e.g. Rahul Sharma",
     whichTool: "Which tool did you use?", yourRating: "Your Rating", yourExp: "Your Experience",
     expPh: "Write your experience — what you liked, what could be better? (At least 10 characters)",
-    submit: "Submit Review", sending: "Sending...", sent: "Thank you! Your review will appear after checking.",
+    submit: "Submit Review", sending: "Sending...", sent: "Thank you! Your review is now visible to everyone.",
     loginTitle: "Login to write a review", loginSub: "Only logged-in users can write a review — so every review is genuine.",
     loginBtn: "Login", empty: "No reviews yet — be the first to write one.",
-    moderation: "Every review appears only after checking.", onePerTool: "One user has one review per tool — submitting again updates the same review.",
+    moderation: "Your review appears for everyone as soon as you send it.", onePerTool: "One user has one review per tool — submitting again updates the same review.",
     reviews: "Reviews", loadError: "Reviews could not be loaded. Please refresh the page.",
   },
   te: {
@@ -87,10 +88,10 @@ const TEXT: Record<LangKey, Record<string, string>> = {
     writeTitle: "మీ అనుభవాన్ని పంచుకోండి", yourName: "మీ పేరు", namePh: "ఉదా — రాహుల్ శర్మ",
     whichTool: "ఏ సాధనం వాడారు?", yourRating: "మీ రేటింగ్", yourExp: "మీ అనుభవం",
     expPh: "మీ అనుభవాన్ని రాయండి — ఏది నచ్చింది, ఏది మెరుగుపడాలి? (కనీసం 10 అక్షరాలు)",
-    submit: "సమీక్ష పంపండి", sending: "పంపుతోంది...", sent: "ధన్యవాదాలు! మీ సమీక్ష తనిఖీ తర్వాత కనిపిస్తుంది.",
+    submit: "సమీక్ష పంపండి", sending: "పంపుతోంది...", sent: "ధన్యవాదాలు! మీ సమీక్ష ఇప్పుడు అందరికీ కనిపిస్తోంది.",
     loginTitle: "సమీక్ష రాయడానికి లాగిన్ చేయండి", loginSub: "లాగిన్ చేసిన వినియోగదారులు మాత్రమే సమీక్ష రాయగలరు — ప్రతి సమీక్ష నిజమైనదిగా ఉండటానికి.",
     loginBtn: "లాగిన్", empty: "ఇంకా సమీక్షలు లేవు — మొదటి సమీక్ష మీరే రాయండి.",
-    moderation: "ప్రతి సమీక్ష తనిఖీ తర్వాత మాత్రమే కనిపిస్తుంది.", onePerTool: "ఒక సాధనంపై ఒక వినియోగదారునికి ఒకే సమీక్ష ఉంటుంది — మళ్లీ పంపితే అదే సమీక్ష నవీకరించబడుతుంది.",
+    moderation: "మీ సమీక్ష పంపిన వెంటనే అందరికీ కనిపిస్తుంది.", onePerTool: "ఒక సాధనంపై ఒక వినియోగదారునికి ఒకే సమీక్ష ఉంటుంది — మళ్లీ పంపితే అదే సమీక్ష నవీకరించబడుతుంది.",
     reviews: "సమీక్షలు", loadError: "సమీక్షలు లోడ్ కాలేదు. దయచేసి పేజీని రిఫ్రెష్ చేయండి.",
   },
   ta: {
@@ -98,10 +99,10 @@ const TEXT: Record<LangKey, Record<string, string>> = {
     writeTitle: "உங்கள் அனுபவத்தைப் பகிருங்கள்", yourName: "உங்கள் பெயர்", namePh: "எ.கா — ராகுல் ஷர்மா",
     whichTool: "எந்த கருவியைப் பயன்படுத்தினீர்கள்?", yourRating: "உங்கள் மதிப்பீடு", yourExp: "உங்கள் அனுபவம்",
     expPh: "உங்கள் அனுபவத்தை எழுதுங்கள் — என்ன பிடித்தது, எது மேம்படலாம்? (குறைந்தது 10 எழுத்துகள்)",
-    submit: "மதிப்புரையை அனுப்புக", sending: "அனுப்பப்படுகிறது...", sent: "நன்றி! உங்கள் மதிப்புரை சரிபார்ப்புக்குப் பிறகு தோன்றும்.",
+    submit: "மதிப்புரையை அனுப்புக", sending: "அனுப்பப்படுகிறது...", sent: "நன்றி! உங்கள் மதிப்புரை இப்போது அனைவருக்கும் தெரிகிறது.",
     loginTitle: "மதிப்புரை எழுத உள்நுழைக", loginSub: "உள்நுழைந்த பயனர்கள் மட்டுமே மதிப்புரை எழுத முடியும் — ஒவ்வொரு மதிப்புரையும் உண்மையானதாக இருக்க.",
     loginBtn: "உள்நுழைக", empty: "இன்னும் மதிப்புரைகள் இல்லை — முதல் மதிப்புரையை நீங்கள் எழுதுங்கள்.",
-    moderation: "ஒவ்வொரு மதிப்புரையும் சரிபார்ப்புக்குப் பிறகே தோன்றும்.", onePerTool: "ஒரு கருவிக்கு ஒரு பயனருக்கு ஒரே மதிப்புரை — மீண்டும் அனுப்பினால் அதே மதிப்புரை புதுப்பிக்கப்படும்.",
+    moderation: "உங்கள் மதிப்புரை அனுப்பிய உடனே அனைவருக்கும் தெரியும்.", onePerTool: "ஒரு கருவிக்கு ஒரு பயனருக்கு ஒரே மதிப்புரை — மீண்டும் அனுப்பினால் அதே மதிப்புரை புதுப்பிக்கப்படும்.",
     reviews: "மதிப்புரைகள்", loadError: "மதிப்புரைகளை ஏற்ற முடியவில்லை. பக்கத்தைப் புதுப்பிக்கவும்.",
   },
   kn: {
@@ -109,10 +110,10 @@ const TEXT: Record<LangKey, Record<string, string>> = {
     writeTitle: "ನಿಮ್ಮ ಅನುಭವವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ", yourName: "ನಿಮ್ಮ ಹೆಸರು", namePh: "ಉದಾ — ರಾಹುಲ್ ಶರ್ಮಾ",
     whichTool: "ಯಾವ ಸಾಧನವನ್ನು ಬಳಸಿದ್ದೀರಿ?", yourRating: "ನಿಮ್ಮ ರೇಟಿಂಗ್", yourExp: "ನಿಮ್ಮ ಅನುಭವ",
     expPh: "ನಿಮ್ಮ ಅನುಭವವನ್ನು ಬರೆಯಿರಿ — ಏನು ಇಷ್ಟವಾಯಿತು, ಏನು ಸುಧಾರಿಸಬಹುದು? (ಕನಿಷ್ಠ 10 ಅಕ್ಷರಗಳು)",
-    submit: "ವಿಮರ್ಶೆ ಕಳುಹಿಸಿ", sending: "ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ...", sent: "ಧನ್ಯವಾದಗಳು! ನಿಮ್ಮ ವಿಮರ್ಶೆ ಪರಿಶೀಲನೆಯ ನಂತರ ಕಾಣಿಸುತ್ತದೆ.",
+    submit: "ವಿಮರ್ಶೆ ಕಳುಹಿಸಿ", sending: "ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ...", sent: "ಧನ್ಯವಾದಗಳು! ನಿಮ್ಮ ವಿಮರ್ಶೆ ಈಗ ಎಲ್ಲರಿಗೂ ಕಾಣುತ್ತಿದೆ.",
     loginTitle: "ವಿಮರ್ಶೆ ಬರೆಯಲು ಲಾಗಿನ್ ಮಾಡಿ", loginSub: "ಲಾಗಿನ್ ಮಾಡಿದ ಬಳಕೆದಾರರು ಮಾತ್ರ ವಿಮರ್ಶೆ ಬರೆಯಬಹುದು — ಪ್ರತಿ ವಿಮರ್ಶೆಯೂ ನಿಜವಾಗಿರಲು.",
     loginBtn: "ಲಾಗಿನ್", empty: "ಇನ್ನೂ ಯಾವುದೇ ವಿಮರ್ಶೆಗಳಿಲ್ಲ — ಮೊದಲ ವಿಮರ್ಶೆಯನ್ನು ನೀವೇ ಬರೆಯಿರಿ.",
-    moderation: "ಪ್ರತಿ ವಿಮರ್ಶೆಯೂ ಪರಿಶೀಲನೆಯ ನಂತರವೇ ಕಾಣಿಸುತ್ತದೆ.", onePerTool: "ಒಂದು ಸಾಧನಕ್ಕೆ ಒಬ್ಬ ಬಳಕೆದಾರರಿಗೆ ಒಂದೇ ವಿಮರ್ಶೆ — ಮತ್ತೆ ಕಳುಹಿಸಿದರೆ ಅದೇ ವಿಮರ್ಶೆ ನವೀಕರಿಸಲ್ಪಡುತ್ತದೆ.",
+    moderation: "ನಿಮ್ಮ ವಿಮರ್ಶೆ ಕಳುಹಿಸಿದ ಕೂಡಲೇ ಎಲ್ಲರಿಗೂ ಕಾಣಿಸುತ್ತದೆ.", onePerTool: "ಒಂದು ಸಾಧನಕ್ಕೆ ಒಬ್ಬ ಬಳಕೆದಾರರಿಗೆ ಒಂದೇ ವಿಮರ್ಶೆ — ಮತ್ತೆ ಕಳುಹಿಸಿದರೆ ಅದೇ ವಿಮರ್ಶೆ ನವೀಕರಿಸಲ್ಪಡುತ್ತದೆ.",
     reviews: "ವಿಮರ್ಶೆಗಳು", loadError: "ವಿಮರ್ಶೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಪುಟವನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಿ.",
   },
   bn: {
@@ -120,10 +121,10 @@ const TEXT: Record<LangKey, Record<string, string>> = {
     writeTitle: "আপনার অভিজ্ঞতা শেয়ার করুন", yourName: "আপনার নাম", namePh: "যেমন — রাহুল শর্মা",
     whichTool: "কোন টুল ব্যবহার করেছেন?", yourRating: "আপনার রেটিং", yourExp: "আপনার অভিজ্ঞতা",
     expPh: "আপনার অভিজ্ঞতা লিখুন — কী ভালো লেগেছে, কী আরও ভালো হতে পারে? (কমপক্ষে ১০ অক্ষর)",
-    submit: "রিভিউ পাঠান", sending: "পাঠানো হচ্ছে...", sent: "ধন্যবাদ! আপনার রিভিউ যাচাইয়ের পর দেখা যাবে।",
+    submit: "রিভিউ পাঠান", sending: "পাঠানো হচ্ছে...", sent: "ধন্যবাদ! আপনার রিভিউ এখন সবাই দেখতে পাচ্ছে।",
     loginTitle: "রিভিউ লিখতে লগইন করুন", loginSub: "শুধু লগইন করা ব্যবহারকারীরাই রিভিউ লিখতে পারেন — যাতে প্রতিটি রিভিউ আসল হয়।",
     loginBtn: "লগইন", empty: "এখনও কোনও রিভিউ নেই — প্রথম রিভিউটি আপনিই লিখুন।",
-    moderation: "প্রতিটি রিভিউ যাচাইয়ের পরেই দেখা যায়।", onePerTool: "একটি টুলে একজন ব্যবহারকারীর একটি রিভিউই থাকে — আবার পাঠালে সেই রিভিউটিই আপডেট হয়।",
+    moderation: "আপনার রিভিউ পাঠানোর সঙ্গে সঙ্গেই সবাই দেখতে পায়।", onePerTool: "একটি টুলে একজন ব্যবহারকারীর একটি রিভিউই থাকে — আবার পাঠালে সেই রিভিউটিই আপডেট হয়।",
     reviews: "রিভিউ", loadError: "রিভিউ লোড করা যায়নি। অনুগ্রহ করে পেজ রিফ্রেশ করুন।",
   },
   mr: {
@@ -131,10 +132,10 @@ const TEXT: Record<LangKey, Record<string, string>> = {
     writeTitle: "तुमचा अनुभव शेअर करा", yourName: "तुमचे नाव", namePh: "उदा — राहुल शर्मा",
     whichTool: "कोणते टूल वापरले?", yourRating: "तुमचे रेटिंग", yourExp: "तुमचा अनुभव",
     expPh: "तुमचा अनुभव लिहा — काय आवडले, काय सुधारू शकते? (किमान 10 अक्षरे)",
-    submit: "अभिप्राय पाठवा", sending: "पाठवत आहे...", sent: "धन्यवाद! तुमचा अभिप्राय तपासणीनंतर दिसेल.",
+    submit: "अभिप्राय पाठवा", sending: "पाठवत आहे...", sent: "धन्यवाद! तुमचा अभिप्राय आता सर्वांना दिसत आहे.",
     loginTitle: "अभिप्राय लिहिण्यासाठी लॉगिन करा", loginSub: "फक्त लॉगिन केलेले वापरकर्तेच अभिप्राय लिहू शकतात — जेणेकरून प्रत्येक अभिप्राय खरा असेल.",
     loginBtn: "लॉगिन", empty: "अजून कोणताही अभिप्राय नाही — पहिला अभिप्राय तुम्हीच लिहा.",
-    moderation: "प्रत्येक अभिप्राय तपासणीनंतरच दिसतो.", onePerTool: "एका टूलवर एका वापरकर्त्याचा एकच अभिप्राय असतो — पुन्हा पाठवल्यास तोच अभिप्राय अपडेट होतो.",
+    moderation: "तुमचा अभिप्राय पाठवताच सर्वांना दिसतो.", onePerTool: "एका टूलवर एका वापरकर्त्याचा एकच अभिप्राय असतो — पुन्हा पाठवल्यास तोच अभिप्राय अपडेट होतो.",
     reviews: "अभिप्राय", loadError: "अभिप्राय लोड होऊ शकले नाहीत. कृपया पेज रिफ्रेश करा.",
   },
   gu: {
@@ -142,10 +143,10 @@ const TEXT: Record<LangKey, Record<string, string>> = {
     writeTitle: "તમારો અનુભવ શેર કરો", yourName: "તમારું નામ", namePh: "જેમ કે — રાહુલ શર્મા",
     whichTool: "કયું ટૂલ વાપર્યું?", yourRating: "તમારું રેટિંગ", yourExp: "તમારો અનુભવ",
     expPh: "તમારો અનુભવ લખો — શું ગમ્યું, શું સુધરી શકે? (ઓછામાં ઓછા 10 અક્ષરો)",
-    submit: "સમીક્ષા મોકલો", sending: "મોકલાઈ રહ્યું છે...", sent: "આભાર! તમારી સમીક્ષા તપાસ પછી દેખાશે.",
+    submit: "સમીક્ષા મોકલો", sending: "મોકલાઈ રહ્યું છે...", sent: "આભાર! તમારી સમીક્ષા હવે બધાને દેખાય છે.",
     loginTitle: "સમીક્ષા લખવા માટે લોગિન કરો", loginSub: "માત્ર લોગિન કરેલા વપરાશકર્તાઓ જ સમીક્ષા લખી શકે છે — જેથી દરેક સમીક્ષા સાચી હોય.",
     loginBtn: "લોગિન", empty: "હજુ કોઈ સમીક્ષા નથી — પહેલી સમીક્ષા તમે લખો.",
-    moderation: "દરેક સમીક્ષા તપાસ પછી જ દેખાય છે.", onePerTool: "એક ટૂલ પર એક વપરાશકર્તાની એક જ સમીક્ષા રહે છે — ફરી મોકલવાથી એ જ સમીક્ષા અપડેટ થાય છે.",
+    moderation: "તમારી સમીક્ષા મોકલતાં જ બધાને દેખાય છે.", onePerTool: "એક ટૂલ પર એક વપરાશકર્તાની એક જ સમીક્ષા રહે છે — ફરી મોકલવાથી એ જ સમીક્ષા અપડેટ થાય છે.",
     reviews: "સમીક્ષાઓ", loadError: "સમીક્ષાઓ લોડ થઈ શકી નથી. કૃપા કરીને પેજ રિફ્રેશ કરો.",
   },
   ml: {
@@ -153,10 +154,10 @@ const TEXT: Record<LangKey, Record<string, string>> = {
     writeTitle: "നിങ്ങളുടെ അനുഭവം പങ്കുവെക്കൂ", yourName: "നിങ്ങളുടെ പേര്", namePh: "ഉദാ — രാഹുൽ ശർമ്മ",
     whichTool: "ഏത് ഉപകരണമാണ് ഉപയോഗിച്ചത്?", yourRating: "നിങ്ങളുടെ റേറ്റിംഗ്", yourExp: "നിങ്ങളുടെ അനുഭവം",
     expPh: "നിങ്ങളുടെ അനുഭവം എഴുതൂ — എന്താണ് ഇഷ്ടപ്പെട്ടത്, എന്ത് മെച്ചപ്പെടാം? (കുറഞ്ഞത് 10 അക്ഷരങ്ങൾ)",
-    submit: "അവലോകനം അയക്കൂ", sending: "അയക്കുന്നു...", sent: "നന്ദി! നിങ്ങളുടെ അവലോകനം പരിശോധനയ്ക്ക് ശേഷം കാണിക്കും.",
+    submit: "അവലോകനം അയക്കൂ", sending: "അയക്കുന്നു...", sent: "നന്ദി! നിങ്ങളുടെ അവലോകനം ഇപ്പോൾ എല്ലാവർക്കും കാണാം.",
     loginTitle: "അവലോകനം എഴുതാൻ ലോഗിൻ ചെയ്യൂ", loginSub: "ലോഗിൻ ചെയ്ത ഉപയോക്താക്കൾക്ക് മാത്രമേ അവലോകനം എഴുതാനാകൂ — ഓരോ അവലോകനവും യഥാർത്ഥമാകാൻ.",
     loginBtn: "ലോഗിൻ", empty: "ഇതുവരെ അവലോകനങ്ങളില്ല — ആദ്യ അവലോകനം നിങ്ങൾ എഴുതൂ.",
-    moderation: "ഓരോ അവലോകനവും പരിശോധനയ്ക്ക് ശേഷം മാത്രമേ കാണിക്കൂ.", onePerTool: "ഒരു ഉപകരണത്തിൽ ഒരു ഉപയോക്താവിന് ഒരു അവലോകനം മാത്രം — വീണ്ടും അയച്ചാൽ അതേ അവലോകനം അപ്‌ഡേറ്റ് ആകും.",
+    moderation: "നിങ്ങളുടെ അവലോകനം അയച്ച ഉടൻ എല്ലാവർക്കും കാണാം.", onePerTool: "ഒരു ഉപകരണത്തിൽ ഒരു ഉപയോക്താവിന് ഒരു അവലോകനം മാത്രം — വീണ്ടും അയച്ചാൽ അതേ അവലോകനം അപ്‌ഡേറ്റ് ആകും.",
     reviews: "അവലോകനങ്ങൾ", loadError: "അവലോകനങ്ങൾ ലോഡ് ചെയ്യാനായില്ല. ദയവായി പേജ് റിഫ്രെഷ് ചെയ്യൂ.",
   },
 };
