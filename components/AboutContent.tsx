@@ -69,7 +69,7 @@ const CONTENT: Record<"en" | "hi" | "te" | "ta" | "kn" | "bn" | "mr" | "gu" | "m
     badgeLang: "10 Languages",
     aboutTitle: "About GitaTalk",
     aboutBody:
-      "GitaTalk (gitatalk.in) is a modern, reliable AI-powered Vedic Astrology platform founded by Sanni Thakur. It was created with a clear vision: to make authentic, accurate, and easy-to-understand astrological guidance accessible to everyone without fear, confusion, or hidden charges. Sanni Thakur is from Vaishali district, Bihar, India.",
+      "GitaTalk (gitatalk.in) is a modern, reliable AI-powered Vedic Astrology platform founded by Sanni Thakur. It was created with a clear vision: to make authentic, accurate, and easy-to-understand astrological guidance accessible to everyone without fear, confusion, or hidden charges. Owned and operated by Sanni Thakur, Vaishali district, Bihar, India.",
     missionTitle: "Our Mission",
     missionBody:
       "Today, many people face misleading practices, fear-based predictions, and unnecessary financial charges in the name of astrology. GitaTalk was built to put an end to these unfair practices and keep astrology simple, transparent, and accessible for every individual.",
