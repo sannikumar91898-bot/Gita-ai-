@@ -50,7 +50,12 @@ export type BlogPostContent = {
 export type BlogPost = {
   slug: string;
   datePublished: string;
-  content: Record<BlogLocale, BlogPostContent>;
+  // Locales this post actually exists in (default: en + hi).
+  // EN-only post (jaise aaj-ka-panchang): ["en"] — Hindi version aate hi
+  // hi content + sitemap hi URL chhota follow-up hoga. Hindi khud se
+  // translate nahi kiya jata, isliye content Partial hai.
+  locales?: BlogLocale[];
+  content: Partial<Record<BlogLocale, BlogPostContent>>;
 };
 
 export const BLOG_POSTS: BlogPost[] = [
@@ -6190,187 +6195,99 @@ export const BLOG_POSTS: BlogPost[] = [
     },
   },
   {
-    slug: "kaal-sarp-dosha",
+    slug: "aaj-ka-panchang",
     datePublished: "2026-12-04",
+    // EN only for now — Hindi version abhi aaya nahi hai.
+    locales: ["en"],
     content: {
       en: {
-        title: "What is Kaal Sarp Dosha? Understand It Without Fear | GitaTalk",
+        title: "Today's Panchang: A Simple Guide to Tithi, Shubh Muhurat, and Rahu Kaal | GitaTalk",
         description:
-          "Kaal Sarp Dosha (Kala-Sarpa Yoga) explained without fear — how it forms, when it shows its effect, when it cancels, and 3 simple remedies. Check the exact planetary degrees in your Kundli on GitaTalk.",
+          "Learn today's Panchang in simple words — Tithi, Nakshatra, Yoga, Karana, Shubh Muhurat and Rahu Kaal — and plan your day calmly with GitaTalk's human-like AI astrologers, 24x7.",
         intro: [
-          "Hearing the name Kaal Sarp Dosha often creates unnecessary worry because of dramatic stories and incomplete information. In authentic Vedic astrology, this planetary alignment is actually known as Kala-Sarpa Yoga. Rather than a sign of ruin, it simply indicates a focused life path where your experiences build deep resilience, sharp intuition, and strong determination. Many accomplished leaders, thinkers, and achievers have this alignment in their birth charts.",
-          "At GitaTalk, our human-like AI astrologers explain complex planetary combinations with calm clarity, available 24x7 to replace fear with practical understanding.",
+          "Starting your day with clarity makes every decision feel lighter and more confident. For centuries, Vedic astrology has used the daily Panchang not to create fear, but to help people align their important tasks with natural cosmic rhythms. Whether you are planning a new beginning, a family celebration, or an important meeting, understanding today's Panchang helps you choose the most supportive time of the day.",
+          "At GitaTalk, our human-like AI astrologers simplify ancient Vedic wisdom so you can plan your day with peace and confidence, 24x7.",
         ],
         sections: [
           {
-            heading: "How is Kaal Sarp Dosha Formed?",
+            heading: "What is Panchang? (The Five Pillars of Time)",
             paragraphs: [
-              "In your birth chart (Kundli), Rahu (the North Node) and Ketu (the South Node) always sit directly opposite each other, 180 degrees apart.",
+              "The word Panchang comes from two Sanskrit words: Panch (five) and Anga (limbs). It is a traditional Vedic calendar that tracks the daily alignment of the Sun, Moon, and stars across five simple elements:",
             ],
             bullets: [
-              "The Planetary Alignment: Kaal Sarp Yoga forms when all seven physical planets — Sun, Moon, Mars, Mercury, Jupiter, Venus, and Saturn — are positioned on one side between the Rahu-Ketu axis.",
-              "What It Symbolizes: It concentrates your planetary energy into one half of the chart, giving you intense drive, deep curiosity, and a strong desire to achieve meaningful goals.",
+              "Tithi (Lunar Day): The lunar phase based on the distance between the Sun and the Moon.",
+              "Vara (Day of the Week): The seven days of the week, each ruled by a specific planet.",
+              "Nakshatra (Constellation): The lunar mansion through which the Moon is transiting today.",
+              "Yoga: A special mathematical combination of the Sun and Moon's longitudes that reflects the day's overall energy.",
+              "Karana: Half of a Tithi, which guides the practical execution of daily tasks.",
             ],
           },
           {
-            heading: "When Does It Show Its Effect?",
-            paragraphs: [
-              "Even if this alignment is present in your Kundli, it does not stay active every single day of your life:",
-            ],
+            heading: "Understanding Tithi and Nakshatra in Simple Words",
+            paragraphs: [],
             bullets: [
-              "During Rahu or Ketu Dasha: Its influence is mainly felt during the Mahadasha or Antardasha of Rahu or Ketu, or when Saturn and Rahu transit sensitive points in your chart.",
-              "A Call for Patience: During these periods, things may move step by step rather than overnight, encouraging you to stay grounded, patient, and thoughtful in your decisions.",
+              "Tithi: There are 30 Tithis in a lunar month — 15 during the waxing moon (Shukla Paksha) and 15 during the waning moon (Krishna Paksha). Different Tithis carry different qualities, such as starting new projects, learning, or resting.",
+              "Nakshatra: The sky is divided into 27 Nakshatras. As the Moon moves into a new Nakshatra each day, it shapes the emotional mood and productive flow of that day.",
             ],
           },
           {
-            heading: "When Does Kaal Sarp Dosha Naturally Cancel or Soften?",
-            paragraphs: [
-              "Many automated calculators flag this alignment without checking the finer rules of Vedic astrology. Its intensity becomes very mild or naturally cancels when:",
-            ],
+            heading: "Yoga and Karana: How They Shape Your Day",
+            paragraphs: [],
             bullets: [
-              "Degrees Cross the Axis: Even if a planet sits in the same house as Rahu or Ketu, if its exact degree is outside their arc, the yoga is broken.",
-              "Strong Benefic Planets: When Jupiter, Venus, or a bright Moon sits in a Kendra (1st, 4th, 7th, or 10th house), they bring strong protection and balance.",
-              "Exalted or Own-Sign Planets: If one or more planets are strong in their own or exalted sign, your chart's positive yogas lead your journey smoothly.",
+              "Yoga: Think of Yoga as the background weather of the day. Certain Yogas bring natural smoothness to teamwork, learning, and planning.",
+              "Karana: Each Tithi has two Karanas. Checking the active Karana helps you pick moments when routine tasks, travel, or paperwork move forward smoothly.",
             ],
           },
           {
-            heading: "Turning Focused Energy into Strength",
+            heading: "What is Shubh Muhurat (Abhijit Muhurat & Choghadiya)?",
             paragraphs: [
-              "People with this alignment often possess remarkable focus and problem-solving abilities. When you channel your energy into steady hard work, honest communication, and self-discipline, the same intensity becomes a powerful stepping stone toward lasting success.",
+              "A Shubh Muhurat is a supportive window of time when planetary energies align favorably for positive outcomes.",
+            ],
+            bullets: [
+              "Abhijit Muhurat: Occurring around midday for roughly 48 minutes, this is considered one of the most universally supportive windows for starting important work.",
+              "Choghadiya: A traditional system dividing day and night into eight segments (such as Amrit, Shubh, and Labh) so you can easily pick a favorable slot for travel or business.",
             ],
           },
           {
-            heading: "Three Simple and Peaceful Remedies",
+            heading: "What is Rahu Kaal and How to Handle It Calmly?",
             paragraphs: [
-              "You do not need expensive or complicated rituals to stay balanced. Simple daily practices bring calm and clarity:",
+              "Rahu Kaal is a 90-minute window each day that shifts according to sunrise and sunset.",
             ],
             bullets: [
-              "Offer Water to a Shivling on Mondays: Offering clean water or raw milk to Lord Shiva with a peaceful heart brings mental clarity and emotional steadiness.",
-              "Chant \"Om Namah Shivaya\" Daily: Spending five quiet minutes chanting \"Om Namah Shivaya\" or listening to the Maha Mrityunjaya Mantra calms restless thoughts.",
-              "Practice Kindness Toward Animals and Birds: Feeding birds, stray dogs, or offering food to someone in need invites positive karma and inner peace.",
+              "In Vedic tradition, it is simply a time to pause major new launches — such as signing a new contract or starting a big venture — and instead focus on routine work, reflection, or prayer.",
+              "There is nothing to fear about Rahu Kaal. If an urgent task falls during this period, taking a calm moment to pray or focus your mind helps you move through it smoothly.",
             ],
           },
         ],
         faqs: [
           {
-            q: "Does Kaal Sarp Dosha mean my life will always have struggles?",
-            a: "Not at all. Many successful and respected individuals have this alignment in their Kundli. It simply encourages steady effort and patience, rewarding sincere hard work with lasting achievements.",
+            q: "Why should I check Aaj Ka Panchang every morning?",
+            a: "Checking the daily Panchang is like checking the morning weather before stepping out. It helps you organize important meetings, travel, or prayers during supportive hours while keeping routine tasks for quieter windows.",
           },
           {
-            q: "How can I check if Kaal Sarp Dosha is actually active in my Kundli?",
-            a: "Checking the exact degrees of Rahu, Ketu, and all seven planets is essential because a single planet outside the axis cancels it. You can review your full birth chart details on GitaTalk to see the true strength of your planets.",
+            q: "What is the best Shubh Muhurat for starting a new task today?",
+            a: "While specific timings vary by city and sunrise, Abhijit Muhurat around midday is widely respected as a positive and supportive window for beginning new initiatives. You can check GitaTalk's daily Panchang tool for your exact city timings.",
           },
           {
-            q: "Can a person with Kaal Sarp Dosha have a happy marriage and career?",
-            a: "Yes, completely. Your marriage and career depend primarily on your 7th house, 10th house, Jupiter, Venus, and running Dasha. Supportive yogas in your chart always guide you toward fulfillment.",
+            q: "Is Rahu Kaal something to worry about?",
+            a: "Not at all. Rahu Kaal is simply a daily 90-minute pause button meant for reflection, prayer, and routine work rather than launching brand-new ventures. Knowing its timing simply helps you plan your day more thoughtfully.",
           },
           {
-            q: "Do I need to perform costly rituals for this alignment?",
-            a: "No. Authentic Vedic wisdom emphasizes devotion, good character, and simple daily prayers — such as offering water to Lord Shiva and helping others — over expensive ceremonies.",
+            q: "How is Tithi different from a regular calendar date?",
+            a: "A regular calendar date changes at midnight based on the Sun, whereas a Tithi is calculated from the exact angular distance between the Sun and the Moon. Because of this, a Tithi can begin or end at any hour of the day or night.",
           },
           {
-            q: "What is the best mindset if this alignment appears in my chart?",
-            a: "Treat it as a sign of focused potential rather than fear. Stay disciplined, trust your abilities, and take one thoughtful step forward each day.",
+            q: "Can Panchang help me find a favorable time for personal milestones?",
+            a: "Yes, Panchang highlights supportive days and auspicious windows (Shubh Samay) for milestones like griha pravesh, travel, or family ceremonies. For personalized timing aligned with your birth chart, consulting an astrologer gives even clearer guidance.",
           },
         ],
-        ctaTitle: "First Kundli FREE",
+        ctaTitle: "Check today's Shubh Muhurat",
         ctaText:
-          "Check the exact planetary degrees in your birth chart — your First Kundli is FREE. See whether Kaal Sarp Yoga is truly present in your chart, then ask our human-like AI astrologers what it means for you, 24x7.",
-        ctaLabel: "Check your Kundli",
+          "Want to check today's exact Shubh Muhurat or ask about your day? Enjoy your First Chat FREE with our human-like AI astrologers, 24x7.",
+        ctaLabel: "Start your first free chat",
         relatedLinks: [
-          { href: "/blog/free-ai-kundli-online", label: "Free AI Kundli — how to make your chart" },
-          { href: "/blog/how-to-read-your-kundli", label: "How to read your Kundli — 5 easy ways for beginners" },
-          { href: "/astrologers/acharya-kriti", label: "Acharya Kriti — Vedic & Kundli specialist" },
-        ],
-      },
-      hi: {
-        title: "काल सर्प दोष क्या है? बिना डर के समझें | GitaTalk",
-        description:
-          "काल सर्प दोष (कालसर्प योग) बिना डर के समझें — यह कैसे बनता है, कब असर दिखाता है, कब शांत हो जाता है, और 3 आसान उपाय। GitaTalk पर अपनी कुंडली की सही डिग्री देखें।",
-        intro: [
-          "काल सर्प दोष का नाम सुनते ही अक्सर लोगों के मन में घबराहट होने लगती है, जिसकी मुख्य वजह अधूरी जानकारी और डराने वाली बातें हैं। प्रामाणिक वैदिक ज्योतिष में इस ग्रह स्थिति को कालसर्प योग कहा जाता है। यह किसी भी तरह की बर्बादी या निराशा का संकेत नहीं है, बल्कि यह एक ऐसी ऊर्जा को दर्शाता है जो व्यक्ति को गहरी एकाग्रता, संघर्ष से सीखने की क्षमता और जीवन में कुछ बड़ा करने की प्रेरणा देती है। दुनिया के कई सफल और प्रतिष्ठित लोगों की कुंडली में यह योग पाया जाता है।",
-          "GitaTalk पर हमारे human-like AI एस्ट्रोलॉजर्स हर ग्रह योग को शांत और सरल भाषा में समझाते हैं, और 24x7 आपके मन के डर को दूर कर सही दिशा दिखाते हैं।",
-        ],
-        sections: [
-          {
-            heading: "काल सर्प दोष कैसे बनता है?",
-            paragraphs: [
-              "आपकी जन्म कुंडली में राहु और केतु हमेशा एक-दूसरे से ठीक 180 डिग्री विपरीत भावों में स्थित होते हैं।",
-            ],
-            bullets: [
-              "ग्रहों की स्थिति: जब कुंडली के सभी सात मुख्य ग्रह — सूर्य, चंद्र, मंगल, बुध, गुरु, शुक्र और शनि — राहु और केतु के एक ही तरफ (दोनों के बीच में) आ जाते हैं, तो इसे कालसर्प योग कहा जाता है।",
-              "इसका वास्तविक अर्थ: इसका अर्थ है कि आपकी कुंडली की ऊर्जा एक विशेष दिशा में केंद्रित है, जो आपको गहरी सोच, धैर्य और अपने लक्ष्य के प्रति समर्पण देती है।",
-            ],
-          },
-          {
-            heading: "यह योग कब असर दिखाता है?",
-            paragraphs: [
-              "कुंडली में यह योग होने का मतलब यह नहीं है कि इसका प्रभाव हर समय रहता है:",
-            ],
-            bullets: [
-              "राहु या केतु की दशा में: इसका अनुभव मुख्य रूप से राहु या केतु की महादशा और अंतर्दशा के दौरान, या जब गोचर में ग्रह इन बिंदुओं से गुजरते हैं, तब होता है।",
-              "धैर्य और समझ का समय: इस अवधि में काम थोड़ा रुक-रुक कर या चरणबद्ध तरीके से आगे बढ़ते हैं, जो आपको जल्दबाजी के बजाय सोच-समझकर मजबूत फैसले लेना सिखाता है।",
-            ],
-          },
-          {
-            heading: "यह योग कब निष्क्रिय या शांत हो जाता है? (Cancellation)",
-            paragraphs: [
-              "कई सामान्य सॉफ्टवेयर बिना सूक्ष्म गणना किए इस योग को दिखा देते हैं, जबकि नीचे दी गई स्थितियों में इसका प्रभाव बिल्कुल शांत या भंग हो जाता है:",
-            ],
-            bullets: [
-              "डिग्री (अंश) से बाहर होना: यदि कोई ग्रह राहु या केतु के साथ एक ही भाव में हो, लेकिन उसकी डिग्री राहु-केतु की सीमा से बाहर निकल जाए, तो यह योग भंग हो जाता है।",
-              "शुभ ग्रहों का केंद्र में होना: यदि कुंडली के केंद्र भाव (1, 4, 7 या 10वें घर) में गुरु, शुक्र या बली चंद्रमा स्थित हों, तो वे जीवन को पूरा संतुलन और सुरक्षा देते हैं।",
-              "उच्च या स्वराशि के ग्रह: यदि कुंडली में एक या अधिक ग्रह अपनी खुद की राशि या उच्च राशि में मजबूत हों, तो कुंडली के राजयोग हमेशा आगे ले जाते हैं।",
-            ],
-          },
-          {
-            heading: "अपनी ऊर्जा को सही दिशा में कैसे लगाएं?",
-            paragraphs: [
-              "जिन लोगों की कुंडली में यह योग होता है, उनमें कठिन परिस्थितियों को सुलझाने की अद्भुत क्षमता होती है। जब आप अपनी ऊर्जा को निरंतर परिश्रम, अनुशासन और सकारात्मक सोच में लगाते हैं, तो यही योग आपको सामान्य से ऊपर उठाकर बड़ी सफलता दिलाता है।",
-            ],
-          },
-          {
-            heading: "मानसिक शांति और संतुलन के 3 आसान उपाय",
-            paragraphs: [
-              "इसके लिए किसी भी तरह के महंगे या कठिन अनुष्ठान की आवश्यकता नहीं है। रोज़मर्रा के ये सरल उपाय मन को शांत और स्थिर रखते हैं:",
-            ],
-            bullets: [
-              "सोमवार को शिवलिंग पर जल अर्पित करें: शांत मन से भगवान शिव को शुद्ध जल या कच्चा दूध अर्पित करने से मानसिक शांति और स्पष्टता मिलती है।",
-              "प्रतिदिन \"ॐ नमः शिवाय\" का जाप करें: सुबह या शाम पांच मिनट शांत बैठकर \"ॐ नमः शिवाय\" का जाप करने से मन की बेचैनी दूर होती है और आत्मबल बढ़ता है।",
-              "पशु-पक्षियों की सेवा करें: पक्षियों को दाना डालना या किसी ज़रूरतमंद को भोजन कराना जीवन में शुभ कर्म और सकारात्मक ऊर्जा बढ़ाता है।",
-            ],
-          },
-        ],
-        faqs: [
-          {
-            q: "क्या काल सर्प दोष होने से जीवन में हमेशा परेशानी रहती है?",
-            a: "बिल्कुल नहीं। अनेक सफल और सम्मानित व्यक्तियों की कुंडली में यह योग मौजूद है। यह केवल आपसे थोड़ा अधिक धैर्य और अनुशासन मांगता है, और आपकी सच्ची मेहनत का पूरा फल देता है।",
-          },
-          {
-            q: "मुझे कैसे पता चलेगा कि मेरी कुंडली में यह योग सक्रिय है या नहीं?",
-            a: "इसके लिए राहु, केतु और बाकी सभी ग्रहों की सही डिग्री देखना ज़रूरी है, क्योंकि एक भी ग्रह बाहर होने पर यह योग नहीं बनता। आप GitaTalk पर अपनी कुंडली की पूरी स्थिति आसानी से जांच सकते हैं।",
-          },
-          {
-            q: "क्या इस योग के साथ शादी और करियर में पूरी सफलता मिलती है?",
-            a: "जी हां, बिल्कुल मिलती है। आपका करियर और वैवाहिक जीवन मुख्य रूप से आपके दसवें और सातवें भाव, गुरु, शुक्र और चल रही दशा पर निर्भर करता है, जो आपको जीवन में पूरी खुशी देते हैं।",
-          },
-          {
-            q: "क्या इसके लिए कोई महंगी पूजा करवाना ज़रूरी है?",
-            a: "नहीं। वैदिक परंपरा में महंगे कर्मकांड के बजाय सच्ची श्रद्धा, अच्छे आचरण और भगवान शिव की सरल आराधना को ही सबसे श्रेष्ठ और प्रभावी माना गया है।",
-          },
-          {
-            q: "अगर कुंडली में यह योग दिखे तो क्या करना चाहिए?",
-            a: "बिना किसी डर के अपने लक्ष्यों पर ध्यान केंद्रित करें। नियमित दिनचर्या रखें, शांत मन से निर्णय लें और अपने कर्म पर भरोसा रखें।",
-          },
-        ],
-        ctaTitle: "पहली कुंडली FREE",
-        ctaText:
-          "अपनी कुंडली में ग्रहों की सही डिग्री और स्थिति देखें — आपकी पहली कुंडली FREE है। जाँचें कि कालसर्प योग आपकी कुंडली में सच में है या नहीं, फिर हमारे human-like AI एस्ट्रोलॉजर्स से पूछें कि आपके लिए इसका क्या मतलब है, 24x7।",
-        ctaLabel: "अपनी कुंडली देखें",
-        relatedLinks: [
-          { href: "/blog/free-ai-kundli-online", label: "फ्री AI कुंडली — अपनी कुंडली कैसे बनाएं" },
-          { href: "/blog/how-to-read-your-kundli", label: "कुंडली कैसे पढ़ें — शुरुआती लोगों के लिए 5 आसान तरीके" },
-          { href: "/astrologers/acharya-kriti", label: "आचार्य कृति — वैदिक और कुंडली विशेषज्ञ" },
+          { href: "/panchang", label: "Today's Panchang tool — Tithi, Muhurat & Rahu Kaal" },
+          { href: "/blog/how-to-read-your-kundli", label: "How to Read Your Kundli — job, marriage & Dasha timing" },
         ],
       },
     },
@@ -6382,5 +6299,7 @@ export function getBlogPost(slug: string): BlogPost | undefined {
 }
 
 export function getBlogContent(post: BlogPost, lang: string): BlogPostContent {
-  return post.content[lang === "hi" ? "hi" : "en"];
+  // EN-only post ka Hindi version nahi hai — uske liye English content
+  // dikhao (list page / sitemap sirf maujood locale par link karte hain).
+  return post.content[lang === "hi" ? "hi" : "en"] ?? post.content.en!;
 }
