@@ -2,7 +2,7 @@
 // /{lang}/daily/<sign> aur bare /daily/<sign> dono isi ko render karte hain.
 // Theme site ke pattern se (useApp, data-theme) — Tailwind `dark:` variant
 // yahan nahi chalta, kyunki site OS theme nahi, app theme toggle use karti hai.
-// Language rule: en + hi me poora asli content; baaki 8 locale me naam,
+// Language rule: en + hi + mr me poora asli content; baaki 7 locale me naam,
 // facts aur "Aaj ka Rashifal" heading usi bhasha me, daily reading /api/daily
 // se usi bhasha me, aur guidance sections English fallback (saaf label ke saath).
 "use client";
@@ -13,8 +13,8 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteBottomNav from "@/components/SiteBottomNav";
 import DailyReadingBox from "@/components/DailyReadingBox";
 import {
-  contentLangFor,
-  isFullContentLocale,
+  dailyContentLangFor,
+  isDailyFullContentLocale,
   neighbourSigns,
   signNameFor,
   planetKeyFor,
@@ -70,6 +70,27 @@ const UI = {
     disclaimer:
       "यह आपकी सूर्य राशि पर आधारित सामान्य मार्गदर्शन है, आपके जीवन की भविष्यवाणी नहीं। व्यक्तिगत जानकारी के लिए आपकी पूरी कुंडली, सूर्य राशि से ज़्यादा मायने रखती है।",
   },
+  mr: {
+    overview: "परिचय",
+    strengths: "गुणवैशिष्ट्ये",
+    career: "करिअर",
+    love: "प्रेम",
+    health: "आरोग्य",
+    faq: "नेहमी विचारले जाणारे प्रश्न",
+    allSigns: "सर्व 12 राशी",
+    kundliCta: "तुमची मोफत कुंडली बनवा",
+    kundliSub: "लग्न, ग्रहांची स्थिती आणि विंशोत्तरी दशा — मोफत.",
+    matchingCta: "कुंडली जुळणी पहा",
+    matchingSub: "36 गुण जुळणी स्कोअर — मोफत.",
+    chatCta: "ज्योतिषाशी चॅट करा",
+    chatSub: "पहिली चॅट FREE — कोणतेही प्रति-मिनिट शुल्क नाही, 100% गोपनीय.",
+    prevSign: "मागील राशी",
+    nextSign: "पुढील राशी",
+    readHindi: "हिंदीत वाचा",
+    disclaimerTitle: "कृपया लक्षात घ्या",
+    disclaimer:
+      "हे तुमच्या सूर्य राशीवर आधारित सामान्य मार्गदर्शन आहे, तुमच्या जीवनाचे भाकित नाही. वैयक्तिक मार्गदर्शनासाठी तुमची संपूर्ण कुंडली सूर्य राशीपेक्षा जास्त महत्त्वाची असते.",
+  },
 } as const;
 
 export default function SignPageContent({
@@ -81,13 +102,13 @@ export default function SignPageContent({
 }) {
   const { theme } = useApp();
   const isDark = theme === "dark";
-  const cl = contentLangFor(lang);
+  const cl = dailyContentLangFor(lang);
   const t = UI[cl];
   const name = signNameFor(sign.slug, lang);
   const labels = FACT_LABELS[lang] || FACT_LABELS.en;
-  const isFallback = !isFullContentLocale(lang);
+  const isFallback = !isDailyFullContentLocale(lang);
   const { prev, next } = neighbourSigns(sign.slug);
-  const today = new Date().toLocaleDateString(lang === "hi" ? "hi-IN" : "en-IN", {
+  const today = new Date().toLocaleDateString(lang === "hi" ? "hi-IN" : lang === "mr" ? "mr-IN" : "en-IN", {
     timeZone: "Asia/Kolkata",
     weekday: "long",
     day: "numeric",
@@ -119,7 +140,7 @@ export default function SignPageContent({
         </nav>
 
         <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight">
-          {name} {cl === "hi" ? "राशिफल" : "Horoscope"}
+          {name} {cl === "mr" ? "राशिभविष्य" : cl === "hi" ? "राशिफल" : "Horoscope"}
         </h1>
         <p className={`mt-1 text-[14px] ${muted}`}>{today}</p>
 
@@ -159,14 +180,14 @@ export default function SignPageContent({
             {t.overview} {name}
           </h2>
           <p className={`mt-2 text-[16px] leading-relaxed ${body}`}>
-            {cl === "hi" ? sign.introHi : sign.introEn}
+            {cl === "mr" ? sign.introMr : cl === "hi" ? sign.introHi : sign.introEn}
           </p>
         </section>
 
         <section aria-label={t.strengths} className="mt-6">
           <h2 className="text-[20px] font-extrabold">{t.strengths}</h2>
           <ul className="mt-2 flex flex-wrap gap-2">
-            {(cl === "hi" ? sign.strengthsHi : sign.strengthsEn).map((s) => (
+            {(cl === "mr" ? sign.strengthsMr : cl === "hi" ? sign.strengthsHi : sign.strengthsEn).map((s) => (
               <li key={s} className={`rounded-full border px-3 py-1.5 text-[13px] font-semibold ${isDark ? "border-orange-900/50 bg-orange-950/30 text-orange-200" : "border-orange-200 bg-orange-50 text-[#b34700]"}`}>
                 {s}
               </li>
@@ -177,21 +198,21 @@ export default function SignPageContent({
         <section aria-label={t.career} className="mt-6">
           <h2 className="text-[20px] font-extrabold">{t.career}</h2>
           <p className={`mt-2 text-[16px] leading-relaxed ${body}`}>
-            {cl === "hi" ? sign.careerHi : sign.careerEn}
+            {cl === "mr" ? sign.careerMr : cl === "hi" ? sign.careerHi : sign.careerEn}
           </p>
         </section>
 
         <section aria-label={t.love} className="mt-6">
           <h2 className="text-[20px] font-extrabold">{t.love}</h2>
           <p className={`mt-2 text-[16px] leading-relaxed ${body}`}>
-            {cl === "hi" ? sign.loveHi : sign.loveEn}
+            {cl === "mr" ? sign.loveMr : cl === "hi" ? sign.loveHi : sign.loveEn}
           </p>
         </section>
 
         <section aria-label={t.health} className="mt-6">
           <h2 className="text-[20px] font-extrabold">{t.health}</h2>
           <p className={`mt-2 text-[16px] leading-relaxed ${body}`}>
-            {cl === "hi" ? sign.healthHi : sign.healthEn}
+            {cl === "mr" ? sign.healthMr : cl === "hi" ? sign.healthHi : sign.healthEn}
           </p>
         </section>
 
