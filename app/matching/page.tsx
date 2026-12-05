@@ -687,7 +687,7 @@ export default function MatchingPage() {
   // RENDER
   // ============================================================
   return (
-    <div className="min-h-screen bg-[#0f0c1a] text-white pb-28 relative overflow-x-hidden">
+    <div id="matching-page-root" className="min-h-screen bg-[#0f0c1a] text-white pb-28 relative overflow-x-hidden">
       {/* Ambient background glow */}
       <div className="pointer-events-none fixed inset-0 -z-0">
         <div className="absolute -top-32 -left-24 w-96 h-96 rounded-full bg-orange-500/10 blur-3xl" />
@@ -696,7 +696,7 @@ export default function MatchingPage() {
       </div>
 
       {/* HEADER */}
-      <div className="sticky top-0 z-40 bg-[#0f0c1a]/85 backdrop-blur-xl border-b border-white/10 px-4 py-3 flex items-center justify-between">
+      <div className="sticky top-0 z-40 bg-[#0f0c1a]/85 backdrop-blur-xl border-b border-white/10 px-4 py-3 flex items-center justify-between no-print">
         <div className="flex items-center gap-3">
           <button
             onClick={() => router.push("/")}
@@ -885,7 +885,7 @@ export default function MatchingPage() {
             </div>
           </>
         ) : (
-          <>
+          <div id="matching-result">
             {/* =====================================================
                 RESULT SECTION
             ===================================================== */}
@@ -1065,7 +1065,7 @@ export default function MatchingPage() {
             </div>
 
             <p className="text-center text-xs text-gray-500 mt-6">{t("disclaimer")}</p>
-          </>
+          </div>
         )}
 
         {/* FOOTER */}
