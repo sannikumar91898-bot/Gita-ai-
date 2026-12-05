@@ -1,5 +1,5 @@
 // lib/blog.ts — GitaTalk blog posts ka shared data (SEO Phase 1: Kundli +
-// Free Astrologer Chat + How to Read Your Kundli + Kundli Matching articles).
+// Free Astrologer Chat + How to Read Your Kundli + Kundli Matching + Shani Transit 2026 articles).
 // Ek hi file se aata hai: blog list page, article page, sitemap.
 // Isliye sitemap aur pages kabhi out-of-sync nahi hote.
 // Content GitaTalk ka apna hai — kisi competitor ka text copy nahi kiya gaya.
@@ -1107,6 +1107,198 @@ export const BLOG_POSTS: BlogPost[] = [
           { href: "/blog/talk-to-astrologer-for-free", label: "ज्योतिषी से फ्री में बात करें — पहली चैट FREE" },
           { href: "/astrologers/acharya-kriti", label: "आचार्य कृति — वैदिक और कुंडली विशेषज्ञ" },
           { href: "/astrologers/gita", label: "गीता — टैरो और प्रेम ज्योतिषी" },
+        ],
+      },
+    },
+  },
+  {
+    slug: "shani-transit-2026",
+    datePublished: "2026-12-05",
+    content: {
+      en: {
+        title: "Shani Transit 2026: What It Means for Your Rashi | GitaTalk",
+        description:
+          "Shani Transit 2026 — Saturn stays in Pisces all year (Lahiri ayanamsha), bringing patience, discipline and steady growth. What it means for Fire, Earth, Air and Water signs, 3 simple habits, and 5 FAQs.",
+        intro: [
+          "In Vedic astrology, Saturn (Shani) is known as the gentle teacher of patience, discipline, and meaningful growth. Throughout 2026, Saturn continues its peaceful journey through Pisces (Meena Rashi), a water sign associated with wisdom, compassion, and inner reflection.",
+          "This is a good time to bring stability into your life and to finish old, incomplete work calmly. This article explains what Saturn in Pisces means for each group of signs, in plain language — without fear, and with three simple habits that help you work with Saturn's energy instead of worrying about it.",
+        ],
+        sections: [
+          {
+            heading: "The Calm Energy of Saturn in 2026",
+            paragraphs: [
+              "Saturn in Pisces is a slow, steady energy. Pisces is a sign of wisdom, compassion and inner reflection, and Saturn here asks for patience rather than hurry: finish what you started, keep your promises, and let small, consistent steps do the work that rushing cannot.",
+              "By the Lahiri ayanamsha that Vedic astrology uses, Saturn stays in Pisces for the whole of 2026 — it does not change sign this year, and enters Aries on 3 June 2027. Within the year it turns retrograde from 27 July to 11 December 2026, still in Pisces, moving through different nakshatras to bring gradual growth. So the theme of the year is the same from January to December: steady discipline, emotional maturity, and completing past chapters with grace.",
+            ],
+          },
+          {
+            heading: "Fire Signs: Aries, Leo, Sagittarius",
+            paragraphs: [
+              "For Fire signs, this transit encourages channelizing high energy into thoughtful planning and steady progress. Instead of rushing, taking small and consistent steps brings lasting satisfaction.",
+            ],
+            bullets: [
+              "Aries (Mesh): Focus on mindful budgeting and personal rest to recharge your inner strength.",
+              "Leo (Simha): Deepen trust in close relationships and embrace positive personal transformation.",
+              "Sagittarius (Dhanu): Bring harmony to your home environment and build a strong foundation for family comfort.",
+            ],
+          },
+          {
+            heading: "Earth Signs: Taurus, Virgo, Capricorn",
+            paragraphs: [
+              "Earth signs naturally resonate with Saturn's grounded nature, making 2026 a year of practical achievements and supportive connections. Your steady hard work begins to blossom into reliable rewards.",
+            ],
+            bullets: [
+              "Taurus (Vrishabh): Expand your social circle and align with mentors who support your long-term dreams.",
+              "Virgo (Kanya): Strengthen partnerships through clear communication, patience, and mutual respect.",
+              "Capricorn (Makar): Express your ideas with confidence and enjoy new learning opportunities or short journeys.",
+            ],
+          },
+          {
+            heading: "Air & Water Signs: Gemini, Libra, Aquarius, Cancer, Scorpio, Pisces",
+            paragraphs: [
+              "Air and Water signs experience heightened intuition, emotional maturity, and clarity in their life purpose during this period.",
+            ],
+            bullets: [
+              "Gemini (Mithun) & Libra (Tula): Organize your daily routines and career goals with calm focus and healthy habits.",
+              "Aquarius (Kumbh) & Cancer (Kark): Nurture financial stability, higher wisdom, and meaningful family values.",
+              "Scorpio (Vrishchik) & Pisces (Meen): Embrace creative self-expression, emotional healing, and gentle self-discovery.",
+            ],
+          },
+          {
+            heading: "Simple Ways to Embrace Saturn's Blessings",
+            paragraphs: [
+              "Aligning with Saturn's positive energy requires simple, mindful habits rather than complex rituals. Practicing kindness, staying organized, and honoring your commitments naturally invite peace into your life.",
+            ],
+            bullets: [
+              "Mindful Routine: Maintain a balanced sleep schedule and keep your workspace clean and organized.",
+              "Selfless Kindness: Offer help, respect, or a listening ear to elders and those in need.",
+              "Quiet Reflection: Spend a few minutes each day in meditation, gratitude, or peaceful silence.",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "What is the main theme of Shani Transit 2026?",
+            a: "The main theme is emotional maturity, steady discipline, and completing past chapters with grace. This transit teaches us to move ahead in life with patience, discipline and calm.",
+          },
+          {
+            q: "Does Saturn change its zodiac sign in 2026?",
+            a: "No, Saturn remains in Pisces throughout the year, moving through different nakshatras to bring gradual growth. By the Lahiri ayanamsha, it enters Aries on 3 June 2027.",
+          },
+          {
+            q: "Is Saturn transit always difficult?",
+            a: "Not at all; Saturn rewards sincerity, patience, and honest effort with long-lasting stability and wisdom.",
+          },
+          {
+            q: "How does Saturn in Pisces affect mental peace?",
+            a: "Pisces is a spiritual sign, so Saturn here encourages letting go of worries and finding calm through meditation and faith.",
+          },
+          {
+            q: "What is the best daily habit during this transit?",
+            a: "Practicing gratitude, staying disciplined with your time, and speaking gently with others brings the best results.",
+          },
+        ],
+        ctaTitle: "First Kundli FREE",
+        ctaText:
+          "Make your Kundli and ask GitaTalk's human-like AI astrologers what Saturn in Pisces means for your own chart — your Lagna, your Moon sign, and the Dasha running now. Read your chart, then ask your question in the chat.",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "Free AI Kundli — how to make your chart" },
+          { href: "/blog/talk-to-astrologer-for-free", label: "Talk to an astrologer for free — first chat FREE" },
+          { href: "/blog/kundli-matching-guna-milan-explained", label: "Kundli Matching — Guna Milan explained" },
+          { href: "/astrologers/acharya-kriti", label: "Acharya Kriti — Vedic & Kundli specialist" },
+        ],
+      },
+      hi: {
+        title: "शनि गोचर 2026: किस राशि पर क्या असर? | GitaTalk",
+        description:
+          "शनि गोचर 2026 — लाहिरी अयनांश के अनुसार शनि पूरे साल मीन राशि में रहेंगे, धैर्य, अनुशासन और स्थिर विकास लेकर। अग्नि, पृथ्वी, वायु और जल राशियों पर क्या असर, 3 सरल आदतें, और 5 सवाल-जवाब।",
+        intro: [
+          "2026 में शनि देव मीन राशि में अपनी यात्रा जारी रखेंगे, जो हमें धैर्य, अनुशासन और आत्म-चिंतन की ओर ले जाती है। यह समय जीवन में स्थिरता लाने और पुराने अधूरे कामों को शांति से पूरा करने का एक सुंदर अवसर है।",
+          "वैदिक ज्योतिष में शनि को धैर्य, अनुशासन और सार्थक विकास का सौम्य गुरु माना जाता है। यह लेख सरल भाषा में समझाता है कि मीन राशि में शनि का हर राशि-समूह पर क्या मतलब है — बिना डर के, और उन तीन सरल आदतों के साथ जो शनि की ऊर्जा के साथ चलने में मदद करती हैं।",
+        ],
+        sections: [
+          {
+            heading: "2026 में शनि की शांत ऊर्जा",
+            paragraphs: [
+              "मीन राशि में शनि एक धीमी और स्थिर ऊर्जा है। मीन ज्ञान, करुणा और आत्म-चिंतन की राशि है, और यहाँ शनि जल्दबाजी के बजाय धैर्य माँगते हैं: जो शुरू किया है उसे पूरा करें, अपने वादे निभाएं, और छोटे-छोटे लगातार कदमों को वह काम करने दें जो जल्दबाजी नहीं कर सकती।",
+              "वैदिक ज्योतिष के लाहिरी अयनांश के अनुसार शनि पूरे 2026 में मीन राशि में ही रहेंगे — इस साल वे राशि नहीं बदलेंगे, और 3 जून 2027 को मेष राशि में प्रवेश करेंगे। साल के भीतर वे 27 जुलाई से 11 दिसंबर 2026 तक वक्री रहेंगे, तब भी मीन राशि में ही, अलग-अलग नक्षत्रों से गुज़रते हुए धीरे-धीरे विकास लाएंगे। इसलिए साल का संदेश जनवरी से दिसंबर तक एक ही है: स्थिर अनुशासन, भावनात्मक परिपक्वता, और पुराने अध्यायों को शांति से पूरा करना।",
+            ],
+          },
+          {
+            heading: "अग्नि तत्व राशियाँ: मेष, सिंह, धनु",
+            paragraphs: [
+              "अग्नि तत्व की राशियों के लिए यह गोचर अपनी ऊर्जा को सही दिशा में लगाने और धैर्य के साथ आगे बढ़ने की प्रेरणा देता है। जल्दबाजी के बजाय सोच-समझकर उठाए गए कदम आपको मानसिक शांति और सफलता देंगे।",
+            ],
+            bullets: [
+              "मेष: सोच-समझकर बजट बनाएं और अपनी भीतरी शक्ति को फिर से भरने के लिए आराम को समय दें।",
+              "सिंह: करीबी रिश्तों में भरोसा गहरा करें और सकारात्मक बदलाव को अपनाएं।",
+              "धनु: घर के माहौल में सामंजस्य लाएं और परिवार के सुख की मज़बूत नींव बनाएं।",
+            ],
+          },
+          {
+            heading: "पृथ्वी तत्व राशियाँ: वृषभ, कन्या, मकर",
+            paragraphs: [
+              "पृथ्वी तत्व की राशियों के लिए यह समय व्यावहारिक उपलब्धियों और अपनों के सहयोग से आगे बढ़ने का है। आपकी निरंतर मेहनत अब धीरे-धीरे सुखद परिणामों में बदलने लगेगी।",
+            ],
+            bullets: [
+              "वृषभ: अपना सामाजिक दायरा बढ़ाएं और उन मार्गदर्शकों से जुड़ें जो आपके लंबे समय के सपनों में साथ दें।",
+              "कन्या: साफ़ बातचीत, धैर्य और आपसी सम्मान से रिश्तों को मज़बूत करें।",
+              "मकर: अपने विचार आत्मविश्वास से कहें और सीखने के नए अवसरों या छोटी यात्राओं का आनंद लें।",
+            ],
+          },
+          {
+            heading: "वायु और जल तत्व राशियाँ: मिथुन, तुला, कुंभ, कर्क, वृश्चिक, मीन",
+            paragraphs: [
+              "वायु और जल तत्व की राशियों के लिए यह साल भावनात्मक परिपक्वता, रचनात्मकता और जीवन के उद्देश्य को समझने का है। अपने अंतर्मन की आवाज़ सुनें और शांति के साथ नए अवसरों का स्वागत करें।",
+            ],
+            bullets: [
+              "मिथुन और तुला: शांत मन से अपनी दिनचर्या और करियर के लक्ष्य व्यवस्थित करें, और स्वस्थ आदतें अपनाएं।",
+              "कुंभ और कर्क: आर्थिक स्थिरता, ऊँचे ज्ञान और परिवार के सार्थक मूल्यों को सहेजें।",
+              "वृश्चिक और मीन: रचनात्मक अभिव्यक्ति, भावनात्मक उपचार और सौम्य आत्म-खोज को अपनाएं।",
+            ],
+          },
+          {
+            heading: "शनि की कृपा पाने के सरल उपाय",
+            paragraphs: [
+              "शनि की सकारात्मक ऊर्जा से जुड़ने के लिए जटिल कर्मकांड नहीं, सरल और सचेत आदतें चाहिए। दया, व्यवस्था और वादों का पालन स्वाभाविक रूप से जीवन में शांति लाता है।",
+            ],
+            bullets: [
+              "नियमित दिनचर्या: संतुलित नींद रखें और अपना कार्यस्थल साफ़-सुथरा रखें।",
+              "निस्वार्थ सेवा: बड़ों और ज़रूरतमंदों की मदद करें, उनका सम्मान करें, या उनकी बात ध्यान से सुनें।",
+              "आत्म-चिंतन: हर दिन कुछ मिनट ध्यान, आभार या शांत मौन में बिताएं।",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "2026 के शनि गोचर का मुख्य संदेश क्या है?",
+            a: "यह गोचर हमें धैर्य, अनुशासन और शांति के साथ जीवन में आगे बढ़ने की सीख देता है। मुख्य संदेश है भावनात्मक परिपक्वता, स्थिर अनुशासन, और पुराने अध्यायों को शांति से पूरा करना।",
+          },
+          {
+            q: "क्या 2026 में शनि अपनी राशि बदलेंगे?",
+            a: "नहीं, पूरे साल शनि मीन राशि में ही रहेंगे और अपनी चाल बदलते हुए शुभ फल प्रदान करेंगे। लाहिरी अयनांश के अनुसार वे 3 जून 2027 को मेष राशि में प्रवेश करेंगे।",
+          },
+          {
+            q: "क्या शनि का गोचर हमेशा कठिन होता है?",
+            a: "बिल्कुल नहीं, शनि देव ईमानदारी और धैर्य से किए गए प्रयासों का हमेशा स्थायी और सुखद फल देते हैं।",
+          },
+          {
+            q: "मीन राशि में शनि मानसिक शांति को कैसे प्रभावित करते हैं?",
+            a: "मीन राशि अध्यात्म से जुड़ी है, इसलिए यहाँ शनि चिंता छोड़कर ध्यान और विश्वास के ज़रिए मानसिक शांति पाने में मदद करते हैं।",
+          },
+          {
+            q: "इस गोचर के दौरान सबसे अच्छी दैनिक आदत क्या है?",
+            a: "समय का सदुपयोग करना, आभार व्यक्त करना और सभी से प्रेमपूर्वक बात करना सबसे उत्तम आदत है।",
+          },
+        ],
+        ctaTitle: "पहली कुंडली FREE",
+        ctaText:
+          "अपनी कुंडली बनाएं और GitaTalk के human-like AI ज्योतिषियों से पूछें कि मीन राशि में शनि का आपकी अपनी कुंडली के लिए क्या मतलब है — आपका लग्न, आपकी चंद्र राशि, और अभी चल रही दशा। कुंडली पढ़ें, फिर चैट में अपना सवाल पूछें।",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "फ्री AI कुंडली — अपनी कुंडली कैसे बनाएं" },
+          { href: "/blog/talk-to-astrologer-for-free", label: "ज्योतिषी से फ्री में बात करें — पहली चैट FREE" },
+          { href: "/blog/kundli-matching-guna-milan-explained", label: "कुंडली मिलान — गुण मिलान समझें" },
+          { href: "/astrologers/acharya-kriti", label: "आचार्य कृति — वैदिक और कुंडली विशेषज्ञ" },
         ],
       },
     },

@@ -170,7 +170,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
-  // 9. Blog post: navagraha-simple-guide
+
+  // 9. Blog post: shani-transit-2026 (Shani Transit 2026)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogShaniTransitPath = "/blog/shani-transit-2026";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogShaniTransitPath}`,
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogShaniTransitPath}`,
+          hi: `${baseUrl}/hi${blogShaniTransitPath}`,
+          "x-default": `${baseUrl}/en${blogShaniTransitPath}`,
+        },
+      },
+    });
+  });
+
+  // 10. Blog post: navagraha-simple-guide
   // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
   // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
   const blogNavagrahaPostPath = "/blog/navagraha-simple-guide";
@@ -267,6 +288,6 @@ ASTROLOGERS.forEach((a) => {
   // 7. /terms अब 10-locale versions में ऊपर infoRoutes में है — bare
   // /en/terms entry हटाई गई (duplicate entry बनती थी)।
 
-  // Total: 180 + 120 + 50 + 10 (blog list) + 2 (Kundli blog post) + 2 (chat blog post) + 2 (how-to-read-your-kundli) + 2 (kundli-matching blog post) + 2 (navagraha-simple-guide blog post) = 370 URLs
+  // Total: 180 + 120 + 50 + 10 (blog list) + 2 (Kundli blog post) + 2 (chat blog post) + 2 (how-to-read-your-kundli) + 2 (kundli-matching blog post) + 2 (shani-transit-2026 blog post) + 2 (navagraha-simple-guide blog post) = 372 URLs
   return sitemapEntries;
 }
