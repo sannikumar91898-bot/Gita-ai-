@@ -2549,6 +2549,178 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     },
   },
+  // Kundli Matching Guide for Beginners — companion to the live technical
+  // article /blog/kundli-matching-guna-milan-explained (PR #21). That article
+  // is the full reference (8-koota table, score bands, Mangal/Nadi dosha);
+  // THIS article is the beginner guide: score kept to one short summary with
+  // a link to the full detail, and the real value is sections 3-5 (whole-chart
+  // balance, communication, daily habits). en + hi full content.
+  {
+    slug: "kundli-matching-guide",
+    datePublished: "2026-12-05",
+    content: {
+      en: {
+        title: "Kundli Matching Guide for Beginners: Beyond the Guna Score | GitaTalk",
+        description:
+          "A beginner's Kundli Matching guide — what the 36-guna score means in one page, and what matters more: the whole chart, honest communication, and small daily habits for a happy marriage.",
+        intro: [
+          "In Vedic tradition, Kundli Matching (Guna Milan) is a thoughtful way to understand how two individuals complement each other in temperament, values, communication, and emotional needs. Far from being a source of fear or rigid judgment, Kundli matching acts like a gentle conversation starter that helps couples and families build a supportive, respectful, and joyful marriage.",
+          "This guide is for beginners: it keeps the score part short — the full detail lives in our Guna Milan explained article — and spends its time on what the score cannot tell you: how the whole chart reads, how to talk about it together, and the small habits that make a marriage happy after the match is done.",
+        ],
+        sections: [
+          {
+            heading: "The True Purpose of Kundli Matching",
+            paragraphs: [
+              "In Vedic tradition, Kundli Matching (Guna Milan) is a thoughtful way to understand how two individuals complement each other in temperament, values, communication, and emotional needs. Far from being a source of fear or rigid judgment, Kundli matching acts like a gentle conversation starter that helps couples and families build a supportive, respectful, and joyful marriage.",
+            ],
+          },
+          {
+            heading: "The 36 Guna Score in Brief — and Where to Read the Full Detail",
+            paragraphs: [
+              "The traditional Ashtakoota system scores compatibility across eight kootas — Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot and Nadi — adding up to 36 guna. Traditionally, 18 or more is considered supportive. That is the whole score in one paragraph: this guide does not repeat the full table, because our detailed article already explains every koota, the score bands, and the two doshas people ask about most — Mangal Dosha and Nadi Dosha — with their classical cancellations.",
+              "Read that detailed guide first if you want the numbers: Kundli Matching — Guna Milan explained. Then come back here — because a good score is a beginning, not a marriage, and the rest of this guide is about everything the score cannot measure.",
+            ],
+          },
+          {
+            heading: "Beyond Gunas: Looking at the Whole Birth Chart",
+            paragraphs: [
+              "Experienced Vedic astrologers always emphasize that a Guna score is just one piece of a much brighter picture:",
+            ],
+            bullets: [
+              "Strength of Seventh House & Venus: Even if a point score is moderate, strong placements of Venus, Jupiter, and the seventh house bring deep affection and stability.",
+              "Planetary Balance: When one partner's chart brings patience where the other brings enthusiasm, they naturally balance and uplift each other.",
+            ],
+          },
+          {
+            heading: "Communication and Emotional Readiness",
+            paragraphs: [
+              "Astrology works hand-in-hand with open, honest conversations before and after marriage:",
+            ],
+            bullets: [
+              "Discussing Shared Goals: Talking calmly about family values, career dreams, finances, and lifestyle builds trust right from the beginning.",
+              "Mutual Respect & Empathy: Remembering that every person has a unique upbringing helps partners listen with patience and kindness.",
+            ],
+          },
+          {
+            heading: "Simple Habits for a Blissful Married Life",
+            paragraphs: [
+              "Once two lives unite, everyday warmth keeps the relationship blooming:",
+            ],
+            bullets: [
+              "Daily Appreciation & Gratitude: Expressing thanks for small acts of care nurtures joy and closeness every single day.",
+              "Peaceful Shared Rituals: Sharing morning tea, taking evening walks, or praying together creates lasting emotional peace at home.",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "How many Gunas are considered good in Kundli matching?",
+            a: "Traditionally, 18 or more Gunas out of 36 are considered supportive, though astrologers also evaluate the overall strength of both charts for a complete view. The full koota table and the score bands are explained in our detailed Guna Milan guide.",
+          },
+          {
+            q: "Can a couple have a happy marriage if their Guna score is below 18?",
+            a: "Yes, if the seventh house, Jupiter, Venus, and Moon signs share supportive placements, mutual understanding and respect still create a wonderful marriage.",
+          },
+          {
+            q: "Why are Moon signs used for Kundli matching?",
+            a: "Because the Moon represents emotions, mindset, and daily comfort, showing how naturally two partners understand and care for each other.",
+          },
+          {
+            q: "Is Kundli matching only about finding faults?",
+            a: "Not at all; its true purpose is to highlight strengths, understand temperament differences, and help couples build harmony with awareness.",
+          },
+          {
+            q: "What matters most after Kundli matching is done?",
+            a: "Honest communication, patience, mutual respect, and growing together with love and gratitude are what truly make a marriage flourish.",
+          },
+        ],
+        ctaTitle: "Free Kundli Matching",
+        ctaText:
+          "Explore more peaceful Kundli matching guides and free online astrology tools on GitaTalk. Your first 2 uses of every tool are FREE — no card, no per-minute meter. Match the two charts, read the score, then ask Acharya Kriti or Gita what it means for you in your first free chat.",
+        ctaLabel: "Ask in your first free chat",
+        relatedLinks: [
+          { href: "/blog/kundli-matching-guna-milan-explained", label: "Kundli Matching — Guna Milan explained: 36 guna" },
+          { href: "/blog/free-ai-kundli-online", label: "Free AI Kundli — how to make your chart" },
+          { href: "/astrologers/gita", label: "Gita — Tarot & Love astrologer" },
+          { href: "/astrologers/acharya-kriti", label: "Acharya Kriti — Vedic & Kundli specialist" },
+        ],
+      },
+      hi: {
+        title: "कुंडली मिलान गाइड: गुण मिलान से आगे — आपसी समझ और खुशहाल रिश्ते की नींव | GitaTalk",
+        description:
+          "कुंडली मिलान की शुरुआती गाइड — 36 गुणों का स्कोर एक पेज में, और उससे ज़्यादा ज़रूरी बातें: पूरी कुंडली का संतुलन, ईमानदार संवाद और सुखद विवाह की छोटी आदतें।",
+        intro: [
+          "वैदिक परंपरा में कुंडली मिलान (Kundli Matching) दो व्यक्तियों के स्वभाव, जीवन मूल्यों, संवाद शैली और भावनात्मक जरूरतों के तालमेल को समझने का एक सुंदर माध्यम है। यह किसी डर या कठोर निर्णय का विषय नहीं है, बल्कि एक ऐसा मार्गदर्शक है जो दोनों साथियों और परिवारों को एक-दूसरे की प्रकृति को समझकर एक खुशहाल, सम्मानजनक और प्रेमपूर्ण विवाह की नींव रखने में मदद करता है।",
+          "यह गाइड शुरुआती लोगों के लिए है: इसमें स्कोर वाला हिस्सा छोटा रखा गया है — पूरी जानकारी हमारे गुण मिलान वाले विस्तृत लेख में है — और ज़्यादा समय उन बातों पर दिया गया है जो स्कोर नहीं बता सकता: पूरी कुंडली कैसे पढ़ी जाती है, इस पर साथ में बात कैसे करें, और वे छोटी आदतें जो मिलान के बाद विवाह को सुखद बनाती हैं।",
+        ],
+        sections: [
+          {
+            heading: "कुंडली मिलान का वास्तविक और शांत उद्देश्य",
+            paragraphs: [
+              "वैदिक परंपरा में कुंडली मिलान (Kundli Matching) दो व्यक्तियों के स्वभाव, जीवन मूल्यों, संवाद शैली और भावनात्मक जरूरतों के तालमेल को समझने का एक सुंदर माध्यम है। यह किसी डर या कठोर निर्णय का विषय नहीं है, बल्कि एक ऐसा मार्गदर्शक है जो दोनों साथियों और परिवारों को एक-दूसरे की प्रकृति को समझकर एक खुशहाल, सम्मानजनक और प्रेमपूर्ण विवाह की नींव रखने में मदद करता है।",
+            ],
+          },
+          {
+            heading: "36 गुणों का स्कोर — संक्षेप में, और पूरी जानकारी कहाँ पढ़ें",
+            paragraphs: [
+              "पारंपरिक अष्टकूट प्रणाली में आठ कूटों — वर्ण, वश्य, तारा, योनि, ग्रह मैत्री, गण, भकूट और नाड़ी — के आधार पर कुल 36 गुणों में अनुकूलता देखी जाती है। पारंपरिक रूप से 36 में से 18 या उससे अधिक गुणों का मिलना अनुकूल माना जाता है। स्कोर की पूरी बात इतनी ही है: इस गाइड में पूरी तालिका दोहराई नहीं गई है, क्योंकि हमारे विस्तृत लेख में हर कूट, स्कोर के स्तर, और वे दो दोष जिनके बारे में लोग सबसे ज़्यादा पूछते हैं — मंगल दोष और नाड़ी दोष — उनके शास्त्रीय परिहार के साथ समझाए गए हैं।",
+              "अगर आपको संख्याएँ चाहिए, तो पहले वह विस्तृत गाइड पढ़ें: कुंडली मिलान — गुण मिलान समझें। फिर यहाँ लौटें — क्योंकि अच्छा स्कोर एक शुरुआत है, विवाह नहीं, और इस गाइड का बाकी हिस्सा उन सब बातों के बारे में है जिन्हें स्कोर नहीं माप सकता।",
+            ],
+          },
+          {
+            heading: "गुणों से आगे: पूरी कुंडली का संतुलन",
+            paragraphs: [
+              "अनुभवी ज्योतिषाचार्य सदैव यह बताते हैं कि केवल गुणों की संख्या ही सब कुछ नहीं होती, बल्कि पूरी कुंडली का संतुलन देखना अधिक महत्वपूर्ण है। यदि गुण मिलान के अंक मध्यम भी हों, लेकिन दोनों की कुंडली में सप्तम भाव, शुक्र और बृहस्पति शुभ स्थिति में हों, तो दांपत्य जीवन अत्यंत प्रेमपूर्ण और स्थिर रहता है। एक साथी का धैर्य दूसरे के उत्साह को संतुलित कर रिश्ते को पूर्ण बनाता है।",
+            ],
+          },
+          {
+            heading: "संवाद और भावनात्मक परिपक्वता का महत्व",
+            paragraphs: [
+              "ज्योतिषीय मिलान के साथ-साथ विवाह से पहले और बाद में खुला व ईमानदार संवाद रिश्ते को मजबूत बनाता है। पारिवारिक मूल्यों, करियर के सपनों, आर्थिक योजना और जीवनशैली पर शांत मन से चर्चा करना शुरुआत से ही गहरा विश्वास पैदा करता है। एक-दूसरे की परवरिश और विचारों का सम्मान करना हर छोटे अंतर को प्रेम में बदल देता है।",
+            ],
+          },
+          {
+            heading: "सुखद वैवाहिक जीवन की सरल दैनिक आदतें",
+            paragraphs: [
+              "विवाह के बाद रोजमर्रा की छोटी-छोटी अच्छी आदतें रिश्ते को सदाबहार रखती हैं। एक-दूसरे के छोटे प्रयासों की सराहना करना और कृतज्ञता व्यक्त करना हर दिन प्रेम और निकटता को बढ़ाता है। सुबह साथ बैठकर चाय पीना, शाम को टहलना या साथ मिलकर प्रार्थना करना घर में स्थायी शांति और आनंद का वातावरण बनाए रखता है।",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "कुंडली मिलान में कितने गुण मिलना शुभ माना जाता है?",
+            a: "पारंपरिक रूप से 36 में से 18 या उससे अधिक गुणों का मिलना अनुकूल माना जाता है, हालांकि संपूर्ण समझ के लिए दोनों कुंडलियों के अन्य शुभ योगों को भी देखा जाता है। पूरी कूट तालिका और स्कोर के स्तर हमारे विस्तृत गुण मिलान गाइड में समझाए गए हैं।",
+          },
+          {
+            q: "यदि गुण मिलान 18 से कम हो, तो क्या विवाह खुशहाल हो सकता है?",
+            a: "हाँ, यदि सप्तम भाव, बृहस्पति, शुक्र और चंद्र राशियों में शुभ तालमेल हो, तो आपसी समझ और सम्मान से अत्यंत खुशहाल वैवाहिक जीवन संभव है।",
+          },
+          {
+            q: "कुंडली मिलान के लिए चंद्र राशियों का उपयोग क्यों किया जाता है?",
+            a: "क्योंकि चंद्रमा भावनाओं, मानसिकता और दैनिक सहजता का प्रतीक है, जो यह दर्शाता है कि दो साथी एक-दूसरे को कितनी सहजता से समझते और संभालते हैं।",
+          },
+          {
+            q: "क्या कुंडली मिलान केवल दोष ढूंढने के लिए किया जाता है?",
+            a: "बिल्कुल नहीं; इसका वास्तविक उद्देश्य दोनों साथियों की खूबियों को उजागर करना, स्वभाव के अंतर को समझना और जागरूकता के साथ सामंजस्य बढ़ाना है।",
+          },
+          {
+            q: "कुंडली मिलान के बाद सबसे महत्वपूर्ण क्या होता है?",
+            a: "ईमानदार संवाद, धैर्य, आपसी सम्मान और प्रेम व कृतज्ञता के साथ आगे बढ़ना ही किसी भी विवाह को वास्तव में सफल और आनंदमय बनाता है।",
+          },
+        ],
+        ctaTitle: "फ्री कुंडली मिलान",
+        ctaText:
+          "GitaTalk पर और शांत कुंडली मिलान गाइड और फ्री ऑनलाइन ज्योतिष टूल देखें। हर टूल के पहले 2 उपयोग FREE हैं — कोई कार्ड नहीं, कोई प्रति-मिनट मीटर नहीं। दोनों कुंडलियों का मिलान करें, स्कोर देखें, फिर अपनी पहली फ्री चैट में आचार्य कृति या गीता से पूछें कि आपके लिए इसका क्या मतलब है।",
+        ctaLabel: "अपनी पहली फ्री चैट में पूछें",
+        relatedLinks: [
+          { href: "/blog/kundli-matching-guna-milan-explained", label: "कुंडली मिलान — गुण मिलान समझें: 36 गुण" },
+          { href: "/blog/free-ai-kundli-online", label: "फ्री AI कुंडली — अपनी कुंडली कैसे बनाएं" },
+          { href: "/astrologers/gita", label: "गीता — टैरो और प्रेम ज्योतिषी" },
+          { href: "/astrologers/acharya-kriti", label: "आचार्य कृति — वैदिक और कुंडली विशेषज्ञ" },
+        ],
+      },
+    },
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
