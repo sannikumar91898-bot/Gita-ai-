@@ -3952,6 +3952,188 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     },
   },
+  {
+    slug: "ghar-ka-vastu",
+    datePublished: "2026-12-05",
+    content: {
+      en: {
+        title: "Home Vastu: Simple Principles for Happiness, Peace and Positive Energy | GitaTalk",
+        description:
+          "Home Vastu explained simply — entrance and living room, Northeast corner and kitchen, bedroom rest and small daily habits — without fear or structural changes.",
+        intro: [
+          "In Vedic wisdom, Vastu Shastra is the gentle science of harmonizing our living spaces with nature's elements — sunlight, fresh air, water, earth, and open space. Rather than creating fear or requiring major structural changes, true Vastu simply invites cleanliness, natural brightness, and thoughtful organization so your home feels like a sanctuary of peace, health, and warmth.",
+          "At GitaTalk, our human-like AI astrologers explain Vastu and your home's energy in simple words, available 24x7 to help you understand what it means for your own Kundli.",
+        ],
+        sections: [
+          {
+            heading: "The Peaceful Essence of Vastu Shastra",
+            paragraphs: [
+              "In Vedic wisdom, Vastu Shastra is the gentle science of harmonizing our living spaces with nature's elements — sunlight, fresh air, water, earth, and open space. Rather than creating fear or requiring major structural changes, true Vastu simply invites cleanliness, natural brightness, and thoughtful organization so your home feels like a sanctuary of peace, health, and warmth.",
+            ],
+          },
+          {
+            heading: "Entrance & Living Room: Welcoming Positivity",
+            paragraphs: [
+              "The main entrance is the gateway through which fresh air, sunlight, and joyful energy enter your home every day:",
+            ],
+            bullets: [
+              "Bright & Clutter-Free Entrance: Keeping the main doorway clean, well-lit, and free from clutter creates an immediate sense of calm and welcome for family and guests alike.",
+              "Open & Airy Living Area: Arranging furniture neatly so natural light and breeze flow freely helps keep conversations warm, harmonious, and uplifting.",
+            ],
+          },
+          {
+            heading: "Northeast & Kitchen: Clarity and Nourishment",
+            paragraphs: [
+              "Two of the most important spaces in any home are the Northeast corner and the kitchen, which nurture mental clarity and physical vitality:",
+            ],
+            bullets: [
+              "Northeast Corner — Ishan Kon: Associated with morning sunlight and clarity, this direction is ideal for a quiet prayer space, meditation corner, indoor plants, or a study desk.",
+              "Kitchen — Agni Element: Keeping the kitchen clean, well-ventilated, and organized — traditionally in the Southeast — brings warmth, gratitude, and nourishing energy to family meals.",
+            ],
+          },
+          {
+            heading: "Bedroom & Rest: Deep Sleep and Emotional Harmony",
+            paragraphs: [
+              "A restful bedroom restores both body and mind after a busy day:",
+            ],
+            bullets: [
+              "Calm Colors & Soft Lighting: Choosing soothing, pastel tones and keeping the bedroom free from work clutter promotes deep, peaceful sleep.",
+              "Mindful Direction: Sleeping with your head toward the South or East aligns naturally with Earth's calming energy, helping you wake up refreshed and optimistic.",
+            ],
+          },
+          {
+            heading: "Simple Daily Habits to Enhance Home Vastu",
+            paragraphs: [
+              "Small, loving habits transform any house into a peaceful home without spending anything:",
+            ],
+            bullets: [
+              "Morning Sunlight & Fresh Air: Opening windows every morning to let fresh air and sunlight circulate naturally refreshes the entire space.",
+              "Plants, Fragrance & Gratitude: Nurturing green indoor plants, lighting a gentle lamp or natural incense in the evening, and speaking kindly at home invite lasting peace and abundance.",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "Do we need structural changes to improve Home Vastu?",
+            a: "Not at all; simple adjustments like decluttering, letting in natural light, keeping spaces clean, and adding indoor plants bring wonderful harmony.",
+          },
+          {
+            q: "Which direction is considered best for a prayer or meditation corner?",
+            a: "The Northeast (Ishan Kon) is ideal because it receives gentle morning sunlight and supports quiet focus and spiritual calm.",
+          },
+          {
+            q: "How does decluttering affect the energy of a home?",
+            a: "Clearing unused items allows fresh air and light to move freely, immediately making the mind feel lighter, calmer, and more organized.",
+          },
+          {
+            q: "What is the best direction for sleeping according to Vastu?",
+            a: "Sleeping with your head toward the South or East is considered most soothing and supportive for restful sleep and morning energy.",
+          },
+          {
+            q: "What is the simplest daily Vastu habit for family happiness?",
+            a: "Opening windows in the morning, keeping the entrance clean, lighting a lamp in the evening, and sharing meals with gratitude nurture lasting warmth.",
+          },
+        ],
+        ctaTitle: "First Chat FREE",
+        ctaText:
+          "Discover more peaceful Vedic living guides and home harmony tips on GitaTalk — make your Kundli and ask our human-like AI astrologers, 24x7.",
+        relatedLinks: [
+          { href: "/panchang", label: "Daily Panchang — today's tithi, nakshatra and muhurat" },
+          { href: "/blog/free-ai-kundli-online", label: "Free AI Kundli — how to make your Kundli" },
+          { href: "/blog/how-to-read-your-kundli", label: "How to Read Your Kundli — a simple guide" },
+          { href: "/astrologers/gargi-maa", label: "Gargi Maa — Spiritual and Vastu guide" },
+        ],
+      },
+      hi: {
+        title: "घर का वास्तु: सुख, शांति और सकारात्मक ऊर्जा के सरल सूत्र | GitaTalk",
+        description:
+          "घर का वास्तु सरल भाषा में — मुख्य द्वार और बैठक, ईशान कोण और रसोईघर, शयनकक्ष और छोटी दैनिक आदतें — बिना डर और बिना तोड़-फोड़ के।",
+        intro: [
+          "वैदिक ज्ञान परंपरा में वास्तु शास्त्र हमारे घर और प्रकृति के पाँच तत्वों — सूर्य का प्रकाश, ताजी हवा, जल, पृथ्वी और खुला आकाश — के बीच सामंजस्य बैठाने की एक सरल कला है। वास्तु का अर्थ किसी डर या घर में बड़ी तोड़-फोड़ से नहीं है, बल्कि स्वच्छता, प्राकृतिक रोशनी और व्यवस्थित जीवनशैली के माध्यम से घर को शांति, स्वास्थ्य और सुख का केंद्र बनाना है।",
+          "GitaTalk पर हमारे human-like AI एस्ट्रोलॉजर्स वास्तु और आपके घर की ऊर्जा को सरल शब्दों में समझाते हैं, ताकि आप 24x7 जान सकें कि वे आपकी अपनी कुंडली के लिए क्या मायने रखते हैं।",
+        ],
+        sections: [
+          {
+            heading: "वास्तु शास्त्र का वास्तविक और शांत अर्थ",
+            paragraphs: [
+              "वैदिक ज्ञान परंपरा में वास्तु शास्त्र हमारे घर और प्रकृति के पाँच तत्वों — सूर्य का प्रकाश, ताजी हवा, जल, पृथ्वी और खुला आकाश — के बीच सामंजस्य बैठाने की एक सरल कला है। वास्तु का अर्थ किसी डर या घर में बड़ी तोड़-फोड़ से नहीं है, बल्कि स्वच्छता, प्राकृतिक रोशनी और व्यवस्थित जीवनशैली के माध्यम से घर को शांति, स्वास्थ्य और सुख का केंद्र बनाना है।",
+            ],
+          },
+          {
+            heading: "मुख्य द्वार और बैठक: सकारात्मक ऊर्जा का स्वागत",
+            paragraphs: [
+              "घर का मुख्य द्वार वह स्थान है जहाँ से प्रतिदिन ताजी हवा, उजाला और सकारात्मक ऊर्जा भीतर आती है।",
+            ],
+            bullets: [
+              "स्वच्छ और रोशन प्रवेश द्वार: प्रवेश द्वार को साफ-सुथरा, रोशनीदार और अव्यवस्थित-रहित रखना पूरे परिवार के मन में उत्साह और सुकून लाता है।",
+              "खुला और हवादार बैठक कक्ष: फर्नीचर को इस तरह व्यवस्थित करना कि हवा और प्रकाश का प्रवाह बना रहे, घर में आपसी प्रेम और संवाद को मधुर बनाता है।",
+            ],
+          },
+          {
+            heading: "ईशान कोण और रसोईघर: स्पष्टता और पोषण",
+            paragraphs: [
+              "घर के दो सबसे महत्वपूर्ण हिस्से ईशान कोण और रसोईघर हैं, जो मानसिक स्पष्टता और शारीरिक स्वास्थ्य से जुड़े होते हैं।",
+            ],
+            bullets: [
+              "ईशान कोण - उत्तर-पूर्व दिशा: सुबह की कोमल धूप और शांति से जुड़ी यह दिशा शांत प्रार्थना, ध्यान कक्ष, अध्ययन की मेज या हरे पौधों के लिए आदर्श है।",
+              "रसोईघर - अग्नि तत्व: रसोई को साफ, हवादार और व्यवस्थित रखना — पारंपरिक रूप से दक्षिण-पूर्व में — भोजन में पोषण, प्रेम और सकारात्मक ऊर्जा का संचार करता है।",
+            ],
+          },
+          {
+            heading: "शयनकक्ष: गहरी नींद और मानसिक विश्राम",
+            paragraphs: [
+              "शयनकक्ष (बेडरूम) वह स्थान है जहाँ दिन भर की थकान के बाद शरीर और मन को विश्राम मिलता है।",
+            ],
+            bullets: [
+              "शांत रंग और सौम्य प्रकाश: कमरे में हल्के व शांत रंगों का उपयोग करना और अनावश्यक सामान न रखना गहरी व सुखद नींद में सहायक होता है।",
+              "सोने की अनुकूल दिशा: दक्षिण या पूर्व दिशा की ओर सिर करके सोना प्रकृति की शांत ऊर्जा के अनुकूल माना जाता है, जिससे सुबह मन तरोताजा और प्रसन्न रहता है।",
+            ],
+          },
+          {
+            heading: "घर की सकारात्मकता बढ़ाने के सरल दैनिक उपाय",
+            paragraphs: [
+              "बिना किसी खर्च के रोजमर्रा की छोटी-छोटी अच्छी आदतें किसी भी घर की ऊर्जा को पूरी तरह बदल सकती हैं।",
+            ],
+            bullets: [
+              "प्रातःकाल की धूप और ताजी हवा: प्रतिदिन सुबह खिड़कियां खोलकर ताजी हवा और धूप को भीतर आने देना पूरे वातावरण को शुद्ध कर देता है।",
+              "पौधे, सुगंध और कृतज्ञता: घर में हरे पौधे लगाना, संध्या के समय एक शांत दीपक या प्राकृतिक सुगंध जलाना और परिवार में प्रेमपूर्वक बात करना घर में स्थायी सुख, शांति और समृद्धि बनाए रखता है।",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "क्या घर का वास्तु सुधारने के लिए तोड़-फोड़ करना जरूरी है?",
+            a: "बिल्कुल नहीं; केवल साफ-सफाई रखने, प्राकृतिक रोशनी आने देने, सामान को व्यवस्थित करने और घर में हरे पौधे लगाने से ही अद्भुत सकारात्मकता आती है।",
+          },
+          {
+            q: "पूजा या ध्यान के स्थान के लिए कौन सी दिशा सबसे अच्छी मानी जाती है?",
+            a: "उत्तर-पूर्व दिशा (ईशान कोण) सर्वोत्तम मानी जाती है क्योंकि यहाँ सुबह की कोमल रोशनी आती है जो ध्यान, एकाग्रता और मानसिक शांति में सहायक होती है।",
+          },
+          {
+            q: "घर से अनावश्यक सामान हटाने का ऊर्जा पर क्या प्रभाव पड़ता है?",
+            a: "अनुपयोगी सामान हटाने से घर में ताजी हवा और प्रकाश का प्रवाह बढ़ता है, जिससे मन तुरंत हल्का, शांत और व्यवस्थित महसूस करता है।",
+          },
+          {
+            q: "वास्तु के अनुसार सोने के लिए सबसे अच्छी दिशा कौन सी है?",
+            a: "दक्षिण या पूर्व दिशा की ओर सिर करके सोना गहरी नींद और सुबह की सकारात्मक ऊर्जा के लिए सबसे अनुकूल माना जाता है।",
+          },
+          {
+            q: "परिवार की खुशी के लिए सबसे सरल दैनिक वास्तु आदत क्या है?",
+            a: "सुबह खिड़कियां खोलना, मुख्य द्वार को स्वच्छ रखना, शाम को दीपक जलाना और कृतज्ञता के साथ परिवार संग भोजन करना घर में स्थायी प्रेम बनाए रखता है।",
+          },
+        ],
+        ctaTitle: "पहली चैट FREE",
+        ctaText:
+          "GitaTalk पर और शांत वैदिक जीवन-मार्गदर्शन और घर की सामंजस्य युक्तियाँ पाएँ — अपनी कुंडली बनाएँ और हमारे human-like AI एस्ट्रोलॉजर्स से 24x7 पूछें।",
+        relatedLinks: [
+          { href: "/panchang", label: "आज का पंचांग — आज की तिथि, नक्षत्र और मुहूर्त" },
+          { href: "/blog/free-ai-kundli-online", label: "फ्री AI कुंडली — अपनी कुंडली कैसे बनाएं" },
+          { href: "/blog/how-to-read-your-kundli", label: "अपनी कुंडली कैसे पढ़ें — सरल गाइड" },
+          { href: "/astrologers/gargi-maa", label: "गार्गी माँ — आध्यात्मिक और वास्तु मार्गदर्शक" },
+        ],
+      },
+    },
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
