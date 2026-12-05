@@ -5,12 +5,14 @@ import { getUser } from "@/auth";
 import { db } from "@/index";
 import { payments } from "@/schema";
 
-// 🔥 Packs stay as-is: 11 / 21 / 51 / 101 / 121 / 151. Guru Dakshina
-// allows ANY whole-rupee amount from ₹1 to ₹1,00,000 (e.g. ₹101 /
-// ₹501 / ₹1001 / ₹1100 / ₹5000, when a prediction comes true and the
-// user wants to give out of gratitude). The 10% bonus on ₹51+ is
-// computed from the amount itself in verify + webhook, so custom
-// amounts are credited correctly with no other change. 🔥
+// Recharge packs stay as-is: 11 / 21 / 51 / 101 / 121 / 151. Guru
+// Dakshina is NO longer paid through this route — it has its own
+// /api/dakshina/* flow and its own ledger (SANNI 2026-12-05), so a
+// donation can never be credited to the wallet by mistake. The
+// 1–1,00,000 range below is kept only for backwards compatibility
+// with older clients; the wallet page only sends pack amounts here.
+// The 10% bonus on ₹51+ is computed from the amount itself in
+// verify + webhook, so packs are credited correctly with no change.
 
 export async function POST(req: Request) {
   try {
@@ -29,8 +31,10 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Payment gateway config missing." }, { status: 500 });
     }
 
-    // 3. Parse and Validate Amount — a pack amount, or any whole-rupee
-    // Guru Dakshina amount between ₹1 and ₹1,00,000.
+    // 3. Parse and Validate Amount — a recharge pack amount. The
+    // 1–1,00,000 range is kept for backwards compatibility with older
+    // clients (Dakshina used to come through here); the wallet page
+    // only sends pack amounts now.
     const { amount } = await req.json();
     const amountNum = Number(amount);
     const isValidAmount =

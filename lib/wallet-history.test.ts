@@ -4,6 +4,7 @@ import {
   creditedPaise,
   mergeHistory,
   type ChargeRow,
+  type DakshinaRow,
   type RechargeRow,
 } from "./wallet-history";
 
@@ -60,4 +61,34 @@ test("mergeHistory: respects the limit", () => {
     createdAt: new Date(Date.UTC(2026, 11, 1, 0, 0, i)),
   }));
   assert.equal(mergeHistory([], charges).length, 50);
+});
+
+test("mergeHistory: dakshina donation shows as given-away, never credited", () => {
+  const donations: DakshinaRow[] = [
+    { id: "d1", amountPaise: 100000, paidAt: new Date("2026-12-05T10:00:00Z"), createdAt: new Date("2026-12-05T09:00:00Z") },
+  ];
+  const out = mergeHistory([], [], donations);
+  assert.equal(out.length, 1);
+  assert.equal(out[0].id, "dak-d1");
+  assert.equal(out[0].kind, "dakshina");
+  // Negative (money given away), NO 10% bonus math on ₹1000.
+  assert.equal(out[0].amountPaise, -100000);
+  assert.equal(out[0].balanceAfterPaise, null);
+  assert.equal(out[0].createdAt, "2026-12-05T10:00:00.000Z");
+});
+
+test("mergeHistory: donation sorts newest-first with recharges and charges", () => {
+  const recharges: RechargeRow[] = [
+    { id: "p1", amountPaise: 5100, paidAt: new Date("2026-12-01T10:00:00Z"), createdAt: new Date("2026-12-01T09:00:00Z") },
+  ];
+  const donations: DakshinaRow[] = [
+    { id: "d1", amountPaise: 50000, paidAt: new Date("2026-12-03T10:00:00Z"), createdAt: new Date("2026-12-03T09:00:00Z") },
+  ];
+  const out = mergeHistory(recharges, [], donations);
+  assert.deepEqual(
+    out.map((i) => i.id),
+    ["dak-d1", "pay-p1"]
+  );
+  // Recharge still shows credited amount (pack + bonus); donation does not.
+  assert.equal(out[1].amountPaise, 5600);
 });

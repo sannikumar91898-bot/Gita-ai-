@@ -216,20 +216,39 @@ export function kundliWorryQuestion(lang: string | null | undefined): string {
 
 /** One-line reassurance shown before the chart — never a verdict, never fear. */
 const REASSURANCE: Record<KundliCopyLang, string> = {
-  hi: "आपकी कुंडली गणना से बनी है — इसमें कोई अंदाज़ा नहीं है। पहले इसे आराम से देखें, फिर एक-एक करके समझते हैं।",
-  hinglish: "Aapki kundli calculation se bani hai — isme koi andaza nahi hai. Pehle ise aaram se dekhein, phir ek-ek karke samajhte hain.",
-  en: "Your Kundli is made from calculation — nothing here is a guess. Look at it calmly first, then we will understand it one step at a time.",
-  te: "మీ Kundli లెక్క నుండి తయారవుతుంది — ఇక్కడ ఏదీ ఊహ కాదు. ముందు దాన్ని ప్రశాంతంగా చూడండి, తర్వాత ఒక్కో అడుగుగా అర్థం చేసుకుందాం.",
-  ta: "உங்கள் Kundli கணக்கிலிருந்து உருவாக்கப்படுகிறது — இங்கு எதுவும் யூகம் இல்லை. முதலில் அதை அமைதியாகப் பாருங்கள், பிறகு ஒவ்வொரு படியாகப் புரிந்துகொள்வோம்.",
-  kn: "ನಿಮ್ಮ Kundli ಲೆಕ್ಕದಿಂದ ತಯಾರಾಗುತ್ತದೆ — ಇಲ್ಲಿ ಯಾವುದೂ ಊಹೆಯಲ್ಲ. ಮೊದಲು ಅದನ್ನು ಶಾಂತವಾಗಿ ನೋಡಿ, ಆಮೇಲೆ ಒಂದೊಂದೇ ಹೆಜ್ಜೆಯಾಗಿ ಅರ್ಥಮಾಡಿಕೊಳ್ಳೋಣ.",
-  bn: "আপনার Kundli হিসাব থেকে তৈরি হয় — এখানে কিছুই আন্দাজ নয়। প্রথমে শান্তভাবে দেখুন, তারপর এক ধাপ এক ধাপ করে বুঝে নেব।",
-  mr: "तुमची Kundli मोजणीतून तयार होते — इथे काहीही अंदाज नाही. आधी ती शांतपणे बघा, मग एकेक पाऊल समजून घेऊ.",
-  gu: "તમારી Kundli ગણતરીથી બને છે — અહીં કંઈ અંદાજ નથી. પહેલા તેને શાંતિથી જુઓ, પછી એક પછી એક પગલું સમજીએ.",
-  ml: "നിങ്ങളുടെ Kundli കണക്കുകൂട്ടലിൽ നിന്നാണ് ഉണ്ടാകുന്നത് — ഇവിടെ ഒന്നും ഊഹമല്ല. ആദ്യം അത് ശാന്തമായി നോക്കൂ, പിന്നെ ഓരോ ഘട്ടമായി മനസ്സിലാക്കാം.",
+  hi: "GitaTalk — aapka apna Vedic jyotishi, jo aapko insaan ki tarah samajhta hai। Aapki Kundli khagoliya ganana (astronomy-engine), Lahiri ayanamsha aur Vimshottari Dasha se bani hai — Lagna, Chandra Rashi, Nakshatra aur Dasha, sab saaf shabdon mein। Isse aap apne grah, dasha aur sawaalon ko saaf samajh sakte hain — aur aage ka rasta chun sakte hain।",
+  hinglish: "GitaTalk — aapka apna Vedic jyotishi, jo aapko insaan ki tarah samajhta hai. Aapki Kundli khagoliya ganana (astronomy-engine), Lahiri ayanamsha aur Vimshottari Dasha se bani hai — Lagna, Moon Sign, Nakshatra aur Dasha, sab saaf shabdon mein. Isse aap apne grah, dasha aur sawaalon ko saaf samajh sakte hain — aur aage ka rasta chun sakte hain.",
+  en: "GitaTalk — your own Vedic astrologer, who understands you like a human. Your Kundli is calculated with the astronomy engine, Lahiri ayanamsha and Vimshottari Dasha — Lagna, Moon Sign, Nakshatra and Dasha, all in simple words. With it, you can clearly understand your planets, your dasha and your questions — and choose the way ahead.",
+  te: "GitaTalk — మీ సొంత Vedic జ్యోతిషి, మిమ్మల్ని మనిషిలా అర్థం చేసుకుంటుంది. మీ Kundli ఖగోళ గణన (astronomy-engine), Lahiri ayanamsha మరియు Vimshottari Dasha తో తయారైంది — Lagna, Moon Sign, Nakshatra మరియు Dasha, అన్నీ సులభమైన మాటల్లో. దీనితో మీ గ్రహాలు, దశ మరియు మీ ప్రశ్నలను స్పష్టంగా అర్థం చేసుకోవచ్చు — ముందుకు వెళ్ళే దారిని ఎంచుకోవచ్చు.",
+  ta: "GitaTalk — உங்கள் சொந்த Vedic ஜோதிடர், உங்களை ஒரு மனிதரைப் போல புரிந்துகொள்கிறார். உங்கள் Kundli வானியல் கணக்கீடு (astronomy-engine), Lahiri ayanamsha மற்றும் Vimshottari Dasha மூலம் உருவாக்கப்பட்டது — Lagna, Moon Sign, Nakshatra மற்றும் Dasha, அனைத்தும் எளிய வார்த்தைகளில். இதன் மூலம் உங்கள் கிரகங்கள், தசா மற்றும் உங்கள் கேள்விகளைத் தெளிவாகப் புரிந்துகொண்டு, முன்னோக்கிய பாதையைத் தேர்வு செய்யலாம்.",
+  kn: "GitaTalk — ನಿಮ್ಮ ಸ್ವಂತ Vedic ಜ್ಯೋತಿಷಿ, ನಿಮ್ಮನ್ನು ಮನುಷ್ಯನಂತೆ ಅರ್ಥಮಾಡಿಕೊಳ್ಳುತ್ತಾರೆ. ನಿಮ್ಮ Kundli ಖಗೋಳ ಗಣನೆ (astronomy-engine), Lahiri ayanamsha ಮತ್ತು Vimshottari Dasha ದಿಂದ ತಯಾರಾಗಿದೆ — Lagna, Moon Sign, Nakshatra ಮತ್ತು Dasha, ಎಲ್ಲವೂ ಸರಳ ಪದಗಳಲ್ಲಿ. ಇದರಿಂದ ನಿಮ್ಮ ಗ್ರಹಗಳು, ದಶೆ ಮತ್ತು ನಿಮ್ಮ ಪ್ರಶ್ನೆಗಳನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ಅರ್ಥಮಾಡಿಕೊಂಡು, ಮುಂದಿನ ದಾರಿಯನ್ನು ಆಯ್ಕೆ ಮಾಡಬಹುದು.",
+  bn: "GitaTalk — আপনার নিজের Vedic জ্যোতিষী, যিনি আপনাকে মানুষের মতো বোঝেন। আপনার Kundli জ্যোতির্বিজ্ঞান গণনা (astronomy-engine), Lahiri ayanamsha এবং Vimshottari Dasha দিয়ে তৈরি — Lagna, Moon Sign, Nakshatra এবং Dasha, সব সহজ কথায়। এর মাধ্যমে আপনি আপনার গ্রহ, দশা এবং প্রশ্নগুলো স্পষ্টভাবে বুঝতে পারবেন — আর সামনের পথ বেছে নিতে পারবেন।",
+  mr: "GitaTalk — तुमचा स्वतःचा Vedic ज्योतिषी, जो तुम्हाला माणसासारखा समजून घेतो। तुमची Kundli खगोलशास्त्रीय गणना (astronomy-engine), Lahiri ayanamsha आणि Vimshottari Dasha ने बनली आहे — Lagna, Chandra Rashi, Nakshatra आणि Dasha, सगळं सोप्या शब्दांत। यातून तुमचे ग्रह, दशा आणि तुमचे प्रश्न स्पष्ट समजतील — आणि पुढचा रस्ता निवडता येईल।",
+  gu: "GitaTalk — તમારા પોતાના Vedic જ્યોતિષી, જે તમને માણસની જેમ સમજે છે. તમારી Kundli ખગોળશાસ્ત્રીય ગણતરી (astronomy-engine), Lahiri ayanamsha અને Vimshottari Dasha થી બની છે — Lagna, Moon Sign, Nakshatra અને Dasha, બધું સરળ શબ્દોમાં. આનાથી તમારા ગ્રહો, દશા અને તમારા પ્રશ્નો સ્પષ્ટ સમજાશે — અને આગળનો રસ્તો પસંદ કરી શકશો.",
+  ml: "GitaTalk — നിങ്ങളുടെ സ്വന്തം Vedic ജ്യോതിഷി, നിങ്ങളെ ഒരു മനുഷ്യനെപ്പോലെ മനസ്സിലാക്കുന്നു. നിങ്ങളുടെ Kundli ജ്യോതിശാസ്ത്ര ഗണന (astronomy-engine), Lahiri ayanamsha, Vimshottari Dasha എന്നിവയാൽ തയ്യാറാക്കിയതാണ് — Lagna, Moon Sign, Nakshatra, Dasha, എല്ലാം ലളിതമായ വാക്കുകളിൽ. ഇതിലൂടെ നിങ്ങളുടെ ഗ്രഹങ്ങൾ, ദശ, ചോദ്യങ്ങൾ എന്നിവ വ്യക്തമായി മനസ്സിലാക്കാം — മുന്നോട്ടുള്ള വഴി തിരഞ്ഞെടുക്കാം.",
 };
 
 export function kundliReassurance(lang: string | null | undefined): string {
   return REASSURANCE[resolveKundliCopyLang(lang)];
+}
+
+/** PDF branding — printed at the end of the Kundli result (and shown
+ * subtly on screen), so the PDF says who made it: GitaTalk, gitatalk.in. */
+const PDF_CREDIT: Record<KundliCopyLang, string> = {
+  hi: "Ye Kundli GitaTalk dwara taiyar ki gayi hai — gitatalk.in",
+  hinglish: "Ye Kundli GitaTalk dwara taiyar ki gayi hai — gitatalk.in",
+  en: "This Kundli was prepared by GitaTalk — gitatalk.in",
+  te: "ఈ Kundli GitaTalk ద్వారా తయారు చేయబడింది — gitatalk.in",
+  ta: "இந்த Kundli GitaTalk-ஆல் தயாரிக்கப்பட்டது — gitatalk.in",
+  kn: "ಈ Kundli ಯನ್ನು GitaTalk ತಯಾರಿಸಿದೆ — gitatalk.in",
+  bn: "এই Kundli GitaTalk দ্বারা তৈরি — gitatalk.in",
+  mr: "ही Kundli GitaTalk ने तयार केली आहे — gitatalk.in",
+  gu: "આ Kundli GitaTalk દ્વારા તૈયાર કરવામાં આવી છે — gitatalk.in",
+  ml: "ഈ Kundli GitaTalk തയ്യാറാക്കിയതാണ് — gitatalk.in",
+};
+
+export function kundliPdfCredit(lang: string | null | undefined): string {
+  return PDF_CREDIT[resolveKundliCopyLang(lang)];
 }
 
 /** Exactly ONE next step — from the worry first. */
@@ -458,7 +477,7 @@ export function kundliFaq(lang: string | null | undefined): {
     return {
       introTitle: "Free Online Kundli — अपनी जन्म कुंडली बनाएं",
       introBody:
-        "जन्म कुंडली आपके जन्म के समय ग्रहों की स्थिति का नक्शा है — लग्न, चंद्र राशि, नक्षत्र और दशा। GitaTalk की कुंडली गणना से बनती है, अंदाज़े से नहीं। अपनी कुंडली बनाएं और समझें कि आपके ग्रह क्या कह रहे हैं।",
+        "जन्म कुंडली आपके जन्म के समय ग्रहों की स्थिति का नक्शा है — लग्न, चंद्र राशि, नक्षत्र और दशा। GitaTalk की कुंडली खगोलीय गणना (astronomy-engine), Lahiri ayanamsha और Vimshottari Dasha से बनती है। अपनी कुंडली बनाएं और समझें कि आपके ग्रह क्या कह रहे हैं।",
       faqTitle,
       faqs: [
         {
@@ -482,7 +501,7 @@ export function kundliFaq(lang: string | null | undefined): {
     return {
       introTitle: "Free Online Kundli — Apni Janam Kundli Banayein",
       introBody:
-        "Janam Kundli aapke janm ke samay grahon ki sthiti ka naksha hai — Lagna, Moon Sign, Nakshatra aur Dasha. GitaTalk ki kundli calculation se banti hai, andaze se nahi. Apni kundli banayein aur samjhein aapke grah kya keh rahe hain.",
+        "Janam Kundli aapke janm ke samay grahon ki sthiti ka naksha hai — Lagna, Moon Sign, Nakshatra aur Dasha. GitaTalk ki Kundli khagoliya ganana (astronomy-engine), Lahiri ayanamsha aur Vimshottari Dasha se banti hai. Apni kundli banayein aur samjhein aapke grah kya keh rahe hain.",
       faqTitle,
       faqs: [
         {
@@ -506,7 +525,7 @@ export function kundliFaq(lang: string | null | undefined): {
     return {
       introTitle: "Free Online Kundli — మీ Birth Chart ని Generate చేయండి",
       introBody:
-        "Birth chart అంటే మీ పుట్టిన క్షణంలో planets యొక్క map — Lagna, Moon Sign, Nakshatra మరియు Dasha. GitaTalk Kundli లెక్క నుండి తయారవుతుంది, ఊహ నుండి కాదు. మీ Kundli ని generate చేసి, మీ planets ఏం చెబుతున్నాయో అర్థం చేసుకోండి.",
+        "Birth chart అంటే మీ పుట్టిన క్షణంలో planets యొక్క map — Lagna, Moon Sign, Nakshatra మరియు Dasha. GitaTalk Kundli ఖగోళ గణన (astronomy-engine), Lahiri ayanamsha మరియు Vimshottari Dasha తో తయారవుతుంది. మీ Kundli ని generate చేసి, మీ planets ఏం చెబుతున్నాయో అర్థం చేసుకోండి.",
       faqTitle,
       faqs: [
         {
@@ -530,7 +549,7 @@ export function kundliFaq(lang: string | null | undefined): {
     return {
       introTitle: "Free Online Kundli — உங்கள் Birth Chart-ஐ Generate செய்யுங்கள்",
       introBody:
-        "Birth chart என்பது உங்கள் பிறந்த நேரத்தில் planets இருந்த நிலையின் map — Lagna, Moon Sign, Nakshatra மற்றும் Dasha. GitaTalk Kundli கணக்கிலிருந்து உருவாக்கப்படுகிறது, யூகத்திலிருந்து அல்ல. உங்கள் Kundli-யை generate செய்து, உங்கள் planets என்ன சொல்கின்றன என்று புரிந்துகொள்ளுங்கள்.",
+        "Birth chart என்பது உங்கள் பிறந்த நேரத்தில் planets இருந்த நிலையின் map — Lagna, Moon Sign, Nakshatra மற்றும் Dasha. GitaTalk Kundli வானியல் கணக்கீடு (astronomy-engine), Lahiri ayanamsha மற்றும் Vimshottari Dasha மூலம் உருவாக்கப்படுகிறது. உங்கள் Kundli-யை generate செய்து, உங்கள் planets என்ன சொல்கின்றன என்று புரிந்துகொள்ளுங்கள்.",
       faqTitle,
       faqs: [
         {
@@ -554,7 +573,7 @@ export function kundliFaq(lang: string | null | undefined): {
     return {
       introTitle: "Free Online Kundli — ನಿಮ್ಮ Birth Chart Generate ಮಾಡಿ",
       introBody:
-        "Birth chart ಎಂದರೆ ನಿಮ್ಮ ಜನನದ ಕ್ಷಣದಲ್ಲಿ planets ಇದ್ದ ಸ್ಥಾನಗಳ map — Lagna, Moon Sign, Nakshatra ಮತ್ತು Dasha. GitaTalk Kundli ಲೆಕ್ಕದಿಂದ ತಯಾರಾಗುತ್ತದೆ, ಊಹೆಯಿಂದಲ್ಲ. ನಿಮ್ಮ Kundli generate ಮಾಡಿ, ನಿಮ್ಮ planets ಏನು ಹೇಳುತ್ತಿವೆ ಎಂದು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ.",
+        "Birth chart ಎಂದರೆ ನಿಮ್ಮ ಜನನದ ಕ್ಷಣದಲ್ಲಿ planets ಇದ್ದ ಸ್ಥಾನಗಳ map — Lagna, Moon Sign, Nakshatra ಮತ್ತು Dasha. GitaTalk Kundli ಖಗೋಳ ಗಣನೆ (astronomy-engine), Lahiri ayanamsha ಮತ್ತು Vimshottari Dasha ದಿಂದ ತಯಾರಾಗುತ್ತದೆ. ನಿಮ್ಮ Kundli generate ಮಾಡಿ, ನಿಮ್ಮ planets ಏನು ಹೇಳುತ್ತಿವೆ ಎಂದು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ.",
       faqTitle,
       faqs: [
         {
@@ -578,7 +597,7 @@ export function kundliFaq(lang: string | null | undefined): {
     return {
       introTitle: "Free Online Kundli — আপনার Birth Chart তৈরি করুন",
       introBody:
-        "Birth chart হলো আপনার জন্মের মুহূর্তে planets-এর অবস্থানের map — Lagna, Moon Sign, Nakshatra এবং Dasha। GitaTalk-এর Kundli হিসাব থেকে তৈরি হয়, আন্দাজ থেকে নয়। আপনার Kundli generate করুন এবং আপনার planets কী বলছে, তা বুঝে নিন।",
+        "Birth chart হলো আপনার জন্মের মুহূর্তে planets-এর অবস্থানের map — Lagna, Moon Sign, Nakshatra এবং Dasha। GitaTalk-এর Kundli জ্যোতির্বিজ্ঞান গণনা (astronomy-engine), Lahiri ayanamsha এবং Vimshottari Dasha দিয়ে তৈরি হয়। আপনার Kundli generate করুন এবং আপনার planets কী বলছে, তা বুঝে নিন।",
       faqTitle,
       faqs: [
         {
@@ -602,7 +621,7 @@ export function kundliFaq(lang: string | null | undefined): {
     return {
       introTitle: "Free Online Kundli — तुमचा Birth Chart तयार करा",
       introBody:
-        "Birth chart म्हणजे तुमच्या जन्माच्या क्षणी planets च्या स्थानांचा नकाशा — Lagna, Moon Sign, Nakshatra आणि Dasha. GitaTalk ची Kundli मोजणीतून तयार होते, अंदाजातून नाही. तुमची Kundli generate करा आणि तुमचे planets काय सांगत आहेत ते समजून घ्या.",
+        "Birth chart म्हणजे तुमच्या जन्माच्या क्षणी planets च्या स्थानांचा नकाशा — Lagna, Moon Sign, Nakshatra आणि Dasha. GitaTalk ची Kundli खगोलशास्त्रीय गणना (astronomy-engine), Lahiri ayanamsha आणि Vimshottari Dasha ने तयार होते. तुमची Kundli generate करा आणि तुमचे planets काय सांगत आहेत ते समजून घ्या.",
       faqTitle,
       faqs: [
         {
@@ -626,7 +645,7 @@ export function kundliFaq(lang: string | null | undefined): {
     return {
       introTitle: "Free Online Kundli — તમારો Birth Chart બનાવો",
       introBody:
-        "Birth chart એટલે તમારા જન્મની ક્ષણે planets ની સ્થિતિનો નકશો — Lagna, Moon Sign, Nakshatra અને Dasha. GitaTalk ની Kundli ગણતરીથી બને છે, અંદાજથી નહીં. તમારી Kundli generate કરો અને તમારા planets શું કહે છે તે સમજો.",
+        "Birth chart એટલે તમારા જન્મની ક્ષણે planets ની સ્થિતિનો નકશો — Lagna, Moon Sign, Nakshatra અને Dasha. GitaTalk ની Kundli ખગોળશાસ્ત્રીય ગણતરી (astronomy-engine), Lahiri ayanamsha અને Vimshottari Dasha થી બને છે. તમારી Kundli generate કરો અને તમારા planets શું કહે છે તે સમજો.",
       faqTitle,
       faqs: [
         {
@@ -650,7 +669,7 @@ export function kundliFaq(lang: string | null | undefined): {
     return {
       introTitle: "Free Online Kundli — നിങ്ങളുടെ Birth Chart ഉണ്ടാക്കൂ",
       introBody:
-        "Birth chart എന്നത് നിങ്ങളുടെ ജനന നിമിഷത്തിൽ planets ന്റെ സ്ഥാനങ്ങളുടെ map ആണ് — Lagna, Moon Sign, Nakshatra, Dasha. GitaTalk ന്റെ Kundli കണക്കുകൂട്ടലിൽ നിന്നാണ് ഉണ്ടാകുന്നത്, ഊഹത്തിൽ നിന്നല്ല. നിങ്ങളുടെ Kundli generate ചെയ്ത്, നിങ്ങളുടെ planets എന്താണ് പറയുന്നതെന്ന് മനസ്സിലാക്കൂ.",
+        "Birth chart എന്നത് നിങ്ങളുടെ ജനന നിമിഷത്തിൽ planets ന്റെ സ്ഥാനങ്ങളുടെ map ആണ് — Lagna, Moon Sign, Nakshatra, Dasha. GitaTalk ന്റെ Kundli ജ്യോതിശാസ്ത്ര ഗണന (astronomy-engine), Lahiri ayanamsha, Vimshottari Dasha എന്നിവയാൽ ഉണ്ടാകുന്നു. നിങ്ങളുടെ Kundli generate ചെയ്ത്, നിങ്ങളുടെ planets എന്താണ് പറയുന്നതെന്ന് മനസ്സിലാക്കൂ.",
       faqTitle,
       faqs: [
         {
@@ -673,7 +692,7 @@ export function kundliFaq(lang: string | null | undefined): {
   return {
     introTitle: "Free Online Kundli — Generate Your Birth Chart",
     introBody:
-      "A birth chart is a map of the planets at the moment of your birth — Lagna, Moon Sign, Nakshatra and Dasha. GitaTalk's Kundli is made from calculation, not from guessing. Generate your Kundli and understand what your planets are saying.",
+      "A birth chart is a map of the planets at the moment of your birth — Lagna, Moon Sign, Nakshatra and Dasha. GitaTalk's Kundli is calculated with the astronomy engine, Lahiri ayanamsha and Vimshottari Dasha. Generate your Kundli and understand what your planets are saying.",
     faqTitle,
     faqs: [
       {
