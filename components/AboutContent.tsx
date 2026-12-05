@@ -29,6 +29,13 @@
 // no phone, no home address, no village, no email, no DOB,
 // no founding date, no company registration claim.
 // "Company" ka matlab GitaTalk brand/team hai — registered-company claim nahi.
+// 2026-12-05 ~14:51 IST (SANNI): poori tareef + premium tone, sirf sachhi
+// baaton se — human-like AI (sunta hai, psychology samajhta hai, motivate
+// karta hai), astronomy-engine + Lahiri + Vimshottari, free-first, 10
+// bhashayein, lakshya India #1. EN+HI me naya "human-like" bullet aur
+// big-vision line; baaki 7 locales me astronomy-engine (proper noun) aur
+// Remedies (chip wala shabd) jode — koi naya translation invent nahi kiya;
+// naya bullet te/ta/kn/bn/mr/gu/ml me Google translation aane par jodega.
 "use client";
 
 import { ArrowLeft, Sparkles, Info, Orbit, User, HeartHandshake, Mail, Languages, ShieldCheck } from "lucide-react";
@@ -69,7 +76,7 @@ const CONTENT: Record<"en" | "hi" | "te" | "ta" | "kn" | "bn" | "mr" | "gu" | "m
     badgeLang: "10 Languages",
     aboutTitle: "About GitaTalk",
     aboutBody:
-      "GitaTalk (gitatalk.in) is a modern, reliable AI-powered Vedic Astrology platform founded by Sanni Thakur. It was created with a clear vision: to make authentic, accurate, and easy-to-understand astrological guidance accessible to everyone without fear, confusion, or hidden charges. Owned and operated by Sanni Thakur, Vaishali district, Bihar, India.",
+      "GitaTalk (gitatalk.in) is a modern, reliable AI-powered Vedic Astrology platform founded by Sanni Thakur. It was created with a clear, big vision: to make authentic, accurate, and easy-to-understand astrological guidance accessible to everyone — in their own language, free first — without fear, confusion, or hidden charges. Owned and operated by Sanni Thakur, Vaishali district, Bihar, India.",
     missionTitle: "Our Mission",
     missionBody:
       "Today, many people face misleading practices, fear-based predictions, and unnecessary financial charges in the name of astrology. GitaTalk was built to put an end to these unfair practices and keep astrology simple, transparent, and accessible for every individual.",
@@ -77,6 +84,10 @@ const CONTENT: Record<"en" | "hi" | "te" | "ta" | "kn" | "bn" | "mr" | "gu" | "m
       "Our goal is to become India's #1 astrology platform — a place where everyone gets accurate, easy and fear-free astrology guidance.",
     whyTitle: "How GitaTalk Delivers Better Insights Than a Traditional Consultation",
     whyBullets: [
+      {
+        title: "Understands You Like a Human — and Gives You Hope",
+        body: "GitaTalk's AI listens patiently to your worries, understands your feelings and your situation like a caring human astrologer, and motivates you with calm, hopeful guidance — never fear.",
+      },
       {
         title: "Fast, Unbiased, and Accurate Analysis",
         body: "Unlike human consultations that may take time or carry personal bias, GitaTalk's AI analyzes your birth chart, planetary positions, and dashas in seconds to deliver clear, practical, and realistic answers.",
@@ -95,12 +106,12 @@ const CONTENT: Record<"en" | "hi" | "te" | "ta" | "kn" | "bn" | "mr" | "gu" | "m
       },
       {
         title: "24x7 AI, No Per-Minute Meter",
-        body: "GitaTalk's AI answers any time, day or night — no clock-based charging, no waiting. Calculations follow the Lahiri ayanamsha and Vimshottari Dasha.",
+        body: "GitaTalk's AI answers any time, day or night — no clock-based charging, no waiting. Calculations use the astronomy-engine ephemeris and follow the Lahiri ayanamsha and Vimshottari Dasha.",
       },
     ],
     servicesTitle: "What We Offer",
     servicesBody:
-      "On GitaTalk, you can access free online Kundli generation, Kundli Matching (Guna Milan), Daily Horoscopes, Panchang, Palmistry, Gemstone recommendations, Face Reading, and instant AI chat consultations for career, marriage, and life guidance.",
+      "On GitaTalk, you can access free online Kundli generation, Kundli Matching (Guna Milan), Daily Horoscopes, Panchang, Remedies, Palmistry, Gemstone recommendations, Face Reading, and instant AI chat consultations for career, marriage, and life guidance.",
     disclaimerTitle: "Disclaimer",
     disclaimerBody:
       "The insights provided on GitaTalk are based on traditional Vedic calculations and AI technology for guidance purposes only. They should not be considered a substitute for professional medical, legal, or financial advice.",
@@ -118,7 +129,7 @@ const CONTENT: Record<"en" | "hi" | "te" | "ta" | "kn" | "bn" | "mr" | "gu" | "m
     badgeLang: "10 भाषाएँ",
     aboutTitle: "हमारे बारे में (About GitaTalk)",
     aboutBody:
-      "GitaTalk (gitatalk.in) भारत का एक आधुनिक और भरोसेमंद AI-आधारित वैदिक ज्योतिष (AI Vedic Astrology) प्लेटफ़ॉर्म है। इसकी स्थापना Sanni Thakur द्वारा इस उद्देश्य से की गई है कि हर व्यक्ति को बिना किसी डर, भ्रम या छिपे हुए शुल्क के सही और सटीक ज्योतिषीय मार्गदर्शन मिल सके। सन्नी ठाकुर, बिहार के वैशाली जिले, भारत से हैं।",
+      "GitaTalk (gitatalk.in) भारत का एक आधुनिक और भरोसेमंद AI-आधारित वैदिक ज्योतिष (AI Vedic Astrology) प्लेटफ़ॉर्म है। इसकी स्थापना Sanni Thakur द्वारा एक बड़े vision के साथ इस उद्देश्य से की गई है कि हर व्यक्ति को अपनी भाषा में, पहले FREE, बिना किसी डर, भ्रम या छिपे हुए शुल्क के सही और सटीक ज्योतिषीय मार्गदर्शन मिल सके। Sanni Thakur ही इसके मालिक और संचालक हैं — बिहार के वैशाली जिले, भारत से।",
     missionTitle: "हमारा मकसद (Our Mission)",
     missionBody:
       "आज के समय में ज्योतिष के नाम पर कई जगह लोगों को डराया जाता है और महंगे उपायों के नाम पर अनचाहे पैसे खर्च करवाए जाते हैं। GitaTalk की शुरुआत इसी समस्या को खत्म करने और ज्योतिष को सबसे आसान, पारदर्शी और हर आम इंसान की पहुँच में लाने के लिए की गई है।",
@@ -126,6 +137,10 @@ const CONTENT: Record<"en" | "hi" | "te" | "ta" | "kn" | "bn" | "mr" | "gu" | "m
       "हमारा लक्ष्य भारत का #1 ज्योतिष प्लेटफ़ॉर्म बनना है — ऐसा प्लेटफ़ॉर्म जहाँ हर व्यक्ति को सही, आसान और डर-मुक्त ज्योतिष मिले।",
     whyTitle: "GitaTalk एक Human Astrologer से बेहतर कैसे है?",
     whyBullets: [
+      {
+        title: "इंसान की तरह समझता है — और हिम्मत देता है",
+        body: "GitaTalk का AI आपकी चिंता को धैर्य से सुनता है, आपकी भावनाओं और हालात को एक समझदार इंसान ज्योतिषी की तरह समझता है, और डर नहीं — शांत, उम्मीद भरी हिम्मत देता है।",
+      },
       {
         title: "सटीक और निष्पक्ष विश्लेषण",
         body: "जहाँ एक सामान्य मानव ज्योतिषी को कुंडली देखने में समय लग सकता है या मानवीय चूक हो सकती है, वहीं GitaTalk का AI सेकंडों में आपकी कुंडली के हर भाव, ग्रह और दशा का गहराई से विश्लेषण कर आपको स्पष्ट और व्यावहारिक (Real) जवाब देता है।",
@@ -144,12 +159,12 @@ const CONTENT: Record<"en" | "hi" | "te" | "ta" | "kn" | "bn" | "mr" | "gu" | "m
       },
       {
         title: "24x7 AI, बिना प्रति-मिनट मीटर",
-        body: "GitaTalk का AI दिन-रात किसी भी समय जवाब देता है — न घड़ी देखकर चार्ज, न इंतज़ार। गणना लाहिरी अयनांश और विंशोत्तरी दशा के अनुसार होती है।",
+        body: "GitaTalk का AI दिन-रात किसी भी समय जवाब देता है — न घड़ी देखकर चार्ज, न इंतज़ार। गणना astronomy-engine, लाहिरी अयनांश और विंशोत्तरी दशा के अनुसार होती है।",
       },
     ],
     servicesTitle: "हमारी प्रमुख सेवाएं",
     servicesBody:
-      "GitaTalk पर आप मुफ्त ऑनलाइन कुंडली, कुंडली मिलान (Guna Milan), दैनिक राशिफल (Daily Horoscope), पंचांग, हस्तरेखा (Palmistry), रत्न सुझाव (Gemstone), फेस रीडिंग और करियर, विवाह या जीवन से जुड़े किसी भी सवाल के लिए तुरंत मार्गदर्शन प्राप्त कर सकते हैं।",
+      "GitaTalk पर आप मुफ्त ऑनलाइन कुंडली, कुंडली मिलान (Guna Milan), दैनिक राशिफल (Daily Horoscope), पंचांग, उपाय (Remedies), हस्तरेखा (Palmistry), रत्न सुझाव (Gemstone), फेस रीडिंग और करियर, विवाह या जीवन से जुड़े किसी भी सवाल के लिए तुरंत मार्गदर्शन प्राप्त कर सकते हैं।",
     disclaimerTitle: "अस्वीकरण (Disclaimer)",
     disclaimerBody:
       "GitaTalk पर दी जाने वाली जानकारी पारंपरिक वैदिक गणनाओं और AI तकनीक पर आधारित मार्गदर्शन के लिए है। इसे किसी भी चिकित्सीय, कानूनी या वित्तीय पेशेवर सलाह का विकल्प न माना जाए।",
@@ -197,12 +212,12 @@ const CONTENT: Record<"en" | "hi" | "te" | "ta" | "kn" | "bn" | "mr" | "gu" | "m
       {
         title: "24x7 AI, నిమిషాల లెక్కన మీటర్ లేదు",
         body:
-          "GitaTalk AI పగలు, రాత్రి ఏ సమయంలోనైనా సమాధానం ఇస్తుంది — గడియారం ప్రకారం ఛార్జీలు ఉండవు, వేచి చూడాల్సిన అవసరం లేదు. గణనలు Lahiri అయనాంశం మరియు Vimshottari Dasha ప్రకారం జరుగుతాయి.",
+          "GitaTalk AI పగలు, రాత్రి ఏ సమయంలోనైనా సమాధానం ఇస్తుంది — గడియారం ప్రకారం ఛార్జీలు ఉండవు, వేచి చూడాల్సిన అవసరం లేదు. గణనలు astronomy-engine, Lahiri అయనాంశం మరియు Vimshottari Dasha ప్రకారం జరుగుతాయి.",
       },
     ],
     servicesTitle: "మేము అందించే సేవలు",
     servicesBody:
-      "GitaTalk లో మీరు ఉచిత ఆన్‌లైన్ కుండలి, కుండలి కలయిక (Guna Milan), దినఫలాలు, పంచాంగం, హస్తసాముద్రికం, రత్నాల సూచనలు, ముఖ లక్షణ శాస్త్రం మరియు కెరీర్, వివాహం, జీవిత మార్గదర్శకత్వం కోసం తక్షణ AI చాట్ సేవలను పొందవచ్చు.",
+      "GitaTalk లో మీరు ఉచిత ఆన్‌లైన్ కుండలి, కుండలి కలయిక (Guna Milan), దినఫలాలు, పంచాంగం, పరిహారాలు, హస్తసాముద్రికం, రత్నాల సూచనలు, ముఖ లక్షణ శాస్త్రం మరియు కెరీర్, వివాహం, జీవిత మార్గదర్శకత్వం కోసం తక్షణ AI చాట్ సేవలను పొందవచ్చు.",
     disclaimerTitle: "గమనిక (Disclaimer)",
     disclaimerBody:
       "GitaTalk లో అందించే సమాచారం సాంప్రదాయ వేద గణనలు మరియు AI సాంకేతికత ఆధారంగా కేవలం మార్గదర్శకత్వం కోసం మాత్రమే. దీనిని వైద్య, న్యాయ లేదా ఆర్థిక నిపుణుల సలహాకు ప్రత్యామ్నాయంగా పరిగణించరాదు.",
@@ -249,12 +264,12 @@ const CONTENT: Record<"en" | "hi" | "te" | "ta" | "kn" | "bn" | "mr" | "gu" | "m
       {
         title: "24x7 AI, நிமிடக் கணக்கு மீட்டர் இல்லை",
         body:
-          "GitaTalk-ன் AI இரவும் பகலும் எந்த நேரத்திலும் பதிலளிக்கும் — கடிகார நேரத்திற்கு ஏற்ப கட்டணம் இல்லை, காத்திருக்க வேண்டியதில்லை. கணக்கீடுகள் Lahiri அயனாம்சம் மற்றும் Vimshottari Dasha அடிப்படையில் செய்யப்படுகின்றன.",
+          "GitaTalk-ன் AI இரவும் பகலும் எந்த நேரத்திலும் பதிலளிக்கும் — கடிகார நேரத்திற்கு ஏற்ப கட்டணம் இல்லை, காத்திருக்க வேண்டியதில்லை. கணக்கீடுகள் astronomy-engine, Lahiri அயனாம்சம் மற்றும் Vimshottari Dasha அடிப்படையில் செய்யப்படுகின்றன.",
       },
     ],
     servicesTitle: "நாங்கள் வழங்கும் சேவைகள்",
     servicesBody:
-      "GitaTalk-ல் இலவச ஆன்லைன் ஜாதகம், ஜாதகப் பொருத்தம் (Guna Milan), தினசரி ராசிபலன், பஞ்சாங்கம், கைரேகை ஜோதிடம், ரத்தினக் கல் பரிந்துரைகள், முக வாசிப்பு மற்றும் தொழில், திருமணம், வாழ்க்கை வழிகாட்டுதலுக்கான உடனடி AI அரட்டை ஆலோசனைகளைப் பெறலாம்.",
+      "GitaTalk-ல் இலவச ஆன்லைன் ஜாதகம், ஜாதகப் பொருத்தம் (Guna Milan), தினசரி ராசிபலன், பஞ்சாங்கம், பரிகாரங்கள், கைரேகை ஜோதிடம், ரத்தினக் கல் பரிந்துரைகள், முக வாசிப்பு மற்றும் தொழில், திருமணம், வாழ்க்கை வழிகாட்டுதலுக்கான உடனடி AI அரட்டை ஆலோசனைகளைப் பெறலாம்.",
     disclaimerTitle: "பொறுப்புத் துறப்பு (Disclaimer)",
     disclaimerBody:
       "GitaTalk-ல் வழங்கப்படும் தகவல்கள் பாரம்பரிய வேத கணக்கீடுகள் மற்றும் AI தொழில்நுட்பத்தின் அடிப்படையில் வழிகாட்டுதலுக்காக மட்டுமே. இவற்றை மருத்துவ, சட்ட அல்லது நிதி ஆலோசனைகளுக்கு மாற்றாகக் கருதக் கூடாது.",
@@ -302,12 +317,12 @@ const CONTENT: Record<"en" | "hi" | "te" | "ta" | "kn" | "bn" | "mr" | "gu" | "m
       {
         title: "24x7 AI, ಪ್ರತಿ ನಿಮಿಷದ ಮೀಟರ್ ಇಲ್ಲ",
         body:
-          "GitaTalk ನ AI ಹಗಲು ರಾತ್ರಿ ಯಾವುದೇ ಸಮಯದಲ್ಲಾದರೂ ಉತ್ತರಿಸುತ್ತದೆ — ಗಡಿಯಾರದ ಲೆಕ್ಕದಲ್ಲಿ ಶುಲ್ಕವಿಲ್ಲ, ಕಾಯುವ ಅಗತ್ಯವಿಲ್ಲ. ಲೆಕ್ಕಾಚಾರಗಳು Lahiri ಅಯನಾಂಶ ಮತ್ತು Vimshottari Dasha ವನ್ನು ಅನುಸರಿಸುತ್ತವೆ.",
+          "GitaTalk ನ AI ಹಗಲು ರಾತ್ರಿ ಯಾವುದೇ ಸಮಯದಲ್ಲಾದರೂ ಉತ್ತರಿಸುತ್ತದೆ — ಗಡಿಯಾರದ ಲೆಕ್ಕದಲ್ಲಿ ಶುಲ್ಕವಿಲ್ಲ, ಕಾಯುವ ಅಗತ್ಯವಿಲ್ಲ. ಲೆಕ್ಕಾಚಾರಗಳು astronomy-engine, Lahiri ಅಯನಾಂಶ ಮತ್ತು Vimshottari Dasha ವನ್ನು ಅನುಸರಿಸುತ್ತವೆ.",
       },
     ],
     servicesTitle: "ನಾವು ಏನು ನೀಡುತ್ತೇವೆ",
     servicesBody:
-      "GitaTalk ನಲ್ಲಿ ನೀವು ಉಚಿತ ಆನ್‌ಲೈನ್ ಕುಂಡಲಿ, ಕುಂಡಲಿ ಹೊಂದಾಣಿಕೆ (Guna Milan), ದಿನ ಭವಿಷ್ಯ, ಪಂಚಾಂಗ, ಹಸ್ತಸಾಮುದ್ರಿಕ, ರತ್ನಗಳ ಶಿಫಾರಸುಗಳು, ಮುಖ ಲಕ್ಷಣ ಶಾಸ್ತ್ರ ಮತ್ತು ವೃತ್ತಿ, ವಿವಾಹ, ಜೀವನ ಮಾರ್ಗದರ್ಶನಕ್ಕಾಗಿ ತಕ್ಷಣದ AI ಚಾಟ್ ಸಮಾಲೋಚನೆಗಳನ್ನು ಪಡೆಯಬಹುದು.",
+      "GitaTalk ನಲ್ಲಿ ನೀವು ಉಚಿತ ಆನ್‌ಲೈನ್ ಕುಂಡಲಿ, ಕುಂಡಲಿ ಹೊಂದಾಣಿಕೆ (Guna Milan), ದಿನ ಭವಿಷ್ಯ, ಪಂಚಾಂಗ, ಪರಿಹಾರಗಳು, ಹಸ್ತಸಾಮುದ್ರಿಕ, ರತ್ನಗಳ ಶಿಫಾರಸುಗಳು, ಮುಖ ಲಕ್ಷಣ ಶಾಸ್ತ್ರ ಮತ್ತು ವೃತ್ತಿ, ವಿವಾಹ, ಜೀವನ ಮಾರ್ಗದರ್ಶನಕ್ಕಾಗಿ ತಕ್ಷಣದ AI ಚಾಟ್ ಸಮಾಲೋಚನೆಗಳನ್ನು ಪಡೆಯಬಹುದು.",
     disclaimerTitle: "ಹಕ್ಕುತ್ಯಾಗ (Disclaimer)",
     disclaimerBody:
       "GitaTalk ನಲ್ಲಿ ನೀಡಲಾದ ಒಳನೋಟಗಳು ಸಾಂಪ್ರದಾಯಿಕ ವೈದಿಕ ಲೆಕ್ಕಾಚಾರಗಳು ಮತ್ತು AI ತಂತ್ರಜ್ಞಾನವನ್ನು ಆಧರಿಸಿದ್ದು, ಕೇವಲ ಮಾರ್ಗದರ್ಶನದ ಉದ್ದೇಶಕ್ಕಾಗಿ ಮಾತ್ರ. ಇವುಗಳನ್ನು ವೃತ್ತಿಪರ ವೈದ್ಯಕೀಯ, ಕಾನೂನು ಅಥವಾ ಆರ್ಥಿಕ ಸಲಹೆಗೆ ಪರ್ಯಾಯವೆಂದು ಪರಿಗಣಿಸಬಾರದು.",
@@ -354,12 +369,12 @@ const CONTENT: Record<"en" | "hi" | "te" | "ta" | "kn" | "bn" | "mr" | "gu" | "m
       {
         title: "24x7 AI, প্রতি মিনিটের মিটার নেই",
         body:
-          "GitaTalk-এর AI দিন-রাত যেকোনো সময় উত্তর দেয় — ঘড়ি ধরে কোনো চার্জ নেই, কোনো অপেক্ষা নেই। গণনাগুলো Lahiri অয়নাংশ এবং Vimshottari Dasha অনুসরণ করে করা হয়।",
+          "GitaTalk-এর AI দিন-রাত যেকোনো সময় উত্তর দেয় — ঘড়ি ধরে কোনো চার্জ নেই, কোনো অপেক্ষা নেই। গণনাগুলো astronomy-engine, Lahiri অয়নাংশ এবং Vimshottari Dasha অনুসরণ করে করা হয়।",
       },
     ],
     servicesTitle: "আমাদের সেবাসমূহ",
     servicesBody:
-      "GitaTalk-এ আপনি বিনামূল্যে অনলাইন কুণ্ডলী তৈরি, কুণ্ডলী মিলন (Guna Milan), দৈনিক রাশিফল, পঞ্জিকা, হস্তরেখা বিচার, রত্ন পরামর্শ, ফেস রিডিং এবং ক্যারিয়ার, বিবাহ ও জীবনের নানা দিকনির্দেশনার জন্য তাৎক্ষণিক AI চ্যাট পরামর্শ পেতে পারেন।",
+      "GitaTalk-এ আপনি বিনামূল্যে অনলাইন কুণ্ডলী তৈরি, কুণ্ডলী মিলন (Guna Milan), দৈনিক রাশিফল, পঞ্জিকা, প্রতিকার, হস্তরেখা বিচার, রত্ন পরামর্শ, ফেস রিডিং এবং ক্যারিয়ার, বিবাহ ও জীবনের নানা দিকনির্দেশনার জন্য তাৎক্ষণিক AI চ্যাট পরামর্শ পেতে পারেন।",
     disclaimerTitle: "দাবিত্যাগ (Disclaimer)",
     disclaimerBody:
       "GitaTalk-এ প্রদত্ত তথ্যগুলো প্রথাগত বৈদিক গণনা এবং AI প্রযুক্তির ওপর ভিত্তি করে শুধুমাত্র দিকনির্দেশনার উদ্দেশ্যে দেওয়া হয়েছে। এগুলোকে কোনো পেশাদার চিকিৎসা, আইনি বা আর্থিক পরামর্শের বিকল্প হিসেবে গণ্য করা উচিত নয়।",
@@ -406,12 +421,12 @@ const CONTENT: Record<"en" | "hi" | "te" | "ta" | "kn" | "bn" | "mr" | "gu" | "m
       {
         title: "24x7 AI, प्रति-मिनिट मीटर नाही",
         body:
-          "GitaTalk चे AI दिवस-रात्र कोणत्याही वेळी उत्तर देते — घड्याळाप्रमाणे चार्ज नाही, आणि प्रतीक्षाही नाही. सर्व गणना Lahiri अयनांश आणि Vimshottari Dasha नुसार केल्या जातात.",
+          "GitaTalk चे AI दिवस-रात्र कोणत्याही वेळी उत्तर देते — घड्याळाप्रमाणे चार्ज नाही, आणि प्रतीक्षाही नाही. सर्व गणना astronomy-engine, Lahiri अयनांश आणि Vimshottari Dasha नुसार केल्या जातात.",
       },
     ],
     servicesTitle: "आम्ही काय देतो",
     servicesBody:
-      "GitaTalk वर तुम्हाला मोफत ऑनलाइन कुंडली, कुंडली जुळवणी (Guna Milan), दैनिक राशीभविष्य, पंचांग, हस्तसामुद्रिक, रत्न सल्ला, फेस रीडिंग आणि करिअर, विवाह व जीवन मार्गदर्शनासाठी त्वरित AI चॅट सल्ला मिळू शकतो.",
+      "GitaTalk वर तुम्हाला मोफत ऑनलाइन कुंडली, कुंडली जुळवणी (Guna Milan), दैनिक राशीभविष्य, पंचांग, उपाय, हस्तसामुद्रिक, रत्न सल्ला, फेस रीडिंग आणि करिअर, विवाह व जीवन मार्गदर्शनासाठी त्वरित AI चॅट सल्ला मिळू शकतो.",
     disclaimerTitle: "अस्वीकरण (Disclaimer)",
     disclaimerBody:
       "GitaTalk वर दिलेली माहिती पारंपारिक वैदिक गणना आणि AI तंत्रज्ञानावर आधारित असून ती केवळ मार्गदर्शनासाठी आहे. याला कोणत्याही व्यावसायिक वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ल्याचा पर्याय समजू नये.",
@@ -458,12 +473,12 @@ const CONTENT: Record<"en" | "hi" | "te" | "ta" | "kn" | "bn" | "mr" | "gu" | "m
       {
         title: "24x7 AI, પ્રતિ-મિનિટ મીટર નહીં",
         body:
-          "GitaTalk નું AI દિવસ-રાત ગમે ત્યારે જવાબ આપે છે — ઘડિયાળ મુજબ કોઈ ચાર્જ નહીં, કોઈ રાહ જોવાની જરૂર નહીં. ગણતરીઓ Lahiri અયનાંશ અને Vimshottari Dasha ને અનુસરે છે.",
+          "GitaTalk નું AI દિવસ-રાત ગમે ત્યારે જવાબ આપે છે — ઘડિયાળ મુજબ કોઈ ચાર્જ નહીં, કોઈ રાહ જોવાની જરૂર નહીં. ગણતરીઓ astronomy-engine, Lahiri અયનાંશ અને Vimshottari Dasha ને અનુસરે છે.",
       },
     ],
     servicesTitle: "અમે શું આપીએ છીએ",
     servicesBody:
-      "GitaTalk પર તમે મફત ઓનલાઈન કુંડળી, કુંડળી મિલન (Guna Milan), દૈનિક રાશિફળ, પંચાંગ, હસ્તરેખા, રત્ન સૂચનો, ફેસ રીડિંગ અને કારકિર્દી, લગ્ન તેમજ જીવન માર્ગદર્શન માટે તાત્કાલિક AI ચેટ પરામર્શ મેળવી શકો છો.",
+      "GitaTalk પર તમે મફત ઓનલાઈન કુંડળી, કુંડળી મિલન (Guna Milan), દૈનિક રાશિફળ, પંચાંગ, ઉપાયો, હસ્તરેખા, રત્ન સૂચનો, ફેસ રીડિંગ અને કારકિર્દી, લગ્ન તેમજ જીવન માર્ગદર્શન માટે તાત્કાલિક AI ચેટ પરામર્શ મેળવી શકો છો.",
     disclaimerTitle: "અસ્વીકરણ (Disclaimer)",
     disclaimerBody:
       "GitaTalk પર આપવામાં આવેલી માહિતી પરંપરાગત વૈદિક ગણતરીઓ અને AI ટેકનોલોજી પર આધારિત માત્ર માર્ગદર્શનના હેતુ માટે છે. તેને કોઈપણ વ્યાવસાયિક તબીબી, કાનૂની અથવા નાણાકીય સલાહનો વિકલ્પ ગણવો જોઈએ નહીં.",
@@ -510,12 +525,12 @@ const CONTENT: Record<"en" | "hi" | "te" | "ta" | "kn" | "bn" | "mr" | "gu" | "m
       {
         title: "24x7 AI, മിനിറ്റ് നിരക്കിലുള്ള മീറ്റർ ഇല്ല",
         body:
-          "GitaTalk-ന്റെ AI രാവും പകലും ഏത് സമയത്തും മറുപടി നൽകുന്നു — സമയം നോക്കിയുള്ള നിരക്കുകളില്ല, കാത്തിരിപ്പില്ല. കണക്കുകൂട്ടലുകൾ Lahiri അയനാംശവും Vimshottari Dasha-യും പിന്തുടരുന്നു.",
+          "GitaTalk-ന്റെ AI രാവും പകലും ഏത് സമയത്തും മറുപടി നൽകുന്നു — സമയം നോക്കിയുള്ള നിരക്കുകളില്ല, കാത്തിരിപ്പില്ല. കണക്കുകൂട്ടലുകൾ astronomy-engine, Lahiri അയനാംശവും Vimshottari Dasha-യും പിന്തുടരുന്നു.",
       },
     ],
     servicesTitle: "ഞങ്ങൾ നൽകുന്ന സേവനങ്ങൾ",
     servicesBody:
-      "GitaTalk-ൽ നിങ്ങൾക്ക് സൗജന്യ ഓൺലൈൻ ജാതകം, ജാതകപ്പൊരുത്തം (Guna Milan), ദിവസഫലം, പഞ്ചാംഗം, ഹസ്തരേഖാശാസ്ത്രം, രത്ന നിർദ്ദേശങ്ങൾ, ഫേസ് റീഡിംഗ്, കൂടാതെ കരിയർ, വിവാഹം, ജീവിത മാർഗ്ഗനിർദ്ദേശങ്ങൾ എന്നിവയ്ക്കായി തൽക്ഷണ AI ചാറ്റ് കൺസൾട്ടേഷനുകളും ലഭ്യമാണ്.",
+      "GitaTalk-ൽ നിങ്ങൾക്ക് സൗജന്യ ഓൺലൈൻ ജാതകം, ജാതകപ്പൊരുത്തം (Guna Milan), ദിവസഫലം, പഞ്ചാംഗം, പരിഹാരങ്ങൾ, ഹസ്തരേഖാശാസ്ത്രം, രത്ന നിർദ്ദേശങ്ങൾ, ഫേസ് റീഡിംഗ്, കൂടാതെ കരിയർ, വിവാഹം, ജീവിത മാർഗ്ഗനിർദ്ദേശങ്ങൾ എന്നിവയ്ക്കായി തൽക്ഷണ AI ചാറ്റ് കൺസൾട്ടേഷനുകളും ലഭ്യമാണ്.",
     disclaimerTitle: "അറിയിപ്പ് (Disclaimer)",
     disclaimerBody:
       "GitaTalk-ൽ നൽകുന്ന വിവരങ്ങൾ പരമ്പരാഗത വേദ കണക്കുകൂട്ടലുകളെയും AI സാങ്കേതികവിദ്യയെയും അടിസ്ഥാനമാക്കി മാർഗ്ഗനിർദ്ദേശത്തിനായി മാത്രമുള്ളതാണ്. ഇവയെ പ്രൊഫഷണൽ മെഡിക്കൽ, നിയമ അല്ലെങ്കിൽ സാമ്പത്തിക ഉപദേശങ്ങൾക്ക് പകരമായി കണക്കാക്കരുത്.",
