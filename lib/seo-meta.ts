@@ -734,13 +734,25 @@ export function safeSeoLang(lang: string): SeoLocale {
 }
 
 export function hreflangAlternates(lang: string, page: SeoPage): Record<string, string> {
-  return hreflangForPath(PAGE_PATH[page]);
+  return hreflangForPath(PAGE_PATH[page], PAGE_HREFLANG_EXCLUDE[page] ?? []);
 }
 
-/** Kisi bhi path ke liye hreflang map (alias pages jaise /palm → /palmistry ke liye). */
-export function hreflangForPath(path: string): Record<string, string> {
+// About Us (PR #85, SANNI FINAL 2026-12-05): Hinglish ke liye About page
+// nahi hai — /hinglish/about sirf English fallback dikhata hai, isliye
+// about ki hreflang me hi-Latn nahi aata (baaki pages me 10 locales).
+// PAGE_META.about me hinglish entry rehti hai (fallback render + test),
+// sirf hreflang alternate nahi banta.
+const PAGE_HREFLANG_EXCLUDE: Partial<Record<SeoPage, readonly string[]>> = {
+  about: ["hinglish"],
+};
+
+/** Kisi bhi path ke liye hreflang map (alias pages jaise /palm → /palmistry ke liye).
+ *  excludeLocales: jin locales ka us page ka asli version nahi hai (jaise
+ *  about/hinglish) — wo hreflang me nahi aate. */
+export function hreflangForPath(path: string, excludeLocales: readonly string[] = []): Record<string, string> {
   const out: Record<string, string> = {};
   for (const l of SEO_LOCALES) {
+    if (excludeLocales.includes(l)) continue;
     out[HREFLANG_TAG[l]] = `https://www.gitatalk.in/${l}${path}`;
   }
   out["x-default"] = `https://www.gitatalk.in/en${path}`;
@@ -748,7 +760,8 @@ export function hreflangForPath(path: string): Record<string, string> {
 }
 
 /** Ek hi jagah se page ka poora metadata: title + description (user ki bhasha
- *  me), canonical, hreflang (10 locale + x-default), openGraph, keywords.
+ *  me), canonical, hreflang (10 locale + x-default; about sirf 9 — hi-Latn
+ *  nahi), openGraph, keywords.
  *  noindex: private/login-gated pages ke liye (chat, login, orders, profile,
  *  settings, wallet) — Google ko private page index nahi karna chahiye.
  *  canonicalPath: alias pages ke liye (jaise /palm → /palmistry,
@@ -767,7 +780,7 @@ export function localizedMeta(
     title,
     description,
     ...(keywords ? { keywords } : {}),
-    alternates: { canonical: url, languages: hreflangForPath(path) },
+    alternates: { canonical: url, languages: hreflangForPath(path, PAGE_HREFLANG_EXCLUDE[page] ?? []) },
     openGraph: { title, description, url, siteName: "GitaTalk", type: "website" },
     ...(opts?.noindex || opts?.nofollow
       ? { robots: { index: !opts.noindex, follow: !opts.nofollow } }

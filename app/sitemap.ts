@@ -17,46 +17,62 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const fixedDate = new Date('2026-12-03');
   const isDailyPage = (path: string) => path === '' || path === '/daily' || path === '/panchang';
 
-  const mainRoutes = [
-    { path: '', changeFreq: 'daily' as const, priority: 1.0 },
+  // About Us (PR #85, SANNI FINAL 2026-12-05): sirf 9 real languages —
+  // en, hi, te, ta, kn, bn, mr, gu, ml. Hinglish koi language nahi hai,
+  // isliye /hinglish/about sitemap/hreflang me nahi aata — /hinglish/about
+  // fallback (English content) se khulta hai, par Google ko nahi batana.
+  const aboutLocales = ['en', 'hi', 'te', 'ta', 'kn', 'bn', 'mr', 'gu', 'ml'];
+
+  type SitemapRoute = {
+    path: string;
+    changeFreq: 'daily' | 'weekly' | 'monthly' | 'yearly';
+    priority: number;
+    // Kuch routes sabhi 10 locales me nahi hote (jaise /about sirf 9 me) —
+    // diya ho to URL + hreflang dono sirf in locales me bante hain.
+    locales?: string[];
+  };
+
+  const mainRoutes: SitemapRoute[] = [
+    { path: '', changeFreq: 'daily', priority: 1.0 },
     // /chat hata diya (SEO Phase 1): login-gated + noindex page sitemap me
     // nahi hona chahiye — Google use crawl karke bhi index nahi karega.
-    { path: '/kundli', changeFreq: 'weekly' as const, priority: 0.9 },
-    { path: '/matching', changeFreq: 'weekly' as const, priority: 0.9 },
-    { path: '/daily', changeFreq: 'daily' as const, priority: 0.9 },
-    { path: '/remedies', changeFreq: 'weekly' as const, priority: 0.9 },
-    { path: '/palmistry', changeFreq: 'monthly' as const, priority: 0.8 },
-    { path: '/face-reading', changeFreq: 'monthly' as const, priority: 0.8 },
-    { path: '/panchang', changeFreq: 'daily' as const, priority: 0.8 },
+    { path: '/kundli', changeFreq: 'weekly', priority: 0.9 },
+    { path: '/matching', changeFreq: 'weekly', priority: 0.9 },
+    { path: '/daily', changeFreq: 'daily', priority: 0.9 },
+    { path: '/remedies', changeFreq: 'weekly', priority: 0.9 },
+    { path: '/palmistry', changeFreq: 'monthly', priority: 0.8 },
+    { path: '/face-reading', changeFreq: 'monthly', priority: 0.8 },
+    { path: '/panchang', changeFreq: 'daily', priority: 0.8 },
   ];
 
   // SEO: ये पेज पहले sitemap में थे ही नहीं (या सिर्फ bare URL थे)।
   // हर एक का app/[lang]/<page> wrapper मौजूद है, इसलिए 10-भाषा versions।
-  const infoRoutes = [
-    { path: '/compatibility', changeFreq: 'weekly' as const, priority: 0.7 },
-    { path: '/career', changeFreq: 'weekly' as const, priority: 0.6 },
-    { path: '/family', changeFreq: 'weekly' as const, priority: 0.6 },
-    { path: '/health', changeFreq: 'weekly' as const, priority: 0.6 },
-    { path: '/help', changeFreq: 'monthly' as const, priority: 0.6 },
-    { path: '/contact', changeFreq: 'monthly' as const, priority: 0.5 },
-    { path: '/about', changeFreq: 'monthly' as const, priority: 0.5 },
-    { path: '/support', changeFreq: 'monthly' as const, priority: 0.5 },
+  const infoRoutes: SitemapRoute[] = [
+    { path: '/compatibility', changeFreq: 'weekly', priority: 0.7 },
+    { path: '/career', changeFreq: 'weekly', priority: 0.6 },
+    { path: '/family', changeFreq: 'weekly', priority: 0.6 },
+    { path: '/health', changeFreq: 'weekly', priority: 0.6 },
+    { path: '/help', changeFreq: 'monthly', priority: 0.6 },
+    { path: '/contact', changeFreq: 'monthly', priority: 0.5 },
+    { path: '/about', changeFreq: 'monthly', priority: 0.5, locales: aboutLocales },
+    { path: '/support', changeFreq: 'monthly', priority: 0.5 },
     // /premium hata diya (SEO Phase 1): /{lang}/premium, /{lang}/wallet par
     // redirect karta hai — redirect wala URL sitemap me nahi hona chahiye।
-    { path: '/privacy-policy', changeFreq: 'yearly' as const, priority: 0.3 },
-    { path: '/refund', changeFreq: 'yearly' as const, priority: 0.3 },
-    { path: '/terms', changeFreq: 'yearly' as const, priority: 0.3 },
+    { path: '/privacy-policy', changeFreq: 'yearly', priority: 0.3 },
+    { path: '/refund', changeFreq: 'yearly', priority: 0.3 },
+    { path: '/terms', changeFreq: 'yearly', priority: 0.3 },
   ];
 
   const sitemapEntries: MetadataRoute.Sitemap = [];
 
-  // 1. Main + Info Routes (सभी 10 भाषाओं में, hreflang के साथ)
-  // 8 main + 11 info = 19 routes x 10 = 190 URLs
+  // 1. Main + Info Routes (hreflang के साथ; /about sirf 9 locales me)
+  // 8 main + 11 info = 19 routes x 10 = 190 URLs, /about 1 kam = 189 URLs
   [...mainRoutes, ...infoRoutes].forEach((route) => {
-    locales.forEach((locale) => {
+    const routeLocales = route.locales ?? locales;
+    routeLocales.forEach((locale) => {
       const languages: Record<string, string> = {};
 
-      hreflangLocales.forEach((l) => {
+      routeLocales.forEach((l) => {
         languages[hreflangTag(l)] = `${baseUrl}/${l}${route.path}`;
       });
       languages['x-default'] = `${baseUrl}/en${route.path}`;
@@ -708,6 +724,6 @@ ASTROLOGERS.forEach((a) => {
   // 7. /terms अब 10-locale versions में ऊपर infoRoutes में है — bare
   // /en/terms entry हटाई गई (duplicate entry बनती थी)।
 
-  // Total: 190 + 120 + 50 + 10 (blog list) + 2 (Kundli blog post) + 2 (chat blog post) + 2 (how-to-read-your-kundli) + 2 (kundli-matching blog post) + 2 (shani-transit-2026 blog post) + 2 (navagraha-simple-guide blog post) + 2 (grahan-2026 blog post) + 2 (rashifal-2026 blog post) + 2 (ekadashi blog post) + 2 (rishta-tootne-ke-baad blog post) + 2 (santan-yog blog post) + 2 (rajyog blog post) + 2 (budh-vakri-2026 blog post) + 2 (videsh-yog blog post) + 2 (bachche-ki-kundli blog post) + 2 (padhai-me-safalta blog post) + 2 (pitra-dosh blog post) + 2 (business-me-safalta blog post) + 2 (rudraksha blog post) + 2 (dhan-yog blog post) + 2 (ghar-ka-vastu blog post) + 2 (love-compatibility blog post) + 2 (karz-mukti blog post) + 2 (naam-rashi blog post) + 2 (mangal-dosh blog post) + 2 (job-change blog post) + 2 (gemstone blog post) = 424 URLs
+  // Total: 189 + 120 + 50 + 10 (blog list) + 2 (Kundli blog post) + 2 (chat blog post) + 2 (how-to-read-your-kundli) + 2 (kundli-matching blog post) + 2 (shani-transit-2026 blog post) + 2 (navagraha-simple-guide blog post) + 2 (grahan-2026 blog post) + 2 (rashifal-2026 blog post) + 2 (ekadashi blog post) + 2 (rishta-tootne-ke-baad blog post) + 2 (santan-yog blog post) + 2 (rajyog blog post) + 2 (budh-vakri-2026 blog post) + 2 (videsh-yog blog post) + 2 (bachche-ki-kundli blog post) + 2 (padhai-me-safalta blog post) + 2 (pitra-dosh blog post) + 2 (business-me-safalta blog post) + 2 (rudraksha blog post) + 2 (dhan-yog blog post) + 2 (ghar-ka-vastu blog post) + 2 (love-compatibility blog post) + 2 (karz-mukti blog post) + 2 (naam-rashi blog post) + 2 (mangal-dosh blog post) + 2 (job-change blog post) + 2 (gemstone blog post) = 423 URLs
   return sitemapEntries;
 }

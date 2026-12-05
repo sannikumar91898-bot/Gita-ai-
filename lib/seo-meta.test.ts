@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 // tsc se CommonJS me compile karke phir node --test chalata hai.)
 import {
   SEO_LOCALES,
+  hreflangAlternates,
   hreflangForPath,
   localizedMeta,
 } from "./seo-meta";
@@ -81,6 +82,21 @@ test("hreflang: 10 locale tags + x-default; hinglish = hi-Latn, 'hinglish' key n
   for (const l of ["en", "hi", "te", "ta", "kn", "bn", "mr", "gu", "ml"]) {
     assert.ok(alt[l]?.endsWith(`/${l}/kundli`), `hreflang ${l}`);
   }
+});
+
+// About Us (PR #85, SANNI FINAL 2026-12-05): Hinglish ke liye About page
+// nahi hai — about ki hreflang sirf 9 real languages + x-default.
+test("about hreflang: sirf 9 real languages; hinglish (hi-Latn) nahi", () => {
+  const alt = hreflangAlternates("en", "about");
+  assert.equal(alt["x-default"], "https://www.gitatalk.in/en/about");
+  assert.ok(!("hi-Latn" in alt), "about hreflang me hi-Latn nahi hona chahiye");
+  assert.ok(!("hinglish" in alt), "about hreflang me 'hinglish' key nahi honi chahiye");
+  for (const l of ["en", "hi", "te", "ta", "kn", "bn", "mr", "gu", "ml"]) {
+    assert.ok(alt[l]?.endsWith(`/${l}/about`), `about hreflang ${l}`);
+  }
+  const meta = localizedMeta("en", "about");
+  assert.ok(!("hi-Latn" in (meta.alternates?.languages ?? {})),
+    "localizedMeta about me hi-Latn nahi hona chahiye");
 });
 
 test("canonical har locale ka apna hai; privacy canonical /privacy-policy hai (redirect URL nahi)", () => {
