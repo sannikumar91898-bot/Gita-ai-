@@ -229,6 +229,330 @@ interface ManglikAnalysis {
   marsSign: string;
 }
 
+// ---------- Dosha reason text (SANNI rule, 2026-12-05) ----------
+// Dosha "reason" lines used to be hardcoded Hindi ("गुरु की शुभ दृष्टि
+// मंगल पर है") on every locale — they are shown on the result screen,
+// so they must be in the language the user chose. Unknown languages
+// fall back to English, never Hindi. {sign}/{lord}/{n} placeholders
+// stay in English (technical terms).
+type ReasonTxt = {
+  cancelOwn: string;
+  cancelJupiter: string;
+  cancelRetro: string;
+  cancelled: string;
+  fromLagna: string;
+  fromMoon: string;
+  fromVenus: string;
+  join: string;
+  marsPrefix: string;
+  bhakootSameLord: string;
+  bhakootFriends: string;
+  bhakootActive: string;
+  manglikBoth: string;
+  manglikBoy: string;
+  manglikGirl: string;
+  nadiCancelled: string;
+  nadiPresent: string;
+  meaning: Record<string, string>;
+};
+
+const REASON_TXT: Record<string, ReasonTxt> = {
+  hi: {
+    cancelOwn: "मंगल {sign} राशि (स्वराशि/उच्च) में है",
+    cancelJupiter: "गुरु की शुभ दृष्टि मंगल पर है",
+    cancelRetro: "मंगल वक्री होने से दोष में कमी",
+    cancelled: "दोष भंग — {list}",
+    fromLagna: "लग्न से {n}वें भाव में",
+    fromMoon: "चंद्र से {n}वें भाव में",
+    fromVenus: "शुक्र से {n}वें भाव में",
+    join: " व ",
+    marsPrefix: "मंगल ",
+    bhakootSameLord: "दोनों राशि स्वामी {lord} हैं — भकूट दोष भंग",
+    bhakootFriends: "{lord1} व {lord2} परस्पर मित्र — भकूट दोष भंग",
+    bhakootActive: "राशि स्थिति {a}–{b} — भकूट दोष सक्रिय",
+    manglikBoth: "दोनों मांगलिक हैं — परस्पर दोष भंग (शास्त्र सम्मत)",
+    manglikBoy: "वर — {reason}",
+    manglikGirl: "वधू — {reason}",
+    nadiCancelled: "Nadi समान लेकिन भिन्न राशि के कारण दोष भंग",
+    nadiPresent: "Nadi दोष — दोनों की नाड़ी समान",
+    meaning: {
+      Varna: "वर्ण मिलान — सामाजिक सामंजस्य",
+      Vashya: "वश्य मिलान — नियंत्रण संतुलन",
+      Tara: "तारा मिलान — भाग्य सामंजस्य",
+      Yoni: "योनि मिलान — शारीरिक लय",
+      "Graha Maitri": "ग्रह मैत्री — मानसिक सामंजस्य",
+      Gana: "गण मिलान — स्वभाव तालमेल",
+      Bhakoot: "भकूट — भावनात्मक स्थिरता",
+      Nadi: "नाड़ी — संतान व स्वास्थ्य",
+    },
+  },
+  hinglish: {
+    cancelOwn: "Mangal {sign} rashi (swarashi/uchch) me hai",
+    cancelJupiter: "Guru ki shubh drishti Mangal par hai",
+    cancelRetro: "Mangal vakri hone se dosh me kami",
+    cancelled: "Dosh bhang — {list}",
+    fromLagna: "Lagna se {n}th house me",
+    fromMoon: "Chandra se {n}th house me",
+    fromVenus: "Shukra se {n}th house me",
+    join: " aur ",
+    marsPrefix: "Mangal ",
+    bhakootSameLord: "Dono rashi swami {lord} hain — Bhakoot dosh bhang",
+    bhakootFriends: "{lord1} aur {lord2} paraspar mitra — Bhakoot dosh bhang",
+    bhakootActive: "Rashi sthiti {a}–{b} — Bhakoot dosh active",
+    manglikBoth: "Dono Manglik hain — paraspar dosh bhang (shastra sammat)",
+    manglikBoy: "Boy — {reason}",
+    manglikGirl: "Girl — {reason}",
+    nadiCancelled: "Nadi same lekin alag rashi ke kaaran dosh bhang",
+    nadiPresent: "Nadi dosh — dono ki nadi same",
+    meaning: {
+      Varna: "Varna match — social harmony",
+      Vashya: "Vashya match — balance of control",
+      Tara: "Tara match — harmony of fortune",
+      Yoni: "Yoni match — physical rhythm",
+      "Graha Maitri": "Graha Maitri — mental harmony",
+      Gana: "Gana match — matching nature",
+      Bhakoot: "Bhakoot — emotional stability",
+      Nadi: "Nadi — children and health",
+    },
+  },
+  en: {
+    cancelOwn: "Mars is in {sign} (own sign / exalted)",
+    cancelJupiter: "Jupiter's benefic aspect is on Mars",
+    cancelRetro: "Mars being retrograde reduces the dosha",
+    cancelled: "Dosha cancelled — {list}",
+    fromLagna: "from Lagna in the {n}th house",
+    fromMoon: "from the Moon in the {n}th house",
+    fromVenus: "from Venus in the {n}th house",
+    join: " and ",
+    marsPrefix: "Mars ",
+    bhakootSameLord: "Both rashi lords are {lord} — Bhakoot dosha is cancelled",
+    bhakootFriends: "{lord1} and {lord2} are mutual friends — Bhakoot dosha is cancelled",
+    bhakootActive: "Rashi positions {a}–{b} — Bhakoot dosha is active",
+    manglikBoth: "Both are Manglik — the dosha cancels mutually (as per scripture)",
+    manglikBoy: "Boy — {reason}",
+    manglikGirl: "Girl — {reason}",
+    nadiCancelled: "Nadi is the same but the dosha is cancelled because the rashis are different",
+    nadiPresent: "Nadi dosha — both have the same Nadi",
+    meaning: {
+      Varna: "Varna match — social harmony",
+      Vashya: "Vashya match — balance of control",
+      Tara: "Tara match — harmony of fortune",
+      Yoni: "Yoni match — physical rhythm",
+      "Graha Maitri": "Graha Maitri — mental harmony",
+      Gana: "Gana match — matching nature",
+      Bhakoot: "Bhakoot — emotional stability",
+      Nadi: "Nadi — children and health",
+    },
+  },
+  te: {
+    cancelOwn: "Mars {sign} లో ఉంది (own sign / exalted)",
+    cancelJupiter: "Jupiter యొక్క శుభ దృష్టి Mars పై ఉంది",
+    cancelRetro: "Mars వక్రగతిలో ఉండటం dosha ను తగ్గిస్తుంది",
+    cancelled: "Dosha రద్దు అయింది — {list}",
+    fromLagna: "Lagna నుండి {n}వ ఇంట్లో",
+    fromMoon: "చంద్రుడి నుండి {n}వ ఇంట్లో",
+    fromVenus: "Venus నుండి {n}వ ఇంట్లో",
+    join: " మరియు ",
+    marsPrefix: "Mars ",
+    bhakootSameLord: "రెండు రాశుల అధిపతులు {lord} — Bhakoot dosha రద్దు అయింది",
+    bhakootFriends: "{lord1}, {lord2} పరస్పర స్నేహితులు — Bhakoot dosha రద్దు అయింది",
+    bhakootActive: "రాశి స్థానాలు {a}–{b} — Bhakoot dosha క్రియాశీలంగా ఉంది",
+    manglikBoth: "ఇద్దరూ Manglik — dosha పరస్పరం రద్దు అవుతుంది (as per scripture)",
+    manglikBoy: "Boy — {reason}",
+    manglikGirl: "Girl — {reason}",
+    nadiCancelled: "Nadi ఒకటే అయినా రాశులు వేరు కాబట్టి dosha రద్దు అయింది",
+    nadiPresent: "Nadi dosha — ఇద్దరికీ ఒకే Nadi ఉంది",
+    meaning: {
+      Varna: "Varna match — సామాజిక సామరస్యం",
+      Vashya: "Vashya match — నియంత్రణ సమతుల్యత",
+      Tara: "Tara match — అదృష్ట సామరస్యం",
+      Yoni: "Yoni match — శారీరక లయ",
+      "Graha Maitri": "Graha Maitri — మానసిక సామరస్యం",
+      Gana: "Gana match — కలిసే స్వభావం",
+      Bhakoot: "Bhakoot — భావోద్వేగ స్థిరత్వం",
+      Nadi: "Nadi — పిల్లలు, ఆరోగ్యం",
+    },
+  },
+  ta: {
+    cancelOwn: "Mars {sign} இல் உள்ளது (own sign / exalted)",
+    cancelJupiter: "Jupiter இன் நல்ல பார்வை Mars மீது உள்ளது",
+    cancelRetro: "Mars வக்கிரமாக இருப்பது dosha வை குறைக்கிறது",
+    cancelled: "Dosha நீங்கியது — {list}",
+    fromLagna: "Lagna வில் இருந்து {n}ஆம் வீட்டில்",
+    fromMoon: "சந்திரனில் இருந்து {n}ஆம் வீட்டில்",
+    fromVenus: "Venus இல் இருந்து {n}ஆம் வீட்டில்",
+    join: " மற்றும் ",
+    marsPrefix: "Mars ",
+    bhakootSameLord: "இரு ராசிகளின் அதிபதிகளும் {lord} — Bhakoot dosha நீங்கியது",
+    bhakootFriends: "{lord1}, {lord2} பரஸ்பர நண்பர்கள் — Bhakoot dosha நீங்கியது",
+    bhakootActive: "ராசி நிலைகள் {a}–{b} — Bhakoot dosha செயலில் உள்ளது",
+    manglikBoth: "இருவரும் Manglik — dosha பரஸ்பரம் நீங்குகிறது (as per scripture)",
+    manglikBoy: "Boy — {reason}",
+    manglikGirl: "Girl — {reason}",
+    nadiCancelled: "Nadi ஒன்றாக இருந்தாலும் ராசிகள் வேறு என்பதால் dosha நீங்கியது",
+    nadiPresent: "Nadi dosha — இருவருக்கும் ஒரே Nadi உள்ளது",
+    meaning: {
+      Varna: "Varna match — சமூக இணக்கம்",
+      Vashya: "Vashya match — கட்டுப்பாட்டு சமநிலை",
+      Tara: "Tara match — அதிர்ஷ்ட இணக்கம்",
+      Yoni: "Yoni match — உடல் தாளம்",
+      "Graha Maitri": "Graha Maitri — மன இணக்கம்",
+      Gana: "Gana match — பொருந்தும் இயல்பு",
+      Bhakoot: "Bhakoot — உணர்வு நிலைத்தன்மை",
+      Nadi: "Nadi — குழந்தைகள், ஆரோக்கியம்",
+    },
+  },
+  kn: {
+    cancelOwn: "Mars {sign} ನಲ್ಲಿದೆ (own sign / exalted)",
+    cancelJupiter: "Jupiter ನ ಶುಭ ದೃಷ್ಟಿ Mars ಮೇಲೆ ಇದೆ",
+    cancelRetro: "Mars ವಕ್ರವಾಗಿರುವುದು dosha ವನ್ನು ಕಡಿಮೆ ಮಾಡುತ್ತದೆ",
+    cancelled: "Dosha ರದ್ದಾಗಿದೆ — {list}",
+    fromLagna: "Lagna ದಿಂದ {n}ನೇ ಮನೆಯಲ್ಲಿ",
+    fromMoon: "ಚಂದ್ರನಿಂದ {n}ನೇ ಮನೆಯಲ್ಲಿ",
+    fromVenus: "Venus ನಿಂದ {n}ನೇ ಮನೆಯಲ್ಲಿ",
+    join: " ಮತ್ತು ",
+    marsPrefix: "Mars ",
+    bhakootSameLord: "ಎರಡೂ ರಾಶಿಗಳ ಅಧಿಪತಿಗಳು {lord} — Bhakoot dosha ರದ್ದಾಗಿದೆ",
+    bhakootFriends: "{lord1}, {lord2} ಪರಸ್ಪರ ಸ್ನೇಹಿತರು — Bhakoot dosha ರದ್ದಾಗಿದೆ",
+    bhakootActive: "ರಾಶಿ ಸ್ಥಾನಗಳು {a}–{b} — Bhakoot dosha ಸಕ್ರಿಯವಾಗಿದೆ",
+    manglikBoth: "ಇಬ್ಬರೂ Manglik — dosha ಪರಸ್ಪರ ರದ್ದಾಗುತ್ತದೆ (as per scripture)",
+    manglikBoy: "Boy — {reason}",
+    manglikGirl: "Girl — {reason}",
+    nadiCancelled: "Nadi ಒಂದೇ ಆದರೂ ರಾಶಿಗಳು ಬೇರೆ ಇರುವುದರಿಂದ dosha ರದ್ದಾಗಿದೆ",
+    nadiPresent: "Nadi dosha — ಇಬ್ಬರಿಗೂ ಒಂದೇ Nadi ಇದೆ",
+    meaning: {
+      Varna: "Varna match — ಸಾಮಾಜಿಕ ಸಾಮರಸ್ಯ",
+      Vashya: "Vashya match — ನಿಯಂತ್ರಣ ಸಮತೋಲನ",
+      Tara: "Tara match — ಅದೃಷ್ಟ ಸಾಮರಸ್ಯ",
+      Yoni: "Yoni match — ದೈಹಿಕ ಲಯ",
+      "Graha Maitri": "Graha Maitri — ಮಾನಸಿಕ ಸಾಮರಸ್ಯ",
+      Gana: "Gana match — ಹೊಂದುವ ಸ್ವಭಾವ",
+      Bhakoot: "Bhakoot — ಭಾವನಾತ್ಮಕ ಸ್ಥಿರತೆ",
+      Nadi: "Nadi — ಮಕ್ಕಳು, ಆರೋಗ್ಯ",
+    },
+  },
+  bn: {
+    cancelOwn: "Mars {sign}-এ আছে (own sign / exalted)",
+    cancelJupiter: "Jupiter-এর শুভ দৃষ্টি Mars-এর উপর আছে",
+    cancelRetro: "Mars বক্রী থাকায় dosha কমে যায়",
+    cancelled: "Dosha বাতিল হয়েছে — {list}",
+    fromLagna: "Lagna থেকে {n}তম ঘরে",
+    fromMoon: "চাঁদ থেকে {n}তম ঘরে",
+    fromVenus: "Venus থেকে {n}তম ঘরে",
+    join: " ও ",
+    marsPrefix: "Mars ",
+    bhakootSameLord: "দুই রাশির অধিপতিই {lord} — Bhakoot dosha বাতিল হয়েছে",
+    bhakootFriends: "{lord1} ও {lord2} পারস্পরিক বন্ধু — Bhakoot dosha বাতিল হয়েছে",
+    bhakootActive: "রাশির অবস্থান {a}–{b} — Bhakoot dosha সক্রিয় আছে",
+    manglikBoth: "দুজনেই Manglik — dosha পারস্পরিকভাবে বাতিল হয় (as per scripture)",
+    manglikBoy: "Boy — {reason}",
+    manglikGirl: "Girl — {reason}",
+    nadiCancelled: "Nadi এক হলেও রাশি আলাদা হওয়ায় dosha বাতিল হয়েছে",
+    nadiPresent: "Nadi dosha — দুজনেরই একই Nadi আছে",
+    meaning: {
+      Varna: "Varna match — সামাজিক সামঞ্জস্য",
+      Vashya: "Vashya match — নিয়ন্ত্রণের ভারসাম্য",
+      Tara: "Tara match — ভাগ্যের সামঞ্জস্য",
+      Yoni: "Yoni match — শারীরিক ছন্দ",
+      "Graha Maitri": "Graha Maitri — মানসিক সামঞ্জস্য",
+      Gana: "Gana match — মানানসই স্বভাব",
+      Bhakoot: "Bhakoot — মানসিক স্থিতি",
+      Nadi: "Nadi — সন্তান ও স্বাস্থ্য",
+    },
+  },
+  mr: {
+    cancelOwn: "Mars {sign} मध्ये आहे (own sign / exalted)",
+    cancelJupiter: "Jupiter ची शुभ दृष्टी Mars वर आहे",
+    cancelRetro: "Mars वक्री असल्याने dosha कमी होतो",
+    cancelled: "Dosha रद्द झाला — {list}",
+    fromLagna: "Lagna पासून {n}व्या घरात",
+    fromMoon: "चंद्रापासून {n}व्या घरात",
+    fromVenus: "Venus पासून {n}व्या घरात",
+    join: " आणि ",
+    marsPrefix: "Mars ",
+    bhakootSameLord: "दोन्ही राशींचे स्वामी {lord} आहेत — Bhakoot dosha रद्द झाला",
+    bhakootFriends: "{lord1} आणि {lord2} परस्पर मित्र आहेत — Bhakoot dosha रद्द झाला",
+    bhakootActive: "राशींची स्थाने {a}–{b} — Bhakoot dosha सक्रिय आहे",
+    manglikBoth: "दोघेही Manglik आहेत — dosha परस्पर रद्द होतो (as per scripture)",
+    manglikBoy: "Boy — {reason}",
+    manglikGirl: "Girl — {reason}",
+    nadiCancelled: "Nadi एकच असली तरी राशी वेगळ्या असल्याने dosha रद्द झाला",
+    nadiPresent: "Nadi dosha — दोघांचीही एकच Nadi आहे",
+    meaning: {
+      Varna: "Varna match — सामाजिक सुसंवाद",
+      Vashya: "Vashya match — नियंत्रणाचा समतोल",
+      Tara: "Tara match — नशिबाचा सुसंवाद",
+      Yoni: "Yoni match — शारीरिक लय",
+      "Graha Maitri": "Graha Maitri — मानसिक सुसंवाद",
+      Gana: "Gana match — जुळणारा स्वभाव",
+      Bhakoot: "Bhakoot — भावनिक स्थिरता",
+      Nadi: "Nadi — मुले, आरोग्य",
+    },
+  },
+  gu: {
+    cancelOwn: "Mars {sign} માં છે (own sign / exalted)",
+    cancelJupiter: "Jupiter ની શુભ દૃષ્ટિ Mars પર છે",
+    cancelRetro: "Mars વક્રી હોવાથી dosha ઓછો થાય છે",
+    cancelled: "Dosha રદ થયો — {list}",
+    fromLagna: "Lagna થી {n}મા ઘરમાં",
+    fromMoon: "ચંદ્રથી {n}મા ઘરમાં",
+    fromVenus: "Venus થી {n}મા ઘરમાં",
+    join: " અને ",
+    marsPrefix: "Mars ",
+    bhakootSameLord: "બંને રાશિના સ્વામી {lord} છે — Bhakoot dosha રદ થયો",
+    bhakootFriends: "{lord1} અને {lord2} પરસ્પર મિત્રો છે — Bhakoot dosha રદ થયો",
+    bhakootActive: "રાશિની સ્થિતિ {a}–{b} — Bhakoot dosha સક્રિય છે",
+    manglikBoth: "બંને Manglik છે — dosha પરસ્પર રદ થાય છે (as per scripture)",
+    manglikBoy: "Boy — {reason}",
+    manglikGirl: "Girl — {reason}",
+    nadiCancelled: "Nadi એક જ છે પણ રાશિ અલગ હોવાથી dosha રદ થયો",
+    nadiPresent: "Nadi dosha — બંનેની એક જ Nadi છે",
+    meaning: {
+      Varna: "Varna match — સામાજિક સુમેળ",
+      Vashya: "Vashya match — નિયંત્રણનું સંતુલન",
+      Tara: "Tara match — નસીબનો સુમેળ",
+      Yoni: "Yoni match — શારીરિક લય",
+      "Graha Maitri": "Graha Maitri — માનસિક સુમેળ",
+      Gana: "Gana match — મળતો સ્વભાવ",
+      Bhakoot: "Bhakoot — ભાવનાત્મક સ્થિરતા",
+      Nadi: "Nadi — બાળકો, આરોગ્ય",
+    },
+  },
+  ml: {
+    cancelOwn: "Mars {sign} ൽ ഉണ്ട് (own sign / exalted)",
+    cancelJupiter: "Jupiter ന്റെ ശുഭ ദൃഷ്ടി Mars ന് മുകളിലുണ്ട്",
+    cancelRetro: "Mars വക്രിയായിരിക്കുന്നത് dosha കുറയ്ക്കുന്നു",
+    cancelled: "Dosha റദ്ദ് ആയി — {list}",
+    fromLagna: "Lagna യിൽ നിന്ന് {n}ആം ഭാവത്തിൽ",
+    fromMoon: "ചന്ദ്രനിൽ നിന്ന് {n}ആം ഭാവത്തിൽ",
+    fromVenus: "Venus ൽ നിന്ന് {n}ആം ഭാവത്തിൽ",
+    join: " ഉം ",
+    marsPrefix: "Mars ",
+    bhakootSameLord: "രണ്ട് രാശികളുടെയും അധിപൻ {lord} ആണ് — Bhakoot dosha റദ്ദ് ആയി",
+    bhakootFriends: "{lord1}, {lord2} പരസ്പര സുഹൃത്തുക്കളാണ് — Bhakoot dosha റദ്ദ് ആയി",
+    bhakootActive: "രാശി സ്ഥാനങ്ങൾ {a}–{b} — Bhakoot dosha സജീവമാണ്",
+    manglikBoth: "രണ്ടുപേരും Manglik ആണ് — dosha പരസ്പരം റദ്ദ് ആകുന്നു (as per scripture)",
+    manglikBoy: "Boy — {reason}",
+    manglikGirl: "Girl — {reason}",
+    nadiCancelled: "Nadi ഒന്നാണെങ്കിലും രാശികൾ വ്യത്യസ്തമായതിനാൽ dosha റദ്ദ് ആയി",
+    nadiPresent: "Nadi dosha — രണ്ടുപേർക്കും ഒരേ Nadi ആണ്",
+    meaning: {
+      Varna: "Varna match — സാമൂഹിക യോജിപ്പ്",
+      Vashya: "Vashya match — നിയന്ത്രണത്തിന്റെ സന്തുലനം",
+      Tara: "Tara match — ഭാഗ്യത്തിന്റെ യോജിപ്പ്",
+      Yoni: "Yoni match — ശാരീരിക താളം",
+      "Graha Maitri": "Graha Maitri — മാനസിക യോജിപ്പ്",
+      Gana: "Gana match — ചേരുന്ന സ്വഭാവം",
+      Bhakoot: "Bhakoot — വൈകാരിക സ്ഥിരത",
+      Nadi: "Nadi — കുട്ടികൾ, ആരോഗ്യം",
+    },
+  },
+};
+
+function reasonTxt(lang: string): ReasonTxt {
+  return REASON_TXT[lang] || REASON_TXT.en;
+}
+
 function analyzeManglik(
   marsLon: number,
   moonLon: number,
@@ -236,6 +560,7 @@ function analyzeManglik(
   jupLon: number,
   marsRetro: boolean,
   lagnaLon: number | null,
+  lang: string = "en",
 ): ManglikAnalysis {
   const marsRashi = getRashiIndex(marsLon);
   const marsSign = RASHIS[marsRashi];
@@ -260,17 +585,18 @@ function analyzeManglik(
 
   // Cancellation checks
   const cancelReasons: string[] = [];
+  const rt = reasonTxt(lang);
   if (present) {
     if (MARS_OWN_SIGNS.includes(marsSign)) {
-      cancelReasons.push(`मंगल ${marsSign} राशि (स्वराशि/उच्च) में है`);
+      cancelReasons.push(rt.cancelOwn.replace("{sign}", marsSign));
     }
     // Jupiter's drishti: Jupiter in 1/5/7/9 from Mars
     const jupFromMars = ((getRashiIndex(jupLon) - marsRashi + 12) % 12) + 1;
     if ([1, 5, 7, 9].includes(jupFromMars)) {
-      cancelReasons.push("गुरु की शुभ दृष्टि मंगल पर है");
+      cancelReasons.push(rt.cancelJupiter);
     }
     if (marsRetro) {
-      cancelReasons.push("मंगल वक्री होने से दोष में कमी");
+      cancelReasons.push(rt.cancelRetro);
     }
   }
 
@@ -279,13 +605,13 @@ function analyzeManglik(
   let reason = "";
   if (present) {
     if (cancelled) {
-      reason = `दोष भंग — ${cancelReasons.join(", ")}`;
+      reason = rt.cancelled.replace("{list}", cancelReasons.join(", "));
     } else {
       const parts: string[] = [];
-      if (fromLagna) parts.push(`लग्न से ${lagnaHouse}वें भाव में`);
-      if (fromMoon) parts.push(`चंद्र से ${moonHouse}वें भाव में`);
-      if (fromVenus) parts.push(`शुक्र से ${venusHouse}वें भाव में`);
-      reason = `मंगल ${parts.join(" व ")}`;
+      if (fromLagna) parts.push(rt.fromLagna.replace("{n}", String(lagnaHouse)));
+      if (fromMoon) parts.push(rt.fromMoon.replace("{n}", String(moonHouse)));
+      if (fromVenus) parts.push(rt.fromVenus.replace("{n}", String(venusHouse)));
+      reason = rt.marsPrefix + parts.join(rt.join);
     }
   }
 
@@ -317,7 +643,11 @@ export function calculateVedicMatching(
   girlDate: Date,
   boyPlace?: BirthPlace,
   girlPlace?: BirthPlace,
+  // Dosha reason/meaning lines are rendered in this language
+  // (SANNI rule, 2026-12-05). Defaults to English, never Hindi.
+  lang: string = "en",
 ) {
+  const rt = reasonTxt(lang);
   // A. Planetary positions
   const boyMoonLon = getSiderealLongitude(Body.Moon, boyDate);
   const girlMoonLon = getSiderealLongitude(Body.Moon, girlDate);
@@ -409,12 +739,14 @@ export function calculateVedicMatching(
   if (isBhakootDoshRaw) {
     if (boyLord === girlLord) {
       isBhakootCancelled = true;
-      bhakootReason = `दोनों राशि स्वामी ${boyLord} हैं — भकूट दोष भंग`;
+      bhakootReason = rt.bhakootSameLord.replace("{lord}", boyLord);
     } else if (bothFriends) {
       isBhakootCancelled = true;
-      bhakootReason = `${boyLord} व ${girlLord} परस्पर मित्र — भकूट दोष भंग`;
+      bhakootReason = rt.bhakootFriends.replace("{lord1}", boyLord).replace("{lord2}", girlLord);
     } else {
-      bhakootReason = `राशि स्थिति \( {bhakootPos}- \){14 - bhakootPos} — भकूट दोष सक्रिय`;
+      bhakootReason = rt.bhakootActive
+        .replace("{a}", String(bhakootPos))
+        .replace("{b}", String(14 - bhakootPos));
     }
   }
   const bhakoot = !isBhakootDoshRaw || isBhakootCancelled ? 7 : 0;
@@ -434,10 +766,10 @@ export function calculateVedicMatching(
 
   // D. Manglik
   const boyManglik = analyzeManglik(
-    boyMarsLon, boyMoonLon, boyVenusLon, boyJupLon, boyMarsRetro, boyLagnaLon,
+    boyMarsLon, boyMoonLon, boyVenusLon, boyJupLon, boyMarsRetro, boyLagnaLon, lang,
   );
   const girlManglik = analyzeManglik(
-    girlMarsLon, girlMoonLon, girlVenusLon, girlJupLon, girlMarsRetro, girlLagnaLon,
+    girlMarsLon, girlMoonLon, girlVenusLon, girlJupLon, girlMarsRetro, girlLagnaLon, lang,
   );
 
   const manglikPresent = boyManglik.present || girlManglik.present;
@@ -446,27 +778,27 @@ export function calculateVedicMatching(
 
   if (boyManglik.present && girlManglik.present) {
     manglikCancelled = true;
-    manglikReason = "दोनों मांगलिक हैं — परस्पर दोष भंग (शास्त्र सम्मत)";
+    manglikReason = rt.manglikBoth;
   } else if (boyManglik.present) {
     manglikCancelled = boyManglik.cancelled;
-    manglikReason = `वर — ${boyManglik.reason}`;
+    manglikReason = rt.manglikBoy.replace("{reason}", boyManglik.reason);
   } else if (girlManglik.present) {
     manglikCancelled = girlManglik.cancelled;
-    manglikReason = `वधू — ${girlManglik.reason}`;
+    manglikReason = rt.manglikGirl.replace("{reason}", girlManglik.reason);
   }
 
   // E. Return
   return {
     totalScore: Math.round(totalScore * 10) / 10,
     details: [
-      { name: "Varna",        score: varna,       max: 1, meaning: "वर्ण मिलान — सामाजिक सामंजस्य" },
-      { name: "Vashya",       score: vashya,      max: 2, meaning: "वश्य मिलान — नियंत्रण संतुलन" },
-      { name: "Tara",         score: tara,        max: 3, meaning: "तारा मिलान — भाग्य सामंजस्य" },
-      { name: "Yoni",         score: yoni,        max: 4, meaning: "योनि मिलान — शारीरिक लय" },
-      { name: "Graha Maitri", score: grahaMaitri, max: 5, meaning: "ग्रह मैत्री — मानसिक सामंजस्य" },
-      { name: "Gana",         score: gana,        max: 6, meaning: "गण मिलान — स्वभाव तालमेल" },
-      { name: "Bhakoot",      score: bhakoot,     max: 7, meaning: "भकूट — भावनात्मक स्थिरता" },
-      { name: "Nadi",         score: nadi,        max: 8, meaning: "नाड़ी — संतान व स्वास्थ्य" },
+      { name: "Varna",        score: varna,       max: 1, meaning: rt.meaning["Varna"] },
+      { name: "Vashya",       score: vashya,      max: 2, meaning: rt.meaning["Vashya"] },
+      { name: "Tara",         score: tara,        max: 3, meaning: rt.meaning["Tara"] },
+      { name: "Yoni",         score: yoni,        max: 4, meaning: rt.meaning["Yoni"] },
+      { name: "Graha Maitri", score: grahaMaitri, max: 5, meaning: rt.meaning["Graha Maitri"] },
+      { name: "Gana",         score: gana,        max: 6, meaning: rt.meaning["Gana"] },
+      { name: "Bhakoot",      score: bhakoot,     max: 7, meaning: rt.meaning["Bhakoot"] },
+      { name: "Nadi",         score: nadi,        max: 8, meaning: rt.meaning["Nadi"] },
     ],
     doshas: {
       manglik: {
@@ -480,8 +812,8 @@ export function calculateVedicMatching(
         reason:
           boyNadi === girlNadi
             ? isNadiCancelled
-              ? "Nadi समान लेकिन भिन्न राशि के कारण दोष भंग"
-              : "Nadi दोष — दोनों की नाड़ी समान"
+              ? rt.nadiCancelled
+              : rt.nadiPresent
             : "",
       },
       bhakoot: {

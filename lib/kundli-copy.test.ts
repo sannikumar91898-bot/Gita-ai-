@@ -23,17 +23,24 @@ test("worry ids: 4 worries, all valid", () => {
   assert.equal(isKundliWorryId(null), false);
 });
 
-test("language: hi/hinglish/en full, others fall back to en", () => {
+test("language: all 10 langs have full copy, unknown falls back to en (never Hindi)", () => {
   assert.equal(resolveKundliCopyLang("hi"), "hi");
-  assert.equal(resolveKundliCopyLang("te"), "en");
+  assert.equal(resolveKundliCopyLang("te"), "te");
+  assert.equal(resolveKundliCopyLang("mr"), "mr");
+  assert.equal(resolveKundliCopyLang("xx"), "en");
   assert.equal(resolveKundliCopyLang(undefined), "en");
-  assert.equal(kundliWorryLabel("marriage", "te"), "Marriage");
+  assert.equal(kundliWorryLabel("marriage", "te"), "వివాహం");
+  assert.equal(kundliWorryLabel("marriage", "mr"), "लग्न");
   assert.equal(kundliWorryLabel("marriage", "hi"), "शादी");
   assert.equal(kundliWorryLabel("career", "hinglish"), "Career / Naukri");
+  // No Hindi leaks into other languages: the Telugu hook must not
+  // contain Devanagari, and vice versa the Marathi FAQ is Marathi.
+  assert.ok(!/[\u0900-\u097F]/.test(kundliHook("te").title));
+  assert.ok(!/[\u0900-\u097F]/.test(kundliFaq("te").introBody));
 });
 
 test("hook, question, reassurance: no fear, no guarantee, no verdict", () => {
-  for (const lang of ["hi", "hinglish", "en"]) {
+  for (const lang of ["hi", "hinglish", "en", "te", "ta", "kn", "bn", "mr", "gu", "ml"]) {
     const hook = kundliHook(lang);
     assert.ok(hook.title.length > 10);
     assert.ok(!/100%/.test(hook.title + hook.sub + hook.trust));
@@ -52,10 +59,10 @@ test("next step: one step per worry, default when no worry", () => {
 });
 
 test("login warning mentions Google 1-click and 2 free, never shows the price", () => {
-  for (const lang of ["hi", "hinglish", "en"]) {
+  for (const lang of ["hi", "hinglish", "en", "te", "ta", "kn", "bn", "mr", "gu", "ml"]) {
     const w = kundliLoginWarning(lang);
     assert.ok(/Google/.test(w));
-    assert.ok(/2 free/.test(w));
+    assert.ok(/2\s*free|2টি free/i.test(w));
     assert.ok(!/₹2/.test(w));
   }
 });
@@ -72,12 +79,12 @@ test("term glosses explain hard terms in one line", () => {
 });
 
 test("faq: intro + 3 faqs, no guarantee wording, confident per-book answer", () => {
-  for (const lang of ["hi", "hinglish", "en"]) {
+  for (const lang of ["hi", "hinglish", "en", "te", "ta", "kn", "bn", "mr", "gu", "ml"]) {
     const f = kundliFaq(lang);
     assert.equal(f.faqs.length, 3);
     // SANNI's rule (2026-12-03): never use the word "guarantee" at all —
     // neither to promise one nor to deny one. Answer confidently per the book.
     assert.ok(!/guarantee|गारंटी|100%|pakki nahi|not certain/i.test(f.faqs[1].a));
-    assert.ok(/hisab|हिसाब|As per astrology/.test(f.faqs[1].a));
+    assert.ok(/hisab|हिसाब|astrology/i.test(f.faqs[1].a));
   }
 });

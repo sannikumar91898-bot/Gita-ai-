@@ -11,6 +11,7 @@ import {
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useApp } from "../Providers";
+import { matchingPdfCredit } from "@/lib/matching-copy";
 
 // ============================================================
 // 1. CITIES DATA FOR SEARCH
@@ -459,6 +460,20 @@ const normaliseKootas = (r: any) => {
   }));
 };
 
+// Score guard (SANNI, 2026-12-05): circle me number HAMESHA dikhna chahiye —
+// kabhi akela "/ 36" nahi. `??` sirf null/undefined par kaam karta hai, NaN par
+// nahi — isiliye Number(result?.totalScore ?? ...) NaN ho sakta tha aur React
+// NaN ko khaali render karta hai. totalScore finite ho to wahi (0–36 clamp),
+// nahi to 8 koota scores ka sum (normaliseKootas se), uske baad bhi na mile to 0.
+// PR #90 ka guard sirf app/[lang]/matching/MatchingClient.tsx me tha — legacy
+// app/matching/page.tsx me chhoot gaya tha, isiliye wahan abhi bhi "/ 36" dikhta tha.
+const guardedScore = (r: any): number => {
+  const raw = Number(r?.totalScore ?? r?.score ?? r?.total ?? 0);
+  if (Number.isFinite(raw)) return Math.min(36, Math.max(0, raw));
+  const sum = normaliseKootas(r).reduce((a: number, k: any) => a + (Number(k?.score) || 0), 0);
+  return Math.min(36, Math.max(0, sum));
+};
+
 const doshaStatus = (v: any): "present" | "cancelled" | "absent" => {
   const s = String(typeof v === "object" ? v?.status ?? v?.state ?? "" : v ?? "").toLowerCase();
   if (v === true || s === "present" || s === "true" || s === "yes") return "present";
@@ -634,13 +649,13 @@ export default function MatchingPage() {
   };
 
   const handleShare = () => {
-    const score = Number(result?.totalScore ?? result?.score ?? result?.total ?? 0);
+    const score = guardedScore(result);
     const text = `${t("title")}: ${boyName || t("boyPrefix")} ❤️ ${girlName || t("girlPrefix")} — ${score}/36 (${getScoreMeta(score, t).label})`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
   };
 
   // ---------- derived result data ----------
-  const score = Number(result?.totalScore ?? result?.score ?? result?.total ?? 0);
+  const score = guardedScore(result);
   const meta = getScoreMeta(score, t);
   const kootas = result ? normaliseKootas(result) : [];
   const rawDoshas = result?.doshas ?? result?.dosha ?? {};
@@ -673,7 +688,7 @@ export default function MatchingPage() {
   // RENDER
   // ============================================================
   return (
-    <div className="min-h-screen bg-[#0f0c1a] text-white pb-28 relative overflow-x-hidden">
+    <div id="matching-page-root" className="min-h-screen bg-[#0f0c1a] text-white pb-28 relative overflow-x-hidden">
       {/* Ambient background glow */}
       <div className="pointer-events-none fixed inset-0 -z-0">
         <div className="absolute -top-32 -left-24 w-96 h-96 rounded-full bg-orange-500/10 blur-3xl" />
@@ -682,7 +697,7 @@ export default function MatchingPage() {
       </div>
 
       {/* HEADER */}
-      <div className="sticky top-0 z-40 bg-[#0f0c1a]/85 backdrop-blur-xl border-b border-white/10 px-4 py-3 flex items-center justify-between">
+      <div className="sticky top-0 z-40 bg-[#0f0c1a]/85 backdrop-blur-xl border-b border-white/10 px-4 py-3 flex items-center justify-between no-print">
         <div className="flex items-center gap-3">
           <button
             onClick={() => router.push("/")}
@@ -871,7 +886,7 @@ export default function MatchingPage() {
             </div>
           </>
         ) : (
-          <>
+          <div id="matching-result">
             {/* =====================================================
                 RESULT SECTION
             ===================================================== */}
@@ -1051,7 +1066,11 @@ export default function MatchingPage() {
             </div>
 
             <p className="text-center text-xs text-gray-500 mt-6">{t("disclaimer")}</p>
-          </>
+
+            {/* PDF branding — #matching-result ke ANDAR, isliye print/PDF
+                me aata hai. Legacy page dark hai, isliye halki line. */}
+            <p className="text-center text-xs text-gray-500 pt-2">{matchingPdfCredit(language)}</p>
+          </div>
         )}
 
         {/* FOOTER */}

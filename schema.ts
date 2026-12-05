@@ -9,6 +9,7 @@ import {
   doublePrecision,
   date,
   index,
+  uniqueIndex,
   check,
 } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
@@ -164,6 +165,39 @@ export const webhookEvents = pgTable("webhook_events", {
   processedAt: timestamp("processed_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+// Guru Dakshina — REAL donation ledger (SANNI decision 2026-12-05).
+// Ye `payments` table se BILKUL ALAG hai, isiliye:
+//  - is par kabhi wallet credit NAHI hota, kabhi 10% bonus NAHI milta;
+//  - verify / webhook / reconcile ke wallet-credit paths is table ko
+//    chhoote hi nahi — paisa seedha Razorpay merchant (SANNI) account
+//    me jata hai, user ko badle me kuch nahi milta.
+//  - AutoPay se koi lena-dena nahi — Dakshina hamesha manual hai.
+//  - Refund automatic NAHI hai — galat amount par refund manual hoga
+//    (Razorpay dashboard se), isiliye UI me confirm step + saaf warning hai.
+export const dakshinaDonations = pgTable(
+  "dakshina_donations",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    orderId: text("order_id").notNull().unique(),
+    paymentId: text("payment_id").unique(),
+    amountPaise: integer("amount_paise").notNull(),
+    currency: text("currency").notNull().default("INR"),
+    status: text("status").notNull().default("created"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    paidAt: timestamp("paid_at", { withTimezone: true }),
+  },
+  (table) => ({
+    amountCheck: check("dakshina_amount_check", sql`${table.amountPaise} > 0`),
+    statusCheck: check(
+      "dakshina_status_check",
+      sql`${table.status} IN ('created', 'paid', 'failed')`
+    ),
+  })
+);
+
 // Wallet ledger — one row per PAID wallet deduction (₹2 per generation
 // for kundli / matching / palmistry / face-reading, see lib/tool-pricing.ts).
 // Free generations are NOT recorded here (no money moved). Recharges are
@@ -271,5 +305,39 @@ export const astrologerReviews = pgTable(
   (table) => ({
     personaIdx: index("persona_idx").on(table.persona),
     isApprovedIdx: index("is_approved_idx").on(table.isApproved),
+  })
+);
+
+// Real user reviews (2026-12-05, SANNI): ONE table for genuine,
+// logged-in user feedback per tool — Kundli / Chat / Matching /
+// Palmistry / Face Reading / Daily / Panchang / Remedies.
+// This is SEPARATE from `astrologerReviews` above (persona-based
+// reviews shown on astrologer profiles, which include a generated
+// baseline pool) and from `db/seed-reviews.ts`. NOTHING is seeded
+// here: the page starts empty and only shows reviews real users
+// wrote. `isApproved` defaults to TRUE (AUTO-APPROVE, 2026-12-05,
+// SANNI) — a review is public the moment it is submitted. One review
+// per user per tool (unique index below): submitting again UPDATES the
+// same row and it stays public at once, so one user cannot flood a
+// tool with many reviews.
+export const userReviews = pgTable(
+  "user_reviews",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    tool: text("tool").notNull(),
+    displayName: text("display_name").notNull(),
+    stars: integer("stars").notNull(),
+    comment: text("comment").notNull(),
+    isApproved: boolean("is_approved").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => ({
+    userToolUniqueIdx: uniqueIndex("user_reviews_user_tool_unique_idx").on(table.userId, table.tool),
+    toolApprovedIdx: index("user_reviews_tool_approved_idx").on(table.tool, table.isApproved),
+    starsCheck: check("user_reviews_stars_check", sql`${table.stars} >= 1 AND ${table.stars} <= 5`),
   })
 );

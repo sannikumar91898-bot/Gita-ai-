@@ -22,23 +22,23 @@ const HREFLANG_TAG: Record<string, string> = {
 
 export type SeoPage =
   | "home" | "daily" | "horoscope" | "chat" | "kundli" | "matching" | "panchang"
-  | "palmistry" | "face-reading" | "remedies" | "help" | "contact"
+  | "palmistry" | "face-reading" | "remedies" | "help" | "contact" | "about"
   | "support" | "refund" | "career" | "compatibility" | "family"
   | "health" | "premium" | "terms" | "privacy" | "login"
-  | "orders" | "profile" | "profile-edit" | "settings" | "wallet";
+  | "orders" | "profile" | "profile-edit" | "settings" | "wallet" | "reviews";
 
 const PAGE_PATH: Record<SeoPage, string> = {
   home: "", daily: "/daily", horoscope: "/horoscope", chat: "/chat", kundli: "/kundli",
   matching: "/matching", panchang: "/panchang", palmistry: "/palmistry",
   "face-reading": "/face-reading", remedies: "/remedies", help: "/help",
-  contact: "/contact", support: "/support", refund: "/refund",
+  contact: "/contact", about: "/about", support: "/support", refund: "/refund",
   career: "/career", compatibility: "/compatibility", family: "/family",
   health: "/health", premium: "/premium", terms: "/terms",
   // /privacy redirect karta hai /privacy-policy par — hreflang/canonical
   // kabhi redirect wale URL par nahi hona chahiye.
   privacy: "/privacy-policy", login: "/login",
   orders: "/orders", profile: "/profile", "profile-edit": "/profile/edit",
-  settings: "/settings", wallet: "/wallet",
+  settings: "/settings", wallet: "/wallet", reviews: "/reviews",
 };
 
 // [title, description] — har page, har locale. hi/en wahi shabd hain jo
@@ -308,6 +308,28 @@ const PAGE_META: Record<SeoPage, Record<SeoLocale, MetaPair>> = {
       "તમારા એકાઉન્ટ, ઓર્ડર અથવા રીડિંગમાં મદદ માટે GitaTalk સપોર્ટનો સંપર્ક કરો."],
     ml: ["ഞങ്ങളെ ബന്ധപ്പെടൂ",
       "നിങ്ങളുടെ അക്കൗണ്ട്, ഓർഡറുകൾ അല്ലെങ്കിൽ റീഡിംഗുകളിൽ സഹായത്തിന് GitaTalk സപ്പോർട്ടുമായി ബന്ധപ്പെടൂ."],
+  },
+  about: {
+    en: ["About Us | GitaTalk",
+      "What is GitaTalk, who founded it and how it works — free AI Vedic astrology, kundli, chat and daily rashifal in 10 languages."],
+    hi: ["हमारे बारे में | GitaTalk",
+      "GitaTalk क्या है, इसे किसने बनाया और यह कैसे काम करता है — 10 भाषाओं में फ्री AI वैदिक ज्योतिष, कुंडली, चैट और दैनिक राशिफल।"],
+    hinglish: ["About Us | GitaTalk",
+      "GitaTalk kya hai, ise kisne banaya aur ye kaise kaam karta hai — 10 bhashaon mein free AI Vedic jyotish, kundli, chat aur daily rashifal."],
+    te: ["మా గురించి | GitaTalk",
+      "GitaTalk అంటే ఏమిటి, దీనిని ఎవరు స్థాపించారు మరియు ఇది ఎలా పనిచేస్తుంది — 10 భాషల్లో ఉచిత AI వేద జ్యోతిష్యం, జాతకం, చాట్ మరియు దినసరి రాశిఫలం."],
+    ta: ["எங்களைப் பற்றி | GitaTalk",
+      "GitaTalk என்றால் என்ன, இதை யார் நிறுவினார், இது எப்படி வேலை செய்கிறது — 10 மொழிகளில் இலவச AI வேத ஜோதிடம், ஜாதகம், சாட் மற்றும் தினசரி ராசிபலன்."],
+    kn: ["ನಮ್ಮ ಬಗ್ಗೆ | GitaTalk",
+      "GitaTalk ಎಂದರೇನು, ಇದನ್ನು ಯಾರು ಸ್ಥಾಪಿಸಿದರು ಮತ್ತು ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ — 10 ಭಾಷೆಗಳಲ್ಲಿ ಉಚಿತ AI ವೈದಿಕ ಜ್ಯೋತಿಷ್ಯ, ಕುಂಡಲಿ, ಚಾಟ್ ಮತ್ತು ದಿನದ ರಾಶಿಫಲ."],
+    bn: ["আমাদের সম্পর্কে | GitaTalk",
+      "GitaTalk কী, কে এটি তৈরি করেছেন এবং এটি কীভাবে কাজ করে — ১০টি ভাষায় ফ্রি AI বৈদিক জ্যোতিষ, কুণ্ডলী, চ্যাট এবং দৈনিক রাশিফল।"],
+    mr: ["आमच्याबद्दल | GitaTalk",
+      "GitaTalk म्हणजे काय, ते कोणी सुरू केले आणि ते कसे काम करते — 10 भाषांमध्ये मोफत AI वैदिक ज्योतिष, कुंडली, चॅट आणि दैनिक राशिभविष्य."],
+    gu: ["અમારા વિશે | GitaTalk",
+      "GitaTalk શું છે, તે કોણે શરૂ કર્યું અને તે કેવી રીતે કામ કરે છે — 10 ભાષાઓમાં મફત AI વૈદિક જ્યોતિષ, કુંડળી, ચેટ અને દૈનિક રાશિફળ."],
+    ml: ["ഞങ്ങളെക്കുറിച്ച് | GitaTalk",
+      "GitaTalk എന്താണ്, ആരാണ് ഇത് തുടങ്ങിയത്, ഇത് എങ്ങനെ പ്രവർത്തിക്കുന്നു — 10 ഭാഷകളിൽ സൗജന്യ AI വേദ ജ്യോതിഷം, ജാതകം, ചാറ്റ്, ദിന രാശിഫലം."],
   },
   support: {
     en: ["Support | GitaTalk",
@@ -639,6 +661,31 @@ const PAGE_META: Record<SeoPage, Record<SeoLocale, MetaPair>> = {
     ml: ["എന്റെ വാലറ്റ്",
       "നിങ്ങളുടെ GitaTalk വാലറ്റ് റീചാർജ് ചെയ്ത് വിദഗ്ധ ജ്യോതിഷികളുമായി സംസാരിക്കൂ. സുരക്ഷിത UPI, കാർഡ് പേയ്‌മെന്റുകൾ."],
   },
+  // Real user reviews page (2026-12-05): sirf asli, approved user reviews.
+  // Meta me koi rating/claim nahi — page khaali shuru hota hai, isliye
+  // description me koi number ya "best" jaisa daava nahi hai.
+  reviews: {
+    en: ["User Reviews | GitaTalk",
+      "Read genuine user reviews of GitaTalk — kundli, chat, matching, palmistry and more. Share your own experience after login."],
+    hi: ["यूज़र रिव्यू | GitaTalk",
+      "GitaTalk के असली यूज़र रिव्यू पढ़ें — कुंडली, चैट, मिलान, हस्तरेखा और और भी। लॉगिन के बाद अपना अनुभव शेयर करें।"],
+    hinglish: ["User Reviews | GitaTalk",
+      "GitaTalk ke asli user reviews padhein — kundli, chat, matching, palmistry aur aur bhi. Login ke baad apna anubhav share karein."],
+    te: ["వినియోగదారు సమీక్షలు | GitaTalk",
+      "GitaTalk గురించి నిజమైన వినియోగదారు సమీక్షలు చదవండి — జాతకం, చాట్, పొంతన, హస్తసాముద్రికం మరియు మరిన్ని. లాగిన్ తర్వాత మీ అనుభవాన్ని పంచుకోండి."],
+    ta: ["பயனர் மதிப்புரைகள் | GitaTalk",
+      "GitaTalk பற்றிய உண்மையான பயனர் மதிப்புரைகளைப் படியுங்கள் — ஜாதகம், அரட்டை, பொருத்தம், கைரேகை மற்றும் பல. உள்நுழைந்த பிறகு உங்கள் அனுபவத்தைப் பகிருங்கள்."],
+    kn: ["ಬಳಕೆದಾರರ ವಿಮರ್ಶೆಗಳು | GitaTalk",
+      "GitaTalk ಬಗ್ಗೆ ನಿಜವಾದ ಬಳಕೆದಾರರ ವಿಮರ್ಶೆಗಳನ್ನು ಓದಿ — ಕುಂಡಲಿ, ಚಾಟ್, ಹೊಂದಾಣಿಕೆ, ಹಸ್ತಸಾಮುದ್ರಿಕ ಮತ್ತು ಇನ್ನಷ್ಟು. ಲಾಗಿನ್ ನಂತರ ನಿಮ್ಮ ಅನುಭವವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ."],
+    bn: ["ব্যবহারকারীর রিভিউ | GitaTalk",
+      "GitaTalk-এর আসল ব্যবহারকারীর রিভিউ পড়ুন — কুণ্ডলী, চ্যাট, মিলন, হস্তরেখা এবং আরও অনেক কিছু। লগইনের পর আপনার অভিজ্ঞতা শেয়ার করুন।"],
+    mr: ["वापरकर्ता अभिप्राय | GitaTalk",
+      "GitaTalk चे खरे वापरकर्ता अभिप्राय वाचा — कुंडली, चॅट, मिलन, हस्तरेखा आणि बरेच काही. लॉगिननंतर तुमचा अनुभव शेअर करा."],
+    gu: ["વપરાશકર્તા સમીક્ષાઓ | GitaTalk",
+      "GitaTalk ની સાચી વપરાશકર્તા સમીક્ષાઓ વાંચો — કુંડળી, ચેટ, મિલન, હસ્તરેખા અને વધુ. લોગિન પછી તમારો અનુભવ શેર કરો."],
+    ml: ["ഉപയോക്തൃ അവലോകനങ്ങൾ | GitaTalk",
+      "GitaTalk-നെക്കുറിച്ചുള്ള യഥാർത്ഥ ഉപയോക്തൃ അവലോകനങ്ങൾ വായിക്കൂ — ജാതകം, ചാറ്റ്, പൊരുത്തം, ഹസ്തരേഖ എന്നിവയും മറ്റും. ലോഗിൻ ചെയ്ത ശേഷം നിങ്ങളുടെ അനുഭവം പങ്കുവെക്കൂ."],
+  },
 };
 
 // Problem-wale search shabd — log "jyotish" nahi, apni pareshani search karte
@@ -712,13 +759,25 @@ export function safeSeoLang(lang: string): SeoLocale {
 }
 
 export function hreflangAlternates(lang: string, page: SeoPage): Record<string, string> {
-  return hreflangForPath(PAGE_PATH[page]);
+  return hreflangForPath(PAGE_PATH[page], PAGE_HREFLANG_EXCLUDE[page] ?? []);
 }
 
-/** Kisi bhi path ke liye hreflang map (alias pages jaise /palm → /palmistry ke liye). */
-export function hreflangForPath(path: string): Record<string, string> {
+// About Us (PR #85, SANNI FINAL 2026-12-05): Hinglish ke liye About page
+// nahi hai — /hinglish/about sirf English fallback dikhata hai, isliye
+// about ki hreflang me hi-Latn nahi aata (baaki pages me 10 locales).
+// PAGE_META.about me hinglish entry rehti hai (fallback render + test),
+// sirf hreflang alternate nahi banta.
+const PAGE_HREFLANG_EXCLUDE: Partial<Record<SeoPage, readonly string[]>> = {
+  about: ["hinglish"],
+};
+
+/** Kisi bhi path ke liye hreflang map (alias pages jaise /palm → /palmistry ke liye).
+ *  excludeLocales: jin locales ka us page ka asli version nahi hai (jaise
+ *  about/hinglish) — wo hreflang me nahi aate. */
+export function hreflangForPath(path: string, excludeLocales: readonly string[] = []): Record<string, string> {
   const out: Record<string, string> = {};
   for (const l of SEO_LOCALES) {
+    if (excludeLocales.includes(l)) continue;
     out[HREFLANG_TAG[l]] = `https://www.gitatalk.in/${l}${path}`;
   }
   out["x-default"] = `https://www.gitatalk.in/en${path}`;
@@ -726,7 +785,8 @@ export function hreflangForPath(path: string): Record<string, string> {
 }
 
 /** Ek hi jagah se page ka poora metadata: title + description (user ki bhasha
- *  me), canonical, hreflang (10 locale + x-default), openGraph, keywords.
+ *  me), canonical, hreflang (10 locale + x-default; about sirf 9 — hi-Latn
+ *  nahi), openGraph, keywords.
  *  noindex: private/login-gated pages ke liye (chat, login, orders, profile,
  *  settings, wallet) — Google ko private page index nahi karna chahiye.
  *  canonicalPath: alias pages ke liye (jaise /palm → /palmistry,
@@ -745,7 +805,7 @@ export function localizedMeta(
     title,
     description,
     ...(keywords ? { keywords } : {}),
-    alternates: { canonical: url, languages: hreflangForPath(path) },
+    alternates: { canonical: url, languages: hreflangForPath(path, PAGE_HREFLANG_EXCLUDE[page] ?? []) },
     openGraph: { title, description, url, siteName: "GitaTalk", type: "website" },
     ...(opts?.noindex || opts?.nofollow
       ? { robots: { index: !opts.noindex, follow: !opts.nofollow } }

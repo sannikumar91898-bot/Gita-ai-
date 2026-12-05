@@ -50,6 +50,12 @@ export default function AstrologerChatPage() {
   const freeUsed = me?.user?.freeMessagesUsed ?? 0;
   const freeLeft = Math.max(0, 2 - freeUsed);
   const isPremiumUser = Boolean(me?.user?.premiumUntil && new Date(me.user.premiumUntil) > new Date());
+  // Wallet balance — homepage ke SiteHeader ki tarah hi AppProvider ke
+  // `me.user.walletBalancePaise` se lo: wahi source, wahi value. Pehle
+  // yahan alag local state (0 se shuru) thi jo sirf message bhejne ke
+  // baad update hoti thi, isliye chat kholte hi header me hamesha ₹0
+  // dikhta tha, chahe wallet me paise hon.
+  const walletBalance = me?.user?.walletBalancePaise ?? 0;
   // LOGIN FIRST (approved flow): a guest — or a session that failed to
   // load — must log in before filling details or sending a message.
   const isGuest = !me?.user || me.user.isGuest;
@@ -62,7 +68,6 @@ export default function AstrologerChatPage() {
   const [loadingChat, setLoadingChat] = useState(false);
   const [historyLoading, setHistoryLoading] = useState(true);
   const [conversationId, setConversationId] = useState<string | null>(null);
-  const [walletBalance, setWalletBalance] = useState(0);
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   // Tool → Chat handoff context (lib/chat-context.ts): the tool result
@@ -115,16 +120,6 @@ export default function AstrologerChatPage() {
     };
     return dict[lang || "en"]?.[key] || dict["en"][key];
   };
-
-  const fetchProfile = useCallback(async () => {
-    try {
-      const res = await fetch("/api/me", { cache: "no-store" });
-      const data = await res.json();
-      if (data.user) setWalletBalance(data.user.walletBalancePaise || 0);
-    } catch (e) {
-      console.error("Failed to fetch wallet balance", e);
-    }
-  }, []);
 
   const loadHistory = useCallback(
     async (signal?: AbortSignal) => {
@@ -365,7 +360,7 @@ export default function AstrologerChatPage() {
           ...previous,
           { id: createMessageId(), role: "assistant", content: data.message.content },
         ]);
-        void fetchProfile(); 
+        void refresh(); // Header ka balance (AppProvider `me`) bhi taza karo — message se wallet kata ho to. 
       } else {
         setMessages((previous) => [
           ...previous,

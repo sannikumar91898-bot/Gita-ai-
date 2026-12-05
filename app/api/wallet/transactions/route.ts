@@ -1,20 +1,21 @@
 // GET /api/wallet/transactions — the logged-in user's wallet history,
-// newest first. Two real sources, merged (see lib/wallet-history.ts):
+// newest first. Three real sources, merged (see lib/wallet-history.ts):
 //  - recharges: `payments` rows with status='paid' (already recorded
 //    today, so past recharges show up immediately);
 //  - paid ₹2 deductions: `wallet_transactions` rows, recorded only
 //    from the change that introduced the ledger — earlier deductions
-//    were never stored anywhere, so they cannot be shown.
-// If the wallet_transactions table has not been migrated yet in
-// production, the deductions query fails and we fall back to
-// recharges only instead of 500ing — deductions appear once
-// drizzle/0002_wallet_transactions.sql is applied to the DB.
+//    were never stored anywhere, so they cannot be shown;
+//  - Guru Dakshina (donations): `dakshina_donations` rows with
+//    status='paid'. A donation is NOT a recharge — it never added
+//    wallet balance, so it shows as a given-away amount.
+// If a ledger table has not been migrated yet in production, its query
+// fails and we fall back to the other sources instead of 500ing.
 // Guests (no session) get 401; the wallet page shows a login note.
 import { NextResponse } from "next/server";
 import { and, desc, eq } from "drizzle-orm";
 import { getUser } from "@/auth";
 import { db } from "@/index";
-import { payments, walletTransactions } from "@/schema";
+import { payments, walletTransactions, dakshinaDonations } from "@/schema";
 import { mergeHistory, type HistoryKind } from "@/lib/wallet-history";
 
 export const dynamic = "force-dynamic";
@@ -59,6 +60,34 @@ export async function GET() {
       );
     }
 
+    // Guru Dakshina donations live in dakshina_donations, which only
+    // exists once drizzle/0005_dakshina_donations.sql has been applied.
+    // Until then, show the rest only instead of failing the request.
+    let donations: Array<{
+      id: string;
+      amountPaise: number;
+      paidAt: Date | null;
+      createdAt: Date;
+    }> = [];
+    try {
+      donations = await db
+        .select()
+        .from(dakshinaDonations)
+        .where(
+          and(
+            eq(dakshinaDonations.userId, user.id),
+            eq(dakshinaDonations.status, "paid")
+          )
+        )
+        .orderBy(desc(dakshinaDonations.paidAt))
+        .limit(50);
+    } catch (e: any) {
+      console.warn(
+        "[API /wallet/transactions] dakshina_donations unavailable, showing the rest only:",
+        e?.message
+      );
+    }
+
     return NextResponse.json(
       {
         transactions: mergeHistory(
@@ -76,6 +105,15 @@ export async function GET() {
             amountPaise: c.amountPaise,
             balanceAfterPaise: c.balanceAfterPaise,
             createdAt: c.createdAt,
+          })),
+          // Guru Dakshina (donations) live in their own ledger — never
+          // a recharge, never wallet credit. Same fallback as charges:
+          // if the table is not migrated yet, show the rest only.
+          donations.map((d) => ({
+            id: d.id,
+            amountPaise: d.amountPaise,
+            paidAt: d.paidAt,
+            createdAt: d.createdAt,
           })),
           50
         ),

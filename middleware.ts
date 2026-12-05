@@ -29,6 +29,7 @@ const MAIN_ROUTES = [
   '/remedies',
   '/orders',
   '/support',
+  '/reviews',
 ];
 
 export function middleware(request: NextRequest) {
