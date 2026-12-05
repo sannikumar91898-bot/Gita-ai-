@@ -1,1 +1,272 @@
-__SITEMAP__
+import { MetadataRoute } from 'next';
+import { ZODIAC_SIGNS, ASTROLOGERS } from '@/lib/seo-index-data';
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const baseUrl = 'https://www.gitatalk.in';
+  const currentDate = new Date();
+
+  const locales = ['en', 'hi', 'hinglish', 'te', 'ta', 'kn', 'bn', 'mr', 'gu', 'ml'];
+  // SEO: hinglish पहले hreflang से गायब था — अब सभी 10 भाषाएँ हैं।
+  // hreflang tag: hinglish का Google code नहीं होता, इसलिए key "hi-Latn"
+  // है — URL में /hinglish ही रहता है।
+  const hreflangLocales = ['en', 'hi', 'hinglish', 'te', 'ta', 'kn', 'bn', 'mr', 'gu', 'ml'];
+  const hreflangTag = (l: string) => (l === 'hinglish' ? 'hi-Latn' : l);
+  // lastModified: रोज़ बदलने वाले पेज (home/daily/panchang/rashi) ही आज की तारीख
+  // दिखाते हैं; बाकी पेजों की तारीख fixed रहती है, वरना Google को लगता है
+  // हर पेज रोज़ बदला है और वह lastModified पर भरोसा छोड़ देता है।
+  const fixedDate = new Date('2026-12-03');
+  const isDailyPage = (path: string) => path === '' || path === '/daily' || path === '/panchang';
+
+  const mainRoutes = [
+    { path: '', changeFreq: 'daily' as const, priority: 1.0 },
+    // /chat hata diya (SEO Phase 1): login-gated + noindex page sitemap me
+    // nahi hona chahiye — Google use crawl karke bhi index nahi karega.
+    { path: '/kundli', changeFreq: 'weekly' as const, priority: 0.9 },
+    { path: '/matching', changeFreq: 'weekly' as const, priority: 0.9 },
+    { path: '/daily', changeFreq: 'daily' as const, priority: 0.9 },
+    { path: '/remedies', changeFreq: 'weekly' as const, priority: 0.9 },
+    { path: '/palmistry', changeFreq: 'monthly' as const, priority: 0.8 },
+    { path: '/face-reading', changeFreq: 'monthly' as const, priority: 0.8 },
+    { path: '/panchang', changeFreq: 'daily' as const, priority: 0.8 },
+  ];
+
+  // SEO: ये पेज पहले sitemap में थे ही नहीं (या सिर्फ bare URL थे)।
+  // हर एक का app/[lang]/<page> wrapper मौजूद है, इसलिए 10-भाषा versions।
+  const infoRoutes = [
+    { path: '/compatibility', changeFreq: 'weekly' as const, priority: 0.7 },
+    { path: '/career', changeFreq: 'weekly' as const, priority: 0.6 },
+    { path: '/family', changeFreq: 'weekly' as const, priority: 0.6 },
+    { path: '/health', changeFreq: 'weekly' as const, priority: 0.6 },
+    { path: '/help', changeFreq: 'monthly' as const, priority: 0.6 },
+    { path: '/contact', changeFreq: 'monthly' as const, priority: 0.5 },
+    { path: '/support', changeFreq: 'monthly' as const, priority: 0.5 },
+    // /premium hata diya (SEO Phase 1): /{lang}/premium, /{lang}/wallet par
+    // redirect karta hai — redirect wala URL sitemap me nahi hona chahiye।
+    { path: '/privacy-policy', changeFreq: 'yearly' as const, priority: 0.3 },
+    { path: '/refund', changeFreq: 'yearly' as const, priority: 0.3 },
+    { path: '/terms', changeFreq: 'yearly' as const, priority: 0.3 },
+  ];
+
+  const sitemapEntries: MetadataRoute.Sitemap = [];
+
+  // 1. Main + Info Routes (सभी 10 भाषाओं में, hreflang के साथ)
+  // 8 main + 10 info = 18 routes x 10 = 180 URLs
+  [...mainRoutes, ...infoRoutes].forEach((route) => {
+    locales.forEach((locale) => {
+      const languages: Record<string, string> = {};
+
+      hreflangLocales.forEach((l) => {
+        languages[hreflangTag(l)] = `${baseUrl}/${l}${route.path}`;
+      });
+      languages['x-default'] = `${baseUrl}/en${route.path}`;
+
+      sitemapEntries.push({
+        url: `${baseUrl}/${locale}${route.path}`,
+        lastModified: isDailyPage(route.path) ? currentDate : fixedDate,
+        changeFrequency: route.changeFreq,
+        priority: route.priority,
+        alternates: {
+          languages: languages,
+        },
+      });
+    });
+  });
+
+  // 4. Blog list (SEO Phase 1, blog) — /blog, 10 locales = 10 URLs.
+  // Article sirf en + hi me hai, isliye list ki hreflang 10 locales ki hai.
+  const blogListPath = "/blog";
+  locales.forEach((locale) => {
+    const languages: Record<string, string> = {};
+    hreflangLocales.forEach((l) => {
+      languages[hreflangTag(l)] = `${baseUrl}/${l}${blogListPath}`;
+    });
+    languages["x-default"] = `${baseUrl}/en${blogListPath}`;
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogListPath}`,
+      lastModified: new Date("2026-12-04"),
+      changeFrequency: "weekly",
+      priority: 0.7,
+      alternates: { languages },
+    });
+  });
+
+  // 5. Blog post: free-ai-kundli-online — sirf en + hi = 2 URLs.
+  // hreflang me sirf maujood versions (en, hi) + x-default — aisi locale
+  // kabhi mat likho jiska article page hai hi nahi.
+  const blogPostPath = "/blog/free-ai-kundli-online";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogPostPath}`,
+      lastModified: new Date("2026-12-04"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogPostPath}`,
+          hi: `${baseUrl}/hi${blogPostPath}`,
+          "x-default": `${baseUrl}/en${blogPostPath}`,
+        },
+      },
+    });
+  });
+
+  // 6. Blog post: talk-to-astrologer-for-free (PR #8, Free Astrologer Chat)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogChatPostPath = "/blog/talk-to-astrologer-for-free";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogChatPostPath}`,
+      lastModified: new Date("2026-12-04"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogChatPostPath}`,
+          hi: `${baseUrl}/hi${blogChatPostPath}`,
+          "x-default": `${baseUrl}/en${blogChatPostPath}`,
+        },
+      },
+    });
+  });
+
+  // 7. Blog post: how-to-read-your-kundli (Article #1)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogReadKundliPath = "/blog/how-to-read-your-kundli";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogReadKundliPath}`,
+      lastModified: new Date("2026-12-04"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogReadKundliPath}`,
+          hi: `${baseUrl}/hi${blogReadKundliPath}`,
+          "x-default": `${baseUrl}/en${blogReadKundliPath}`,
+        },
+      },
+    });
+  });
+
+  // 8. Blog post: kundli-matching-guna-milan-explained (Article #2)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogMatchingPostPath = "/blog/kundli-matching-guna-milan-explained";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogMatchingPostPath}`,
+      lastModified: new Date("2026-12-04"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogMatchingPostPath}`,
+          hi: `${baseUrl}/hi${blogMatchingPostPath}`,
+          "x-default": `${baseUrl}/en${blogMatchingPostPath}`,
+        },
+      },
+    });
+  });
+
+  // 9. Blog post: ghar-ka-vastu (Ghar Ka Vastu article)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogVastuPostPath = "/blog/ghar-ka-vastu";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogVastuPostPath}`,
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogVastuPostPath}`,
+          hi: `${baseUrl}/hi${blogVastuPostPath}`,
+          "x-default": `${baseUrl}/en${blogVastuPostPath}`,
+        },
+      },
+    });
+  });
+
+  // 2. Rashi sign pages (SEO Phase 1) — 12 signs x 10 locales = 120 URLs.
+  // List lib/seo-index-data.ts se aati hai, taaki sitemap aur pages sync rahen.
+  // Language rule: en + hi me poora asli content; baaki 8 locale me naam,
+  // facts aur heading usi bhasha me + daily reading /api/daily se usi bhasha
+  // me, guidance sections English fallback (page par saaf label ke saath)।
+  // Punjabi (pa) locale hai hi nahi — uske liye locale + middleware +
+  // seo-meta + sitemap me alag se add karna padega।
+  ZODIAC_SIGNS.forEach((sign) => {
+    locales.forEach((locale) => {
+      const languages: Record<string, string> = {};
+
+      hreflangLocales.forEach((l) => {
+        languages[hreflangTag(l)] = `${baseUrl}/${l}/daily/${sign.slug}`;
+      });
+      languages['x-default'] = `${baseUrl}/en/daily/${sign.slug}`;
+
+      sitemapEntries.push({
+        url: `${baseUrl}/${locale}/daily/${sign.slug}`,
+        lastModified: currentDate,
+        changeFrequency: 'daily',
+        priority: 0.8,
+        alternates: {
+          languages: languages,
+        },
+      });
+    });
+  });
+
+  // 3. Astrologer pages (SEO Phase 1, PR-2) — list 1 x 10 + profiles 4 x 10 = 50 URLs.
+// Data lib/seo-index-data.ts (ASTROLOGERS) se aati hai, taaki sitemap aur
+// pages sync rahen. Language rule PR-1 jaisa: en + hi me poora asli content;
+// baaki 8 locale me naam + facts usi page par + English guidance (saaf
+// fallback label ke saath). Profiles AI personas hain — koi fake review,
+// rating ya count sitemap/page me nahi hai.
+locales.forEach((locale) => {
+  const languages: Record<string, string> = {};
+
+  hreflangLocales.forEach((l) => {
+    languages[hreflangTag(l)] = `${baseUrl}/${l}/astrologers`;
+  });
+  languages["x-default"] = `${baseUrl}/en/astrologers`;
+
+  sitemapEntries.push({
+    url: `${baseUrl}/${locale}/astrologers`,
+    lastModified: fixedDate,
+    changeFrequency: "monthly",
+    priority: 0.7,
+    alternates: {
+      languages: languages,
+    },
+  });
+});
+
+ASTROLOGERS.forEach((a) => {
+  locales.forEach((locale) => {
+    const languages: Record<string, string> = {};
+
+    hreflangLocales.forEach((l) => {
+      languages[hreflangTag(l)] = `${baseUrl}/${l}/astrologers/${a.slug}`;
+    });
+    languages["x-default"] = `${baseUrl}/en/astrologers/${a.slug}`;
+
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}/astrologers/${a.slug}`,
+      lastModified: fixedDate,
+      changeFrequency: "monthly",
+      priority: 0.7,
+      alternates: {
+        languages: languages,
+      },
+    });
+  });
+});
+
+  // 7. /terms अब 10-locale versions में ऊपर infoRoutes में है — bare
+  // /en/terms entry हटाई गई (duplicate entry बनती थी)।
+
+  // Total: 180 + 120 + 50 + 10 (blog list) + 2 (Kundli blog post) + 2 (chat blog post) + 2 (how-to-read-your-kundli) + 2 (kundli-matching blog post) + 2 (ghar-ka-vastu blog post) = 370 URLs
+  return sitemapEntries;
+}
