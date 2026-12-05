@@ -24,6 +24,7 @@ import {
   FACT_LABELS,
   FALLBACK_NOTE,
   SIGN_FAQ,
+  DAILY_LABELS,
   type ZodiacSign,
 } from "@/lib/seo-index-data";
 
@@ -95,6 +96,11 @@ export default function SignPageContent({
     year: "numeric",
   });
   const faq = SIGN_FAQ[sign.slug][cl];
+  // Aaj ka margdarshan — sirf hi/mr me, 10 ki 10 rashiyon me (Dhanu
+  // follow-up me juda). Baaki locale me kuch nahi
+  // badalta: English guidance + fallback note waisa ka waisa rehta hai.
+  const daily = lang === "hi" ? sign.dailyHi : lang === "mr" ? sign.dailyMr : undefined;
+  const dailyLabels = lang === "hi" ? DAILY_LABELS.hi : lang === "mr" ? DAILY_LABELS.mr : undefined;
   const elementName = ELEMENT_NAMES[sign.element]?.[lang] || sign.element;
   const planetName = PLANET_NAMES[planetKeyFor(sign)]?.[lang] || sign.rulingPlanet;
 
@@ -194,6 +200,31 @@ export default function SignPageContent({
             {cl === "hi" ? sign.healthHi : sign.healthEn}
           </p>
         </section>
+
+        {daily && dailyLabels && (
+          <section aria-label={dailyLabels.heading} className="mt-6">
+            <h2 className="text-[20px] font-extrabold">{dailyLabels.heading}</h2>
+            <div className="mt-2 space-y-3">
+              {(
+                [
+                  [dailyLabels.mood, daily.mood],
+                  [dailyLabels.work, daily.work],
+                  [dailyLabels.money, daily.money],
+                  [dailyLabels.family, daily.family],
+                  [dailyLabels.health, daily.health],
+                  [dailyLabels.remedy, daily.remedy],
+                ] as const
+              ).map(([label, value]) => (
+                <p key={label} className={`text-[16px] leading-relaxed ${body}`}>
+                  <strong>{label}:</strong> {value}
+                </p>
+              ))}
+            </div>
+            <p className={`mt-3 rounded-xl border px-4 py-3 text-[14px] leading-relaxed ${isDark ? "border-orange-900/50 bg-orange-950/30 text-orange-200" : "border-orange-200 bg-orange-50 text-[#b34700]"}`}>
+              {dailyLabels.funnel}
+            </p>
+          </section>
+        )}
 
         <section aria-label={t.faq} className="mt-8">
           <h2 className="text-[20px] font-extrabold">{t.faq}</h2>
