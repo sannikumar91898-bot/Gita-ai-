@@ -391,6 +391,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
+  // 20. Blog post: when-will-i-get-married (Love & Marriage article)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogMarriagePath = "/blog/when-will-i-get-married";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogMarriagePath}`,
+      lastModified: new Date("2026-12-04"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogMarriagePath}`,
+          hi: `${baseUrl}/hi${blogMarriagePath}`,
+          "x-default": `${baseUrl}/en${blogMarriagePath}`,
+        },
+      },
+    });
+  });
+
   // 2. Rashi sign pages (SEO Phase 1) — 12 signs x 10 locales = 120 URLs.
   // List lib/seo-index-data.ts se aati hai, taaki sitemap aur pages sync rahen.
   // Language rule: en + hi me poora asli content; baaki 8 locale me naam,
@@ -468,6 +488,6 @@ ASTROLOGERS.forEach((a) => {
   // 7. /terms अब 10-locale versions में ऊपर infoRoutes में है — bare
   // /en/terms entry हटाई गई (duplicate entry बनती थी)।
 
-  // Total: 180 + 120 + 50 + 10 (blog list) + 2 (Kundli blog post) + 2 (chat blog post) + 2 (how-to-read-your-kundli) + 2 (kundli-matching blog post) + 2 (shani-transit-2026 blog post) + 2 (navagraha-simple-guide blog post) + 2 (grahan-2026 blog post) + 2 (rashifal-2026 blog post) + 2 (ekadashi blog post) + 2 (rishta-tootne-ke-baad blog post) + 2 (santan-yog blog post) + 2 (rajyog blog post) + 2 (budh-vakri-2026 blog post) + 2 (videsh-yog blog post) + 2 (bachche-ki-kundli blog post) = 390 URLs
+  // Total: 180 + 120 + 50 + 10 (blog list) + 2 (Kundli blog post) + 2 (chat blog post) + 2 (how-to-read-your-kundli) + 2 (kundli-matching blog post) + 2 (shani-transit-2026 blog post) + 2 (navagraha-simple-guide blog post) + 2 (grahan-2026 blog post) + 2 (rashifal-2026 blog post) + 2 (ekadashi blog post) + 2 (rishta-tootne-ke-baad blog post) + 2 (santan-yog blog post) + 2 (rajyog blog post) + 2 (budh-vakri-2026 blog post) + 2 (videsh-yog blog post) + 2 (bachche-ki-kundli blog post) + 2 (when-will-i-get-married blog post) = 392 URLs
   return sitemapEntries;
 }
