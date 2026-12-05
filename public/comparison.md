@@ -6,8 +6,8 @@ DRAFT ONLY — website par NAHI hai, koi push nahi, koi live edit nahi. Date: 20
 - **Model:** AI astrologer (insaan jyotishi ki per-minute marketplace NAHI).
 - **Free:** First Chat FREE; **har tool me pehle 2 uses FREE**.
 - **Uske baad:** apne wallet se, **bina per-minute meter ke** — ghadi nahi chalti.
-- **Bhasha:** 10 — en, hi, hinglish, te, ta, kn, bn, mr, gu, ml.
-- **Kundli engine:** astronomy-engine / Swiss Ephemeris, Lahiri ayanamsha, whole-sign houses, Vimshottari Dasha. Accuracy test 2026-12-03: **36/36 PASS** (1 Jan 2000 Delhi; 15 Aug 1995 Patna).
+- **Bhasha:** 9 languages — en, hi, te, ta, kn, bn, mr, gu, ml. (Hinglish is Hindi in Latin script, not a separate language.)
+- **Kundli engine:** astronomy-engine, Lahiri ayanamsha, whole-sign houses, Vimshottari Dasha. Accuracy test 2026-12-03: **36/36 PASS** (1 Jan 2000 Delhi; 15 Aug 1995 Patna).
 - **Auto-pay:** DEFAULT OFF (sirf wallet recharge ke liye user khud ON kar sakta hai). Gurudakshina hamesha manual.
 - **Darr:** nahi bechta. No-fear, no forced payment.
 - **Founder:** Sanni Thakur (sirf JSON-LD schema me, site par naam nahi).
@@ -18,7 +18,7 @@ DRAFT ONLY — website par NAHI hai, koi push nahi, koi live edit nahi. Date: 20
 
 | App | Kya hai | Free entry (verified) | Per-minute / paid model (verified range + date) | Bhasha (verified) | GitaTalk se sabse bada fark |
 |---|---|---|---|---|---|
-| GitaTalk | AI astrologer, 8 tools | First Chat FREE; har tool 2 FREE | No per-minute meter. Wallet, message-count packs Rs. 11-151 | 10 bhasha | — (baseline) |
+| GitaTalk | AI astrologer, 8 tools | First Chat FREE; har tool 2 FREE | No per-minute meter. Wallet, message-count packs Rs. 11-151 | 9 bhasha | — (baseline) |
 | 1. AstroTalk (founded Oct 2017) | Human astrologer marketplace, chat/call | First chat free (1-5 min, terms ke hisab se; naye user, ek device) | Chat listed Rs. 13-83/min (23 Nov 2026, Peerseek) / Rs. 16-80/min (15 Oct 2026, Supastro) / Rs. 22-151/min chat page (5 Nov 2026, Kismo). Call Rs. 17-72/min (23 Nov 2026). Rate astrologer ke hisab se. | Verify nahi hua (site par alag-alag bhasha ke astrologer) | Per-minute meter chalta hai; 15-min chat ~Rs. 255-1,245 ho sakta hai. GitaTalk par ghadi nahi chalti. |
 | 2. AstroSage (AstroSage Kundli + Varta + AI) | Free kundli software + AI/human consult | Free kundli, matching PDF, panchang. Consult: pehla 1 min free, par wallet me pehle se 5 min ka balance chahiye | AI astrologer Rs. 11-35/min (Oct-Nov 2026, ViaAstro / Steer). Human (Varta): Rs. 16-126/min (11 Nov 2026, Lunora) / Rs. 9-25/min kuch listings (18 Nov 2026, SUTRA). Range date/page ke hisab se badalta hai. | Verify nahi hua (kundli tools kai bhasha me) | Free kundli me sabse gehra hai; par consult me 5-min wallet shart hai. GitaTalk me free use ke liye wallet shart nahi. |
 | 3. Astroyogi (since 2001) | Human astrologer marketplace + free kundli | Pehli consultation 5 min free (naye user) | Rs. 12-125/min (4 Nov 2026, Kismo); Rs. 12 deal rate kai profiles par. Recharge Rs. 49 se. | Verify nahi hua | 2001 se purana, bharosemand; par per-minute meter hi hai. GitaTalk AI + no meter. |
@@ -68,7 +68,7 @@ Ye founder ke apne niyam hain. "Fraud" shabd yahan kisi ek app par legal ilzaam 
 
 ## GitaTalk kyun alag hai — 3 sach, bina badha-chadha ke
 1. Ghadi nahi chalti. Bade apps me 10–15 min ki baat Rs. 200–2,000 tak ja sakti hai (upar range dekho). GitaTalk me pehle 2 free, phir wallet — baat-cheet ke time par meter nahi chalta.
-2. Pehle ganit, phir baat. Kundli Swiss Ephemeris se banti hai (36/36 PASS, Dec 2026), phir AI usko aapki bhasha me samjhta hai. Kai AI bots sirf andaze se likhte hain; GitaTalk me pehle calculation hota hai.
+2. Pehle ganit, phir baat. Kundli astronomy-engine se banti hai (36/36 PASS, Dec 2026), phir AI usko aapki bhasha me samjhta hai. Kai AI bots sirf andaze se likhte hain; GitaTalk me pehle calculation hota hai.
 3. Darr nahi, dhakka nahi. Auto-pay default OFF, Gurudakshina hamesha manual, free khatm hote hi seedha Wallet ka rasta (dead button nahi), aur wallet me balance ho to "recharge karo" nahi bola jata.
 
 ## Sources (har number ka source)

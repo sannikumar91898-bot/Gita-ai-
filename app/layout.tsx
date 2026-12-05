@@ -10,11 +10,11 @@ export const metadata: Metadata = {
     default: "GitaTalk – Best AI Astrologer & Free Online Kundli",
     template: "%s | GitaTalk",
   },
-  description: "AI-powered Vedic astrology, kundli, tarot and matching.",
+  description: "Talk to a human-like AI Vedic astrologer — free online kundli, daily rashifal, kundli matching, panchang, remedies, palmistry and face reading in 9 languages. First Chat FREE, no per-minute meter, no fear.",
   openGraph: {
     title: "GitaTalk – Best AI Astrologer & Free Online Kundli",
     description:
-      "AI-powered Vedic astrology, kundli, tarot and matching. First chat free.",
+      "Talk to a human-like AI Vedic astrologer — free online kundli, daily rashifal, kundli matching, panchang, remedies, palmistry and face reading in 9 languages. First Chat FREE, no per-minute meter, no fear.",
     url: "https://www.gitatalk.in",
     siteName: "GitaTalk",
     type: "website",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "GitaTalk – Best AI Astrologer & Free Online Kundli",
     description:
-      "AI-powered Vedic astrology, kundli, tarot and matching. First chat free.",
+      "Talk to a human-like AI Vedic astrologer — free online kundli, daily rashifal, kundli matching, panchang, remedies, palmistry and face reading in 9 languages. First Chat FREE, no per-minute meter, no fear.",
     images: ["/gita-portrait.jpg"],
   },
 };
@@ -62,7 +62,7 @@ export default function RootLayout({
         url: "https://www.gitatalk.in",
         logo: "https://www.gitatalk.in/gita-portrait.jpg",
         description:
-          "AI-powered Vedic astrology in 10 languages — free chat with astrologers, kundli, rashifal, panchang and matching. First Chat FREE. No subscription, no auto-debit. Your details stay 100% private.",
+          "AI-powered Vedic astrology in 9 languages — free chat with astrologers, kundli, rashifal, panchang and matching. First Chat FREE. No subscription, no auto-debit. Your details stay private and are never shared.",
         sameAs: [
           "https://www.facebook.com/people/GitaTalk-AI-Astrologer-Free-Kundli/61596515702169/",
           "https://www.instagram.com/gitatalk.in/",
@@ -101,7 +101,7 @@ export default function RootLayout({
         "url": "https://www.gitatalk.in",
         "applicationCategory": "LifestyleApplication",
         "operatingSystem": "Web, Android",
-        "description": "Human-like AI Vedic astrologer powered by real astronomical ephemeris (Swiss Ephemeris), Lahiri ayanamsha and Vimshottari Dasha. Free Daily Rashifal, Kundli, Kundli Matching, Panchang, Remedies, Palmistry and Face Reading in 10 languages. First Chat FREE; first 2 uses of every tool FREE. No per-minute meter, no fear, no forced auto-pay. Your details stay 100% private.",
+        "description": "Human-like AI Vedic astrologer powered by the astronomy-engine, Lahiri ayanamsha and Vimshottari Dasha. Free Daily Rashifal, Kundli, Kundli Matching, Panchang, Remedies, Palmistry and Face Reading in 9 languages. First Chat FREE; first 2 uses of every tool FREE. No per-minute meter, no fear, no forced auto-pay. Your details stay private and are never shared.",
         "featureList": [
           "Real-time astronomical ephemeris and Lahiri ayanamsha calculations",
           "Vimshottari Dasha and whole-sign house Kundli analysis",
@@ -110,7 +110,7 @@ export default function RootLayout({
           "Panchang: tithi, nakshatra, shubh muhurat, Rahu Kaal",
           "Remedies and upay in simple words",
           "AI Palmistry and Face Reading",
-          "Chat in 10 languages: English, Hindi, Hinglish, Telugu, Tamil, Kannada, Bengali, Marathi, Gujarati, Malayalam"
+          "Chat in 9 languages: English, Hindi, Telugu, Tamil, Kannada, Bengali, Marathi, Gujarati, Malayalam"
         ],
         "knowsAbout": [
           "Vedic Astrology",
@@ -122,7 +122,7 @@ export default function RootLayout({
           "Palmistry",
           "Face Reading"
         ],
-        "inLanguage": ["en", "hi", "hinglish", "te", "ta", "kn", "bn", "mr", "gu", "ml"],
+        "inLanguage": ["en", "hi", "hi-Latn", "te", "ta", "kn", "bn", "mr", "gu", "ml"],
         "sameAs": [
           "https://www.facebook.com/people/GitaTalk-AI-Astrologer-Free-Kundli/61596515702169/",
           "https://www.instagram.com/gitatalk.in/",
