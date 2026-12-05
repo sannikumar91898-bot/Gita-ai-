@@ -11,6 +11,7 @@ import Link from "next/link";
 import { useApp } from "../Providers";
 import SiteHeader from "../../components/SiteHeader";
 import SiteBottomNav from "../../components/SiteBottomNav";
+import LanguageChooser from "../../components/LanguageChooser";
 import {
   buildChatSummary,
   saveChatContext,
@@ -362,6 +363,14 @@ export default function PalmistryPage() {
       <SiteHeader />
       {/* FULL-WIDTH MAIN CONTAINER */}
       <main className="w-full px-3 sm:px-5 pt-3 space-y-3.5">
+        {/* Language chooser — on the page itself (SANNI 2026-12-05): one tap,
+            no trip to Settings/Profile. Same global language as Settings, so
+            the choice persists site-wide. Always visible (it never disappears
+            after choosing); the only no-chooser screen is the Kundli result. */}
+        <div className="flex justify-end">
+          <LanguageChooser />
+        </div>
+
         {/* TOP HEADER CARD */}
         <div className={`w-full ${cardClass} border rounded-2xl px-4 py-3.5 flex items-center justify-between shadow-md`}>
           <div className="flex items-center gap-3">
