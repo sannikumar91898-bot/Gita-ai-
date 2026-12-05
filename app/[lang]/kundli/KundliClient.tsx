@@ -643,10 +643,10 @@ export default function KundliClient() {
 
   // ---------- Render ----------
   return (
-    <div className={`min-h-screen ${bg} ${text} pb-24`}>
+    <div id="kundli-page-root" className={`min-h-screen ${bg} ${text} pb-24`}>
       <SiteHeader />
 
-      <div className="max-w-7xl mx-auto px-4 py-6">
+      <div id="kundli-page" className="max-w-7xl mx-auto px-4 py-6">
         {/* Header */}
         <div className="no-print flex items-center justify-between gap-4 flex-wrap">
           <div>
