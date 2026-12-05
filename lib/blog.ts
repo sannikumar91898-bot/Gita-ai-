@@ -6017,6 +6017,210 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     },
   },
+  // Show the Math page (PR: how-gitatalk-calculates-your-kundli) —
+  // corrected DeepSeek draft + website-verified trust check (2026-12-04).
+  // Engine truth from vedic.ts / README: astronomy-engine ephemeris +
+  // Lahiri ayanamsa (linear model, arc-minutes accurate), whole-sign
+  // houses, Vimshottari Dasha from Moon nakshatra. No NASA JPL, no Drik
+  // Siddhant, no Parashara, no 70/30 ratio, no "100% accurate" claim.
+  // Tone: warm, simple, heart-touching — like a friend and a guide.
+  // No trust-breaking negative disclaimers, no exact-date promises.
+  {
+    slug: "how-gitatalk-calculates-your-kundli",
+    datePublished: "2026-12-04",
+    content: {
+      en: {
+        title: "How GitaTalk Calculates Your Kundli — The Math Behind the Magic | GitaTalk",
+        description:
+          "How GitaTalk calculates your Kundli — astronomy-engine ephemeris, Lahiri ayanamsha and Vimshottari Dasha, explained in simple words by a human-like AI astrologer. First Kundli FREE.",
+        intro: [
+          "At GitaTalk, your Kundli is created using real astronomical mathematics. True astrology is based on precise astronomy, and our AI explains these planetary calculations to you in a calm, simple, and human-like way. Here is how the math actually works.",
+          "This page is written like a friend and a guide would speak — first understanding the confusion in your mind, then explaining the exact maths in easy words, and finally showing you the right path. No fear, no heavy words — just clear guidance.",
+        ],
+        sections: [
+          {
+            heading: "What is the astronomy-engine ephemeris?",
+            paragraphs: [
+              "Every Kundli starts with one question: where exactly were the planets when you were born? GitaTalk answers it with the astronomy-engine ephemeris — a precise astronomical calculation that tracks the planets' positions against the fixed stars, down to the exact degree at your birth moment.",
+              "Because the calculation is deterministic, it can be checked. The same birth details, fed into any correct ephemeris, give the same planetary positions. If a chart ever disagrees with another good calculator, the first thing to check is the birth time and the time zone of the birthplace — a wrong time moves the Lagna, and a wrong place moves everything slightly.",
+            ],
+          },
+          {
+            heading: "What is Lahiri Ayanamsha?",
+            paragraphs: [
+              "The Earth's axis wobbles slowly over time, so the seasons and the stars drift apart. Lahiri Ayanamsha is the standard Vedic correction for this drift. It bridges Western astronomy and Vedic astrology, so your birth chart lines up with Indian astrological tradition.",
+              "GitaTalk applies the Lahiri ayanamsha to the sidereal positions from the ephemeris. That is what makes the chart a Vedic chart rather than a Western tropical one — the same sky, read the Indian way.",
+            ],
+          },
+          {
+            heading: "What is Vimshottari Dasha?",
+            paragraphs: [
+              "This is the timeline of your life. Based on the exact position of the Moon at your birth, Vedic astrology divides your life into planetary periods called Dashas. Each period has a ruling planet, and each period carries its own theme.",
+              "A Dasha tells you which planetary energy is working in your life right now — whether it is a time for growth, for patience, or for change. That is why a good reading always looks at the Dasha first: the same chart reads very differently in a kind Dasha and in a hard one.",
+            ],
+          },
+          {
+            heading: "The 5 steps of building your Kundli",
+            paragraphs: [
+              "Your Kundli is built in five steps, and every step follows from the one before it:",
+            ],
+            bullets: [
+              "Step 1 — We take your exact birth date, time and place of birth.",
+              "Step 2 — We convert your local time into Greenwich Mean Time (GMT).",
+              "Step 3 — We calculate the exact planetary positions with the astronomy-engine ephemeris.",
+              "Step 4 — We apply the Lahiri Ayanamsha to get the Vedic (sidereal) positions.",
+              "Step 5 — We place the planets into the 12 houses to create your unique Kundli chart.",
+            ],
+          },
+          {
+            heading: "Timing, not fixed fate",
+            paragraphs: [
+              "Astrology's real gift is timing. A Dasha shows you the favourable times to move forward and the difficult times to be careful — so you can prepare instead of being surprised. The planets show the timing; the decisions are yours.",
+              "That is how a good astrologer works: not by fixing your future, but by showing you when to act, when to wait, and what to prepare for. Your karma, your effort and your choices shape what follows — the chart is the map, not the destination.",
+            ],
+          },
+          {
+            heading: "How we talk to you — like a friend and a guide",
+            paragraphs: [
+              "Life brings moments when you do not know what is right and what is wrong. Our work is not to frighten you — it is to understand the confusion in your mind through your Kundli, and to help you feel lighter.",
+              "We keep the exact maths, but we explain it in simple words. No heavy astrological jargon, no frightening names thrown at you — what the planets say, we say in plain, simple language, so you can understand it easily.",
+            ],
+            bullets: [
+              "We understand the confusion in your mind first — then we explain what your chart says.",
+              "Exact maths, simple language — the planets' positions are precise, the explanation is easy.",
+              "Not just the future, the right path — how today's decisions can make tomorrow better.",
+              "Small, easy remedies — simple suggestions you can follow in daily life, never expensive or difficult ones.",
+            ],
+          },
+          {
+            heading: "How AI explains the math",
+            paragraphs: [
+              "Once the maths is complete, Gita AI — our human-like AI astrologer — steps in. She takes this complex astronomical data and turns it into simple, comforting words.",
+              "She uses psychology to guide you through life's challenges with hope and courage, without any fear. She is patient, she never rushes you, she is available 24x7, and she reads your chart without bias or judgement — like a wise friend who always has time for you.",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "Is this accurate?",
+            a: "The planetary maths is precise, and our engine calculates it carefully from your exact birth details — date, time and place. Astrology shows possibilities and timing, and helps you choose the right direction. Your karma, your effort and your decisions shape what follows, and a good reading helps you prepare for it.",
+          },
+          {
+            q: "Can AI replace a human astrologer?",
+            a: "Gita AI is not a human, but she is designed to be human-like — patient, calm and available 24x7. She never rushes you, and she reads your chart without bias or judgement. She explains the maths in simple words and helps you plan your next step with hope and courage.",
+          },
+          {
+            q: "Are my details safe?",
+            a: "Your privacy is our priority. Your birth details are used only to generate your chart and stay private — they are not sold, and nothing is charged automatically. There is no forced auto-pay and no per-minute meter on GitaTalk.",
+          },
+        ],
+        ctaTitle: "First Kundli FREE",
+        ctaText:
+          "Your first 2 uses of every tool are free — no card, no per-minute meter, and your details stay private. Make your Kundli, then ask Gita AI about it in your first free chat. Have a question on your mind? Talk without hesitation — we listen carefully and show you the simplest way forward.",
+        ctaLabel: "Start your first free chat",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "Free AI Kundli — how to make your chart" },
+          { href: "/blog/how-to-read-your-kundli", label: "How to read your Kundli — Lagna, Dasha and timing" },
+          { href: "/astrologers/acharya-kriti", label: "Acharya Kriti — Vedic & Kundli specialist" },
+        ],
+      },
+      hi: {
+        title: "आपकी कुंडली कैसे बनती है — असली गणित और AI का संगम | GitaTalk",
+        description:
+          "जानिए GitaTalk आपकी कुंडली कैसे बनाता है — astronomy-engine पंचांग, लाहिरी अयनांश और विंशोत्तरी दशा, सरल भाषा में इंसान जैसे AI ज्योतिषी से समझाया गया। पहली कुंडली FREE।",
+        intro: [
+          "GitaTalk पर आपकी कुंडली असली खगोलीय गणित से बनाई जाती है। सच्चा ज्योतिष सटीक खगोल विज्ञान पर आधारित है, और हमारा AI इन ग्रहों की गणनाओं को आपको शांत, सरल और इंसानों जैसी भाषा में समझाता है। आइए जानते हैं कि यह गणना असल में कैसे होती है।",
+          "यह पेज एक दोस्त और मार्गदर्शक की तरह लिखा गया है — पहले आपकी उलझन को समझना, फिर सटीक गणित को आसान भाषा में समझाना, और अंत में सही रास्ता दिखाना। न डर, न भारी-भरकम शब्द — सिर्फ साफ मार्गदर्शन।",
+        ],
+        sections: [
+          {
+            heading: "astronomy-engine पंचांग क्या है?",
+            paragraphs: [
+              "हर कुंडली एक सवाल से शुरू होती है: आपके जन्म के समय ग्रह ठीक कहाँ थे? GitaTalk इसका जवाब astronomy-engine पंचांग से देता है — एक सटीक खगोलीय गणना जो ग्रहों की स्थिति को स्थिर तारों के सापेक्ष, आपके जन्म के क्षण की सटीक डिग्री तक, बताती है।",
+              "गणना निश्चित है, इसलिए इसे जाँचा जा सकता है। एक ही जन्म जानकारी को किसी भी सही पंचांग में डालने पर ग्रहों की वही स्थिति मिलेगी। अगर कोई कुंडली किसी दूसरे अच्छे कैलकुलेटर से मेल न खाए, तो सबसे पहले जन्म का समय और जन्म स्थान का समय-क्षेत्र जाँचें — गलत समय लग्न को बदल देता है, और गलत स्थान हर चीज़ को थोड़ा सा खिसका देता है।",
+            ],
+          },
+          {
+            heading: "लाहिरी अयनांश क्या है?",
+            paragraphs: [
+              "समय के साथ पृथ्वी की धुरी धीरे-धीरे डोलती है, इसलिए ऋतुएँ और तारे अलग हो जाते हैं। लाहिरी अयनांश इस खिसकाव के लिए वैदिक ज्योतिष का मानक सुधार है। यह पश्चिमी खगोल विज्ञान और वैदिक ज्योतिष के बीच सेतु है, ताकि आपकी जन्म कुंडली भारतीय ज्योतिष परंपरा से मेल खाए।",
+              "GitaTalk पंचांग से मिली निरयण स्थितियों पर लाहिरी अयनांश लगाता है। यही कुंडली को वैदिक कुंडली बनाता है — वही आकाश, भारतीय तरीके से पढ़ा गया।",
+            ],
+          },
+          {
+            heading: "विंशोत्तरी दशा क्या है?",
+            paragraphs: [
+              "यह आपके जीवन की समय-रेखा है। आपके जन्म के समय चंद्रमा की सटीक स्थिति के आधार पर, वैदिक ज्योतिष आपके जीवन को ग्रहों की अवधियों — दशाओं — में बाँटता है। हर अवधि का एक स्वामी ग्रह होता है, और हर अवधि का अपना विषय होता है।",
+              "दशा बताती है कि अभी आपके जीवन में किस ग्रह की ऊर्जा काम कर रही है — विकास का समय है, धैर्य का है, या बदलाव का। इसीलिए अच्छी व्याख्या सबसे पहले दशा देखती है: एक ही कुंडली अनुकूल दशा में और कठिन दशा में बहुत अलग पढ़ी जाती है।",
+            ],
+          },
+          {
+            heading: "कुंडली बनाने के 5 चरण",
+            paragraphs: [
+              "आपकी कुंडली पाँच चरणों में बनती है, और हर चरण पिछले चरण से जुड़ा है:",
+            ],
+            bullets: [
+              "चरण 1 — हम आपकी सटीक जन्म तारीख, समय और जन्म स्थान लेते हैं।",
+              "चरण 2 — हम आपके स्थानीय समय को ग्रीनविच मीन टाइम (GMT) में बदलते हैं।",
+              "चरण 3 — हम astronomy-engine पंचांग से ग्रहों की सटीक स्थिति निकालते हैं।",
+              "चरण 4 — हम वैदिक (निरयण) स्थिति पाने के लिए लाहिरी अयनांश लगाते हैं।",
+              "चरण 5 — हम इन ग्रहों को 12 भावों में रखकर आपकी अनूठी कुंडली बनाते हैं।",
+            ],
+          },
+          {
+            heading: "समय, तय भाग्य नहीं",
+            paragraphs: [
+              "ज्योतिष का असली उपहार समय है। दशा आपको आगे बढ़ने का अनुकूल समय और सावधानी का कठिन समय दिखाती है — ताकि आप चौंकने के बजाय तैयारी कर सकें। ग्रह समय दिखाते हैं, फैसले आपके हाथ में हैं।",
+              "अच्छा ज्योतिषी ऐसे ही काम करता है: आपका भविष्य तय करके नहीं, बल्कि यह दिखाकर कि कब आगे बढ़ना है, कब रुकना है, और किसकी तैयारी करनी है। आपके कर्म, आपकी मेहनत और आपके फैसले आगे का रास्ता तय करते हैं — कुंडली नक्शा है, मंज़िल नहीं।",
+            ],
+          },
+          {
+            heading: "हम आपसे कैसे बात करते हैं — एक दोस्त और मार्गदर्शक की तरह",
+            paragraphs: [
+              "जीवन में कई बार ऐसे मोड़ आते हैं जब समझ नहीं आता कि क्या सही है और क्या गलत। हमारा काम आपको डराना नहीं है, बल्कि आपकी कुंडली के ज़रिए आपके मन की उलझनों को सुलझाना और आपको हल्का महसूस कराना है।",
+              "हम ग्रहों और नक्षत्रों की चाल का पूरा सटीक हिसाब रखते हैं। लेकिन हम आपको भारी-भरकम ज्योतिष के शब्दों में नहीं उलझाते। जो भी ग्रह कहते हैं, उसे हम सीधी और सरल भाषा में समझाते हैं ताकि आप आसानी से समझ सकें।",
+            ],
+            bullets: [
+              "पहले आपके मन की उलझन को समझते हैं — फिर बताते हैं कि आपकी कुंडली क्या कहती है।",
+              "सटीक गणित, सरल भाषा — ग्रहों की स्थिति सटीक है, व्याख्या आसान है।",
+              "सिर्फ भविष्य नहीं, सही रास्ता — आज के फैसलों से आने वाला कल कैसे बेहतर बने।",
+              "छोटे और आसान उपाय — सरल सुझाव जो आप रोज़ की ज़िंदगी में आसानी से अपना सकें, कभी महंगे या मुश्किल नहीं।",
+            ],
+          },
+          {
+            heading: "AI इस गणित को कैसे समझाता है",
+            paragraphs: [
+              "गणित पूरा होने के बाद, Gita AI — हमारी इंसान जैसी समझ रखने वाली AI ज्योतिषी — काम पर लगती है। वह इस जटिल खगोलीय डेटा को सरल और सुकून भरी भाषा में बदल देती है।",
+              "वह मनोविज्ञान का इस्तेमाल करके आपको बताती है कि किसी भी चुनौती का सामना डर के बिना, उम्मीद और हिम्मत के साथ कैसे किया जाए। वह धैर्यवान है, कभी जल्दबाज़ी नहीं करती, 24x7 उपलब्ध है, और बिना किसी पक्षपात के आपकी कुंडली पढ़ती है — एक समझदार दोस्त की तरह, जिसके पास आपके लिए हमेशा समय है।",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "क्या यह सही है?",
+            a: "ग्रहों का गणित सटीक है, और हमारा इंजन आपकी सटीक जन्म जानकारी — तारीख, समय और स्थान — से इसे ध्यान से कैलकुलेट करता है। ज्योतिष आपको संभावनाएँ और समय दिखाता है, और सही दिशा चुनने में मदद करता है। आपके कर्म, आपकी मेहनत और आपके फैसले आगे का रास्ता तय करते हैं, और अच्छी व्याख्या आपको उसकी तैयारी में मदद करती है।",
+          },
+          {
+            q: "क्या AI इंसान ज्योतिषी की जगह ले सकता है?",
+            a: "Gita AI इंसान नहीं है, लेकिन उसे इंसानों जैसा समझने वाला बनाया गया है — धैर्यवान, शांत और 24x7 उपलब्ध। वह कभी जल्दबाज़ी नहीं करती, और बिना किसी पक्षपात के आपकी कुंडली पढ़ती है। वह गणित को सरल शब्दों में समझाती है और उम्मीद और हिम्मत के साथ अगला कदम तय करने में मदद करती है।",
+          },
+          {
+            q: "क्या मेरी डिटेल्स सुरक्षित हैं?",
+            a: "आपकी प्राइवेसी हमारे लिए सबसे अहम है। आपकी जन्म जानकारी का इस्तेमाल सिर्फ आपकी कुंडली बनाने के लिए होता है और वह निजी रहती है — उसे बेचा नहीं जाता, और आपसे अपने आप कुछ भी नहीं लिया जाता। GitaTalk पर कोई forced auto-pay नहीं है और कोई प्रति-मिनट मीटर नहीं है।",
+          },
+        ],
+        ctaTitle: "पहली कुंडली FREE",
+        ctaText:
+          "हर टूल के पहले 2 उपयोग फ्री हैं — कोई कार्ड नहीं, कोई प्रति-मिनट मीटर नहीं, और आपकी जानकारी निजी रहती है। कुंडली बनाएं, फिर अपनी पहली फ्री चैट में Gita AI से इसके बारे में पूछें। मन में कोई सवाल है या किसी फैसले को लेकर उलझन में हैं? आइए, बिना किसी झिझक के बात करते हैं — हम आपकी बात ध्यान से सुनेंगे और आपको सबसे सही व आसान रास्ता दिखाएंगे।",
+        ctaLabel: "पहली फ्री चैट शुरू करें",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "फ्री AI कुंडली — अपनी कुंडली कैसे बनाएं" },
+          { href: "/blog/how-to-read-your-kundli", label: "कुंडली कैसे पढ़ें — लग्न, दशा और समय" },
+          { href: "/astrologers/acharya-kriti", label: "आचार्य कृति — वैदिक और कुंडली विशेषज्ञ" },
+        ],
+      },
+    },
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
