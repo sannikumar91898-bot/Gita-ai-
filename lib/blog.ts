@@ -61,7 +61,7 @@ export const BLOG_POSTS: BlogPost[] = [
       en: {
         title: "Free AI Kundli Online — Make Your Janam Kundli Free | GitaTalk",
         description:
-          "Make your free AI Kundli online on GitaTalk — Lagna, 9 planets, Nakshatra and Vimshottari Dasha, calculated with Swiss Ephemeris and Lahiri ayanamsha. First 2 uses free, no per-minute meter, 100% private.",
+          "Make your free AI Kundli online on GitaTalk — Lagna, all 9 planets, Nakshatra and your Vimshottari Dasha timeline, calculated with the astronomy-engine and Lahiri ayanamsha. Learn what your chart really says about career, marriage and timing, in plain language. First Kundli FREE.",
         intro: [
           "A free AI Kundli is your Vedic birth chart, made in seconds from your birth details — no waiting for an appointment, no fee for the first look, and no per-minute meter running while you read it. On GitaTalk you enter your name, date of birth, birth time and birthplace, and you get a full Janam Kundli: your Lagna, the position of all nine planets, your Nakshatra, and your Vimshottari Dasha timeline.",
           "This article explains what an AI Kundli really is, how to make one free on GitaTalk in three steps, what exactly you get in your chart, how the calculation works, and what to do when you do not know your birth time. It also answers the five questions people ask most — including whether an AI Kundli can be trusted, and what Mangal Dosha or Sade Sati in a chart actually means.",
@@ -100,7 +100,7 @@ export const BLOG_POSTS: BlogPost[] = [
           {
             heading: "How GitaTalk calculates your Kundli",
             paragraphs: [
-              "Trust in a Kundli starts with the calculation, so here it is in full. GitaTalk uses the Swiss Ephemeris — a real astronomical ephemeris used by professional astrologers and researchers worldwide — to find the exact positions of the planets at your birth moment. The sidereal positions are then corrected with the Lahiri ayanamsha, the standard used in Indian Vedic astrology, and the Dasha timeline is calculated with the Vimshottari system.",
+              "Trust in a Kundli starts with the calculation, so here it is in full. GitaTalk uses the astronomy-engine — a real astronomical calculation engine — to find the exact positions of the planets at your birth moment. The sidereal positions are then corrected with the Lahiri ayanamsha, the standard used in Indian Vedic astrology, and the Dasha timeline is calculated with the Vimshottari system.",
               "Because the calculation is deterministic, it can be checked: the same birth details fed into any correct ephemeris should give the same planetary positions. If a chart ever disagrees with another good calculator, the first thing to check is the birth time and the time zone of the birthplace — a wrong time moves the Lagna, and a wrong place moves everything slightly.",
               "The interpretation is a different matter. Traditional Jyotish describes tendencies, timings and themes; it does not fix your future. GitaTalk writes every reading that way — as guidance you can use to prepare and decide, not as a certainty. Any astrologer, human or AI, who promises a guaranteed outcome is not doing astrology; they are selling certainty.",
             ],
@@ -128,6 +128,26 @@ export const BLOG_POSTS: BlogPost[] = [
               "Getting scared by a Dosha name. Mangal Dosha, Kaal Sarp and Sade Sati have rules, exceptions and cancellations. First check whether the Dosha is actually present in your chart, then ask what it means for you.",
               "Rushing to buy a gemstone or remedy. A remedy that does not match your chart is at best useless. Understand the chart first; decide on remedies slowly, and only if they make sense to you.",
               "Entering the wrong birth time. Even a 10-minute error can change the Lagna. If your time is approximate, say so — the chart will say which parts are certain and which are not.",
+            ],
+          },
+          {
+            heading: "Kundli and timing — why the same chart feels different every year",
+            paragraphs: [
+              "One question comes up in almost every reading: if my Kundli is fixed at birth, why does life keep changing? The answer is timing. Your chart is fixed, but the planets keep moving, and your Vimshottari Dasha keeps changing. A strong house in your chart does not give its result all the time — it gives it when its Dasha runs, and when the current transits support it.",
+              "That is why two people with a similar chart can have very different years. One may be running the Dasha of a well-placed Jupiter while the other is running the Dasha of a weak Saturn. The chart explains the potential; the Dasha and the transits explain the timing. When you read your Kundli, always read it with the date in mind — what is running now, what changes next, and what stays the same.",
+              "A calm way to use timing is to ask three questions. Which Dasha am I in now, and what does it usually favour? Which house does my question belong to, and is its lord strong or weak in my chart? And what is one small, practical step I can take this month, rather than waiting for a perfect date? Timing is most useful when it helps you prepare — not when it makes you wait.",
+            ],
+          },
+          {
+            heading: "Reading your Kundli by question — marriage, career and money",
+            paragraphs: [
+              "A Kundli is easiest to read when you start from one question instead of trying to understand everything at once. Each question has a house, a planet and a Dasha behind it, and the chart answers more clearly when you look at those three together.",
+            ],
+            bullets: [
+              "Marriage — look at the 7th house, its lord, and Venus or Jupiter. A strong 7th house with a supportive Dasha usually means steady progress; a weak 7th house means the timing needs more care, not that marriage will not happen.",
+              "Career — look at the 10th house, its lord, and Saturn. The 10th house shows the field and the direction of work, while the running Dasha shows whether this is a time to stay, to learn, or to change.",
+              "Money — look at the 2nd and 11th houses and Jupiter. These show how money comes in and how steadily it stays. A good money house with a difficult Dasha often means income with effort, not income without effort.",
+              "Health and energy — look at the 1st house (Lagna) and the Moon. When the Lagna lord is strong, the body and mind usually recover faster; when it is weak, rest and routine matter more than any remedy.",
             ],
           },
         ],
@@ -176,7 +196,7 @@ export const BLOG_POSTS: BlogPost[] = [
           },
           {
             q: "How accurate is an AI Kundli?",
-            a: "The calculation is checkable: GitaTalk uses the Swiss Ephemeris with Lahiri ayanamsha, so the planetary positions can be verified against any correct ephemeris. The interpretation is traditional Jyotish — guidance about tendencies and timing, not a guaranteed prediction. No honest reading can promise a fixed outcome.",
+            a: "The calculation is checkable: GitaTalk uses the astronomy-engine with Lahiri ayanamsha, so the planetary positions can be verified against any correct ephemeris. The interpretation is traditional Jyotish — guidance about tendencies and timing, not a guaranteed prediction. No honest reading can promise a fixed outcome.",
           },
           {
             q: "What if I do not know my birth time?",
@@ -188,21 +208,34 @@ export const BLOG_POSTS: BlogPost[] = [
           },
           {
             q: "Are my Kundli details safe?",
-            a: "Yes. Your birth details are used only to generate your Kundli, and GitaTalk keeps them 100% private — they are not sold, and nothing is charged to you automatically. There is no forced auto-pay and no per-minute meter on GitaTalk.",
+            a: "Yes. Your birth details are used only to generate your Kundli, and GitaTalk keeps them private — they are not sold, and nothing is charged to you automatically. There is no forced auto-pay and no per-minute meter on GitaTalk.",
+          },
+          {
+            q: "Can I make a Kundli for my child?",
+            a: "Yes. A child's Kundli is made the same way — name, date, time and place of birth. Read it gently: for a child, the chart is most useful for understanding nature, learning style and health, not for fixing a career or a marriage years in advance. Let the child grow first; the chart will still be there when the questions become real.",
+          },
+          {
+            q: "What is the difference between the Lagna chart and the Moon chart?",
+            a: "The Lagna chart is drawn from your ascendant — the sign rising at your birth — and it is the main chart for most readings. The Moon chart is drawn from your Moon sign, and it is often used to check how you feel about events and how transits touch you day to day. Most daily rashifal is loosely based on the Moon sign, while a full reading starts from the Lagna chart.",
+          },
+          {
+            q: "Do I need a new Kundli every year?",
+            a: "No. Your birth chart never changes — it is a map of one moment, your birth. What changes every year is the Dasha and the transits, and those are read from the same chart. If your birth details were wrong, generate a fresh chart with the correct details; otherwise, one correct Kundli is enough for life.",
           },
         ],
         ctaTitle: "First Kundli FREE",
         ctaText:
-          "Your first 2 uses of every tool are free — no card, no per-minute meter, 100% private. Generate your Kundli, then ask Acharya Kriti about it in your first free chat.",
+          "Your first 2 uses of every tool are free — no card, no per-minute meter, and your details stay private. Generate your Kundli, then ask Acharya Kriti about it in your first free chat.",
         relatedLinks: [
           { href: "/blog/talk-to-astrologer-for-free", label: "Talk to an astrologer for free — first chat FREE" },
+          { href: "/blog/how-to-read-your-kundli", label: "How to read your Kundli — a simple guide" },
           { href: "/blog/kundli-matching-guna-milan-explained", label: "Kundli Matching — Guna Milan explained: 36 guna" },
         ],
       },
       hi: {
         title: "Free AI Kundli Online — अपनी जन्म कुंडली फ्री में बनाएं | GitaTalk",
         description:
-          "GitaTalk पर अपनी फ्री AI कुंडली ऑनलाइन बनाएं — लग्न, 9 ग्रह, नक्षत्र और विंशोत्तरी दशा, Swiss Ephemeris और लाहिरी अयनांश से गणना। पहले 2 उपयोग फ्री, कोई प्रति-मिनट मीटर नहीं, 100% निजी।",
+          "GitaTalk पर अपनी फ्री AI कुंडली ऑनलाइन बनाएं — लग्न, सभी 9 ग्रह, नक्षत्र और आपकी विंशोत्तरी दशा की समय-रेखा, astronomy-engine और लाहिरी अयनांश से गणना। जानें आपकी कुंडली करियर, विवाह और समय के बारे में असल में क्या कहती है, सरल भाषा में। पहली कुंडली FREE।",
         intro: [
           "फ्री AI कुंडली आपकी वैदिक जन्म कुंडली है, जो आपकी जन्म जानकारी से कुछ ही सेकंड में बन जाती है — न अपॉइंटमेंट का इंतज़ार, न पहली बार देखने की फीस, और न पढ़ते समय चलता हुआ प्रति-मिनट मीटर। GitaTalk पर आप अपना नाम, जन्म तारीख, जन्म समय और जन्म स्थान डालते हैं, और आपको पूरी जन्म कुंडली मिलती है: आपका लग्न, सभी नौ ग्रहों की स्थिति, आपका नक्षत्र और आपकी विंशोत्तरी दशा की समय-रेखा।",
           "इस लेख में बताया गया है कि AI कुंडली असल में क्या है, GitaTalk पर इसे तीन चरणों में फ्री में कैसे बनाएं, आपकी कुंडली में आपको ठीक-ठीक क्या मिलेगा, गणना कैसे होती है, और जन्म का समय न पता हो तो क्या करें। साथ ही उन पाँच सवालों के जवाब भी हैं जो लोग सबसे ज़्यादा पूछते हैं — जिनमें यह भी शामिल है कि क्या AI कुंडली पर भरोसा किया जा सकता है, और कुंडली में मंगल दोष या साढ़े साती का असल मतलब क्या है।",
@@ -241,7 +274,7 @@ export const BLOG_POSTS: BlogPost[] = [
           {
             heading: "GitaTalk की कुंडली गणना कैसे होती है?",
             paragraphs: [
-              "कुंडली पर भरोसा गणना से शुरू होता है, इसलिए इसे पूरा बताया जा रहा है। GitaTalk आपके जन्म के क्षण ग्रहों की सटीक स्थिति जानने के लिए Swiss Ephemeris का उपयोग करता है — यह एक असली खगोलीय पंचांग है, जिसका उपयोग दुनिया भर के पेशेवर ज्योतिषी और शोधकर्ता करते हैं। फिर निरयण स्थितियों को भारतीय वैदिक ज्योतिष के मानक लाहिरी अयनांश से ठीक किया जाता है, और दशा की समय-रेखा विंशोत्तरी प्रणाली से निकाली जाती है।",
+              "कुंडली पर भरोसा गणना से शुरू होता है, इसलिए इसे पूरा बताया जा रहा है। GitaTalk आपके जन्म के क्षण ग्रहों की सटीक स्थिति जानने के लिए astronomy-engine का उपयोग करता है — यह एक असली खगोलीय गणना इंजन है। फिर निरयण स्थितियों को भारतीय वैदिक ज्योतिष के मानक लाहिरी अयनांश से ठीक किया जाता है, और दशा की समय-रेखा विंशोत्तरी प्रणाली से निकाली जाती है।",
               "गणना निश्चित (deterministic) है, इसलिए इसे जाँचा जा सकता है: एक ही जन्म जानकारी को किसी भी सही पंचांग में डालने पर ग्रहों की वही स्थिति मिलनी चाहिए। अगर कोई कुंडली किसी दूसरे अच्छे कैलकुलेटर से मेल न खाए, तो सबसे पहले जन्म का समय और जन्म स्थान का समय-क्षेत्र (time zone) जाँचें — गलत समय लग्न को बदल देता है, और गलत स्थान हर चीज़ को थोड़ा सा खिसका देता है।",
               "व्याख्या अलग बात है। पारंपरिक ज्योतिष प्रवृत्तियों, समय और विषयों का वर्णन करता है; यह आपका भविष्य तय नहीं करता। GitaTalk हर विवेचन इसी तरह लिखता है — तैयारी और फैसले के लिए मार्गदर्शन के रूप में, निश्चितता के रूप में नहीं। कोई भी ज्योतिषी, इंसान हो या AI, जो पक्के नतीजे का वादा करे, वह ज्योतिष नहीं कर रहा — वह निश्चितता बेच रहा है।",
             ],
@@ -269,6 +302,26 @@ export const BLOG_POSTS: BlogPost[] = [
               "दोष के नाम से डर जाना। मंगल दोष, काल सर्प और साढ़े साती के नियम, अपवाद और परिहार होते हैं। पहले जाँचें कि दोष आपकी कुंडली में सच में है या नहीं, फिर पूछें कि आपके लिए इसका क्या मतलब है।",
               "रत्न या उपाय खरीदने की जल्दी करना। जो उपाय आपकी कुंडली से मेल नहीं खाता, वह ज़्यादा से ज़्यादा बेकार है। पहले कुंडली समझें; उपायों पर धीरे-धीरे फैसला लें, और सिर्फ तब जब वे आपको समझ में आएं।",
               "गलत जन्म समय डालना। सिर्फ 10 मिनट की गलती भी लग्न बदल सकती है। अगर आपका समय अंदाज़े पर है, तो बता दें — कुंडली बताएगी कि कौन से हिस्से पक्के हैं और कौन से नहीं।",
+            ],
+          },
+          {
+            heading: "कुंडली और समय — एक ही कुंडली हर साल अलग क्यों लगती है?",
+            paragraphs: [
+              "लगभग हर विवेचन में एक सवाल आता है — अगर मेरी कुंडली जन्म के समय ही तय हो गई, तो जीवन हर साल बदलता क्यों है? जवाब है समय। आपकी कुंडली तय है, लेकिन ग्रह चलते रहते हैं, और आपकी विंशोत्तरी दशा बदलती रहती है। कुंडली का मज़बूत भाव हर समय अपना फल नहीं देता — वह तब फल देता है जब उसकी दशा चल रही हो, और जब वर्तमान गोचर उसका साथ दे रहे हों।",
+              "इसीलिए एक जैसी कुंडली वाले दो लोगों के साल बहुत अलग हो सकते हैं। एक व्यक्ति मज़बूत गुरु की दशा में हो सकता है, दूसरा कमज़ोर शनि की दशा में। कुंडली संभावना बताती है; दशा और गोचर समय बताते हैं। कुंडली पढ़ते समय हमेशा तारीख को ध्यान में रखें — अभी क्या चल रहा है, आगे क्या बदलेगा, और क्या वैसा ही रहेगा।",
+              "समय को शांति से इस्तेमाल करने का तरीका है तीन सवाल पूछना। अभी मैं किस दशा में हूँ, और वह आमतौर पर किसका साथ देती है? मेरा सवाल किस भाव से जुड़ा है, और उसका स्वामी मेरी कुंडली में मज़बूत है या कमज़ोर? और इस महीने मैं कौन सा एक छोटा, व्यावहारिक कदम उठा सकता हूँ, परफेक्ट तारीख का इंतज़ार करने के बजाय? समय तब सबसे काम का होता है जब वह आपको तैयार होने में मदद करे — न कि जब वह आपको इंतज़ार करवाए।",
+            ],
+          },
+          {
+            heading: "सवाल के हिसाब से कुंडली पढ़ना — विवाह, करियर और पैसा",
+            paragraphs: [
+              "कुंडली तब सबसे आसानी से पढ़ी जाती है जब आप सब कुछ एक साथ समझने के बजाय एक सवाल से शुरू करें। हर सवाल के पीछे एक भाव, एक ग्रह और एक दशा होती है, और जब आप तीनों को एक साथ देखते हैं तो कुंडली ज़्यादा साफ जवाब देती है।",
+            ],
+            bullets: [
+              "विवाह — 7वां भाव, उसका स्वामी, और शुक्र या गुरु देखें। मज़बूत 7वां भाव और सहायक दशा आमतौर पर स्थिर प्रगति का मतलब है; कमज़ोर 7वां भाव का मतलब है कि समय पर ज़्यादा ध्यान चाहिए, न कि विवाह होगा ही नहीं।",
+              "करियर — 10वां भाव, उसका स्वामी, और शनि देखें। 10वां भाव काम का क्षेत्र और दिशा दिखाता है, जबकि चल रही दशा बताती है कि यह रुकने, सीखने या बदलने का समय है।",
+              "पैसा — 2रा और 11वां भाव और गुरु देखें। ये बताते हैं कि पैसा कैसे आता है और कितनी स्थिरता से रुकता है। अच्छा धन भाव और कठिन दशा का मतलब अक्सर है — मेहनत से आय, बिना मेहनत के नहीं।",
+              "स्वास्थ्य और ऊर्जा — पहला भाव (लग्न) और चंद्रमा देखें। जब लग्न का स्वामी मज़बूत हो तो शरीर और मन आमतौर पर जल्दी ठीक होते हैं; जब वह कमज़ोर हो तो किसी भी उपाय से ज़्यादा आराम और दिनचर्या मायने रखते हैं।",
             ],
           },
         ],
@@ -317,7 +370,7 @@ export const BLOG_POSTS: BlogPost[] = [
           },
           {
             q: "AI कुंडली कितनी सही (accurate) होती है?",
-            a: "गणना जाँचने योग्य है: GitaTalk लाहिरी अयनांश के साथ Swiss Ephemeris का उपयोग करता है, इसलिए ग्रहों की स्थिति को किसी भी सही पंचांग से मिलाकर देखा जा सकता है। व्याख्या पारंपरिक ज्योतिष है — प्रवृत्तियों और समय के बारे में मार्गदर्शन, पक्की भविष्यवाणी नहीं। कोई भी ईमानदार विवेचन पक्के नतीजे का वादा नहीं कर सकता।",
+            a: "गणना जाँचने योग्य है: GitaTalk लाहिरी अयनांश के साथ astronomy-engine का उपयोग करता है, इसलिए ग्रहों की स्थिति को किसी भी सही पंचांग से मिलाकर देखा जा सकता है। व्याख्या पारंपरिक ज्योतिष है — प्रवृत्तियों और समय के बारे में मार्गदर्शन, पक्की भविष्यवाणी नहीं। कोई भी ईमानदार विवेचन पक्के नतीजे का वादा नहीं कर सकता।",
           },
           {
             q: "जन्म का समय न पता हो तो क्या करें?",
@@ -329,14 +382,27 @@ export const BLOG_POSTS: BlogPost[] = [
           },
           {
             q: "मेरी कुंडली की जानकारी सुरक्षित है क्या?",
-            a: "हाँ। आपकी जन्म जानकारी का उपयोग सिर्फ आपकी कुंडली बनाने के लिए किया जाता है, और GitaTalk इसे 100% निजी रखता है — इसे बेचा नहीं जाता, और आपसे अपने आप कुछ भी नहीं लिया जाता। GitaTalk पर कोई forced auto-pay नहीं है और कोई प्रति-मिनट मीटर नहीं है।",
+            a: "हाँ। आपकी जन्म जानकारी का उपयोग सिर्फ आपकी कुंडली बनाने के लिए किया जाता है, और GitaTalk इसे निजी रखता है — इसे बेचा नहीं जाता, और आपसे अपने आप कुछ भी नहीं लिया जाता। GitaTalk पर कोई forced auto-pay नहीं है और कोई प्रति-मिनट मीटर नहीं है।",
+          },
+          {
+            q: "क्या मैं अपने बच्चे की कुंडली बना सकता हूँ?",
+            a: "हाँ। बच्चे की कुंडली भी उसी तरह बनती है — नाम, तारीख, समय और जन्म स्थान। इसे सौम्यता से पढ़ें — बच्चे के लिए कुंडली स्वभाव, सीखने की शैली और स्वास्थ्य को समझने में सबसे काम की है, सालों पहले करियर या विवाह तय करने में नहीं। बच्चे को पहले बढ़ने दें; जब सवाल असली होंगे, तब कुंडली वहीं रहेगी।",
+          },
+          {
+            q: "लग्न कुंडली और चंद्र कुंडली में क्या अंतर है?",
+            a: "लग्न कुंडली आपके लग्न से बनती है — जन्म के समय उदय हो रही राशि से — और यही ज़्यादातर विवेचन की मुख्य कुंडली है। चंद्र कुंडली आपकी चंद्र राशि से बनती है, और इसका उपयोग अक्सर यह देखने के लिए किया जाता है कि आप घटनाओं को कैसे महसूस करते हैं और गोचर आपको दिन-प्रतिदिन कैसे छूते हैं। ज़्यादातर दैनिक राशिफल मोटे तौर पर चंद्र राशि पर आधारित होता है, जबकि पूरा विवेचन लग्न कुंडली से शुरू होता है।",
+          },
+          {
+            q: "क्या हर साल नई कुंडली बनवानी पड़ती है?",
+            a: "नहीं। आपकी जन्म कुंडली कभी नहीं बदलती — यह एक क्षण, आपके जन्म का नक्शा है। हर साल जो बदलता है वह है दशा और गोचर, और वे उसी कुंडली से पढ़े जाते हैं। अगर आपकी जन्म जानकारी गलत थी, तो सही जानकारी के साथ नई कुंडली बनाएं; वरना एक सही कुंडली जीवन भर के लिए काफी है।",
           },
         ],
         ctaTitle: "पहली कुंडली FREE",
         ctaText:
-          "हर टूल के पहले 2 उपयोग फ्री हैं — कोई कार्ड नहीं, कोई प्रति-मिनट मीटर नहीं, 100% निजी। कुंडली बनाएं, फिर अपनी पहली फ्री चैट में आचार्य कृति से इसके बारे में पूछें।",
+          "हर टूल के पहले 2 उपयोग फ्री हैं — कोई कार्ड नहीं, कोई प्रति-मिनट मीटर नहीं, और आपकी जानकारी निजी रहती है। कुंडली बनाएं, फिर अपनी पहली फ्री चैट में आचार्य कृति से इसके बारे में पूछें।",
         relatedLinks: [
           { href: "/blog/talk-to-astrologer-for-free", label: "ज्योतिषी से फ्री में बात करें — पहली चैट FREE" },
+          { href: "/blog/how-to-read-your-kundli", label: "अपनी कुंडली कैसे पढ़ें — सरल गाइड" },
           { href: "/blog/kundli-matching-guna-milan-explained", label: "कुंडली मिलान — गुण मिलान समझें: 36 गुण" },
         ],
       },
@@ -351,10 +417,10 @@ export const BLOG_POSTS: BlogPost[] = [
       en: {
         title: "Talk to Astrologer for Free — First Chat FREE, No Per-Minute Charges | GitaTalk",
         description:
-          "Talk to an astrologer for free on GitaTalk. Your first chat is FREE, with no per-minute meter, no forced auto-pay and 100% private details. Ask about career, marriage, love and your kundli — in 10 languages.",
+          "Talk to an astrologer for free on GitaTalk. Your first chat is FREE, with no per-minute meter, no forced auto-pay, and your details stay private. Ask about career, marriage, love and your kundli — in 9 languages, in plain words, with calm guidance and no fear.",
         intro: [
           "You can talk to an astrologer for free on GitaTalk — your first chat is FREE, and there is no per-minute meter running while you talk. Ask your question, read the answer calmly, and ask a follow-up if you need one. Nobody is counting the minutes, and nobody is trying to hurry you into a payment.",
-          "This is a chat with an AI Vedic astrologer that reads your actual kundli — calculated from real astronomical ephemeris (Swiss Ephemeris) with Lahiri ayanamsha and Vimshottari Dasha — not a generic horoscope copied for everyone. In this article you will learn what free astrology chat is, how to start your first free chat in three steps, which astrologer to choose for your question, what you can ask, and how GitaTalk's free chat is different from the per-minute apps most people have tried before.",
+          "This is a chat with an AI Vedic astrologer that reads your actual kundli — calculated with the astronomy-engine, Lahiri ayanamsha and Vimshottari Dasha — not a generic horoscope copied for everyone. In this article you will learn what free astrology chat is, how to start your first free chat in three steps, which astrologer to choose for your question, what you can ask, what a good first question looks like, and how GitaTalk's free chat is different from the per-minute apps most people have tried before.",
         ],
         sections: [
           {
@@ -383,7 +449,7 @@ export const BLOG_POSTS: BlogPost[] = [
             paragraphs: [
               "GitaTalk has four astrologer personas, and each one has a different strength. Picking the right one is less about the title and more about your question. If you are unsure, start with the persona closest to your topic — you can always ask the same question again to another astrologer later.",
               "Gita is your Tarot and love astrologer. She is the right choice for questions of the heart — a relationship that feels stuck, someone you like and cannot read, a marriage that needs understanding more than advice. Her tone is soft and calm, and she explains what the cards and your chart suggest without drama and without judgement.",
-              "Acharya Kriti is the Vedic and kundli specialist. Bring her your kundli questions: your dasha and antardasha, yogas and doshas in your chart, career timing, marriage timing, and the deeper reading of your Lagna and Moon sign. Her answers are detailed and grounded in the classical Vedic method — Swiss Ephemeris calculations with Lahiri ayanamsha and Vimshottari Dasha.",
+              "Acharya Kriti is the Vedic and kundli specialist. Bring her your kundli questions: your dasha and antardasha, yogas and doshas in your chart, career timing, marriage timing, and the deeper reading of your Lagna and Moon sign. Her answers are detailed and grounded in the classical Vedic method — astronomy-engine calculations with Lahiri ayanamsha and Vimshottari Dasha.",
               "Dr Devaki Shastri works with the Vedic and KP systems, and is the choice for career and public-life questions that need a fine-grained analysis — a promotion, a business decision, a move abroad, or a question about recognition and reputation. Her style is thorough: she will look at the same question from more than one angle before answering.",
               "Gargi Maa is the spiritual and Vastu guide. Talk to her about peace of mind, spiritual practice, the energy of your home, remedies and mantras, and the questions that are not really about dates and timings at all. Her answers are gentle and practical — a small daily practice, a change in the home, a mantra to sit with — rather than grand promises.",
             ],
@@ -423,11 +489,10 @@ export const BLOG_POSTS: BlogPost[] = [
               headers: ["", "GitaTalk", "Typical per-minute apps"],
               rows: [
                 ["First chat", "FREE — the whole first chat", "Often only the first few minutes free"],
-                ["After the free chat", "No per-minute meter", "Charged per minute, often ₹5–₹50/min"],
                 ["Card for the first chat", "Not needed", "Often needed to start"],
-                ["Your details", "100% private, never sold", "Varies — read the privacy policy"],
-                ["Languages", "10 languages, including Hindi and Hinglish", "Usually 1–2 languages"],
-                ["Basis of answers", "Your kundli — Swiss Ephemeris + Lahiri + Vimshottari Dasha", "Varies; often Sun-sign only"],
+                ["Your details", "Private, never sold", "Varies — read the privacy policy"],
+                ["Languages", "9 languages, including Hindi", "Usually 1–2 languages"],
+                ["Basis of answers", "Your kundli — astronomy-engine + Lahiri + Vimshottari Dasha", "Varies; often Sun-sign only"],
                 ["Pressure to pay", "No forced auto-pay", "Recharge prompts during the chat are common"],
               ],
             },
@@ -449,9 +514,30 @@ export const BLOG_POSTS: BlogPost[] = [
             ],
           },
           {
+            heading: "What a Good First Question Looks Like — 5 Real Examples",
+            paragraphs: [
+              "Most people open the chat with “tell me about my future” — and then wonder why the answer feels general. A good first question has a situation, a choice, and a time frame inside it. Here are five questions that get genuinely useful answers, and why each one works.",
+            ],
+            bullets: [
+              "“I have a job offer in another city. My current Dasha is Saturn — should I take it now, or wait six months?” — a choice, a Dasha, and a time frame in one line.",
+              "“My family is considering a marriage proposal. What does my 7th house and current Dasha say about the timing?” — a real situation, read from the chart, not from a generic paragraph.",
+              "“I feel stuck in my career for two years. Is this my Dasha, or am I in the wrong field?” — an honest feeling plus a clear either-or question.",
+              "“My mother is worried about my Sade Sati. What does it actually mean in my chart?” — a fear named directly, so it can be answered calmly instead of growing quietly.",
+              "“I want to start a small business next year. What should I prepare first?” — a plan, not a prediction; the chat can help with preparation, which is where astrology is most useful.",
+            ],
+          },
+          {
+            heading: "After the Free Chat — What Happens Next?",
+            paragraphs: [
+              "Your first chat is free, and the first two uses of every tool are free too — so most people make their Kundli first and then discuss it in the chat, all in that first free experience. After that, nothing happens automatically. There is no forced auto-pay, and nothing is charged without your clear permission.",
+              "If you want to keep chatting, the pricing and wallet pages on the site explain the options in plain words — read them there before paying for anything. This article does not guess at those details, because they can change and only the site itself is the source of truth. The honest rule is simple: the free part is free, the paid part is your choice, and the chat will never hurry you into it.",
+              "One more thing worth knowing: your chat history stays saved once you log in, so you can come back to the same conversation weeks later and ask a follow-up — “you said my Dasha changes in March; what should I do in February?” — instead of starting from zero every time.",
+            ],
+          },
+          {
             heading: "Privacy and Honesty — Your Words Stay Yours",
             paragraphs: [
-              "Your birth details, your questions and your chat history are 100% private on GitaTalk. They are never sold, and they are not shown to anyone else. This is not a marketing line — it is the condition on which a personal conversation about your life can happen at all.",
+              "Your birth details, your questions and your chat history stay private on GitaTalk. They are never sold, and they are not shown to anyone else. This is not a marketing line — it is the condition on which a personal conversation about your life can happen at all.",
               "There is also no fear-based selling here. A dosha in your chart is explained, not used to frighten you into buying something, and there is no forced auto-pay: nothing is charged automatically, and no payment is taken without your clear permission. Astrology is guidance — a way to think about timing, choices and preparation — not a replacement for medical, legal or financial advice. If a decision affects your health, your money or your legal rights, a qualified professional is the right person to ask, and the chat will say so.",
             ],
           },
@@ -471,11 +557,23 @@ export const BLOG_POSTS: BlogPost[] = [
           },
           {
             q: "Is the astrologer a real person or AI?",
-            a: "GitaTalk's astrologers are AI personas — Gita, Acharya Kriti, Dr Devaki Shastri and Gargi Maa — who answer from your real kundli, calculated with Swiss Ephemeris and Lahiri ayanamsha. They are a thoughtful guide, not a replacement for an experienced family astrologer or a qualified professional.",
+            a: "GitaTalk's astrologers are AI personas — Gita, Acharya Kriti, Dr Devaki Shastri and Gargi Maa — who answer from your real kundli, calculated with the astronomy-engine and Lahiri ayanamsha. They are a thoughtful guide, not a replacement for an experienced family astrologer or a qualified professional.",
           },
           {
             q: "Which languages can I chat in?",
-            a: "GitaTalk supports 10 languages, including Hindi and Hinglish. Write in the language you are most comfortable in, and you will be answered in that language. If a word or phrase is unclear, just ask — the chat will explain it in simpler words.",
+            a: "GitaTalk supports 9 languages, including Hindi. Write in the language you are most comfortable in, and you will be answered in that language. If a word or phrase is unclear, just ask — the chat will explain it in simpler words.",
+          },
+          {
+            q: "Can I ask about someone else's chart — my partner, my child, my parent?",
+            a: "Yes, if you know their birth details and they are comfortable with it. The reading will be about their chart, not yours, so share their date, time and place of birth — not yours — and say clearly whose chart it is. For a child, keep the questions gentle and about nature and learning, not about fixing their future in advance.",
+          },
+          {
+            q: "What if the answer worries me?",
+            a: "Say so in the chat itself — “this worries me, please explain it simply.” A good reading explains what a combination means, whether it has a cancellation, and what practical step helps — it does not leave you with fear. If a health worry is serious, the right next step is always a doctor, and the chat will say so.",
+          },
+          {
+            q: "I write in Hinglish — will the astrologer understand me?",
+            a: "Yes. Write the way you speak — Hindi words in English letters are completely normal in the chat, and you will be answered in the same easy style. If a Sanskrit term like Dasha or Nakshatra is unclear, just ask what it means in simple words.",
           },
         ],
         ctaTitle: "Start Your First Free Chat",
@@ -490,10 +588,10 @@ export const BLOG_POSTS: BlogPost[] = [
       hi: {
         title: "ज्योतिषी से Free में बात करें — पहली Chat FREE, कोई Per-Minute Charge नहीं | GitaTalk",
         description:
-          "GitaTalk पर ज्योतिषी से फ्री में बात करें। पहली चैट FREE है, कोई पर-मिनट मीटर नहीं, कोई ज़बरदस्ती ऑटो-पे नहीं और आपकी जानकारी 100% प्राइवेट। करियर, विवाह, प्रेम और कुंडली के बारे में पूछें — 10 भाषाओं में।",
+          "GitaTalk पर ज्योतिषी से फ्री में बात करें। पहली चैट FREE है, कोई पर-मिनट मीटर नहीं, कोई ज़बरदस्ती ऑटो-पे नहीं, और आपकी जानकारी निजी रहती है। करियर, विवाह, प्रेम और कुंडली के बारे में पूछें — 9 भाषाओं में, सरल शब्दों में, शांत मार्गदर्शन के साथ, बिना डर के।",
         intro: [
           "GitaTalk पर आप ज्योतिषी से फ्री में बात कर सकते हैं — आपकी पहली चैट FREE है, और बात करते समय कोई पर-मिनट मीटर नहीं चल रहा होता। अपना सवाल पूछें, जवाब को आराम से पढ़ें, और ज़रूरत हो तो फॉलो-अप सवाल भी पूछें। कोई मिनट नहीं गिन रहा, और कोई आपको जल्दी में भुगतान करने के लिए दबाव नहीं डाल रहा।",
-          "यह एक AI वैदिक ज्योतिषी से बातचीत है, जो आपकी असली कुंडली पढ़ता है — असली खगोलीय गणना (Swiss Ephemeris), लाहिरी अयनांश और विंशोत्तरी दशा के आधार पर — सबके लिए कॉपी किया गया सामान्य राशिफल नहीं। इस लेख में आप जानेंगे कि फ्री ज्योतिष चैट क्या है, पहली फ्री चैट तीन कदमों में कैसे शुरू करें, अपने सवाल के लिए कौन से ज्योतिषी को चुनें, क्या-क्या पूछ सकते हैं, और GitaTalk की फ्री चैट उन पर-मिनट ऐप्स से कैसे अलग है जिन्हें ज़्यादातर लोगों ने पहले आज़माया है।",
+          "यह एक AI वैदिक ज्योतिषी से बातचीत है, जो आपकी असली कुंडली पढ़ता है — astronomy-engine, लाहिरी अयनांश और विंशोत्तरी दशा के आधार पर — सबके लिए कॉपी किया गया सामान्य राशिफल नहीं। इस लेख में आप जानेंगे कि फ्री ज्योतिष चैट क्या है, पहली फ्री चैट तीन कदमों में कैसे शुरू करें, अपने सवाल के लिए कौन से ज्योतिषी को चुनें, क्या-क्या पूछ सकते हैं, अच्छा पहला सवाल कैसा दिखता है, और GitaTalk की फ्री चैट उन पर-मिनट ऐप्स से कैसे अलग है जिन्हें ज़्यादातर लोगों ने पहले आज़माया है।",
         ],
         sections: [
           {
@@ -522,7 +620,7 @@ export const BLOG_POSTS: BlogPost[] = [
             paragraphs: [
               "GitaTalk में चार ज्योतिषी व्यक्तित्व हैं, और हर एक की अलग ताकत है। सही चुनाव उपाधि से कम, आपके सवाल से ज़्यादा जुड़ा है। अगर आप अनिश्चित हैं, तो अपने विषय के सबसे करीब वाले व्यक्तित्व से शुरू करें — आप बाद में वही सवाल किसी दूसरे ज्योतिषी से भी पूछ सकते हैं।",
               "गीता आपकी टैरो और प्रेम ज्योतिषी हैं। वे दिल के सवालों के लिए सही चुनाव हैं — कोई रिश्ता जो अटका हुआ लगे, कोई जिसे आप पसंद करते हैं और समझ नहीं पा रहे, या कोई विवाह जिसे सलाह से ज़्यादा समझ की ज़रूरत है। उनका लहजा नरम और शांत है, और वे बिना नाटक और बिना किसी निर्णय के समझाती हैं कि कार्ड और आपकी कुंडली क्या सुझाते हैं।",
-              "आचार्य कृति वैदिक और कुंडली विशेषज्ञ हैं। उनके पास अपने कुंडली के सवाल लाएँ — आपकी दशा और अंतर्दशा, आपकी कुंडली के योग और दोष, करियर का समय, विवाह का समय, और आपके लग्न व चंद्र राशि की गहरी व्याख्या। उनके जवाब विस्तृत और शास्त्रीय वैदिक पद्धति पर आधारित होते हैं — Swiss Ephemeris गणना, लाहिरी अयनांश और विंशोत्तरी दशा।",
+              "आचार्य कृति वैदिक और कुंडली विशेषज्ञ हैं। उनके पास अपने कुंडली के सवाल लाएँ — आपकी दशा और अंतर्दशा, आपकी कुंडली के योग और दोष, करियर का समय, विवाह का समय, और आपके लग्न व चंद्र राशि की गहरी व्याख्या। उनके जवाब विस्तृत और शास्त्रीय वैदिक पद्धति पर आधारित होते हैं — astronomy-engine गणना, लाहिरी अयनांश और विंशोत्तरी दशा।",
               "डॉ. देवकी शास्त्री वैदिक और केपी पद्धति से काम करती हैं, और करियर व सार्वजनिक जीवन के उन सवालों के लिए सही चुनाव हैं जिनमें बारीक विश्लेषण चाहिए — तरक्की, व्यापार का फैसला, विदेश जाना, या पहचान व प्रतिष्ठा का सवाल। उनकी शैली गहन है — वे जवाब देने से पहले एक ही सवाल को एक से ज़्यादा नज़रिए से देखेंगी।",
               "गार्गी माँ आध्यात्मिक और वास्तु मार्गदर्शक हैं। उनसे मन की शांति, आध्यात्मिक साधना, अपने घर की ऊर्जा, उपाय और मंत्र, और उन सवालों के बारे में बात करें जो असल में तारीखों और समय के बारे में नहीं हैं। उनके जवाब सौम्य और व्यावहारिक होते हैं — एक छोटी दैनिक साधना, घर में एक बदलाव, साथ बैठने के लिए एक मंत्र — बड़े वादों के बजाय।",
             ],
@@ -562,11 +660,10 @@ export const BLOG_POSTS: BlogPost[] = [
               headers: ["", "GitaTalk", "आम पर-मिनट ऐप्स"],
               rows: [
                 ["पहली चैट", "FREE — पूरी पहली चैट", "अक्सर सिर्फ पहले कुछ मिनट फ्री"],
-                ["फ्री चैट के बाद", "कोई पर-मिनट मीटर नहीं", "प्रति मिनट चार्ज, अक्सर ₹5–₹50/मिनट"],
                 ["पहली चैट के लिए कार्ड", "ज़रूरत नहीं", "शुरू करने के लिए अक्सर ज़रूरी"],
-                ["आपकी जानकारी", "100% प्राइवेट, कभी बेची नहीं जाती", "अलग-अलग — प्राइवेसी पॉलिसी पढ़ें"],
-                ["भाषाएँ", "10 भाषाएँ, हिंदी और हिंग्लिश सहित", "आमतौर पर 1–2 भाषाएँ"],
-                ["जवाब का आधार", "आपकी कुंडली — Swiss Ephemeris + लाहिरी + विंशोत्तरी दशा", "अलग-अलग; अक्सर सिर्फ सूर्य राशि"],
+                ["आपकी जानकारी", "निजी, कभी बेची नहीं जाती", "अलग-अलग — प्राइवेसी पॉलिसी पढ़ें"],
+                ["भाषाएँ", "9 भाषाएँ, हिंदी सहित", "आमतौर पर 1–2 भाषाएँ"],
+                ["जवाब का आधार", "आपकी कुंडली — astronomy-engine + लाहिरी + विंशोत्तरी दशा", "अलग-अलग; अक्सर सिर्फ सूर्य राशि"],
                 ["भुगतान का दबाव", "कोई ज़बरदस्ती ऑटो-पे नहीं", "चैट के दौरान रिचार्ज के संदेश आम हैं"],
               ],
             },
@@ -588,9 +685,30 @@ export const BLOG_POSTS: BlogPost[] = [
             ],
           },
           {
+            heading: "अच्छा पहला सवाल कैसा दिखता है — 5 असली उदाहरण",
+            paragraphs: [
+              "ज़्यादातर लोग चैट की शुरुआत “मुझे मेरे भविष्य के बारे में बताइए” से करते हैं — और फिर सोचते हैं कि जवाब सामान्य क्यों लगा। अच्छे पहले सवाल में एक स्थिति, एक चुनाव और एक समय-सीमा होती है। यहाँ पाँच ऐसे सवाल हैं जिनके जवाब सच में काम आते हैं, और हर एक के पीछे कारण भी है।",
+            ],
+            bullets: [
+              "“मुझे दूसरे शहर में नौकरी का प्रस्ताव मिला है। मेरी वर्तमान दशा शनि की है — क्या मुझे अभी ले लेनी चाहिए, या छह महीने रुकूँ?” — एक लाइन में चुनाव, दशा और समय-सीमा।",
+              "“मेरा परिवार एक विवाह प्रस्ताव पर विचार कर रहा है। मेरा 7वां भाव और वर्तमान दशा समय के बारे में क्या कहते हैं?” — असली स्थिति, कुंडली से पढ़ी गई, सामान्य अनुच्छेद से नहीं।",
+              "“मैं दो साल से करियर में अटका हुआ महसूस कर रहा हूँ। क्या यह मेरी दशा है, या मैं गलत क्षेत्र में हूँ?” — ईमानदार भावना और साफ या-या सवाल।",
+              "“मेरी माँ मेरी साढ़े साती को लेकर चिंतित हैं। मेरी कुंडली में इसका असल मतलब क्या है?” — डर को सीधे नाम देना, ताकि उसे शांति से समझाया जा सके, न कि वह चुपचाप बढ़ता रहे।",
+              "“मैं अगले साल छोटा व्यापार शुरू करना चाहता हूँ। पहले मुझे क्या तैयारी करनी चाहिए?” — एक योजना, भविष्यवाणी नहीं; चैट तैयारी में मदद कर सकती है, और ज्योतिष वहीं सबसे काम का है।",
+            ],
+          },
+          {
+            heading: "Free Chat के बाद — आगे क्या होगा?",
+            paragraphs: [
+              "आपकी पहली चैट फ्री है, और हर टूल के पहले 2 उपयोग भी फ्री हैं — इसलिए ज़्यादातर लोग पहले अपनी कुंडली बनाते हैं और फिर उसी पर चैट में चर्चा करते हैं, सब कुछ उस पहले फ्री अनुभव में। उसके बाद अपने आप कुछ नहीं होता। कोई ज़बरदस्ती ऑटो-पे नहीं है, और आपकी साफ अनुमति के बिना कुछ भी चार्ज नहीं होता।",
+              "अगर आप बातचीत जारी रखना चाहते हैं, तो साइट के प्राइसिंग और वॉलेट पेज पर विकल्प सरल शब्दों में लिखे हैं — कुछ भी भुगतान करने से पहले उन्हें वहीं पढ़ें। यह लेख उन बातों का अंदाज़ा नहीं लगाता, क्योंकि वे बदल सकती हैं और सिर्फ साइट ही उनकी सही जानकारी है। ईमानदार नियम आसान है — फ्री हिस्सा फ्री है, भुगतान वाला हिस्सा आपकी पसंद है, और चैट कभी आपको जल्दी में धकेलेगी नहीं।",
+              "एक बात और जानने लायक है — एक बार लॉगिन करने पर आपकी चैट हिस्ट्री सहेजी रहती है, इसलिए आप हफ़्तों बाद उसी बातचीत पर लौटकर फॉलो-अप पूछ सकते हैं — “आपने कहा था मेरी दशा मार्च में बदल रही है; फरवरी में मुझे क्या करना चाहिए?” — हर बार शून्य से शुरू करने के बजाय।",
+            ],
+          },
+          {
             heading: "Privacy और ईमानदारी — आपकी बात, आपकी ही रहेगी",
             paragraphs: [
-              "आपकी जन्म जानकारी, आपके सवाल और आपकी चैट हिस्ट्री GitaTalk पर 100% प्राइवेट हैं। वे कभी बेची नहीं जातीं, और किसी और को नहीं दिखाई जातीं। यह कोई मार्केटिंग लाइन नहीं है — यह वह शर्त है जिस पर आपके जीवन के बारे में व्यक्तिगत बातचीत हो ही सकती है।",
+              "आपकी जन्म जानकारी, आपके सवाल और आपकी चैट हिस्ट्री GitaTalk पर निजी रहती हैं। वे कभी बेची नहीं जातीं, और किसी और को नहीं दिखाई जातीं। यह कोई मार्केटिंग लाइन नहीं है — यह वह शर्त है जिस पर आपके जीवन के बारे में व्यक्तिगत बातचीत हो ही सकती है।",
               "यहाँ डर पर आधारित बिक्री भी नहीं है। आपकी कुंडली का दोष समझाया जाता है, आपको डराकर कुछ बेचने के लिए इस्तेमाल नहीं किया जाता, और कोई ज़बरदस्ती ऑटो-पे नहीं है — आपकी साफ अनुमति के बिना कुछ भी अपने आप चार्ज नहीं होता। ज्योतिष मार्गदर्शन है — समय, चुनाव और तैयारी के बारे में सोचने का एक तरीका — चिकित्सा, कानूनी या वित्तीय सलाह का विकल्प नहीं। अगर किसी फैसले का असर आपके स्वास्थ्य, पैसे या कानूनी अधिकारों पर पड़ता है, तो योग्य पेशेवर से पूछना ही सही है, और चैट यही कहेगी।",
             ],
           },
@@ -610,11 +728,23 @@ export const BLOG_POSTS: BlogPost[] = [
           },
           {
             q: "ज्योतिषी असली इंसान हैं या AI?",
-            a: "GitaTalk के ज्योतिषी AI व्यक्तित्व हैं — गीता, आचार्य कृति, डॉ. देवकी शास्त्री और गार्गी माँ — जो आपकी असली कुंडली से जवाब देते हैं, जिसकी गणना Swiss Ephemeris और लाहिरी अयनांश से की जाती है। वे एक विचारशील मार्गदर्शक हैं, अनुभवी पारिवारिक ज्योतिषी या योग्य पेशेवर की जगह नहीं।",
+            a: "GitaTalk के ज्योतिषी AI व्यक्तित्व हैं — गीता, आचार्य कृति, डॉ. देवकी शास्त्री और गार्गी माँ — जो आपकी असली कुंडली से जवाब देते हैं, जिसकी गणना astronomy-engine और लाहिरी अयनांश से की जाती है। वे एक विचारशील मार्गदर्शक हैं, अनुभवी पारिवारिक ज्योतिषी या योग्य पेशेवर की जगह नहीं।",
           },
           {
             q: "चैट में कौन सी भाषा चलेगी?",
-            a: "GitaTalk 10 भाषाओं में काम करता है, जिनमें हिंदी और हिंग्लिश शामिल हैं। जिस भाषा में आप सबसे सहज हैं, उसी में लिखें, और उसी भाषा में जवाब मिलेगा। अगर कोई शब्द या वाक्य समझ न आए, तो बस पूछ लें — चैट उसे आसान शब्दों में समझा देगी।",
+            a: "GitaTalk 9 भाषाओं में काम करता है, जिनमें हिंदी शामिल है। जिस भाषा में आप सबसे सहज हैं, उसी में लिखें, और उसी भाषा में जवाब मिलेगा। अगर कोई शब्द या वाक्य समझ न आए, तो बस पूछ लें — चैट उसे आसान शब्दों में समझा देगी।",
+          },
+          {
+            q: "क्या मैं किसी और की कुंडली के बारे में पूछ सकता हूँ — साथी, बच्चे, माता-पिता की?",
+            a: "हाँ, अगर आपको उनकी जन्म जानकारी पता है और वे इसके लिए सहज हैं। विवेचन उनकी कुंडली के बारे में होगा, आपकी नहीं — इसलिए उनकी तारीख, समय और जन्म स्थान दें, अपनी नहीं — और साफ कहें कि यह किसकी कुंडली है। बच्चे के लिए सवाल सौम्य रखें — स्वभाव और सीखने के बारे में, उनका भविष्य पहले से तय करने के बारे में नहीं।",
+          },
+          {
+            q: "अगर जवाब से मुझे चिंता हो तो क्या करें?",
+            a: "चैट में ही कह दें — “मुझे इससे चिंता हो रही है, इसे आसान शब्दों में समझाइए।” अच्छा विवेचन समझाता है कि किसी योग का क्या मतलब है, उसका परिहार है या नहीं, और कौन सा व्यावहारिक कदम मदद करता है — यह आपको डर के साथ नहीं छोड़ता। अगर स्वास्थ्य की चिंता गंभीर है, तो सही अगला कदम हमेशा डॉक्टर है, और चैट यही कहेगी।",
+          },
+          {
+            q: "मैं हिंग्लिश में लिखता हूँ — क्या ज्योतिषी समझ पाएंगे?",
+            a: "हाँ। जैसे आप बोलते हैं, वैसे ही लिखें — अंग्रेज़ी अक्षरों में हिंदी शब्द चैट में बिल्कुल सामान्य हैं, और जवाब भी उसी आसान शैली में मिलेगा। अगर दशा या नक्षत्र जैसा कोई संस्कृत शब्द समझ न आए, तो बस पूछ लें कि इसका आसान शब्दों में क्या मतलब है।",
           },
         ],
         ctaTitle: "अपनी पहली Free Chat शुरू करें",
@@ -5055,10 +5185,11 @@ export const BLOG_POSTS: BlogPost[] = [
       en: {
         title: "Gemstone Guide: How to Choose the Right Ratna, Calmly | GitaTalk",
         description:
-          "Gemstone guide (Ratna Shastra) — how gemstones connect with the Navagrahas, how to choose one mindfully without fear or hurry, simple ways to wear them, and why your own good actions matter most. 5 FAQs.",
+          "Gemstone guide (Ratna Shastra) — the 9 Navratna stones and their planets, how to choose the right gemstone for your Lagna without fear or hurry, how to wear it simply, and why your own good actions matter most. 9 FAQs answered calmly.",
         intro: [
           "In Vedic astrology, Gemstones (Ratnas) are viewed as natural gifts from the Earth that reflect light, color, and subtle planetary harmony. Rather than being magical shortcuts or objects of superstition, gemstones work like gentle lenses that help balance our mindset, focus, and emotional energy when chosen thoughtfully alongside good habits and positive actions.",
           "When chosen with the right understanding and good actions, gemstones bring natural calm and clarity to life. This guide explains which gemstone connects with which planet, how to choose one without hurry or fear, and how to wear it simply — and why your own character and daily actions shine brighter than any stone.",
+          "Before you read further, one honest line: a gemstone is never urgent. No stone needs to be bought today, and no chart is so bad that only a stone can fix it. The right way to read this guide is slowly — understand the planet, understand your Lagna, and then decide with a calm mind, ideally after asking an astrologer who has seen your full chart.",
         ],
         sections: [
           {
@@ -5077,6 +5208,44 @@ export const BLOG_POSTS: BlogPost[] = [
               "Sun & Moon: Ruby (Manikya) reflects the warm confidence and clarity of the Sun, while Pearl (Moti) nurtures the soothing emotional calm and peace of the Moon.",
               "Jupiter & Mercury: Yellow Sapphire (Pukhraj) supports wisdom, optimism, and learning, while Emerald (Panna) encourages clear communication, intellect, and creativity.",
               "Venus, Mars & Saturn: Diamond or White Sapphire (Heera) inspires harmony and grace, Red Coral (Moonga) brings healthy courage, and Blue Sapphire (Neelam) represents discipline and focus.",
+            ],
+          },
+          {
+            heading: "The Navratna Table — 9 Planets, 9 Stones",
+            paragraphs: [
+              "The classical system pairs each of the nine grahas with one primary stone. This table is the whole system at a glance — read it calmly, and remember that the table alone never decides what you should wear. Your Lagna, your Dasha and your current transits decide that, and only a reading of your full chart can confirm it.",
+            ],
+            bullets: [
+              "Sun (Surya) — Ruby (Manikya): warmth, clarity and confidence; traditionally worn in gold on the ring finger.",
+              "Moon (Chandra) — Pearl (Moti): emotional calm and peace of mind; traditionally worn in silver.",
+              "Mars (Mangal) — Red Coral (Moonga): healthy courage and energy; traditionally worn in gold or copper.",
+              "Mercury (Budha) — Emerald (Panna): clear speech, intellect and learning; traditionally worn in gold or silver on the little finger.",
+              "Jupiter (Guru) — Yellow Sapphire (Pukhraj): wisdom, optimism and guidance; traditionally worn in gold on the index finger.",
+              "Venus (Shukra) — Diamond (Heera) or White Sapphire: harmony, grace and comfort; traditionally worn in silver or platinum.",
+              "Saturn (Shani) — Blue Sapphire (Neelam): discipline and focus — the strongest stone in this list, and the one that most needs a trial first.",
+              "Rahu — Hessonite (Gomed): steadiness in confusing times; traditionally worn in silver.",
+              "Ketu — Cat's Eye (Lehsunia): detachment and inner clarity; traditionally worn in silver or panchdhatu.",
+            ],
+          },
+          {
+            heading: "Blue Sapphire and Other Strong Stones — Why a Trial Matters",
+            paragraphs: [
+              "Blue Sapphire (Neelam) is the stone people ask about most — and the one that needs the most care. In tradition it is linked with Saturn, the slowest and strictest planet, and its effect is described as strong and fast. That is exactly why it is never worn on a shopkeeper's word alone.",
+              "The traditional trial is simple: keep the stone near you — under your pillow is the usual advice — for a few nights, and notice how you sleep and how the next few days feel. If the days feel heavy, restless or unlucky, the stone is probably not for your chart, and you simply do not wear it. If the days feel steady and calm, an astrologer can still confirm it from your chart before you commit.",
+              "The same careful approach applies to Hessonite and Cat's Eye. They are linked with Rahu and Ketu, the shadow planets, and their effect is also described as strong. A gentle stone like Pearl or Yellow Sapphire rarely needs this much caution — but even there, the rule is the same: your chart first, the stone second, and never out of fear.",
+            ],
+          },
+          {
+            heading: "How to Choose, Step by Step — A Calm Checklist",
+            paragraphs: [
+              "If you want a simple process to follow, here it is. It has no hurry in it, and every step can be done over days, not minutes.",
+            ],
+            bullets: [
+              "Step 1 — Make your Kundli first. Without your Lagna, any gemstone choice is a guess. Your Lagna lord and the lords of the 5th and 9th houses are the usual starting point.",
+              "Step 2 — Ask which planet needs support. A gemstone is traditionally worn to strengthen a supportive planet that is weak — not to fight a planet you are afraid of.",
+              "Step 3 — Ask an astrologer who has seen your chart. One question is enough: “Which stone, if any, suits my Lagna and my current Dasha?”",
+              "Step 4 — Choose natural and clean. A clean, untreated natural stone, or a gentle semi-precious substitute, is preferred over a large, flashy stone of doubtful origin.",
+              "Step 5 — Wear it simply and observe. Clean water, a grateful heart, and a few calm days of noticing how you feel — that is the whole ritual. If it does not suit you, stop wearing it and ask again.",
             ],
           },
           {
@@ -5131,6 +5300,22 @@ export const BLOG_POSTS: BlogPost[] = [
             q: "How can we keep a gemstone clean and vibrant?",
             a: "Simply rinsing it gently with clean water, wiping it with a soft cloth, and wearing it with a grateful, peaceful mindset keeps it fresh.",
           },
+          {
+            q: "Which gemstone suits my Lagna?",
+            a: "It depends on your Lagna lord and the lords of the 5th and 9th houses in your own chart — there is no one stone for one Moon sign that works for everyone. Make your Kundli first, then ask an astrologer who has seen it: “Which stone, if any, suits my Lagna and my current Dasha?” That one question is more useful than any list.",
+          },
+          {
+            q: "Can I wear two gemstones together?",
+            a: "Sometimes, but only when both stones suit your chart and their planets are friendly to each other. Two stones of enemy planets — for example, a stone of the Sun with a stone of Saturn — are traditionally avoided together. Ask before combining, and start with one stone at a time so you can notice how each one feels.",
+          },
+          {
+            q: "How long does a gemstone take to show any effect?",
+            a: "Tradition says to give it time — weeks, not hours — and to judge it by calmness, sleep and focus, not by sudden luck. A stone is a gentle support, not a switch. If after a few weeks nothing feels different, or you feel uneasy, stop wearing it and ask your astrologer again. Your own routine and actions matter more than the stone.",
+          },
+          {
+            q: "What should I do with a stone that does not suit me?",
+            a: "Simply stop wearing it. There is no fear in this — a stone that does not suit you is just not for your chart. Keep it safely, give it away respectfully, or return it to the seller if that is possible. Then ask your astrologer what, if anything, suits you instead — sometimes the answer is no stone at all, and that is a complete answer.",
+          },
         ],
         ctaTitle: "First Chat FREE",
         ctaText:
@@ -5145,10 +5330,11 @@ export const BLOG_POSTS: BlogPost[] = [
       hi: {
         title: "रत्न शास्त्र: सही रत्न कैसे चुनें, शांति से | GitaTalk",
         description:
-          "रत्न शास्त्र (Gemstone Guide) — रत्न नवग्रहों से कैसे जुड़ते हैं, बिना डर और जल्दबाजी के सही रत्न कैसे चुनें, उन्हें पहनने के सरल नियम, और आपके अपने अच्छे कर्म ही सबसे बड़े रत्न क्यों हैं। 5 सवाल-जवाब।",
+          "रत्न शास्त्र (Gemstone Guide) — 9 नवरत्न और उनके ग्रह, बिना डर और जल्दबाजी के अपने लग्न के लिए सही रत्न कैसे चुनें, उसे पहनने के सरल नियम, और आपके अपने अच्छे कर्म ही सबसे बड़े रत्न क्यों हैं। 9 सवाल-जवाब, शांति से।",
         intro: [
           "वैदिक ज्योतिष में रत्नों (Gemstones) को पृथ्वी के उन प्राकृतिक उपहारों के रूप में देखा जाता है जो प्रकाश, रंग और ग्रहों की सूक्ष्म ऊर्जा के बीच संतुलन बनाने में सहायक होते हैं। रत्न किसी अंधविश्वास या चमत्कार का माध्यम नहीं हैं, बल्कि ये हमारे मन की एकाग्रता, आत्मविश्वास और सकारात्मक सोच को सहयोग देने वाले सौम्य माध्यम हैं।",
           "जब रत्नों को सही समझ और अच्छे कर्मों के साथ अपनाया जाता है, तो जीवन में सहज शांति और स्पष्टता आती है। यह लेख बताता है कि कौन सा रत्न किस ग्रह से जुड़ता है, बिना डर और जल्दबाजी के सही रत्न कैसे चुनें, और उसे पहनने के सरल नियम क्या हैं — और आपके अपने सद्गुण और शुभ कर्म किसी भी रत्न से अधिक चमकदार क्यों हैं।",
+          "आगे पढ़ने से पहले एक ईमानदार बात — रत्न कभी ज़रूरी नहीं होता। कोई रत्न आज ही खरीदने की ज़रूरत नहीं है, और कोई कुंडली इतनी खराब नहीं होती कि उसे सिर्फ रत्न ही ठीक कर सके। इस गाइड को पढ़ने का सही तरीका है धीरे-धीरे — ग्रह को समझें, अपना लग्न समझें, और फिर शांत मन से फैसला लें, बेहतर होगा कि पूरी कुंडली देखने वाले ज्योतिषी से पूछकर।",
         ],
         sections: [
           {
@@ -5167,6 +5353,44 @@ export const BLOG_POSTS: BlogPost[] = [
               "सूर्य और चंद्रमा: माणिक्य (Ruby) सूर्य की स्पष्टता और आत्मविश्वास को दर्शाता है, वहीं मोती (Pearl) चंद्रमा की शीतलता और मानसिक शांति प्रदान करता है।",
               "बृहस्पति और बुध: पुखराज (Yellow Sapphire) ज्ञान व सकारात्मकता बढ़ाता है, पन्ना (Emerald) बुद्धि व संवाद कौशल को निखारता है।",
               "शुक्र, मंगल और शनि: हीरा या सफेद पुखराज सौम्यता लाता है, मूंगा (Red Coral) साहस देता है, और नीलम (Blue Sapphire) अनुशासन व एकाग्रता का प्रतीक माना जाता है।",
+            ],
+          },
+          {
+            heading: "नवरत्न तालिका — 9 ग्रह, 9 रत्न",
+            paragraphs: [
+              "शास्त्रीय प्रणाली में नौ ग्रहों में से हर एक का एक मुख्य रत्न है। यह तालिका पूरी प्रणाली को एक नज़र में दिखाती है — इसे शांति से पढ़ें, और याद रखें कि सिर्फ तालिका कभी यह तय नहीं करती कि आपको क्या पहनना चाहिए। आपका लग्न, आपकी दशा और आपके वर्तमान गोचर यह तय करते हैं, और सिर्फ पूरी कुंडली का विवेचन ही इसकी पुष्टि कर सकता है।",
+            ],
+            bullets: [
+              "सूर्य — माणिक्य (Ruby): गर्मजोशी, स्पष्टता और आत्मविश्वास; परंपरागत रूप से सोने में अनामिका में पहना जाता है।",
+              "चंद्रमा — मोती (Pearl): भावनात्मक शांति और मन की स्थिरता; परंपरागत रूप से चाँदी में पहना जाता है।",
+              "मंगल — मूंगा (Red Coral): स्वस्थ साहस और ऊर्जा; परंपरागत रूप से सोने या ताँबे में पहना जाता है।",
+              "बुध — पन्ना (Emerald): स्पष्ट वाणी, बुद्धि और सीखना; परंपरागत रूप से सोने या चाँदी में छोटी उँगली में पहना जाता है।",
+              "गुरु — पुखराज (Yellow Sapphire): ज्ञान, सकारात्मकता और मार्गदर्शन; परंपरागत रूप से सोने में तर्जनी में पहना जाता है।",
+              "शुक्र — हीरा (Diamond) या सफेद पुखराज: सौम्यता, सौंदर्य और सुख; परंपरागत रूप से चाँदी या प्लैटिनम में पहना जाता है।",
+              "शनि — नीलम (Blue Sapphire): अनुशासन और एकाग्रता — इस सूची का सबसे मज़बूत रत्न, और जिसे सबसे ज़्यादा पहले आज़माने की ज़रूरत है।",
+              "राहु — गोमेद (Hessonite): उलझन भरे समय में स्थिरता; परंपरागत रूप से चाँदी में पहना जाता है।",
+              "केतु — लहसुनिया (Cat's Eye): वैराग्य और आंतरिक स्पष्टता; परंपरागत रूप से चाँदी या पंचधातु में पहना जाता है।",
+            ],
+          },
+          {
+            heading: "नीलम और दूसरे मज़बूत रत्न — पहले आज़माना क्यों ज़रूरी है?",
+            paragraphs: [
+              "नीलम (Blue Sapphire) वह रत्न है जिसके बारे में सबसे ज़्यादा पूछा जाता है — और जिसे सबसे ज़्यादा सावधानी चाहिए। परंपरा में यह शनि से जुड़ा है, सबसे धीमे और कठोर ग्रह से, और इसका प्रभाव मज़बूत और तेज़ बताया जाता है। इसीलिए इसे कभी दुकानदार की बात पर अकेले नहीं पहनना चाहिए।",
+              "परंपरागत आज़माइश आसान है — रत्न को कुछ रातों के लिए अपने पास रखें — आमतौर पर तकिए के नीचे रखने की सलाह दी जाती है — और देखें कि नींद कैसी आती है और अगले कुछ दिन कैसे महसूस होते हैं। अगर दिन भारी, बेचैन या अशुभ लगें, तो रत्न शायद आपकी कुंडली के लिए नहीं है, और आप उसे बस नहीं पहनते। अगर दिन स्थिर और शांत लगें, तो पहनने से पहले ज्योतिषी आपकी कुंडली से फिर भी पुष्टि कर सकता है।",
+              "यही सावधानी गोमेद और लहसुनिया पर भी लागू होती है। ये राहु और केतु से जुड़े हैं, छाया ग्रहों से, और इनका प्रभाव भी मज़बूत बताया जाता है। मोती या पुखराज जैसा सौम्य रत्न शायद ही कभी इतनी सावधानी माँगता है — लेकिन नियम वही है — पहले आपकी कुंडली, फिर रत्न, और कभी डर से नहीं।",
+            ],
+          },
+          {
+            heading: "चयन कैसे करें — शांति से, कदम दर कदम",
+            paragraphs: [
+              "अगर आप एक आसान प्रक्रिया चाहते हैं, तो यह रही। इसमें कोई जल्दबाजी नहीं है, और हर कदम मिनटों में नहीं, दिनों में किया जा सकता है।",
+            ],
+            bullets: [
+              "कदम 1 — पहले अपनी कुंडली बनाएं। अपने लग्न के बिना रत्न का कोई भी चुनाव अंदाज़ा है। आपका लग्न स्वामी और 5वें व 9वें भाव के स्वामी आमतौर पर शुरुआती बिंदु होते हैं।",
+              "कदम 2 — पूछें कि किस ग्रह को सहारे की ज़रूरत है। रत्न परंपरागत रूप से किसी सहायक ग्रह को मज़बूत करने के लिए पहना जाता है जो कमज़ोर हो — उस ग्रह से लड़ने के लिए नहीं जिससे आप डरते हैं।",
+              "कदम 3 — अपनी कुंडली देखने वाले ज्योतिषी से पूछें। एक सवाल काफी है — “मेरे लग्न और मेरी वर्तमान दशा के हिसाब से कौन सा रत्न, अगर कोई हो, सही है?”",
+              "कदम 4 — प्राकृतिक और स्वच्छ चुनें। एक स्वच्छ, बिना उपचार वाला प्राकृतिक रत्न, या उसका सौम्य उपरत्न, संदिग्ध मूल के बड़े, चमकदार रत्न से बेहतर माना जाता है।",
+              "कदम 5 — सरलता से पहनें और देखें। साफ पानी, कृतज्ञ हृदय, और कुछ शांत दिन यह देखना कि आप कैसा महसूस करते हैं — यही पूरा नियम है। अगर वह आपके लिए सही न हो, तो पहनना बंद कर दें और दोबारा पूछें।",
             ],
           },
           {
@@ -5220,6 +5444,22 @@ export const BLOG_POSTS: BlogPost[] = [
           {
             q: "हम अपने रत्न को स्वच्छ और ऊर्जावान कैसे रख सकते हैं?",
             a: "इसे साफ जल से हल्के से धोकर, मुलायम कपड़े से पोंछकर और कृतज्ञ व शांत मन से धारण करने से यह सदैव स्वच्छ और सकारात्मक बना रहता है।",
+          },
+          {
+            q: "मेरे लग्न के लिए कौन सा रत्न सही है?",
+            a: "यह आपकी कुंडली के लग्न स्वामी और 5वें व 9वें भाव के स्वामियों पर निर्भर करता है — एक चंद्र राशि के लिए एक रत्न सबके लिए काम नहीं करता। पहले अपनी कुंडली बनाएं, फिर अपनी कुंडली देखने वाले ज्योतिषी से पूछें — “मेरे लग्न और मेरी वर्तमान दशा के हिसाब से कौन सा रत्न, अगर कोई हो, सही है?” यह एक सवाल किसी भी सूची से ज़्यादा काम का है।",
+          },
+          {
+            q: "क्या दो रत्न एक साथ पहन सकते हैं?",
+            a: "कभी-कभी, लेकिन सिर्फ तब जब दोनों रत्न आपकी कुंडली के अनुकूल हों और उनके ग्रह एक-दूसरे के मित्र हों। शत्रु ग्रहों के दो रत्न — जैसे सूर्य का रत्न और शनि का रत्न — परंपरागत रूप से एक साथ नहीं पहने जाते। मिलाने से पहले पूछें, और एक बार में एक रत्न से शुरू करें ताकि आप देख सकें कि हर एक कैसा लगता है।",
+          },
+          {
+            q: "रत्न असर दिखाने में कितना समय लेता है?",
+            a: "परंपरा कहती है कि समय दें — घंटे नहीं, हफ़्ते — और उसे शांति, नींद और एकाग्रता से आँकें, अचानक भाग्य से नहीं। रत्न एक सौम्य सहारा है, कोई स्विच नहीं। अगर कुछ हफ़्तों बाद कुछ अलग महसूस न हो, या बेचैनी लगे, तो पहनना बंद कर दें और अपने ज्योतिषी से दोबारा पूछें। आपकी अपनी दिनचर्या और कर्म रत्न से ज़्यादा मायने रखते हैं।",
+          },
+          {
+            q: "जो रत्न मेरे लिए सही न हो, उसका क्या करें?",
+            a: "बस पहनना बंद कर दें। इसमें कोई डर नहीं है — जो रत्न आपके लिए सही नहीं है, वह बस आपकी कुंडली के लिए नहीं है। उसे सुरक्षित रखें, सम्मान से किसी को दे दें, या अगर हो सके तो विक्रेता को लौटा दें। फिर अपने ज्योतिषी से पूछें कि आपके लिए क्या, अगर कुछ हो, सही है — कभी-कभी जवाब होता है कोई रत्न नहीं, और यह पूरा जवाब है।",
           },
         ],
         ctaTitle: "पहली चैट FREE",
