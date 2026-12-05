@@ -26,12 +26,12 @@ const META = {
   en: {
     title: "Meet Our Astrologers | First Chat FREE – GitaTalk",
     description:
-      "Meet GitaTalk's 4 AI astrologers — Gita (Tarot & Love), Acharya Kriti (Vedic Kundli), Dr Devaki Shastri (Vedic & KP) and Gargi Maa (Spiritual Healing & Vastu). First chat FREE, no per-minute meter, 100% private.",
+      "Meet GitaTalk's 4 AI astrologers — Gita (Tarot & Love), Acharya Kriti (Vedic Kundli), Dr Devaki Shastri (Vedic & KP) and Gargi Maa (Spiritual Healing & Vastu). First chat FREE, no per-minute meter. Your details stay private and are never shared.",
   },
   hi: {
     title: "हमारे ज्योतिषियों से मिलें | पहली चैट FREE – GitaTalk",
     description:
-      "GitaTalk की 4 AI ज्योतिषियों से मिलें — गीता (टैरो और प्रेम), आचार्य कृति (वैदिक कुंडली), डॉ. देवकी शास्त्री (वैदिक और केपी) और गार्गी माँ (आध्यात्मिक उपचार और वास्तु)। पहली चैट FREE, कोई प्रति-मिनट चार्ज नहीं, 100% प्राइवेट।",
+      "GitaTalk की 4 AI ज्योतिषियों से मिलें — गीता (टैरो और प्रेम), आचार्य कृति (वैदिक कुंडली), डॉ. देवकी शास्त्री (वैदिक और केपी) और गार्गी माँ (आध्यात्मिक उपचार और वास्तु)। पहली चैट FREE, कोई प्रति-मिनट चार्ज नहीं। आपकी जानकारी निजी रहती है, किसी से शेयर नहीं की जाती।",
   },
 } as const;
 

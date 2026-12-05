@@ -481,10 +481,10 @@ export const ASTROLOGERS: Astrologer[] = [
     experienceHi: "5 साल",
     metaTitleEn: "Gita — Tarot & Love Astrologer | Chat Free – GitaTalk",
     metaDescEn:
-      "Chat with Gita, GitaTalk's AI tarot astrologer for love and relationships. First chat FREE. Calm, honest guidance — no per-minute meter, 100% private.",
+      "Chat with Gita, GitaTalk's AI tarot astrologer for love and relationships. First chat FREE. Calm, honest guidance — no per-minute meter, and your details stay private, never shared.",
     metaTitleHi: "गीता — टैरो और प्रेम ज्योतिषी | पहली चैट FREE – GitaTalk",
     metaDescHi:
-      "गीता से चैट करें — प्रेम और रिश्तों के लिए GitaTalk की AI टैरो ज्योतिषी। पहली चैट FREE। शांत, ईमानदार मार्गदर्शन — कोई प्रति-मिनट चार्ज नहीं, 100% प्राइवेट।",
+      "गीता से चैट करें — प्रेम और रिश्तों के लिए GitaTalk की AI टैरो ज्योतिषी। पहली चैट FREE। शांत, ईमानदार मार्गदर्शन — कोई प्रति-मिनट चार्ज नहीं, और आपकी जानकारी निजी रहती है, किसी से शेयर नहीं की जाती।",
     introEn:
       "Gita is GitaTalk's AI tarot astrologer for love and relationships. She reads the cards calmly and explains what they mean in simple words — no fear, no confusion, and no pressure. People come to her when a relationship feels uncertain and they want an honest, gentle conversation about it.",
     introHi:
@@ -543,10 +543,10 @@ export const ASTROLOGERS: Astrologer[] = [
     experienceHi: "7 साल",
     metaTitleEn: "Acharya Kriti — Vedic Kundli Astrologer | Chat Free – GitaTalk",
     metaDescEn:
-      "Chat with Acharya Kriti, GitaTalk's AI Vedic astrologer for kundli, dasha and career timing. First chat FREE. No per-minute meter, 100% private.",
+      "Chat with Acharya Kriti, GitaTalk's AI Vedic astrologer for kundli, dasha and career timing. First chat FREE. No per-minute meter. Your details stay private and are never shared.",
     metaTitleHi: "आचार्य कृति — वैदिक कुंडली ज्योतिषी | पहली चैट FREE – GitaTalk",
     metaDescHi:
-      "आचार्य कृति से चैट करें — कुंडली, दशा और करियर के समय के लिए GitaTalk की AI वैदिक ज्योतिषी। पहली चैट FREE। कोई प्रति-मिनट चार्ज नहीं, 100% प्राइवेट।",
+      "आचार्य कृति से चैट करें — कुंडली, दशा और करियर के समय के लिए GitaTalk की AI वैदिक ज्योतिषी। पहली चैट FREE। कोई प्रति-मिनट चार्ज नहीं। आपकी जानकारी निजी रहती है, किसी से शेयर नहीं की जाती।",
     introEn:
       "Acharya Kriti is GitaTalk's AI Vedic astrologer for kundli. She explains your birth chart in plain language — lagna, planet positions and Vimshottari Dasha — and connects it to the question you actually asked, whether it is about career, marriage or the right time for a decision.",
     introHi:
@@ -606,10 +606,10 @@ export const ASTROLOGERS: Astrologer[] = [
     isCelebrity: true,
     metaTitleEn: "Dr Devaki Shastri — Vedic & KP Astrologer | Chat Free – GitaTalk",
     metaDescEn:
-      "Chat with Dr Devaki Shastri, GitaTalk's senior AI astrologer for Vedic and KP astrology, detailed readings and marriage timing. First chat FREE, 100% private.",
+      "Chat with Dr Devaki Shastri, GitaTalk's senior AI astrologer for Vedic and KP astrology, detailed readings and marriage timing. First chat FREE. Your details stay private and are never shared.",
     metaTitleHi: "डॉ. देवकी शास्त्री — वैदिक और केपी ज्योतिषी | पहली चैट FREE – GitaTalk",
     metaDescHi:
-      "डॉ. देवकी शास्त्री से चैट करें — वैदिक और केपी ज्योतिष, विस्तृत रीडिंग और विवाह के समय के लिए GitaTalk की वरिष्ठ AI ज्योतिषी। पहली चैट FREE, 100% प्राइवेट।",
+      "डॉ. देवकी शास्त्री से चैट करें — वैदिक और केपी ज्योतिष, विस्तृत रीडिंग और विवाह के समय के लिए GitaTalk की वरिष्ठ AI ज्योतिषी। पहली चैट FREE। आपकी जानकारी निजी रहती है, किसी से शेयर नहीं की जाती।",
     introEn:
       "Dr Devaki Shastri is GitaTalk's senior AI astrologer for Vedic and KP astrology. With the depth of a 15-year practice behind her persona, she is the one to ask when the question is detailed — a marriage decision, a long-running problem, or a reading that needs patience and precision.",
     introHi:
@@ -676,10 +676,10 @@ export const ASTROLOGERS: Astrologer[] = [
     experienceHi: "25+ साल",
     metaTitleEn: "Gargi Maa — Spiritual Healing & Vastu | Chat Free – GitaTalk",
     metaDescEn:
-      "Chat with Gargi Maa, GitaTalk's AI astrologer for spiritual healing, vastu and peace of mind. First chat FREE. No per-minute meter, 100% private.",
+      "Chat with Gargi Maa, GitaTalk's AI astrologer for spiritual healing, vastu and peace of mind. First chat FREE. No per-minute meter. Your details stay private and are never shared.",
     metaTitleHi: "गार्गी माँ — आध्यात्मिक उपचार और वास्तु | पहली चैट FREE – GitaTalk",
     metaDescHi:
-      "गार्गी माँ से चैट करें — आध्यात्मिक उपचार, वास्तु और मन की शांति के लिए GitaTalk की AI ज्योतिषी। पहली चैट FREE। कोई प्रति-मिनट चार्ज नहीं, 100% प्राइवेट।",
+      "गार्गी माँ से चैट करें — आध्यात्मिक उपचार, वास्तु और मन की शांति के लिए GitaTalk की AI ज्योतिषी। पहली चैट FREE। कोई प्रति-मिनट चार्ज नहीं। आपकी जानकारी निजी रहती है, किसी से शेयर नहीं की जाती।",
     introEn:
       "Gargi Maa is GitaTalk's AI astrologer for spiritual healing and vastu. She speaks like a wise elder of the family — calm, warm and practical. People come to her when the house feels heavy, the mind feels restless, or life needs a simple, honest direction.",
     introHi:

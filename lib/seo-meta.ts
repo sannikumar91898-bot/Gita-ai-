@@ -1,6 +1,6 @@
 // lib/seo-meta.ts — har page ka title/description, 10 locales me.
 // Google ko har locale URL par usi bhasha ki listing dikhe — duplicate na lage,
-// aur Google ko saaf malum rahe ki GitaTalk 10 bhasha me service deta hai.
+// aur Google ko saaf malum rahe ki GitaTalk 9 bhasha me service deta hai.
 // SANNI ke rules (2026-12-03):
 //  - "First Chat FREE" / "Free Chat" wording har locale me rahegi — marketing rule.
 //  - per-use price display kahin nahi — koi price text nahi likhna.
@@ -47,11 +47,11 @@ type MetaPair = [title: string, description: string];
 const PAGE_META: Record<SeoPage, Record<SeoLocale, MetaPair>> = {
   home: {
     en: ["GitaTalk – Best AI Astrologer, Free Chat & Free Online Kundli",
-      "Free Chat with AI astrologer, kundli, rashifal, panchang and matching."],
+      "Chat free with a human-like AI astrologer — online kundli, daily rashifal, kundli matching, panchang, remedies, palmistry and face reading in 9 languages. First Chat FREE, no per-minute meter, no fear."],
     hi: ["GitaTalk – बेस्ट AI ज्योतिषी, Free Chat और फ्री ऑनलाइन कुंडली",
-      "AI ज्योतिषी से Free Chat, कुंडली, राशिफल, पंचांग और मिलान — आपकी भाषा में, फ्री में।"],
+      "AI ज्योतिषी से Free Chat — कुंडली, राशिफल, पंचांग, मिलान, हस्तरेखा और फेस रीडिंग, आपकी भाषा में। पहली चैट FREE, बिना प्रति-मिनट चार्ज, बिना डर।"],
     hinglish: ["GitaTalk – Best AI Jyotishi, Free Chat & Free Online Kundli",
-      "AI Jyotishi se Free Chat, kundli, rashifal, panchang aur milan — aapki bhasha mein, free mein."],
+      "AI jyotishi se Free Chat — kundli, rashifal, panchang, milan, hastrekha aur face reading, aapki bhasha mein. Pehli chat FREE, bina per-minute charge, bina darr."],
     te: ["GitaTalk – ఉత్తమ AI జ్యోతిష్యుడు & ఉచిత ఆన్‌లైన్ జాతకం",
       "AIతో వేద జ్యోతిష్యం, జాతకం, టారో మరియు జాతక పొంతన — సులభమైన భాషలో."],
     ta: ["GitaTalk – சிறந்த AI ஜோதிடர் & இலவச ஆன்லைன் ஜாதகம்",
@@ -69,11 +69,11 @@ const PAGE_META: Record<SeoPage, Record<SeoLocale, MetaPair>> = {
   },
   daily: {
     en: ["Aaj Ka Rashifal | Daily Horoscope Free",
-      "Free daily horoscope for all 12 zodiac signs — lucky colour, lucky number and guidance for today."],
+      "Free daily horoscope for all 12 zodiac signs — today's guidance, lucky colour and lucky number, in your language. Read today's rashifal free."],
     hi: ["आज का राशिफल | मुफ्त दैनिक राशिफल",
-      "सभी 12 राशियों का मुफ्त दैनिक राशिफल — शुभ रंग, शुभ अंक और आज का मार्गदर्शन।"],
+      "सभी 12 राशियों के लिए मुफ्त दैनिक राशिफल — आज का मार्गदर्शन, शुभ रंग और शुभ अंक, आपकी भाषा में। आज का राशिफल मुफ्त पढ़ें।"],
     hinglish: ["Aaj Ka Rashifal | Daily Horoscope Free",
-      "12 rashiyon ka free daily rashifal — shubh rang, shubh ank aur aaj ka margdarshan."],
+      "Sabhi 12 rashiyon ke liye muft daily rashifal — aaj ka margdarshan, shubh rang aur shubh ank, aapki bhasha mein. Aaj ka rashifal muft padhein."],
     te: ["నేటి రాశిఫలం | ఉచిత దినసరి జాతకం",
       "12 రాశులకు ఉచిత దినసరి రాశిఫలం — అదృష్ట రంగు, అదృష్ట సంఖ్య మరియు నేటి మార్గదర్శకం."],
     ta: ["இன்றைய ராசிபலன் | இலவச தினசரி ஜாதகம்",
@@ -91,11 +91,11 @@ const PAGE_META: Record<SeoPage, Record<SeoLocale, MetaPair>> = {
   },
   horoscope: {
     en: ["Daily Horoscope Free",
-      "Free daily horoscope for all 12 zodiac signs — guidance, lucky colour and lucky number."],
+      "Free daily horoscope for all 12 zodiac signs — today's guidance, lucky colour and lucky number, in your language. Read today's rashifal free."],
     hi: ["मुफ्त दैनिक राशिफल",
-      "सभी राशियों का मुफ्त दैनिक राशिफल — मार्गदर्शन, शुभ रंग और शुभ अंक।"],
+      "सभी 12 राशियों के लिए मुफ्त दैनिक राशिफल — आज का मार्गदर्शन, शुभ रंग और शुभ अंक, आपकी भाषा में। आज का राशिफल मुफ्त पढ़ें।"],
     hinglish: ["Daily Horoscope Free",
-      "Sabhi rashiyon ka free daily rashifal — margdarshan, shubh rang aur shubh ank."],
+      "Sabhi 12 rashiyon ke liye muft daily horoscope — aaj ka margdarshan, shubh rang aur shubh ank, aapki bhasha mein. Aaj ka rashifal muft padhein."],
     te: ["ఉచిత దినసరి జాతకం",
       "అన్ని రాశుల ఉచిత దినసరి జాతకం — మార్గదర్శకం, అదృష్ట రంగు మరియు అదృష్ట సంఖ్య."],
     ta: ["இலவச தினசரி ஜாதகம்",
@@ -113,11 +113,11 @@ const PAGE_META: Record<SeoPage, Record<SeoLocale, MetaPair>> = {
   },
   chat: {
     en: ["Chat with Astrologer — First Chat FREE",
-      "Chat live with expert astrologers on GitaTalk — love, marriage, career and more. First chat free."],
+      "Chat live with a human-like AI astrologer — love, marriage, career, health and more. Calm, hopeful guidance, no fear. First Chat FREE."],
     hi: ["ज्योतिषी से चैट करें — पहली चैट FREE",
-      "GitaTalk पर विशेषज्ञ ज्योतिषियों से लाइव चैट करें — प्रेम, विवाह, करियर और बहुत कुछ। पहली चैट मुफ्त।"],
+      "GitaTalk पर इंसान जैसे AI ज्योतिषी से लाइव चैट करें — प्रेम, विवाह, करियर, स्वास्थ्य और बहुत कुछ। शांत, उम्मीद भरा मार्गदर्शन, बिना डर। पहली चैट FREE।"],
     hinglish: ["Jyotishi se Chat karein — First Chat FREE",
-      "GitaTalk par expert jyotishiyon se live chat karein — pyaar, shaadi, career aur bahut kuch. First chat free."],
+      "GitaTalk par insaan jaise AI jyotishi se live chat karein — pyaar, shaadi, career, sehat aur bahut kuch. Shaant, ummeed bhara margdarshan, bina darr. Pehli chat FREE."],
     te: ["జ్యోతిష్యుడితో చాట్ చేయండి — First Chat FREE",
       "GitaTalk లో నిపుణులైన జ్యోతిష్యులతో లైవ్ చాట్ — ప్రేమ, వివాహం, కెరీర్ మరియు మరిన్ని. First chat free."],
     ta: ["ஜோதிடருடன் அரட்டையடிக்கவும் — First Chat FREE",
@@ -135,11 +135,11 @@ const PAGE_META: Record<SeoPage, Record<SeoLocale, MetaPair>> = {
   },
   kundli: {
     en: ["Free Online Kundli - GitaTalk",
-      "Generate your birth chart online and learn about yourself from our AI astrologer."],
+      "Make your free online kundli in minutes — accurate birth chart with Lagna, Moon sign, Nakshatra and Vimshottari Dasha, explained in simple words by our AI astrologer. First Kundli FREE."],
     hi: ["ऑनलाइन कुंडली - GitaTalk",
-      "अपनी जन्म कुंडली ऑनलाइन बनाएं और AI ज्योतिषी से अपने बारे में जानें।"],
+      "अपनी जन्म कुंडली ऑनलाइन मुफ्त बनाएं — लग्न, चंद्र राशि, नक्षत्र और विंशोत्तरी दशा, सरल शब्दों में AI ज्योतिषी से समझें। पहली कुंडली FREE।"],
     hinglish: ["Free Online Kundli - GitaTalk",
-      "Apni janm kundli online banayein aur AI jyotishi se apne baare mein jaanein."],
+      "Apni janm kundli online muft banayein — Lagna, Chandra Rashi, Nakshatra aur Vimshottari Dasha, saral shabdon mein AI jyotishi se samjhein. Pehli Kundli FREE."],
     te: ["ఉచిత ఆన్‌లైన్ జాతకం - GitaTalk",
       "మీ జన్మ జాతకాన్ని ఆన్‌లైన్‌లో రూపొందించండి మరియు AI జ్యోతిష్యుడి నుండి మీ గురించి తెలుసుకోండి."],
     ta: ["இலவச ஆன்லைன் ஜாதகம் - GitaTalk",
@@ -157,11 +157,11 @@ const PAGE_META: Record<SeoPage, Record<SeoLocale, MetaPair>> = {
   },
   matching: {
     en: ["Free Kundli Matching - GitaTalk",
-      "Match your kundli with your partner for free."],
+      "Free kundli matching for marriage — 36 Guna Milan score, Manglik check and clear guidance in simple words. First matching FREE."],
     hi: ["कुंडली मिलान - GitaTalk",
-      "अपनी और साथी की कुंडली मिलान करें।"],
+      "शादी के लिए मुफ्त कुंडली मिलान — 36 गुण मिलान, मांगलिक जांच और सरल शब्दों में साफ मार्गदर्शन। पहला मिलान FREE।"],
     hinglish: ["Free Kundli Milan - GitaTalk",
-      "Apni aur saathi ki kundli milan free mein karein."],
+      "Shaadi ke liye muft kundli milan — 36 Guna Milan, Manglik jaanch aur saral shabdon mein saaf margdarshan. Pehla milan FREE."],
     te: ["ఉచిత జాతక పొంతన - GitaTalk",
       "మీ జాతకాన్ని మీ భాగస్వామి జాతకంతో ఉచితంగా సరిపోల్చండి."],
     ta: ["இலவச ஜாதக பொருத்தம் - GitaTalk",
@@ -179,11 +179,11 @@ const PAGE_META: Record<SeoPage, Record<SeoLocale, MetaPair>> = {
   },
   panchang: {
     en: ["Today Panchang - GitaTalk",
-      "Check today Panchang, tithi, nakshatra, and sunrise timings."],
+      "Check today's Panchang — tithi, nakshatra, shubh muhurat, Rahu Kaal and sunrise timings, free in your language."],
     hi: ["आज का पंचांग - GitaTalk",
-      "आज का पंचांग, तिथि, नक्षत्र और सूर्योदय का समय देखें।"],
+      "आज का पंचांग देखें — तिथि, नक्षत्र, शुभ मुहूर्त, राहु काल और सूर्योदय का समय, आपकी भाषा में मुफ्त।"],
     hinglish: ["Aaj Ka Panchang - GitaTalk",
-      "Aaj ka panchang, tithi, nakshatra aur suryoday ka samay dekhein."],
+      "Aaj ka Panchang dekhein — tithi, nakshatra, shubh muhurat, Rahu Kaal aur suryoday ka samay, aapki bhasha mein muft."],
     te: ["నేటి పంచాంగం - GitaTalk",
       "నేటి పంచాంగం, తిథి, నక్షత్రం మరియు సూర్యోదయ సమయాన్ని చూడండి."],
     ta: ["இன்றைய பஞ்சாங்கம் - GitaTalk",
@@ -201,11 +201,11 @@ const PAGE_META: Record<SeoPage, Record<SeoLocale, MetaPair>> = {
   },
   palmistry: {
     en: ["Free AI Palmistry | Hastrekha Reading Online",
-      "Upload your palm photo and get a free AI palmistry reading — lines, mounts and guidance."],
+      "Upload your palm photo for a free AI palmistry reading — life line, heart line, fate line and mounts, explained in simple words. First reading FREE."],
     hi: ["मुफ्त AI हस्तरेखा | ऑनलाइन हथेली पढ़ना",
-      "अपनी हथेली की फोटो अपलोड करें और मुफ्त AI हस्तरेखा जानें — रेखाएँ, पर्वत और मार्गदर्शन।"],
+      "अपनी हथेली की फोटो अपलोड करें और मुफ्त AI हस्तरेखा रीडिंग पाएं — जीवन रेखा, हृदय रेखा, भाग्य रेखा और पर्वत, सरल शब्दों में। पहली रीडिंग FREE।"],
     hinglish: ["Free AI Hastrekha | Online Hatheli Padhna",
-      "Apni hatheli ki photo upload karein aur free AI hastrekha jaanein — rekhaayein, parvat aur margdarshan."],
+      "Apni hatheli ki photo upload karein aur muft AI palmistry reading paayein — jeevan rekha, hriday rekha, bhaagya rekha aur parvat, saral shabdon mein. Pehli reading FREE."],
     te: ["ఉచిత AI హస్తసాముద్రికం | ఆన్‌లైన్ అరచేతి జాతకం",
       "మీ అరచేతి ఫోటోను అప్‌లోడ్ చేసి ఉచిత AI హస్తసాముద్రికం తెలుసుకోండి — రేఖలు, పర్వతాలు మరియు మార్గదర్శకం."],
     ta: ["இலவச AI கைரேகை | ஆன்லைன் உள்ளங்கை ஜோதிடம்",
@@ -223,11 +223,11 @@ const PAGE_META: Record<SeoPage, Record<SeoLocale, MetaPair>> = {
   },
   "face-reading": {
     en: ["Free AI Face Reading Online",
-      "Upload your photo for a free AI face reading based on Vedic astrology."],
+      "Upload your photo for a free AI face reading based on Vedic astrology — know your nature, strengths and what lies ahead. First reading FREE."],
     hi: ["मुफ्त AI चेहरा पढ़ना ऑनलाइन",
-      "वैदिक ज्योतिष पर आधारित मुफ्त AI फेस रीडिंग के लिए अपनी फोटो अपलोड करें।"],
+      "वैदिक ज्योतिष पर आधारित मुफ्त AI फेस रीडिंग के लिए अपनी फोटो अपलोड करें — अपना स्वभाव, ताकत और आगे क्या है, जानें। पहली रीडिंग FREE।"],
     hinglish: ["Free AI Chehra Padhna Online",
-      "Vedic jyotish par aadharit free AI face reading ke liye apni photo upload karein."],
+      "Vedic jyotish par aadharit muft AI face reading ke liye apni photo upload karein — apna swabhaav, taakat aur aage kya hai, jaanein. Pehli reading FREE."],
     te: ["ఉచిత AI ముఖ పఠనం ఆన్‌లైన్",
       "వేద జ్యోతిష్యం ఆధారంగా ఉచిత AI ముఖ పఠనం కోసం మీ ఫోటోను అప్‌లోడ్ చేయండి."],
     ta: ["இலவச AI முக வாசிப்பு ஆன்லைன்",
@@ -311,25 +311,25 @@ const PAGE_META: Record<SeoPage, Record<SeoLocale, MetaPair>> = {
   },
   about: {
     en: ["About Us | GitaTalk",
-      "What is GitaTalk, who founded it and how it works — free AI Vedic astrology, kundli, chat and daily rashifal in 10 languages."],
+      "What is GitaTalk, who founded it and how it works — free AI Vedic astrology, kundli, chat and daily rashifal in 9 languages."],
     hi: ["हमारे बारे में | GitaTalk",
-      "GitaTalk क्या है, इसे किसने बनाया और यह कैसे काम करता है — 10 भाषाओं में फ्री AI वैदिक ज्योतिष, कुंडली, चैट और दैनिक राशिफल।"],
+      "GitaTalk क्या है, इसे किसने बनाया और यह कैसे काम करता है — 9 भाषाओं में फ्री AI वैदिक ज्योतिष, कुंडली, चैट और दैनिक राशिफल।"],
     hinglish: ["About Us | GitaTalk",
-      "GitaTalk kya hai, ise kisne banaya aur ye kaise kaam karta hai — 10 bhashaon mein free AI Vedic jyotish, kundli, chat aur daily rashifal."],
+      "GitaTalk kya hai, ise kisne banaya aur ye kaise kaam karta hai — 9 bhashaon mein free AI Vedic jyotish, kundli, chat aur daily rashifal."],
     te: ["మా గురించి | GitaTalk",
-      "GitaTalk అంటే ఏమిటి, దీనిని ఎవరు స్థాపించారు మరియు ఇది ఎలా పనిచేస్తుంది — 10 భాషల్లో ఉచిత AI వేద జ్యోతిష్యం, జాతకం, చాట్ మరియు దినసరి రాశిఫలం."],
+      "GitaTalk అంటే ఏమిటి, దీనిని ఎవరు స్థాపించారు మరియు ఇది ఎలా పనిచేస్తుంది — 9 భాషల్లో ఉచిత AI వేద జ్యోతిష్యం, జాతకం, చాట్ మరియు దినసరి రాశిఫలం."],
     ta: ["எங்களைப் பற்றி | GitaTalk",
-      "GitaTalk என்றால் என்ன, இதை யார் நிறுவினார், இது எப்படி வேலை செய்கிறது — 10 மொழிகளில் இலவச AI வேத ஜோதிடம், ஜாதகம், சாட் மற்றும் தினசரி ராசிபலன்."],
+      "GitaTalk என்றால் என்ன, இதை யார் நிறுவினார், இது எப்படி வேலை செய்கிறது — 9 மொழிகளில் இலவச AI வேத ஜோதிடம், ஜாதகம், சாட் மற்றும் தினசரி ராசிபலன்."],
     kn: ["ನಮ್ಮ ಬಗ್ಗೆ | GitaTalk",
-      "GitaTalk ಎಂದರೇನು, ಇದನ್ನು ಯಾರು ಸ್ಥಾಪಿಸಿದರು ಮತ್ತು ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ — 10 ಭಾಷೆಗಳಲ್ಲಿ ಉಚಿತ AI ವೈದಿಕ ಜ್ಯೋತಿಷ್ಯ, ಕುಂಡಲಿ, ಚಾಟ್ ಮತ್ತು ದಿನದ ರಾಶಿಫಲ."],
+      "GitaTalk ಎಂದರೇನು, ಇದನ್ನು ಯಾರು ಸ್ಥಾಪಿಸಿದರು ಮತ್ತು ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ — 9 ಭಾಷೆಗಳಲ್ಲಿ ಉಚಿತ AI ವೈದಿಕ ಜ್ಯೋತಿಷ್ಯ, ಕುಂಡಲಿ, ಚಾಟ್ ಮತ್ತು ದಿನದ ರಾಶಿಫಲ."],
     bn: ["আমাদের সম্পর্কে | GitaTalk",
-      "GitaTalk কী, কে এটি তৈরি করেছেন এবং এটি কীভাবে কাজ করে — ১০টি ভাষায় ফ্রি AI বৈদিক জ্যোতিষ, কুণ্ডলী, চ্যাট এবং দৈনিক রাশিফল।"],
+      "GitaTalk কী, কে এটি তৈরি করেছেন এবং এটি কীভাবে কাজ করে — ৯টি ভাষায় ফ্রি AI বৈদিক জ্যোতিষ, কুণ্ডলী, চ্যাট এবং দৈনিক রাশিফল।"],
     mr: ["आमच्याबद्दल | GitaTalk",
-      "GitaTalk म्हणजे काय, ते कोणी सुरू केले आणि ते कसे काम करते — 10 भाषांमध्ये मोफत AI वैदिक ज्योतिष, कुंडली, चॅट आणि दैनिक राशिभविष्य."],
+      "GitaTalk म्हणजे काय, ते कोणी सुरू केले आणि ते कसे काम करते — 9 भाषांमध्ये मोफत AI वैदिक ज्योतिष, कुंडली, चॅट आणि दैनिक राशिभविष्य."],
     gu: ["અમારા વિશે | GitaTalk",
-      "GitaTalk શું છે, તે કોણે શરૂ કર્યું અને તે કેવી રીતે કામ કરે છે — 10 ભાષાઓમાં મફત AI વૈદિક જ્યોતિષ, કુંડળી, ચેટ અને દૈનિક રાશિફળ."],
+      "GitaTalk શું છે, તે કોણે શરૂ કર્યું અને તે કેવી રીતે કામ કરે છે — 9 ભાષાઓમાં મફત AI વૈદિક જ્યોતિષ, કુંડળી, ચેટ અને દૈનિક રાશિફળ."],
     ml: ["ഞങ്ങളെക്കുറിച്ച് | GitaTalk",
-      "GitaTalk എന്താണ്, ആരാണ് ഇത് തുടങ്ങിയത്, ഇത് എങ്ങനെ പ്രവർത്തിക്കുന്നു — 10 ഭാഷകളിൽ സൗജന്യ AI വേദ ജ്യോതിഷം, ജാതകം, ചാറ്റ്, ദിന രാശിഫലം."],
+      "GitaTalk എന്താണ്, ആരാണ് ഇത് തുടങ്ങിയത്, ഇത് എങ്ങനെ പ്രവർത്തിക്കുന്നു — 9 ഭാഷകളിൽ സൗജന്യ AI വേദ ജ്യോതിഷം, ജാതകം, ചാറ്റ്, ദിന രാശിഫലം."],
   },
   support: {
     en: ["Support | GitaTalk",
@@ -760,8 +760,8 @@ export function hreflangForPath(path: string, excludeLocales: readonly string[] 
 }
 
 /** Ek hi jagah se page ka poora metadata: title + description (user ki bhasha
- *  me), canonical, hreflang (10 locale + x-default; about sirf 9 — hi-Latn
- *  nahi), openGraph, keywords.
+ *  me), canonical, hreflang (10 locale routes + x-default; about sirf 9 —
+ *  hi-Latn nahi, kyunki Hinglish alag bhasha nahi hai), openGraph, keywords.
  *  noindex: private/login-gated pages ke liye (chat, login, orders, profile,
  *  settings, wallet) — Google ko private page index nahi karna chahiye.
  *  canonicalPath: alias pages ke liye (jaise /palm → /palmistry,

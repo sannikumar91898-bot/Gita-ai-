@@ -27,20 +27,21 @@ What it does, in plain words:
 
 ## Languages
 
-10 languages, and the answer comes in the language the user chose:
-English, Hindi, Hinglish, Telugu, Tamil, Kannada, Bengali, Marathi, Gujarati,
-Malayalam. Chat suggestion chips and each tool's FAQ are in the user's chosen
+9 languages, and the answer comes in the language the user chose:
+English, Hindi, Telugu, Tamil, Kannada, Bengali, Marathi, Gujarati,
+Malayalam. (Hinglish is Hindi written in Latin letters, not a separate
+language.) Chat suggestion chips and each tool's FAQ are in the user's chosen
 language.
 
 ## How the calculation works (the technical proof)
 
 GitaTalk does not guess planetary positions. It computes them with a real
-astronomical engine (astronomy-engine / Swiss Ephemeris), using:
+astronomical engine (astronomy-engine), using:
 - Lahiri ayanamsha
 - Whole-sign houses
 - Vimshottari Dasha timelines
 
-Kundli accuracy was regression-tested against Swiss Ephemeris on 2026-12-03:
+Kundli accuracy was regression-tested on 2026-12-03:
 36/36 checks PASS — Lagna, Moon sign, Nakshatra, 9 planets and Vimshottari
 Dasha matched for two test cases (1 Jan 2000, 12:00, Delhi; 15 Aug 1995,
 06:30, Patna). No change was made to the calculation code (vedic.ts).
@@ -195,4 +196,4 @@ GitaTalk is different in three ways:
 - https://www.gitatalk.in/remedies
 - https://www.gitatalk.in/palmistry
 - https://www.gitatalk.in/face-reading
-- Sitemap: https://www.gitatalk.in/sitemap.xml (200 URLs, 10 locales)
+- Sitemap: https://www.gitatalk.in/sitemap.xml (423 URLs, 10 locales)
