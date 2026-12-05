@@ -6559,6 +6559,251 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     },
   },
+  // Article #3 — What to Ask in Your First Astrologer Chat (DeepSeek draft as
+  // base, with 5 pro-level fixes applied). FIX 1: health — no diagnosis wording,
+  // strong doctor/emergency disclaimer, GitaTalk is not a doctor. FIX 2: no
+  // "human expert" wording — GitaTalk astrologers are AI personas. FIX 3/5:
+  // palmistry heading + daily sample are NOT in this article (future work).
+  // FIX 4: DeepSeek competitor list was unverified (names only, no URLs/volumes)
+  // — not cited; search instead verified the pattern (ask phase/pattern, not
+  // exact date; choose 3 questions, not 30; astrology never diagnoses).
+  // en + hi full content. GitaTalk's own words — no competitor text copied.
+  {
+    slug: "what-to-ask-astrologer-first-chat",
+    datePublished: "2026-12-04",
+    content: {
+      en: {
+        title: "What to Ask in Your First Astrologer Chat: 5 Essential Questions | GitaTalk",
+        description:
+          "What to ask in your first astrologer chat — 5 questions on marriage, career, money, wellbeing and your rashi, plus how to ask well. First Chat FREE — ask your question, in your own words.",
+        intro: [
+          "First Chat FREE — ask your question, in your own words. Most people open their first astrologer chat and freeze: they have ten worries and no idea which one to type first. This article fixes that. It gives you five questions that actually work in a first chat — one each for marriage, career, money, wellbeing and your rashi — and shows you how to ask them so the answer is about your chart, not a generic paragraph.",
+          "One thing to know before you begin: GitaTalk's astrologers — Gita, Acharya Kriti, Dr Devaki Shastri and Gargi Maa — are AI personas who read your actual Kundli, calculated with Swiss Ephemeris and Lahiri ayanamsha. They are thoughtful guides, not human experts, and not a replacement for a doctor, a counsellor or a financial adviser. What they are good at is reading your chart — your Lagna, your Moon sign, your running Dasha — and answering in plain language, calmly, without fear and without hurrying you into a payment.",
+        ],
+        sections: [
+          {
+            heading: "Before you type: 3 things to have ready",
+            paragraphs: [
+              "A good first chat takes two minutes of preparation and saves twenty minutes of wandering. Have these three ready before you write your first question:",
+            ],
+            bullets: [
+              "Log in first. On GitaTalk, guests log in before the chat opens — once you log in, your birth details are saved, so you never have to type your date, time and place of birth again in every conversation.",
+              "Your birth details, once. Name, gender, date of birth, time of birth and place of birth. If you do not know your exact time of birth, say so — the chat will explain what can still be read from your chart and what becomes uncertain without it, such as the exact Lagna.",
+              "Your top 2–3 concerns, not thirty. Pick the two or three things that matter most right now — the decision, the worry, the deadline — and start there. A focused first chat gets a useful answer; a list of thirty questions gets a rushed one.",
+            ],
+          },
+          {
+            heading: "Question 1 — Marriage: ask about the phase, not the exact date",
+            paragraphs: [
+              "Ask: “What is the current planetary influence on my marriage prospects?” Then add your situation in one line — a proposal your family is considering, a relationship you are in, a delay you are worried about. What you are really asking is three smaller questions: what phase is my 7th house in, what does my running Dasha favour right now, and what should I prepare for next?",
+              "What not to ask: “Give me the exact date of my marriage.” No honest reading can promise a date. Astrology shows timing and tendencies — which periods favour a proposal, which periods ask for patience — not a fixed day on a calendar. If anyone guarantees a date, they are selling certainty that astrology does not offer.",
+              "If you are checking a specific person, the Kundli Matching tool compares the two charts — Guna Milan across 36 points — and shows you, koota by koota, where the match is strong and where it needs care. Bring that score to the chat and ask what it means for you, rather than asking the chat to repeat the number.",
+            ],
+          },
+          {
+            heading: "Question 2 — Career: which path fits your chart right now?",
+            paragraphs: [
+              "Ask: “Which career path aligns best with my current Kundli?” Then name the choice you are actually facing — two job offers, a switch you are considering, a business you want to start, an exam you are preparing for. The chart is read from the 10th house (career), its lord, and the Dasha running now: the same chart can favour stability in one Dasha and a bold move in another.",
+              "Good follow-ups: “What does my current Dasha say about stability versus risk?” and “What should I prepare for in the next six months — skills, applications, or patience?” A question with a real choice behind it gets an answer you can act on; “tell me about my career” gets a paragraph you already knew.",
+            ],
+          },
+          {
+            heading: "Question 3 — Money: how do I build stability, step by step?",
+            paragraphs: [
+              "Ask: “How can I improve my financial stability right now?” Keep it practical: what habits to build, which big expenses to be cautious about in this period, and what your 2nd house and running Dasha suggest about timing. The chat will talk about caution and preparation — never about fear, and never about expensive rituals as the only answer.",
+              "What the chat will never do is give investment advice or push you to buy a gemstone or a puja. A remedy that does not match your chart is at best useless — understand the chart first, decide on remedies slowly, and only if they make sense to you. And if a money question is really a legal or tax question, the right adviser is an accountant, not an astrologer.",
+            ],
+          },
+          {
+            heading: "Question 4 — Health and wellbeing: what the chat can and cannot say",
+            paragraphs: [
+              "Ask about general wellbeing only — for example: “What does my chart say about my energy and stress levels right now, and what daily routine would suit me?” The chat can talk about rest, routine, stress management and the general themes of your current period. That is the whole of what it can say about health.",
+              "What it cannot do, and will not do, is diagnose anything. Astrology must not diagnose: the chat will never tell you what illness you have, what treatment to take, or whether a symptom is serious. But if it is a real medical emergency or a serious medical condition, see a doctor immediately — GitaTalk is not a doctor, and no chat answer is a substitute for medical care. A health question that matters is always a doctor's question first.",
+            ],
+          },
+          {
+            heading: "Question 5 — My rashi: which rashifal is actually mine?",
+            paragraphs: [
+              "Ask: “What does my daily rashifal say about my current mindset — and which rashi is actually mine?” In Vedic astrology your rashi is your Moon sign (Chandra Rashi) — the sign the Moon was in at your birth — not your Sun sign, which is what Western newspaper horoscopes use. That is why your daily rashifal on GitaTalk follows your Moon sign, and why it can differ from the Sun-sign horoscope you read elsewhere.",
+              "If you do not know your Moon sign, make your Kundli first — it shows your Moon sign and Nakshatra directly — and then ask in the chat which rashifal to follow and what today's reading means for the decision you are facing. A rashifal is general guidance for the day, not a prediction about your life; your full Kundli matters more than your sign alone.",
+            ],
+          },
+          {
+            heading: "How to ask well — 5 habits",
+            paragraphs: [
+              "The same question asked two ways gets two very different answers. These five habits are the difference:",
+            ],
+            bullets: [
+              "One question at a time. Ask it, read the answer, then ask the follow-up. A chat is a conversation, not a form.",
+              "Give the context in one line. The decision, the deadline, the choice between two options — the astrologer answers from your situation, not from a guess.",
+              "Ask for the reasoning. “What in my chart says that?” turns a claim into an explanation you can check — Lagna, house, Dasha.",
+              "Ask what would change the answer. “What information would change this?” shows you how certain the reading is, and what to find out next.",
+              "Write in your own language. Hindi, Hinglish or English — whichever feels natural. GitaTalk works in 10 languages, and you will get a clearer answer in the language you think in.",
+            ],
+          },
+          {
+            heading: "What not to ask",
+            paragraphs: [
+              "Some questions have no honest astrological answer, and a good chat will say so rather than invent one:",
+            ],
+            bullets: [
+              "Exact dates of death — your own or anyone else's. Astrology does not answer these, and no astrologer should try.",
+              "A medical diagnosis or treatment — that is a question for a doctor, always.",
+              "A guaranteed investment return, lottery number or exam result — astrology shows tendencies and timing, not certainties.",
+              "“Will X definitely happen?” — the honest form is “what does this period favour, and what should I prepare for?”",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "Is my chat private?",
+            a: "Yes — 100% private. Your birth details are used only for your reading, they are not sold, and nothing is charged to you automatically. There is no forced auto-pay on GitaTalk.",
+          },
+          {
+            q: "Is the first chat really free?",
+            a: "Yes. Your first chat is FREE, and the first 2 uses of every tool on GitaTalk are free as well — no card, no per-minute meter. You log in first, then the chat opens.",
+          },
+          {
+            q: "Which language can I chat in?",
+            a: "Hindi, Hinglish or English — whichever feels natural — and GitaTalk works in 10 languages in all. Write in the language you think in; you will get a clearer answer, and the chat will answer in the same language.",
+          },
+          {
+            q: "Will I be pushed to buy gemstones or pujas?",
+            a: "No. The chat explains your chart first. Remedies are discussed only if they make sense for your chart, and nothing is forced on you. A remedy that does not match your chart is at best useless — decide slowly, and only if it makes sense to you.",
+          },
+          {
+            q: "How long should my first chat be?",
+            a: "Keep it short: bring your top 2–3 concerns first and ask one question at a time. You can always come back with follow-ups — a focused first chat gets a useful answer, a list of thirty questions gets a rushed one.",
+          },
+        ],
+        ctaTitle: "First Chat FREE",
+        ctaText:
+          "First Chat FREE — ask your question, in your own words. Your first 2 uses of every tool are free — no card, no per-minute meter. Make your Kundli, pick your top 2–3 questions, then ask Gita or Acharya Kriti in your first free chat.",
+        ctaLabel: "Ask in your first free chat",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "Free AI Kundli — how to make your chart" },
+          { href: "/blog/talk-to-astrologer-for-free", label: "Talk to an astrologer for free — first chat FREE" },
+          { href: "/astrologers/gita", label: "Gita — Tarot & Love astrologer" },
+          { href: "/astrologers/acharya-kriti", label: "Acharya Kriti — Vedic & Kundli specialist" },
+        ],
+      },
+      hi: {
+        title: "अपनी पहली ज्योतिषी चैट में क्या पूछें: 5 जरूरी सवाल | GitaTalk",
+        description:
+          "अपनी पहली ज्योतिषी चैट में क्या पूछें — विवाह, करियर, पैसा, स्वास्थ्य और अपनी राशि पर 5 सवाल, और अच्छे से पूछने का तरीका। पहली चैट FREE — अपना सवाल अपने शब्दों में पूछें।",
+        intro: [
+          "पहली चैट FREE — अपना सवाल अपने शब्दों में पूछें। ज़्यादातर लोग अपनी पहली ज्योतिषी चैट खोलते हैं और रुक जाते हैं: दस चिंताएँ हैं और समझ नहीं आता कि पहले कौन सी लिखें। यह लेख उसी का हल है। इसमें पाँच सवाल दिए गए हैं जो पहली चैट में सच में काम करते हैं — विवाह, करियर, पैसा, स्वास्थ्य और अपनी राशि पर एक-एक — और यह भी बताया गया है कि उन्हें कैसे पूछें ताकि जवाब आपकी कुंडली पर हो, कोई सामान्य अनुच्छेद नहीं।",
+          "शुरू करने से पहले एक बात जान लें: GitaTalk के ज्योतिषी — गीता, आचार्य कृति, डॉ. देवकी शास्त्री और गार्गी माँ — AI व्यक्तित्व हैं, जो आपकी असली कुंडली पढ़ते हैं, जिसकी गणना Swiss Ephemeris और लाहिरी अयनांश से की जाती है। वे विचारशील मार्गदर्शक हैं, इंसान विशेषज्ञ नहीं, और डॉक्टर, परामर्शदाता या वित्तीय सलाहकार की जगह नहीं हैं। वे जिस चीज़ में अच्छे हैं वह आपकी कुंडली पढ़ना है — आपका लग्न, आपकी चंद्र राशि, आपकी चल रही दशा — और सरल भाषा में, शांति से, बिना डर के और बिना भुगतान की जल्दी के जवाब देना।",
+        ],
+        sections: [
+          {
+            heading: "लिखने से पहले: 3 चीज़ें तैयार रखें",
+            paragraphs: [
+              "अच्छी पहली चैट में दो मिनट की तैयारी लगती है और बीस मिनट की भटकन बचती है। पहला सवाल लिखने से पहले ये तीन चीज़ें तैयार रखें:",
+            ],
+            bullets: [
+              "पहले लॉगिन करें। GitaTalk पर मेहमान चैट खुलने से पहले लॉगिन करते हैं — एक बार लॉगिन करने पर आपकी जन्म जानकारी सहेज ली जाती है, इसलिए हर बातचीत में आपको अपनी जन्म तारीख, समय और स्थान दोबारा नहीं देना पड़ता।",
+              "अपनी जन्म जानकारी, एक बार। नाम, लिंग, जन्म तारीख, जन्म समय और जन्म स्थान। अगर आपको अपना सटीक जन्म समय नहीं पता, तो बता दें — चैट बताएगी कि आपकी कुंडली से तब भी क्या पढ़ा जा सकता है और क्या अनिश्चित हो जाता है, जैसे सटीक लग्न।",
+              "अपनी 2–3 सबसे बड़ी चिंताएँ, तीस नहीं। अभी जो दो-तीन बातें सबसे ज़्यादा मायने रखती हैं — फैसला, चिंता, समय-सीमा — उन्हीं से शुरू करें। केंद्रित पहली चैट में काम का जवाब मिलता है; तीस सवालों की सूची में जल्दबाज़ी वाला जवाब मिलता है।",
+            ],
+          },
+          {
+            heading: "सवाल 1 — विवाह: सटीक तारीख नहीं, दशा पूछें",
+            paragraphs: [
+              "पूछें: “मेरे विवाह की संभावनाओं पर इस समय ग्रहों का क्या प्रभाव है?” फिर अपनी स्थिति एक लाइन में जोड़ें — परिवार जिस प्रस्ताव पर विचार कर रहा है, वह रिश्ता जिसमें आप हैं, वह देरी जिसकी आपको चिंता है। आप असल में तीन छोटे सवाल पूछ रहे हैं: मेरा 7वां भाव किस दौर में है, मेरी चल रही दशा अभी किसका पक्ष लेती है, और आगे किसकी तैयारी करनी चाहिए?",
+              "यह न पूछें: “मेरी शादी की सटीक तारीख बताएं।” कोई भी ईमानदार विवेचन तारीख का वादा नहीं कर सकता। ज्योतिष समय और प्रवृत्तियाँ दिखाता है — कौन सी अवधि प्रस्ताव के लिए अनुकूल है, कौन सी धैर्य माँगती है — कैलेंडर का कोई पक्का दिन नहीं। अगर कोई तारीख की गारंटी दे, तो वह निश्चितता बेच रहा है जो ज्योतिष देता ही नहीं।",
+              "अगर आप किसी खास व्यक्ति की जाँच कर रहे हैं, तो कुंडली मिलान टूल दोनों कुंडलियों की तुलना करता है — 36 अंकों का गुण मिलान — और कूटा दर कूटा दिखाता है कि मिलान कहाँ मज़बूत है और कहाँ सावधानी चाहिए। वह स्कोर चैट में ले जाएं और पूछें कि आपके लिए इसका क्या मतलब है, बजाय इसके कि चैट से वही संख्या दोहराने को कहें।",
+            ],
+          },
+          {
+            heading: "सवाल 2 — करियर: मेरी कुंडली में अभी कौन सा रास्ता ठीक है?",
+            paragraphs: [
+              "पूछें: “मेरी वर्तमान कुंडली के अनुसार कौन सा करियर रास्ता सबसे अच्छा है?” फिर वह चुनाव बताएं जिसका आप सच में सामना कर रहे हैं — दो नौकरी के प्रस्ताव, बदलने का विचार, शुरू करने का व्यापार, तैयारी वाली परीक्षा। कुंडली 10वें भाव (करियर), उसके स्वामी और अभी चल रही दशा से पढ़ी जाती है: एक ही कुंडली एक दशा में स्थिरता और दूसरी में साहसी कदम का पक्ष ले सकती है।",
+              "अच्छे आगे के सवाल: “मेरी वर्तमान दशा स्थिरता के बारे में क्या कहती है और जोखिम के बारे में क्या?” और “अगले छह महीनों में मुझे किसकी तैयारी करनी चाहिए — हुनर, आवेदन, या धैर्य?” जिस सवाल के पीछे असली चुनाव हो, उसका जवाब काम का होता है; “मेरे करियर के बारे में बताएं” पर वह अनुच्छेद मिलता है जो आप पहले से जानते थे।",
+            ],
+          },
+          {
+            heading: "सवाल 3 — पैसा: स्थिरता कदम दर कदम कैसे बनाएं?",
+            paragraphs: [
+              "पूछें: “मैं अभी अपनी वित्तीय स्थिरता कैसे सुधार सकती/सकता हूँ?” इसे व्यावहारिक रखें: कौन सी आदतें बनाएं, इस अवधि में किन बड़े खर्चों से सावधान रहें, और आपके 2रे भाव व चल रही दशा के अनुसार समय क्या कहता है। चैट सावधानी और तैयारी की बात करेगी — डर की कभी नहीं, और महंगे अनुष्ठानों की भी नहीं, जैसे वही एकमात्र जवाब हो।",
+              "चैट कभी निवेश की सलाह नहीं देगी और न ही आपको रत्न या पूजा खरीदने के लिए दबाव डालेगी। जो उपाय आपकी कुंडली से मेल नहीं खाता, वह ज़्यादा से ज़्यादा बेकार है — पहले कुंडली समझें, उपायों पर धीरे-धीरे फैसला लें, और सिर्फ तब जब वे आपको समझ में आएं। और अगर पैसे का सवाल असल में कानूनी या टैक्स का सवाल है, तो सही सलाहकार लेखाकार (accountant) है, ज्योतिषी नहीं।",
+            ],
+          },
+          {
+            heading: "सवाल 4 — स्वास्थ्य और तंदुरुस्ती: चैट क्या कह सकती है और क्या नहीं",
+            paragraphs: [
+              "सिर्फ सामान्य तंदुरुस्ती के बारे में पूछें — जैसे: “मेरी कुंडली मेरी ऊर्जा और तनाव के स्तर के बारे में अभी क्या कहती है, और मेरे लिए कौन सी दिनचर्या ठीक रहेगी?” चैट आराम, दिनचर्या, तनाव प्रबंधन और आपकी वर्तमान अवधि के सामान्य विषयों पर बात कर सकती है। स्वास्थ्य के बारे में वह इतना ही कह सकती है।",
+              "वह जो नहीं कर सकती और नहीं करेगी, वह है निदान करना। ज्योतिष को निदान नहीं करना चाहिए: चैट कभी नहीं बताएगी कि आपको कौन सी बीमारी है, कौन सा इलाज लेना है, या कोई लक्षण गंभीर है या नहीं। पर अगर यह सच में मेडिकल इमरजेंसी है या कोई गंभीर चिकित्सा स्थिति है, तो तुरंत डॉक्टर से मिलें — GitaTalk डॉक्टर नहीं है, और चैट का कोई भी जवाब चिकित्सा की जगह नहीं ले सकता। स्वास्थ्य का सवाल जो मायने रखता है, वह हमेशा पहले डॉक्टर का सवाल है।",
+            ],
+          },
+          {
+            heading: "सवाल 5 — मेरी राशि: कौन सा राशिफल सच में मेरा है?",
+            paragraphs: [
+              "पूछें: “मेरा दैनिक राशिफल मेरी वर्तमान मानसिकता के बारे में क्या कहता है — और मेरी राशि असल में कौन सी है?” वैदिक ज्योतिष में आपकी राशि आपकी चंद्र राशि है — वह राशि जिसमें जन्म के समय चंद्रमा था — न कि आपकी सूर्य राशि, जो पश्चिमी अखबारों के राशिफल में इस्तेमाल होती है। इसीलिए GitaTalk पर आपका दैनिक राशिफल आपकी चंद्र राशि के हिसाब से होता है, और यह कहीं और पढ़े गए सूर्य-राशि राशिफल से अलग हो सकता है।",
+              "अगर आपको अपनी चंद्र राशि नहीं पता, तो पहले अपनी कुंडली बनाएं — वह आपकी चंद्र राशि और नक्षत्र सीधे दिखाती है — और फिर चैट में पूछें कि कौन सा राशिफल पढ़ें और आज का विवेचन आपके सामने वाले फैसले के लिए क्या मतलब रखता है। राशिफल दिन के लिए सामान्य मार्गदर्शन है, आपके जीवन की भविष्यवाणी नहीं; आपकी पूरी कुंडली, सिर्फ आपकी राशि से ज़्यादा मायने रखती है।",
+            ],
+          },
+          {
+            heading: "अच्छे से पूछने की 5 आदतें",
+            paragraphs: [
+              "एक ही सवाल दो तरह से पूछने पर दो बहुत अलग जवाब मिलते हैं। ये पाँच आदतें ही अंतर हैं:",
+            ],
+            bullets: [
+              "एक बार में एक सवाल। पूछें, जवाब पढ़ें, फिर आगे का सवाल पूछें। चैट बातचीत है, फॉर्म नहीं।",
+              "संदर्भ एक लाइन में दें। फैसला, समय-सीमा, दो विकल्पों के बीच चुनाव — ज्योतिषी आपकी स्थिति से जवाब देता है, अंदाज़े से नहीं।",
+              "तर्क पूछें। “मेरी कुंडली में यह किस बात से कहा गया?” — दावे को ऐसी व्याख्या बना देता है जिसे आप जाँच सकते हैं — लग्न, भाव, दशा।",
+              "पूछें कि जवाब क्या बदल सकता है। “कौन सी जानकारी इससे बदल देगी?” — इससे पता चलता है कि विवेचन कितना पक्का है, और आगे क्या जानना है।",
+              "अपनी भाषा में लिखें। हिंदी, हिंग्लिश या अंग्रेज़ी — जो सहज लगे। GitaTalk 10 भाषाओं में काम करता है, और जिस भाषा में आप सोचते हैं, उसी में आपको साफ जवाब मिलेगा।",
+            ],
+          },
+          {
+            heading: "क्या न पूछें",
+            paragraphs: [
+              "कुछ सवालों का कोई ईमानदार ज्योतिषीय जवाब नहीं होता, और अच्छी चैट गढ़ने के बजाय यही कहेगी:",
+            ],
+            bullets: [
+              "मृत्यु की सटीक तारीखें — अपनी या किसी और की। ज्योतिष इनका जवाब नहीं देता, और किसी ज्योतिषी को कोशिश नहीं करनी चाहिए।",
+              "चिकित्सा निदान या इलाज — वह हमेशा डॉक्टर का सवाल है।",
+              "निवेश पर पक्का मुनाफा, लॉटरी नंबर या परीक्षा का नतीजा — ज्योतिष प्रवृत्तियाँ और समय दिखाता है, निश्चितताएँ नहीं।",
+              "“क्या X पक्का होगा?” — ईमानदार रूप यह है: “यह अवधि किसका पक्ष लेती है, और मुझे किसकी तैयारी करनी चाहिए?”",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "क्या मेरी चैट निजी (private) है?",
+            a: "हाँ — 100% निजी। आपकी जन्म जानकारी का उपयोग सिर्फ आपके विवेचन के लिए किया जाता है, इसे बेचा नहीं जाता, और आपसे अपने आप कुछ भी नहीं लिया जाता। GitaTalk पर कोई forced auto-pay नहीं है।",
+          },
+          {
+            q: "क्या पहली चैट सच में फ्री है?",
+            a: "हाँ। आपकी पहली चैट FREE है, और GitaTalk के हर टूल के पहले 2 उपयोग भी फ्री हैं — कोई कार्ड नहीं, कोई प्रति-मिनट मीटर नहीं। आप पहले लॉगिन करते हैं, फिर चैट खुलती है।",
+          },
+          {
+            q: "मैं किस भाषा में चैट कर सकती/सकता हूँ?",
+            a: "हिंदी, हिंग्लिश या अंग्रेज़ी — जो सहज लगे — और GitaTalk कुल 10 भाषाओं में काम करता है। जिस भाषा में आप सोचते हैं, उसी में लिखें; आपको साफ जवाब मिलेगा, और चैट उसी भाषा में जवाब देगी।",
+          },
+          {
+            q: "क्या मुझ पर रत्न या पूजा खरीदने का दबाव डाला जाएगा?",
+            a: "नहीं। चैट पहले आपकी कुंडली समझाती है। उपायों पर बात सिर्फ तब होती है जब वे आपकी कुंडली के हिसाब से ठीक बैठें, और आप पर कुछ भी थोपा नहीं जाता। जो उपाय आपकी कुंडली से मेल नहीं खाता, वह ज़्यादा से ज़्यादा बेकार है — धीरे-धीरे फैसला लें, और सिर्फ तब जब वह आपको समझ में आए।",
+          },
+          {
+            q: "मेरी पहली चैट कितनी लंबी होनी चाहिए?",
+            a: "छोटी रखें: पहले अपनी 2–3 सबसे बड़ी चिंताएँ लाएं और एक बार में एक सवाल पूछें। आगे के सवालों के लिए आप हमेशा वापस आ सकते हैं — केंद्रित पहली चैट में काम का जवाब मिलता है, तीस सवालों की सूची में जल्दबाज़ी वाला जवाब मिलता है।",
+          },
+        ],
+        ctaTitle: "पहली चैट FREE",
+        ctaText:
+          "पहली चैट FREE — अपना सवाल अपने शब्दों में पूछें। हर टूल के पहले 2 उपयोग फ्री हैं — कोई कार्ड नहीं, कोई प्रति-मिनट मीटर नहीं। कुंडली बनाएं, अपने 2–3 सबसे बड़े सवाल चुनें, फिर अपनी पहली फ्री चैट में गीता या आचार्य कृति से पूछें।",
+        ctaLabel: "अपनी पहली फ्री चैट में पूछें",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "फ्री AI कुंडली — अपनी कुंडली कैसे बनाएं" },
+          { href: "/blog/talk-to-astrologer-for-free", label: "ज्योतिषी से फ्री में बात करें — पहली चैट FREE" },
+          { href: "/astrologers/gita", label: "गीता — टैरो और प्रेम ज्योतिषी" },
+          { href: "/astrologers/acharya-kriti", label: "आचार्य कृति — वैदिक और कुंडली विशेषज्ञ" },
+        ],
+      },
+    },
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
