@@ -3033,6 +3033,172 @@ export const BLOG_POSTS: BlogPost[] = [
     },
   },
   {
+    slug: "love-marriage-yog",
+    datePublished: "2026-12-05",
+    content: {
+      en: {
+        title: "Love Marriage Yog: Love, Understanding & a Happy Marriage in Your Kundli | GitaTalk",
+        description:
+          "Love Marriage Yog in Vedic astrology — the Fifth and Seventh house connection, Venus, Moon, Mars and Jupiter, family acceptance, and how love blossoms into a happy marriage. Calm, clear guidance from GitaTalk.",
+        intro: [
+          "In Vedic astrology, Love Marriage Yog reflects the natural planetary combinations that bring deep emotional bonding, mutual choice, and romantic companionship into a marriage. Rather than separating love from family values, a harmonious Love Marriage Yog shows how personal affection, clear communication, and mutual respect unite two hearts into a lifelong, supportive partnership.",
+          "This article explains that yoga in plain language: which houses show love turning into marriage, which planets nurture affection and family acceptance, when the timing supports it, and how patience and honest conversation bring families together.",
+        ],
+        sections: [
+          {
+            heading: "Understanding Love Marriage Yog in Astrology",
+            paragraphs: [
+              "In Vedic astrology, Love Marriage Yog reflects the natural planetary combinations that bring deep emotional bonding, mutual choice, and romantic companionship into a marriage. Rather than separating love from family values, a harmonious Love Marriage Yog shows how personal affection, clear communication, and mutual respect unite two hearts into a lifelong, supportive partnership.",
+            ],
+          },
+          {
+            heading: "Key Houses Behind Romance & Partnership",
+            paragraphs: [
+              "A birth chart indicates love turning into marriage through supportive connections among specific houses:",
+            ],
+            bullets: [
+              "Fifth House (love and romance) — the primary house of romance, affection, emotional expression, and meeting someone who resonates with your heart.",
+              "Seventh House (marriage and life partner) — represents formal commitment, marriage, mutual respect, and long-term companionship.",
+              "Eleventh & Ninth Houses (fulfilment of wishes and family blessings) — when the fifth and seventh houses connect with the eleventh house or ninth house, a love relationship smoothly blossoms into a happy marriage.",
+            ],
+          },
+          {
+            heading: "Influential Planets for Love and Companionship",
+            paragraphs: [
+              "Certain planets naturally nurture warmth, attraction, and emotional understanding:",
+            ],
+            bullets: [
+              "Venus (love and harmony) — the natural significator of love, beauty, and relationship harmony; a well-placed Venus brings sweetness and mutual care.",
+              "Moon & Mars (emotional understanding and courage) — the Moon nurtures emotional sensitivity and comfort, while a balanced Mars provides the courage to express feelings honestly and stand by your partner.",
+              "Jupiter (wisdom and family acceptance) — brings maturity, ethical values, and family acceptance, turning romantic affection into a respected and lasting bond.",
+            ],
+          },
+          {
+            heading: "Favorable Timing: Dasha and Gochar",
+            paragraphs: [
+              "In Vedic tradition, love relationships move toward marriage when planetary periods (Dasha) and transits (Gochar) align:",
+            ],
+            bullets: [
+              "Supportive Dashas — running the planetary period of the fifth house lord, seventh house lord, Venus, or Jupiter often brings clarity, family conversations, and marriage milestones.",
+              "Jupiter & Venus Transits — when transiting Jupiter aspects or moves through the fifth, seventh, or eleventh house, obstacles fade away and auspicious wedding plans take shape naturally.",
+            ],
+          },
+          {
+            heading: "Nurturing Harmony with Families and Your Partner",
+            paragraphs: [
+              "Astrology works best when paired with patience, respectful dialogue, and gratitude:",
+            ],
+            bullets: [
+              "Open & Respectful Communication — listening calmly to your partner and sharing your feelings respectfully with parents and elders builds trust on all sides.",
+              "Gratitude & Daily Kindness — practicing patience, lighting a gentle evening lamp, and wishing well for both families create a warm, welcoming atmosphere for your new journey.",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "Which houses in a Kundli indicate Love Marriage Yog?",
+            a: "A harmonious connection between the fifth house (love and romance) and the seventh house (marriage), supported by the ninth or eleventh house, indicates Love Marriage Yog.",
+          },
+          {
+            q: "Which planets are most important for a happy love marriage?",
+            a: "Venus (love and harmony), the Moon (emotional understanding), Mercury (communication), and Jupiter (wisdom and family acceptance) are the primary planets.",
+          },
+          {
+            q: "How does Jupiter help in a love marriage?",
+            a: "Jupiter brings emotional maturity, stability, and family blessings, helping couples gain smooth acceptance and build a lasting marriage.",
+          },
+          {
+            q: "What if both partners have different backgrounds or temperaments?",
+            a: "When Venus, Mercury, and the Moon share supportive placements, patience and open communication help partners complement each other beautifully.",
+          },
+          {
+            q: "What is the best mindset while preparing for a love marriage?",
+            a: "Staying patient, communicating honestly with both your partner and family elders, and practicing gratitude create peace and lasting happiness.",
+          },
+        ],
+        ctaTitle: "First Chat FREE",
+        ctaText:
+          "Your Kundli already holds the signs — the Fifth house, the Seventh house, and the Dasha running for you now. Bring your birth details to the chat and ask Gita what she says about your love and marriage, in plain words and without fear.",
+        ctaLabel: "Ask Gita in the chat",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "Free AI Kundli — how to make your chart" },
+          { href: "/blog/kundli-matching-guna-milan-explained", label: "Kundli Matching — Guna Milan explained" },
+        ],
+      },
+      hi: {
+        title: "प्रेम विवाह योग: कुंडली में प्रेम, समझ और सुखद विवाह के संकेत | GitaTalk",
+        description:
+          "वैदिक ज्योतिष में प्रेम विवाह योग — पंचम और सप्तम भाव का संबंध, शुक्र, चंद्रमा, मंगल और बृहस्पति, परिवार की स्वीकृति, और प्रेम कैसे सुखद विवाह में बदलता है। GitaTalk से शांत और स्पष्ट मार्गदर्शन।",
+        intro: [
+          "वैदिक ज्योतिष में प्रेम विवाह योग (Love Marriage Yog) ग्रहों के उन शुभ संयोगों को दर्शाता है जो जीवन में गहरे भावनात्मक जुड़ाव, आपसी पसंद और प्रेमपूर्ण साझेदारी का मार्ग खोलते हैं। ज्योतिष की दृष्टि से प्रेम विवाह किसी संघर्ष या तनाव का विषय नहीं है, बल्कि यह दर्शाता है कि दो हृदय आपसी समझ, विश्वास और सम्मान के साथ एक सुखद पारिवारिक जीवन की शुरुआत करते हैं।",
+          "इस लेख में वह योग सरल भाषा में समझाया गया है: कौन से भाव प्रेम को विवाह में बदलते हैं, कौन से ग्रह स्नेह और परिवार की स्वीकृति लाते हैं, अनुकूल समय कब बनता है, और धैर्य व ईमानदार संवाद से परिवार कैसे साथ आते हैं।",
+        ],
+        sections: [
+          {
+            heading: "प्रेम विवाह योग का शांत और सकारात्मक अर्थ",
+            paragraphs: [
+              "वैदिक ज्योतिष में प्रेम विवाह योग (Love Marriage Yog) ग्रहों के उन शुभ संयोगों को दर्शाता है जो जीवन में गहरे भावनात्मक जुड़ाव, आपसी पसंद और प्रेमपूर्ण साझेदारी का मार्ग खोलते हैं। ज्योतिष की दृष्टि से प्रेम विवाह किसी संघर्ष या तनाव का विषय नहीं है, बल्कि यह दर्शाता है कि दो हृदय आपसी समझ, विश्वास और सम्मान के साथ एक सुखद पारिवारिक जीवन की शुरुआत करते हैं।",
+            ],
+          },
+          {
+            heading: "प्रेम और विवाह से जुड़े कुंडली के मुख्य भाव",
+            paragraphs: [
+              "जन्म कुंडली में मुख्य रूप से पंचम भाव प्रेम, स्नेह और भावनात्मक आकर्षण को दर्शाता है, जबकि सप्तम भाव विवाह और जीवनसाथी के साथ स्थायी संबंध का कारक है। जब कुंडली में पंचम भाव और सप्तम भाव का आपस में शुभ संबंध बनता है, और उन्हें एकादश भाव (इच्छा पूर्ति) या नवम भाव (सौभाग्य और परिवार का आशीर्वाद) का सहयोग मिलता है, तो प्रेम संबंध सहजता से सुखद विवाह में बदल जाता है।",
+            ],
+          },
+          {
+            heading: "प्रेम विवाह के कारक प्रमुख ग्रह",
+            paragraphs: [
+              "ज्योतिष शास्त्र में शुक्र को प्रेम, मधुरता और आकर्षण का मुख्य कारक माना गया है, जो रिश्तों में सामंजस्य बनाए रखता है। वहीं चंद्रमा भावनात्मक समझ और अपनापन देता है, तथा संतुलित मंगल अपने प्रेम को ईमानदारी से व्यक्त करने का साहस प्रदान करता है। इसके साथ ही देवगुरु बृहस्पति की शुभ स्थिति रिश्ते को परिपक्वता, सामाजिक सम्मान और परिवार की स्वीकृति दिलाने में महत्वपूर्ण भूमिका निभाती है।",
+            ],
+          },
+          {
+            heading: "प्रेम विवाह का अनुकूल समय: महादशा और गोचर",
+            paragraphs: [
+              "वैदिक परंपरा में प्रेम विवाह के लिए सबसे अनुकूल समय तब आता है जब पंचमेश, सप्तमेश, शुक्र या बृहस्पति की शुभ महादशा या अंतर्दशा चलती है। इसके अलावा जब गोचर में बृहस्पति पंचम, सप्तम या एकादश भाव से शुभ संबंध बनाते हैं, तो परिवार के बीच आपसी सहमति बनती है और विवाह की तैयारियाँ शांतिपूर्वक आगे बढ़ती हैं।",
+            ],
+          },
+          {
+            heading: "परिवार और साथी के साथ सामंजस्य बनाने के सरल सूत्र",
+            paragraphs: [
+              "ग्रहों की अनुकूलता के साथ-साथ धैर्य, सम्मानजनक संवाद और कृतज्ञता किसी भी रिश्ते को सफल बनाती है। अपने साथी की भावनाओं को ध्यान से सुनना और माता-पिता व बड़ों के सामने अपनी बात विनम्रता और विश्वास के साथ रखना सभी के मन में भरोसा जगाता है। संध्या के समय दीपक जलाना, ईश्वर के प्रति आभार व्यक्त करना और दोनों परिवारों के सुख की कामना करना जीवन के इस नए अध्याय को मंगलमय बनाता है।",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "कुंडली में कौन से भाव प्रेम विवाह योग को दर्शाते हैं?",
+            a: "पंचम भाव (प्रेम) और सप्तम भाव (विवाह) के बीच शुभ संबंध, जिसे नवम या एकादश भाव का सहयोग प्राप्त हो, प्रेम विवाह योग को दर्शाता है।",
+          },
+          {
+            q: "सुखद प्रेम विवाह के लिए कौन से ग्रह सबसे महत्वपूर्ण हैं?",
+            a: "शुक्र (प्रेम और सामंजस्य), चंद्रमा (भावनात्मक समझ), बुध (संवाद) और बृहस्पति (विश्वास और पारिवारिक स्वीकृति) मुख्य ग्रह हैं।",
+          },
+          {
+            q: "प्रेम विवाह में बृहस्पति किस प्रकार सहायक होते हैं?",
+            a: "बृहस्पति भावनात्मक परिपक्वता, स्थिरता और परिवार का आशीर्वाद दिलाते हैं, जिससे रिश्ते को सहज स्वीकृति और स्थायित्व मिलता है।",
+          },
+          {
+            q: "यदि दोनों साथियों की पृष्ठभूमि या स्वभाव अलग हो, तो क्या होता है?",
+            a: "जब शुक्र, बुध और चंद्रमा की स्थिति अनुकूल होती है, तो धैर्य और खुले संवाद से दोनों साथी एक-दूसरे की खूबियों को निखारते हैं।",
+          },
+          {
+            q: "प्रेम विवाह की तैयारी करते समय सबसे अच्छी सोच क्या होनी चाहिए?",
+            a: "धैर्य बनाए रखना, अपने साथी और परिवार के बड़ों से ईमानदारी व सम्मान के साथ संवाद करना तथा कृतज्ञता रखना जीवन में शांति और स्थायी खुशी लाता है।",
+          },
+        ],
+        ctaTitle: "पहली चैट FREE",
+        ctaText:
+          "आपकी कुंडली में संकेत पहले से मौजूद हैं — पंचम भाव, सप्तम भाव और आपकी चल रही दशा। अपनी जन्म जानकारी लेकर चैट में आएं और गीता से पूछें कि आपके प्रेम और विवाह के बारे में वे क्या कहते हैं — सरल शब्दों में, बिना डर के।",
+        ctaLabel: "चैट में गीता से पूछें",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "फ्री AI कुंडली — अपनी कुंडली कैसे बनाएं" },
+          { href: "/blog/kundli-matching-guna-milan-explained", label: "कुंडली मिलान — गुण मिलान समझें" },
+        ],
+      },
+    },
+  },
+  {
     slug: "bachche-ki-kundli",
     datePublished: "2026-12-05",
     content: {

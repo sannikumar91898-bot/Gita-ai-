@@ -651,6 +651,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
+  const blogLoveMarriageYogPath = "/blog/love-marriage-yog";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogLoveMarriageYogPath}`,
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogLoveMarriageYogPath}`,
+          hi: `${baseUrl}/hi${blogLoveMarriageYogPath}`,
+          "x-default": `${baseUrl}/en${blogLoveMarriageYogPath}`,
+        },
+      },
+    });
+  });
+
   // 32. Blog post: vivah-muhurat-2026 (Vivah Muhurat 2026 article)
   // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
   // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
@@ -788,6 +805,6 @@ ASTROLOGERS.forEach((a) => {
   // 7. /terms अब 10-locale versions में ऊपर infoRoutes में है — bare
   // /en/terms entry हटाई गई (duplicate entry बनती थी)।
 
-  // Total: 189 + 120 + 50 + 10 (blog list) + 2 (Kundli blog post) + 2 (chat blog post) + 2 (how-to-read-your-kundli) + 2 (kundli-matching blog post) + 2 (shani-transit-2026 blog post) + 2 (navagraha-simple-guide blog post) + 2 (grahan-2026 blog post) + 2 (rashifal-2026 blog post) + 2 (ekadashi blog post) + 2 (rishta-tootne-ke-baad blog post) + 2 (santan-yog blog post) + 2 (rajyog blog post) + 2 (budh-vakri-2026 blog post) + 2 (videsh-yog blog post) + 2 (bachche-ki-kundli blog post) + 2 (padhai-me-safalta blog post) + 2 (pitra-dosh blog post) + 2 (business-me-safalta blog post) + 2 (rudraksha blog post) + 2 (dhan-yog blog post) + 2 (ghar-ka-vastu blog post) + 2 (love-compatibility blog post) + 2 (karz-mukti blog post) + 2 (naam-rashi blog post) + 2 (mangal-dosh blog post) + 2 (job-change blog post) + 2 (gemstone blog post)+ 2 (vivah-muhurat-2026 blog post)+ 2 (griha-pravesh-muhurat-2026 blog post)+ 2 (shani-sade-sati blog post) = 429 URLs
+  // Total: 209 + 120 + 40 + 10 (blog list) + 2 (Kundli blog post) + 2 (chat blog post) + 2 (how-to-read-your-kundli) + 2 (kundli-matching blog post) + 2 (shani-transit-2026 blog post) + 2 (navagraha-simple-guide blog post) + 2 (grahan-2026 blog post) + 2 (rashifal-2026 blog post) + 2 (ekadashi blog post) + 2 (rishta-tootne-ke-baad blog post) + 2 (santan-yog blog post) + 2 (rajyog blog post) + 2 (budh-vakri-2026 blog post) + 2 (videsh-yog blog post) + 2 (bachche-ki-kundli blog post) + 2 (padhai-me-safalta blog post) + 2 (pitra-dosh blog post) + 2 (business-me-safalta blog post) + 2 (rudraksha blog post) + 2 (dhan-yog blog post) + 2 (ghar-ka-vastu blog post) + 2 (love-compatibility blog post) + 2 (karz-mukti blog post) + 2 (naam-rashi blog post) + 2 (mangal-dosh blog post) + 2 (job-change blog post) + 2 (gemstone blog post)+ 2 (vivah-muhurat-2026 blog post)+ 2 (griha-pravesh-muhurat-2026 blog post)+ 2 (shani-sade-sati blog post) + 2 (love-marriage-yog blog post) = 441 URLs
   return sitemapEntries;
 }
