@@ -2,7 +2,7 @@
 import { NextResponse } from "next/server";
 import crypto from "crypto";
 import { db } from "@/index";
-import { users, payments } from "@/schema";
+import { users, payments, dakshinaDonations } from "@/schema";
 import { eq, sql, and } from "drizzle-orm";
 
 export async function POST(req: Request) {
@@ -61,9 +61,46 @@ export async function POST(req: Request) {
       .limit(1);
 
     const payment = paymentRecord[0];
-    
-    // 🔥 FIX 1: Agar order database me hi nahi mila, toh 404 do (Razorpay retry karega)
+
+    // 🔥 DAKSHINA GUARD: Guru Dakshina (donation) orders `payments`
+    // table me nahi, `dakshina_donations` me bante hain. Agar order
+    // wahan mila to use 'paid' mark karein — WALLET CREDIT BILKUL
+    // NAHI (ye daan hai, recharge nahi; koi bonus bhi nahi). Is guard
+    // ke bina webhook 404 deta aur Razorpay retry karta rehta.
     if (!payment) {
+      const donationRecord = await db.select().from(dakshinaDonations)
+        .where(eq(dakshinaDonations.orderId, razorpay_order_id))
+        .limit(1);
+      const donation = donationRecord[0];
+      if (donation) {
+        if (donation.status === "paid") {
+          return NextResponse.json({ status: "already_processed" }, { status: 200 });
+        }
+        if (amountPaise !== donation.amountPaise) {
+          console.error("Webhook dakshina amount mismatch");
+          return NextResponse.json({ error: "Amount mismatch" }, { status: 400 });
+        }
+        const updatedDonation = await db.transaction(async (tx) => {
+          const rows = await tx.update(dakshinaDonations)
+            .set({
+              paymentId: razorpay_payment_id,
+              status: "paid",
+              paidAt: new Date(),
+            })
+            .where(and(
+              eq(dakshinaDonations.id, donation.id),
+              eq(dakshinaDonations.status, "created")
+            ))
+            .returning();
+          return rows;
+        });
+        if (updatedDonation.length === 0) {
+          return NextResponse.json({ status: "already_processed" }, { status: 200 });
+        }
+        // NO wallet credit here — donation, not recharge.
+        return NextResponse.json({ status: "success" }, { status: 200 });
+      }
+      // 🔥 FIX 1: Agar order database me hi nahi mila, toh 404 do (Razorpay retry karega)
       console.error(`Webhook Error: Order ${razorpay_order_id} not found in DB.`);
       return NextResponse.json({ error: "Order not found" }, { status: 404 });
     }
