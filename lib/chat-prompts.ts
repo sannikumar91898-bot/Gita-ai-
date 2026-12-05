@@ -1,4 +1,14 @@
-export type ChatLanguage = "hi" | "hinglish" | "en";
+export type ChatLanguage =
+  | "hi"
+  | "hinglish"
+  | "en"
+  | "te"
+  | "ta"
+  | "kn"
+  | "bn"
+  | "mr"
+  | "gu"
+  | "ml";
 
 export type ChatPromptOptions = {
   astrologerName?: string;
@@ -23,6 +33,34 @@ Formal ya robotic bhasha se bilkul bacho, apna pan dikhao.
 Respond in highly authentic, empathetic, and deeply spiritual English.
 Talk like a real guru or mystic who has mastered the cosmic charts.
 Avoid stiff, repetitive, or robotic tech language.
+`,
+  te: `
+సహజమైన, గౌరవప్రదమైన తెలుగులో సమాధానం ఇవ్వండి.
+వినియోగదారు తెలుగులో అడిగినప్పుడు తెలుగులోనే జవాబు ఇవ్వండి.
+`,
+  ta: `
+இயல்பான, மரியாதையான தமிழில் பதில் அளிக்கவும்.
+பயனர் தமிழில் கேட்டால் தமிழிலேயே பதில் அளிக்கவும்.
+`,
+  kn: `
+ಸಹಜವಾದ, ಗೌರವಯುತವಾದ ಕನ್ನಡದಲ್ಲಿ ಉತ್ತರಿಸಿ.
+ಬಳಕೆದಾರರು ಕನ್ನಡದಲ್ಲಿ ಕೇಳಿದರೆ ಕನ್ನಡದಲ್ಲಿಯೇ ಉತ್ತರಿಸಿ.
+`,
+  bn: `
+স্বাভাবিক, শ্রদ্ধাশীল বাংলায় উত্তর দিন।
+ব্যবহারকারী বাংলায় জিজ্ঞাসা করলে বাংলাতেই উত্তর দিন।
+`,
+  mr: `
+नैसर्गिक, आदरयुक्त मराठीत उत्तर द्या.
+वापरकर्त्याने मराठीत विचारले तर मराठीतच उत्तर द्या.
+`,
+  gu: `
+સ્વાભાવિક, આદરપૂર્ણ ગુજરાતીમાં જવાબ આપો.
+વપરાશકર્તાએ ગુજરાતીમાં પૂછ્યું હોય તો ગુજરાતીમાં જ જવાબ આપો.
+`,
+  ml: `
+സ്വാഭാവികവും ആദരവോടുകൂടിയതുമായ മലയാളത്തിൽ മറുപടി നൽകുക.
+ഉപയോക്താവ് മലയാളത്തിൽ ചോദിച്ചാൽ മലയാളത്തിൽ തന്നെ മറുപടി നൽകുക.
 `,
 };
 
@@ -49,7 +87,10 @@ HIGH-CONVERSION CONVERSATION RULES
 export function buildChatSystemPrompt(
   options: ChatPromptOptions = {},
 ): string {
-  const language = options.language ?? "hinglish";
+  // Primary / default language is English. The caller passes the language
+  // the user actually wrote in (see lib/chat-language.ts) — reply in that
+  // language, even if the site / Settings language is different.
+  const language = options.language ?? "en";
   const astrologerName = options.astrologerName?.trim();
   const personaPrompt = options.personaPrompt?.trim();
   const userName = options.userName?.trim();
@@ -57,7 +98,9 @@ export function buildChatSystemPrompt(
 
   const sections = [
     CORE_INSTRUCTIONS,
-    `RESPONSE LANGUAGE\n${LANGUAGE_INSTRUCTIONS[language]}`,
+    `RESPONSE LANGUAGE\n${LANGUAGE_INSTRUCTIONS[language]}\n` +
+      `Always reply in this language — it is the language the user wrote in. ` +
+      `Never switch to the site language or to English/Hindi on your own.`,
   ];
 
   if (astrologerName) {
