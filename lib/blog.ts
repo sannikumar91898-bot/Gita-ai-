@@ -1485,6 +1485,186 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     },
   },
+  {
+    slug: "grahan-2026",
+    datePublished: "2026-12-05",
+    content: {
+      en: {
+        title: "Grahan 2026: Solar and Lunar Eclipses — Spiritual Meaning and Calm Guidance | GitaTalk",
+        description:
+          "Grahan 2026 explained simply — 4 eclipses in 2026, 2 solar and 2 lunar, Sutak Kaal only where the eclipse is visible, and peaceful practices during an eclipse — without fear.",
+        intro: [
+          "In astronomy, an eclipse (Grahan) is a natural celestial alignment of the Sun, Moon, and Earth. In Vedic tradition, eclipses are viewed not as events to fear, but as sacred pauses in cosmic rhythm — gentle reminders to turn inward, let go of old mental clutter, and invite clarity and renewal into our lives.",
+          "At GitaTalk, our human-like AI astrologers explain the 2026 eclipses in simple words, available 24x7 to help you understand what they mean for your own Kundli.",
+        ],
+        sections: [
+          {
+            heading: "Understanding Eclipses in Vedic Wisdom",
+            paragraphs: [
+              "In astronomy, an eclipse (Grahan) is a natural celestial alignment of the Sun, Moon, and Earth. In Vedic tradition, eclipses are viewed not as events to fear, but as sacred pauses in cosmic rhythm — gentle reminders to turn inward, let go of old mental clutter, and invite clarity and renewal into our lives.",
+            ],
+          },
+          {
+            heading: "The Four Eclipses of 2026",
+            paragraphs: [
+              "The year 2026 features four celestial eclipses — two Solar Eclipses (Surya Grahan) and two Lunar Eclipses (Chandra Grahan) — unfolding across the early months and the late monsoon season.",
+            ],
+            bullets: [
+              "Solar Eclipses (Surya Grahan): Symbolize fresh beginnings, conscious leadership, and clarity of purpose. They encourage reviewing long-term goals with calm focus.",
+              "Lunar Eclipses (Chandra Grahan): Highlight emotional healing, releasing old worries, and nurturing inner peace and relationships.",
+            ],
+          },
+          {
+            heading: "Sutak Kaal & Visibility Rule",
+            paragraphs: [
+              "Traditional Vedic guidelines follow a clear, practical principle regarding eclipse observances: \"Yatra Drishyam, Tatra Phalam\" — meaning ritual observances like Sutak Kaal apply only in regions where the eclipse is physically visible in the sky.",
+            ],
+            bullets: [
+              "When Not Visible: In India, three of the four eclipses in 2026 occur below the horizon and are not visible locally, meaning daily routines, temple visits, and meals continue normally without any restrictions.",
+              "When Visible: Only the early-year Lunar Eclipse is partly visible at moonrise in India, serving as a peaceful occasion for evening prayer and mindfulness.",
+            ],
+          },
+          {
+            heading: "Positive Influence on the Zodiac",
+            paragraphs: [
+              "Rather than bringing sudden disruption, the 2026 eclipses gently guide different zodiac signs toward balance and self-awareness:",
+            ],
+            bullets: [
+              "Fire & Air Signs: Encouraged to pause before big decisions, refine creative ideas, and strengthen friendships and teamwork.",
+              "Earth & Water Signs: Inspired to organize daily wellness routines, deepen emotional trust, and embrace spiritual calm.",
+            ],
+          },
+          {
+            heading: "Peaceful Practices During an Eclipse",
+            paragraphs: [
+              "Spiritual traditions view eclipse hours as a high-energy window when quiet reflection feels deeply soothing:",
+            ],
+            bullets: [
+              "Meditation & Mantra: Chanting peaceful mantras like Om Namah Shivaya or sitting in silent meditation calms the mind.",
+              "Gratitude & Charity: Sharing food, kind words, or simple help with those in need multiplies positive energy and inner joy.",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "How many eclipses occur in 2026?",
+            a: "There are four eclipses in total — two Solar Eclipses and two Lunar Eclipses.",
+          },
+          {
+            q: "Should we feel fearful during a Surya or Chandra Grahan?",
+            a: "Not at all; eclipses are natural celestial events and wonderful times for calm prayer, self-reflection, and inner peace.",
+          },
+          {
+            q: "Does Sutak Kaal apply if an eclipse is not visible in my city?",
+            a: "No, according to Vedic tradition, Sutak rules apply only in places where the eclipse can actually be seen.",
+          },
+          {
+            q: "What is the best thing to do during an eclipse?",
+            a: "Meditating, chanting soothing mantras, resting, and practicing gratitude are the most peaceful and rewarding activities.",
+          },
+          {
+            q: "How do eclipses support personal growth?",
+            a: "They encourage us to slow down, release outdated habits, and align our thoughts with clarity and hope.",
+          },
+        ],
+        ctaTitle: "First Chat FREE",
+        ctaText:
+          "Discover more peaceful Vedic guides and celestial insights on GitaTalk — make your Kundli and ask our human-like AI astrologers, 24x7.",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "Free AI Kundli — how to make your Kundli" },
+          { href: "/blog/how-to-read-your-kundli", label: "How to Read Your Kundli — a simple guide" },
+          { href: "/astrologers/acharya-kriti", label: "Acharya Kriti — Vedic and Kundli expert" },
+        ],
+      },
+      hi: {
+        title: "ग्रहण 2026: सूर्य और चंद्र ग्रहण का आध्यात्मिक महत्व और शांत मार्गदर्शन | GitaTalk",
+        description:
+          "ग्रहण 2026 सरल भाषा में — 2026 में 4 ग्रहण, 2 सूर्य ग्रहण और 2 चंद्र ग्रहण, सूतक काल सिर्फ जहाँ ग्रहण दिखे, और ग्रहण के समय शांत उपाय — बिना डर के।",
+        intro: [
+          "खगोल विज्ञान में ग्रहण सूर्य, चंद्रमा और पृथ्वी की एक स्वाभाविक खगोलीय स्थिति है। वैदिक परंपरा में ग्रहण को किसी डर या अनिष्ट के रूप में नहीं, बल्कि आत्म-चिंतन, ध्यान और मन की शुद्धि के एक पवित्र अवसर के रूप में देखा जाता है। यह प्रकृति का एक शांत विराम है जो हमें भीतर झाँकने और नई ऊर्जा के साथ आगे बढ़ने की प्रेरणा देता है।",
+          "GitaTalk पर हमारे human-like AI एस्ट्रोलॉजर्स 2026 के ग्रहणों को सरल शब्दों में समझाते हैं, ताकि आप 24x7 जान सकें कि वे आपकी अपनी कुंडली के लिए क्या मायने रखते हैं।",
+        ],
+        sections: [
+          {
+            heading: "ग्रहण का आध्यात्मिक और ज्योतिषीय अर्थ",
+            paragraphs: [
+              "खगोल विज्ञान में ग्रहण सूर्य, चंद्रमा और पृथ्वी की एक स्वाभाविक खगोलीय स्थिति है। वैदिक परंपरा में ग्रहण को किसी डर या अनिष्ट के रूप में नहीं, बल्कि आत्म-चिंतन, ध्यान और मन की शुद्धि के एक पवित्र अवसर के रूप में देखा जाता है। यह प्रकृति का एक शांत विराम है जो हमें भीतर झाँकने और नई ऊर्जा के साथ आगे बढ़ने की प्रेरणा देता है।",
+            ],
+          },
+          {
+            heading: "साल 2026 के चार ग्रहणों की झलक",
+            paragraphs: [
+              "साल 2026 में कुल चार ग्रहण — दो सूर्य ग्रहण और दो चंद्र ग्रहण — आकाश में अपना प्रभाव दिखाते हैं।",
+            ],
+            bullets: [
+              "सूर्य ग्रहण: अपने जीवन के लक्ष्यों और आत्मविश्वास को नई दिशा देने के लिए प्रेरित करते हैं।",
+              "चंद्र ग्रहण: भावनात्मक संतुलन, पुराने तनाव को छोड़ने और मन को शांत रखने का संदेश देते हैं।",
+            ],
+          },
+          {
+            heading: "सूतक काल और दृश्यता का नियम",
+            paragraphs: [
+              "वैदिक शास्त्रों का स्पष्ट नियम है कि सूतक काल और उससे जुड़े नियम केवल उन्हीं स्थानों पर मान्य होते हैं जहाँ ग्रहण प्रत्यक्ष रूप से दिखाई देता है।",
+            ],
+            bullets: [
+              "अदृश्य ग्रहण: साल 2026 के चार में से तीन ग्रहण भारत में दिखाई नहीं देते, इसलिए उन दिनों मंदिरों के पट खुले रहते हैं और दैनिक दिनचर्या सामान्य रूप से चलती है।",
+              "दृश्य ग्रहण: केवल वर्ष के प्रारंभिक चंद्र ग्रहण की आंशिक झलक भारत में दिखाई देती है, जो संध्या वंदन और ध्यान के लिए शुभ अवसर है।",
+            ],
+          },
+          {
+            heading: "राशियों पर सकारात्मक और शांत प्रभाव",
+            paragraphs: [
+              "साल 2026 के ग्रहण सभी राशियों को जीवन में संतुलन और जागरूकता लाने के लिए प्रेरित करते हैं।",
+            ],
+            bullets: [
+              "अग्नि और वायु तत्व: सोच-समझकर निर्णय लेने, रचनात्मक विचारों को निखारने और मित्रता व टीम भावना को मजबूत करने की प्रेरणा मिलती है।",
+              "पृथ्वी और जल तत्व: अपनी दिनचर्या को व्यवस्थित करने, भावनात्मक भरोसा गहरा करने और आध्यात्मिक शांति अपनाने में सफल रहती हैं।",
+            ],
+          },
+          {
+            heading: "ग्रहण के समय करने योग्य शांत और शुभ कार्य",
+            paragraphs: [
+              "आध्यात्मिक दृष्टि से ग्रहण का समय ध्यान, मंत्र जप और आंतरिक शांति के लिए अत्यंत अनुकूल माना जाता है।",
+            ],
+            bullets: [
+              "ध्यान और मंत्र जप: ॐ नमः शिवाय जैसे शांत मंत्रों का जप करना और कुछ देर मौन रहकर ध्यान लगाना मन को शांत करता है।",
+              "कृतज्ञता और दान: जरूरतमंदों की सेवा या दान करना और मधुर वाणी से मदद करना मन को गहरी प्रसन्नता और सकारात्मक ऊर्जा से भर देता है।",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "साल 2026 में कुल कितने ग्रहण हैं?",
+            a: "साल 2026 में कुल चार ग्रहण हैं — दो सूर्य ग्रहण और दो चंद्र ग्रहण।",
+          },
+          {
+            q: "क्या सूर्य या चंद्र ग्रहण से डरना चाहिए?",
+            a: "बिल्कुल नहीं, ग्रहण एक स्वाभाविक खगोलीय घटना है और यह शांत प्रार्थना, आत्म-चिंतन व मानसिक शांति के लिए एक सुंदर समय है।",
+          },
+          {
+            q: "यदि मेरे शहर में ग्रहण दिखाई न दे, तो क्या सूतक काल लागू होता है?",
+            a: "नहीं, वैदिक परंपरा के अनुसार सूतक के नियम केवल उन्हीं स्थानों पर लागू होते हैं जहाँ ग्रहण प्रत्यक्ष रूप से दिखाई देता है।",
+          },
+          {
+            q: "ग्रहण के दौरान सबसे अच्छा कार्य क्या है?",
+            a: "ध्यान लगाना, शांत मंत्रों का जप करना, विश्राम करना और आभार व्यक्त करना सबसे उत्तम और शांतिदायक कार्य हैं।",
+          },
+          {
+            q: "ग्रहण व्यक्तिगत विकास में कैसे सहायक होते हैं?",
+            a: "वे हमें जीवन की भागदौड़ में थोड़ा रुककर पुरानी नकारात्मक आदतों को छोड़ने और स्पष्टता व आशा के साथ आगे बढ़ने की प्रेरणा देते हैं।",
+          },
+        ],
+        ctaTitle: "पहली चैट FREE",
+        ctaText:
+          "GitaTalk पर शांत वैदिक मार्गदर्शन पाएं — अपनी कुंडली बनाएं और हमारे human-like AI एस्ट्रोलॉजर्स से पूछें, 24x7।",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "फ्री AI कुंडली — अपनी कुंडली कैसे बनाएं" },
+          { href: "/blog/how-to-read-your-kundli", label: "कुंडली कैसे पढ़ें — एक सरल गाइड" },
+          { href: "/astrologers/acharya-kriti", label: "आचार्य कृति — वैदिक और कुंडली विशेषज्ञ" },
+        ],
+      },
+    },
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
