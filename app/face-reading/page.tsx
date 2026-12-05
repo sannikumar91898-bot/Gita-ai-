@@ -11,6 +11,7 @@ import Link from "next/link";
 import { useApp } from "../Providers";
 import SiteHeader from "../../components/SiteHeader";
 import SiteBottomNav from "../../components/SiteBottomNav";
+import ReviewPrompt from "../../components/ReviewPrompt";
 import LanguageChooser from "../../components/LanguageChooser";
 import {
   buildChatSummary,
@@ -548,6 +549,8 @@ export default function FaceReadingPage() {
                   {t("tryAnother")}
                 </button>
               </div>
+              {/* Review prompt (2026-12-05): halka link, result ke neeche — koi popup nahi. */}
+              <ReviewPrompt tool="face-reading" lang={lang} />
             </div>
           )}
         </section>

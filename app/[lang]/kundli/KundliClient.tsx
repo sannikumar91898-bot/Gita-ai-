@@ -25,6 +25,7 @@ import {
   type KundliWorryId,
 } from "@/lib/kundli-copy";
 import { displayRashi, displayPlanet, displayNakshatra } from "@/lib/kundli-i18n";
+import ReviewPrompt from "@/components/ReviewPrompt";
 
 const FORM_KEY = "kundli_form_data";
 const WORRY_KEY = "kundli_worry";
@@ -823,6 +824,7 @@ export default function KundliClient() {
 
         {/* Result */}
         {chart && (
+          <>
           <div id="kundli-result" ref={pdfRef} className="mt-6 space-y-5">
             {/* Reassurance first — before any chart number */}
             <div className={`p-5 rounded-2xl border ${border} ${card}`}>
@@ -964,6 +966,11 @@ export default function KundliClient() {
               </button>
             </div>
           </div>
+          {/* Review prompt (2026-12-05): halka link, result ke neeche —
+              koi popup nahi. #kundli-result ke BAHAR hai, isliye PDF me
+              nahi aata (print CSS sirf #kundli-result dikhata hai). */}
+          <ReviewPrompt tool="kundli" lang={lang} />
+          </>
         )}
 
         {/* FAQ + footer — ALWAYS below the form AND below the result */}

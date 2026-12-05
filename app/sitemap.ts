@@ -61,6 +61,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/privacy-policy', changeFreq: 'yearly', priority: 0.3 },
     { path: '/refund', changeFreq: 'yearly', priority: 0.3 },
     { path: '/terms', changeFreq: 'yearly', priority: 0.3 },
+    // /reviews (2026-12-05): real user reviews page — app/[lang]/reviews
+    // wrapper hai, isliye 10-भाषा versions. Page approved reviews ke
+    // bina khaali shuru hota hai — ye sahi hai, koi fake content nahi.
+    { path: '/reviews', changeFreq: 'monthly', priority: 0.6 },
   ];
 
   const sitemapEntries: MetadataRoute.Sitemap = [];
