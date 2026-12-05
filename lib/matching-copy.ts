@@ -309,6 +309,27 @@ export function scoreNote(lang: string | null | undefined): string {
   return SCORE_NOTE[resolveMatchingLang(lang)];
 }
 
+/** PDF branding — Kundli wali `kundliPdfCredit` jaisi (PR #95): result
+ * screen par halki line, aur #matching-result ke andar hone se PDF
+ * (html2pdf + window.print) me bhi aati hai — isse pehchan ho ki ye
+ * Milan GitaTalk dwara, gitatalk.in se bana hai. */
+const MATCH_CREDIT: Record<MatchingCopyLang, string> = {
+  hi: "Ye Milan GitaTalk dwara taiyar kiya gaya hai — gitatalk.in",
+  hinglish: "Ye Milan GitaTalk dwara taiyar kiya gaya hai — gitatalk.in",
+  en: "This Match was prepared by GitaTalk — gitatalk.in",
+  te: "ఈ Milan GitaTalk ద్వారా తయారు చేయబడింది — gitatalk.in",
+  ta: "இந்த Milan GitaTalk-ஆல் தயாரிக்கப்பட்டது — gitatalk.in",
+  kn: "ಈ Milan ವನ್ನು GitaTalk ತಯಾರಿಸಿದೆ — gitatalk.in",
+  bn: "এই Milan GitaTalk দ্বারা তৈরি — gitatalk.in",
+  mr: "हे Milan GitaTalk ने तयार केले आहे — gitatalk.in",
+  gu: "આ Milan GitaTalk દ્વારા તૈયાર કરવામાં આવ્યું છે — gitatalk.in",
+  ml: "ഈ Milan GitaTalk തയ്യാറാക്കിയതാണ് — gitatalk.in",
+};
+
+export function matchingPdfCredit(lang: string | null | undefined): string {
+  return MATCH_CREDIT[resolveMatchingLang(lang)];
+}
+
 /**
  * Each koota in one real-life line — never a bare "Bhakoot 0/7" with no
  * meaning. Planet words stay as easy English where Hindi is hard

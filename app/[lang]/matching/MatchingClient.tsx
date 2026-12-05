@@ -31,6 +31,7 @@ import {
   isMatchingWorryId,
   worryLabel,
   matchingHook,
+  matchingPdfCredit,
   worryQuestion,
   reassuranceForScore,
   scoreNote,
@@ -650,7 +651,17 @@ export default function MatchingClient() {
               {/* (2) Score big + words */}
               <div className="flex flex-col items-center justify-center mb-6">
                 <div className="w-32 h-32 rounded-full border-4 border-[#ff6b00] flex items-center justify-center flex-col mb-4 shadow-[0_0_20px_rgba(255,107,0,0.3)]">
-                  <span className="text-4xl font-black text-slate-800 dark:text-white">{displayScore}</span>
+                  {/* Circle number — SANNI, 2026-12-05, 22:13 screenshot:
+                      number DOM me tha (PDF me "28" dikha) par screen par
+                      GAYAB tha. Wajah: `dark:text-white` — Tailwind v4 me
+                      `dark:` OS ke prefers-color-scheme se chalta hai, app
+                      ke `theme` (isDark) se nahi. Raat ko phone dark mode
+                      me tha par app theme light thi, to number safed
+                      (white-on-white) ho gaya aur "/ 36" (jo `dark:` use
+                      nahi karta) dikhta raha. Isiliye number ka rang bhi
+                      baaki screen ki tarah isDark se lo — `dark:` yahan
+                      kabhi mat lagao. */}
+                  <span className={`text-4xl font-black ${isDark ? "text-white" : "text-slate-800"}`}>{displayScore}</span>
                   <span className="text-[12px] font-bold text-gray-500 uppercase tracking-widest">/ 36</span>
                 </div>
                 <p className="text-xl font-black text-green-500 uppercase tracking-wide">
@@ -758,6 +769,13 @@ export default function MatchingClient() {
                 <Download size={18} /> {t("downloadPdf")}
               </button>
             </div>
+
+            {/* PDF branding — #matching-result ke ANDAR, isliye html2pdf
+                PDF aur window.print() dono me aata hai (print CSS sirf
+                #matching-result dikhata hai). Screen par halki line. */}
+            <p className="text-center text-xs text-gray-500 pt-2">
+              {matchingPdfCredit(lang)}
+            </p>
           </div>
         )}
 
