@@ -1111,6 +1111,196 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     },
   },
+  {
+    slug: "rashifal-2026",
+    datePublished: "2026-12-05",
+    content: {
+      en: {
+        title: "Rashifal 2026: Yearly Horoscope — What 2026 Holds for All 12 Rashis | GitaTalk",
+        description:
+          "Rashifal 2026 — a calm yearly horoscope for all 12 rashis. Saturn in Pisces, Jupiter moving through Gemini, Cancer and Leo — patience, steady growth and emotional maturity, without fear.",
+        intro: [
+          "The year 2026 unfolds with a balanced blend of inner wisdom, steady growth, and meaningful progress. With Saturn continuing its reflective journey in Pisces and Jupiter shifting from Gemini to Cancer and later Leo, this year invites patience, emotional maturity, and thoughtful planning across all zodiac signs.",
+          "At GitaTalk, our human-like AI astrologers explain your yearly horoscope in simple words, available 24x7 to help you understand what 2026 means for your own Kundli.",
+        ],
+        sections: [
+          {
+            heading: "The Peaceful Rhythm of 2026",
+            paragraphs: [
+              "The year 2026 unfolds with a balanced blend of inner wisdom, steady growth, and meaningful progress. With Saturn continuing its reflective journey in Pisces and Jupiter shifting from Gemini to Cancer and later Leo, this year invites patience, emotional maturity, and thoughtful planning across all zodiac signs.",
+              "This article gives a calm yearly horoscope for all twelve rashis — two or three lines each, grouped by element — so you can see the whole year at a glance, and then read your own rashi in detail on its daily page.",
+            ],
+          },
+          {
+            heading: "Fire Signs: Aries, Leo, Sagittarius",
+            paragraphs: [
+              "Fire signs lead with energy and enthusiasm, and 2026 asks them to lead calmly — to plan first, rest well, and let steady steps carry their natural fire further.",
+            ],
+            bullets: [
+              "Aries (मेष): This year encourages calm leadership, mindful rest, and steady personal growth. Taking time to plan carefully helps channel your natural enthusiasm into lasting achievements.",
+              "Leo (सिंह): Patience and self-reflection pave the way for renewed confidence, creative expression, and warm relationships. Focus on meaningful connections and trust that your sincere efforts will bring recognition.",
+              "Sagittarius (धनु): Harmony at home, learning new skills, and expanding your perspective define this peaceful year. Building a strong emotional foundation supports your future dreams and brings inner contentment.",
+            ],
+          },
+          {
+            heading: "Earth Signs: Taurus, Virgo, Capricorn",
+            paragraphs: [
+              "Earth signs build slowly and surely, and 2026 rewards exactly that — small, consistent steps, organised routines, and honest work.",
+            ],
+            bullets: [
+              "Taurus (वृषभ): Steady financial stability, creative ideas, and supportive guidance from close friends shape your journey in 2026. Small, consistent steps toward your goals bring reliable comfort and joy.",
+              "Virgo (कन्या): Professional clarity, organized daily routines, and harmonious partnerships take center stage. Approaching tasks with patience and self-care keeps your mind calm and productive.",
+              "Capricorn (मकर): Your natural discipline blends with fresh ambition, bringing steady progress in career and personal life. Expressing yourself openly and celebrating small milestones makes the year deeply rewarding.",
+            ],
+          },
+          {
+            heading: "Air Signs: Gemini, Libra, Aquarius",
+            paragraphs: [
+              "Air signs think, connect and imagine — and 2026 gives those gifts room to breathe, with learning, balance and good friendships at the centre.",
+            ],
+            bullets: [
+              "Gemini (मिथुन): Curiosity, learning, and mindful focus help turn creative ideas into practical reality. Staying organized and caring for your daily wellness brings smooth progress and peace of mind.",
+              "Libra (तुला): Meaningful partnerships, career balance, and inner harmony highlight your path throughout 2026. Choosing cooperation and calm decision-making strengthens both personal and professional bonds.",
+              "Aquarius (कुंभ): Innovation, structured planning, and supportive friendships help you grow with quiet confidence. Nurturing your well-being and focusing on long-term stability brings lasting satisfaction.",
+            ],
+          },
+          {
+            heading: "Water Signs: Cancer, Scorpio, Pisces",
+            paragraphs: [
+              "Water signs feel deeply, and 2026 honours that depth — healing, family warmth and quiet spiritual growth, without rush.",
+            ],
+            bullets: [
+              "Cancer (कर्क): Emotional healing, family warmth, and career recognition brighten your year. Trusting your intuition and maintaining a gentle work-life balance keeps your heart happy.",
+              "Scorpio (वृश्चिक): Positive transformation, thoughtful decisions, and deeper self-awareness guide your steps. Letting go of old worries opens space for peaceful growth and meaningful experiences.",
+              "Pisces (मीन): Spiritual depth, creative inspiration, and calm maturity make 2026 a year of gentle self-discovery. Embracing discipline alongside compassion helps you build a fulfilling and peaceful life.",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "What is the overall energy of 2026 for all zodiac signs?",
+            a: "The overall energy is calm, constructive, and focused on steady long-term growth and emotional maturity.",
+          },
+          {
+            q: "How can I make the most of 2026 according to my Rashi?",
+            a: "Focus on patience, consistent daily habits, gratitude, and clear communication with loved ones.",
+          },
+          {
+            q: "Is 2026 a good year for starting new habits or projects?",
+            a: "Yes, thoughtful planning and steady, unhurried steps make 2026 ideal for building lasting foundations.",
+          },
+          {
+            q: "Should we worry about planetary changes in 2026?",
+            a: "Not at all; planetary movements simply invite mindfulness, adaptability, and positive self-improvement.",
+          },
+          {
+            q: "Which areas of life shine brightest in 2026?",
+            a: "Inner peace, balanced relationships, skill-building, and purposeful work shine brightest across all signs.",
+          },
+        ],
+        ctaTitle: "First Chat FREE",
+        ctaText:
+          "Read more peaceful horoscope insights and spiritual guides on GitaTalk — make your Kundli and ask our human-like AI astrologers, 24x7.",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "Free AI Kundli — how to make your Kundli" },
+          { href: "/blog/how-to-read-your-kundli", label: "How to Read Your Kundli — a simple guide" },
+          { href: "/astrologers/acharya-kriti", label: "Acharya Kriti — Vedic and Kundli expert" },
+        ],
+      },
+      hi: {
+        title: "2026 राशिफल: 12 राशियों के लिए साल कैसा रहेगा | GitaTalk",
+        description:
+          "2026 राशिफल — सभी 12 राशियों के लिए शांत सालाना राशिफल। मीन में शनि, मिथुन से कर्क और सिंह में बृहस्पति — धैर्य, निरंतर प्रगति और भावनात्मक परिपक्वता, बिना डर के।",
+        intro: [
+          "साल 2026 आत्मिक समझ, निरंतर प्रगति और सार्थक बदलावों का एक सुंदर संगम लेकर आया है। मीन राशि में शनि की शांत स्थिति और बृहस्पति का शुभ गोचर सभी राशियों को धैर्य, भावनात्मक परिपक्वता और सोच-समझकर आगे बढ़ने की प्रेरणा देता है।",
+          "GitaTalk पर हमारे human-like AI एस्ट्रोलॉजर्स आपके सालाना राशिफल को सरल शब्दों में समझाते हैं, ताकि आप 24x7 जान सकें कि 2026 आपकी अपनी कुंडली के लिए क्या मायने रखता है।",
+        ],
+        sections: [
+          {
+            heading: "2026 की शांत और सकारात्मक ऊर्जा",
+            paragraphs: [
+              "साल 2026 आत्मिक समझ, निरंतर प्रगति और सार्थक बदलावों का एक सुंदर संगम लेकर आया है। मीन राशि में शनि की शांत स्थिति और बृहस्पति का शुभ गोचर सभी राशियों को धैर्य, भावनात्मक परिपक्वता और सोच-समझकर आगे बढ़ने की प्रेरणा देता है।",
+              "इस लेख में सभी बारह राशियों के लिए शांत सालाना राशिफल है — हर राशि के लिए दो-तीन पंक्तियाँ, तत्व के अनुसार — ताकि आप साल की दिशा एक नज़र में समझ सकें, और फिर अपनी राशि का दैनिक राशिफल उसके पेज पर विस्तार से पढ़ सकें।",
+            ],
+          },
+          {
+            heading: "अग्नि तत्व: मेष, सिंह, धनु",
+            paragraphs: [
+              "अग्नि तत्व की राशियाँ ऊर्जा और उत्साह से आगे बढ़ती हैं, और 2026 उनसे शांत नेतृत्व माँगता है — पहले योजना, फिर विश्राम, और फिर निरंतर कदम।",
+            ],
+            bullets: [
+              "मेष: यह साल शांत नेतृत्व, उचित विश्राम और निरंतर आत्म-विकास का है, जहाँ सोच-समझकर उठाए गए कदम स्थायी सफलता देंगे।",
+              "सिंह: धैर्य और आत्म-चिंतन से आत्मविश्वास, रचनात्मकता और रिश्तों में मधुरता बढ़ेगी तथा आपकी मेहनत को सम्मान मिलेगा।",
+              "धनु: घर-परिवार में सामंजस्य बढ़ेगा और नई चीजें सीखने व ज्ञान विस्तार से मन को गहरा संतोष मिलेगा।",
+            ],
+          },
+          {
+            heading: "पृथ्वी तत्व: वृषभ, कन्या, मकर",
+            paragraphs: [
+              "पृथ्वी तत्व की राशियाँ धीरे और मज़बूती से बनाती हैं, और 2026 उसी को फल देता है — छोटे निरंतर कदम, व्यवस्थित दिनचर्या और ईमानदार मेहनत।",
+            ],
+            bullets: [
+              "वृषभ: इस वर्ष आर्थिक स्थिरता, रचनात्मक विचार और अपनों का मार्गदर्शन आपको निरंतर प्रगति की ओर ले जाएंगे।",
+              "कन्या: कार्यक्षेत्र में स्पष्टता, व्यवस्थित दिनचर्या और आपसी सहयोग से जीवन में सुखद और संतुलित बदलाव आएंगे।",
+              "मकर: आपका अनुशासन और नई सोच मिलकर करियर और निजी जीवन में शानदार उपलब्धियां और आत्मिक संतोष लाएंगे।",
+            ],
+          },
+          {
+            heading: "वायु तत्व: मिथुन, तुला, कुंभ",
+            paragraphs: [
+              "वायु तत्व की राशियाँ सोचती हैं, जुड़ती हैं और कल्पना करती हैं — और 2026 इन गुणों को सीखने, संतुलन और अच्छी मित्रता के साथ आगे बढ़ने का मौका देता है।",
+            ],
+            bullets: [
+              "मिथुन: जिज्ञासा, नई शिक्षा और शांत एकाग्रता आपके विचारों को सफल बनाएंगे, बस अपनी दिनचर्या को संतुलित रखें।",
+              "तुला: साझेदारी में मजबूती, करियर में संतुलन और आंतरिक शांति इस वर्ष की मुख्य विशेषताएं रहेंगी।",
+              "कुंभ: नई सोच, व्यवस्थित योजना और अच्छे मित्रों का साथ आपको शांत आत्मविश्वास के साथ आगे ले जाएगा।",
+            ],
+          },
+          {
+            heading: "जल तत्व: कर्क, वृश्चिक, मीन",
+            paragraphs: [
+              "जल तत्व की राशियाँ गहराई से महसूस करती हैं, और 2026 उस गहराई का सम्मान करता है — भावनात्मक सुकून, परिवार का स्नेह और शांत आध्यात्मिक विकास, बिना जल्दबाजी के।",
+            ],
+            bullets: [
+              "कर्क: भावनात्मक सुकून, परिवार का स्नेह और कार्यक्षेत्र में सम्मान इस साल आपके जीवन को रोशन करेगा।",
+              "वृश्चिक: सकारात्मक बदलाव, समझदारी भरे फैसले और आत्म-जागरूकता आपको शांतिपूर्ण विकास की ओर ले जाएंगे।",
+              "मीन: आध्यात्मिक गहराई, रचनात्मक प्रेरणा और शांत परिपक्वता इस साल को बेहद सुखद और संतुलित बनाएंगे।",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "सभी राशियों के लिए 2026 की समग्र ऊर्जा कैसी है?",
+            a: "सभी राशियों के लिए यह साल शांत, रचनात्मक और निरंतर प्रगति व भावनात्मक परिपक्वता लेकर आया है।",
+          },
+          {
+            q: "अपनी राशि के अनुसार 2026 का सर्वश्रेष्ठ लाभ कैसे उठाएं?",
+            a: "धैर्य, नियमित अच्छी आदतें, आभार और अपनों के साथ स्पष्ट संवाद पर ध्यान दें।",
+          },
+          {
+            q: "क्या नई आदतें या प्रोजेक्ट शुरू करने के लिए 2026 अच्छा साल है?",
+            a: "हाँ, सोच-समझकर बनाई गई योजना और शांत गति से उठाए गए कदम स्थायी सफलता के लिए उत्तम हैं।",
+          },
+          {
+            q: "क्या 2026 में ग्रहों के बदलाव से चिंतित होना चाहिए?",
+            a: "बिल्कुल नहीं, ग्रहों की चाल हमें केवल जागरूकता, अनुकूलन और सकारात्मक आत्म-सुधार के लिए प्रेरित करती है।",
+          },
+          {
+            q: "2026 में जीवन के कौन से पहलू सबसे अधिक चमकेंगे?",
+            a: "आंतरिक शांति, संतुलित रिश्ते, नया कौशल सीखना और सार्थक कार्य सभी राशियों के लिए शुभ रहेंगे।",
+          },
+        ],
+        ctaTitle: "पहली चैट FREE",
+        ctaText:
+          "GitaTalk पर शांत राशिफल और आध्यात्मिक मार्गदर्शन पाएं — अपनी कुंडली बनाएं और हमारे human-like AI एस्ट्रोलॉजर्स से पूछें, 24x7।",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "फ्री AI कुंडली — अपनी कुंडली कैसे बनाएं" },
+          { href: "/blog/how-to-read-your-kundli", label: "कुंडली कैसे पढ़ें — एक सरल गाइड" },
+          { href: "/astrologers/acharya-kriti", label: "आचार्य कृति — वैदिक और कुंडली विशेषज्ञ" },
+        ],
+      },
+    },
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
