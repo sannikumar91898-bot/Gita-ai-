@@ -6017,6 +6017,188 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     },
   },
+  {
+    slug: "when-will-i-get-married",
+    datePublished: "2026-12-04",
+    content: {
+      en: {
+        title: "When Will I Get Married? Love & Marriage Astrology Guide | GitaTalk",
+        description:
+          "When will I get married? Learn how Vedic astrology reads marriage from your Kundli — 7th house, Venus, Jupiter, Dasha timing, love vs arranged marriage, and Kundli Matching (Guna Milan). First Chat FREE.",
+        intro: [
+          "Questions about marriage — when it will happen, who your life partner will be, whether it will be love or arranged — can sit quietly in your heart for years. When family expectations rise, or a relationship feels uncertain, it is natural to look for clarity. In Vedic astrology, marriage is never read through fear or deadlines. It is understood as a sacred union that unfolds when your planetary timing meets your emotional readiness.",
+          "This article explains, in plain language, how marriage is read from your Kundli: the 7th house and its lord, Venus and Jupiter, the Dasha that opens the right window, what love and arranged marriage actually look like in a chart, what a delay really means, and what Kundli Matching is — and is not. Everything is written the way a good astrologer would say it: calmly, with hope, and without frightening you.",
+        ],
+        sections: [
+          {
+            heading: "How marriage is seen in your Kundli",
+            paragraphs: [
+              "To understand your marriage timing and partnership style, Vedic astrologers look at four pillars in your birth chart. The 7th house (Vivah Bhava) is the primary house of marriage, long-term commitment and your life partner. A strong 7th house, or a well-placed 7th lord, points to a supportive and harmonious bond.",
+              "Venus (Shukra) represents love, romance, affection and mutual harmony. In a man's chart especially, Venus shows relationship warmth and attraction. Jupiter (Brihaspati) signifies wisdom, family blessings and stability — in a woman's chart especially, Jupiter points to a caring, trustworthy and supportive life partner.",
+              "The fourth pillar is timing. Your birth chart shows your relationship blueprint, while your running Vimshottari Dasha and Jupiter's transit (Guru Gochar) open the favourable window when marriage proposals move forward and finalise. The chart shows the potential; the Dasha shows when that potential is switched on.",
+            ],
+          },
+          {
+            heading: "Love marriage vs arranged marriage — what your Kundli reveals",
+            paragraphs: [
+              "Astrology never judges one path over the other. Both love and arranged marriages lead to deeply fulfilling partnerships. Your chart simply reflects how you are most likely to meet your partner:",
+            ],
+            bullets: [
+              "Signs of a love marriage — when the 5th house (romance and personal choice) connects strongly with the 7th house (marriage), or when Venus, Moon or Rahu influence these houses, you are more inclined to choose your partner through personal connection.",
+              "Signs of an arranged marriage — when Jupiter or Saturn strongly bless the 7th house, or when the 2nd house (family traditions) and 9th house (elders' blessings) are prominent, marriage often happens smoothly through family introductions.",
+              "The best of both worlds — many charts show a blend of both: a love relationship that receives joyful family approval, or an arranged match where deep romance blossoms naturally over time.",
+            ],
+          },
+          {
+            heading: "Delay in marriage — what it really means",
+            paragraphs: [
+              "If your marriage is taking longer than expected, do not let fear or old myths cloud your mind. In Vedic astrology, a delay is never a denial — it is a period of preparation. Saturn's influence is the most common reason for a late marriage: when Saturn aspects or sits in the 7th house, it encourages maturity before commitment. Saturn delays marriage only to make sure that when you do marry, the bond is loyal, stable and built to last a lifetime.",
+              "Sometimes everything in the chart is ready, and it is simply waiting for the favourable Antardasha of the 7th lord, Venus or Jupiter to bring the right person into your life. That waiting time is not wasted — it is when you grow into the person who can hold the marriage well. Focus on your own growth and peace of mind, and keep meeting people with an open heart. The delay is protecting you for a better match, not punishing you.",
+            ],
+          },
+          {
+            heading: "What is Kundli Matching (Guna Milan) and why it matters",
+            paragraphs: [
+              "Kundli Matching (Ashtakoota Milan) compares two birth charts across eight areas of compatibility — emotional mindset, communication, mutual respect and long-term harmony — totalling 36 Gunas. It is the most widely used compatibility check in Indian marriages, and it exists for a practical reason: two good people can still struggle together if their temperaments pull in opposite directions.",
+              "Matching is not a rigid pass-or-fail test. A score is a screening input, not a verdict on the marriage. It helps two people understand each other's natural temperaments before marriage, so they know where to be patient and where they will naturally agree. Even in a love marriage, Kundli Matching highlights where extra patience or understanding will keep the relationship strong for decades.",
+              "GitaTalk's Kundli Matching tool shows the match koota by koota, so you can see exactly where the match is strong and where it needs care — and then read it together with both partners' 7th houses and running Dashas, not instead of them.",
+            ],
+          },
+          {
+            heading: "Three simple remedies for marriage harmony",
+            paragraphs: [
+              "Remedies in Vedic astrology are small, practical habits — not expensive rituals. These three are easy to keep, and they work on the planets that govern marriage:",
+            ],
+            bullets: [
+              "Offer water and respect to a banana or peepal tree on Thursdays. Jupiter is the planet of blessings and marital harmony, and a simple act of gratitude on his day brings positive relationship energy.",
+              "Cultivate sweetness in speech and patience. Venus thrives on kindness, cleanliness and respectful communication. Treating family and your partner with warmth naturally strengthens your relationship house.",
+              "Light a ghee lamp and pray for peace on Fridays. A few quiet moments on Venus's day calm anxious thoughts and bring clarity into your love life.",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "When will I get married?",
+            a: "Waiting for the right life partner can feel overwhelming, especially when people around you keep asking. In Vedic astrology, marriage yogas become active when your running Dasha connects with your 7th house and Jupiter offers a favourable transit. Stay hopeful and open-hearted — your favourable window will bring the right person at the right time. For your own chart, the Dasha matters more than any single placement, so check which period you are in now.",
+          },
+          {
+            q: "Will I have a love marriage or an arranged marriage?",
+            a: "Wondering whether you will find your partner yourself or meet through family is completely natural. A strong link between your 5th and 7th houses points toward a love marriage, while strong blessings from Jupiter and the family houses favour an arranged union. Exploring your birth chart clearly shows which path aligns naturally with your personality — and many charts show a blend of both.",
+          },
+          {
+            q: "How important is Kundli Matching before marriage?",
+            a: "Wanting assurance that your marriage will remain peaceful and happy is a wise thought. Kundli Matching evaluates emotional, mental and life-goal compatibility between two partners, so both families feel confident. Use a reliable matching check to understand your shared strengths and build a strong foundation together — and remember, a score is a guide for understanding, not a verdict.",
+          },
+          {
+            q: "Why is my marriage getting delayed?",
+            a: "Seeing delays when you feel ready for marriage can be disheartening, but it is never a reason to lose hope. Often Saturn's mature influence, or a transitional Dasha, simply holds things back until you meet a truly compatible partner. Focus on your personal growth and peace of mind — the delay is protecting you for a better match. If the wait is weighing on you, talk it through in the chat; a delay explained in context is far less heavy than a delay feared in silence.",
+          },
+          {
+            q: "What kind of life partner will I get?",
+            a: "Everyone hopes for a partner who is understanding, supportive and emotionally aligned. Your 7th house sign, its ruling planet, and the placement of Venus or Jupiter describe your partner's nature, values and strengths. Checking your birth chart gives you a comforting glimpse into the qualities your future partner will bring into your life — and the Dasha tells you when that meeting is most likely to happen.",
+          },
+        ],
+        ctaTitle: "Ask about your marriage timing — calmly, without fear",
+        ctaText:
+          "First Chat FREE — talk to a human-like AI astrologer about your marriage timing, your 7th house and your Kundli Matching, any time, 24x7. Your first 2 uses of every tool are free, with no card and no per-minute meter.",
+        ctaLabel: "Ask in your first free chat",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "Free AI Kundli — how to make your chart" },
+          { href: "/blog/talk-to-astrologer-for-free", label: "Talk to an astrologer for free" },
+          { href: "/blog/how-to-read-your-kundli", label: "How to read your Kundli — 7th house for marriage" },
+          { href: "/astrologers/gita", label: "Gita — Tarot & Love astrologer" },
+        ],
+      },
+      hi: {
+        title: "शादी कब होगी? लव और मैरिज एस्ट्रोलॉजी की पूरी गाइड | GitaTalk",
+        description:
+          "शादी कब होगी? वैदिक ज्योतिष से जानें कुंडली में विवाह कैसे देखा जाता है — 7वां भाव, शुक्र, गुरु, दशा का समय, लव बनाम अरेंज मैरिज, और कुंडली मिलान (गुण मिलान)। पहली चैट FREE।",
+        intro: [
+          "शादी कब होगी, जीवनसाथी कैसा मिलेगा और रिश्तों में सही समय कब आएगा — ये सवाल बरसों तक मन में चुपचाप बैठे रहते हैं। जब घर में शादी की चर्चाएं तेज़ हों, या कोई रिश्ता अनिश्चित लगे, तो मन में चिंता होना स्वाभाविक है। वैदिक ज्योतिष में विवाह को डर या किसी दबाव से नहीं देखा जाता। इसे दो आत्माओं का ऐसा पवित्र मिलन माना जाता है जो सही ग्रह-समय और मानसिक परिपक्वता के साथ पूरा होता है।",
+          "यह लेख सीधी भाषा में समझाता है कि कुंडली में विवाह कैसे पढ़ा जाता है: 7वां भाव और उसका स्वामी, शुक्र और गुरु, वह दशा जो सही समय खोलती है, लव और अरेंज मैरिज कुंडली में कैसे दिखते हैं, देरी का असली मतलब क्या है, और कुंडली मिलान क्या है — और क्या नहीं है। सब कुछ एक अच्छे ज्योतिषी की तरह लिखा है: शांति से, उम्मीद के साथ, और बिना डराए।",
+        ],
+        sections: [
+          {
+            heading: "कुंडली में शादी कैसे देखी जाती है?",
+            paragraphs: [
+              "आपके विवाह के समय और वैवाहिक जीवन की दिशा समझने के लिए कुंडली के चार मुख्य स्तंभ देखे जाते हैं। सप्तम भाव (7वां भाव — विवाह स्थान) कुंडली में विवाह, जीवनसाथी और साझेदारी का मुख्य घर है। सप्तम भाव और इसके स्वामी की मजबूत स्थिति एक सुखद और भरोसेमंद रिश्ते का संकेत देती है।",
+              "शुक्र देव प्रेम, आकर्षण, सौंदर्य और दांपत्य सुख के कारक हैं। खासकर पुरुषों की कुंडली में शुक्र की शुभ स्थिति प्रेम और वैवाहिक जीवन में मिठास लाती है। देवगुरु बृहस्पति ज्ञान, संस्कार और परिवार के आशीर्वाद के प्रतीक हैं — खासकर महिलाओं की कुंडली में बली गुरु एक समझदार, संस्कारी और सहयोगी जीवनसाथी का संकेत देते हैं।",
+              "चौथा स्तंभ है समय। जन्म कुंडली आपके विवाह के योग दिखाती है, जबकि आपकी चल रही विंशोत्तरी दशा और गुरु का शुभ गोचर उस अनुकूल समय को सक्रिय करता है जब शादी के रिश्ते पक्के होते हैं। कुंडली संभावना दिखाती है; दशा बताती है कि वह संभावना कब 'चालू' होती है।",
+            ],
+          },
+          {
+            heading: "लव मैरिज या अरेंज मैरिज — कुंडली क्या बताती है?",
+            paragraphs: [
+              "वैदिक ज्योतिष में प्रेम विवाह और पारंपरिक विवाह दोनों को समान सम्मान दिया गया है। कुंडली केवल यह संकेत देती है कि आपका जीवनसाथी आपसे किस माध्यम से जुड़ेगा:",
+            ],
+            bullets: [
+              "लव मैरिज के संकेत — जब कुंडली के पंचम भाव (प्रेम और अपनी पसंद) का संबंध सप्तम भाव (विवाह) से बनता है, या शुक्र, चंद्रमा और राहु इन भावों को प्रभावित करते हैं, तो व्यक्ति अपनी पसंद से प्रेम विवाह की ओर आगे बढ़ता है।",
+              "अरेंज मैरिज के संकेत — जब सप्तम भाव पर गुरु या शनि की शुभ दृष्टि हो, या द्वितीय भाव (परिवार) और नवम भाव (बड़ों का आशीर्वाद) मजबूत हों, तो परिवार की सहमति और संस्कारों से विवाह के योग बनते हैं।",
+              "दोनों का सुंदर संगम — कई कुंडलियों में दोनों के मिले-जुले योग होते हैं: प्रेम संबंध को परिवार की खुशी-खुशी मंजूरी मिल जाती है, या फिर अरेंज मैरिज में गहरा प्रेम विकसित होता है।",
+            ],
+          },
+          {
+            heading: "शादी में देरी के योग और उनका सही मतलब",
+            paragraphs: [
+              "अगर आपकी शादी में उम्मीद से ज़्यादा समय लग रहा है, तो किसी भी तरह के डर या भ्रम में न आएं। ज्योतिष में देरी का अर्थ इनकार नहीं, बल्कि एक बेहतर जीवनसाथी के लिए तैयारी होता है। शनि देव का प्रभाव देर से विवाह की सबसे आम वजह है: जब शनि सप्तम भाव को देखते हैं या वहां स्थित होते हैं, तो वे जल्दबाजी के बजाय परिपक्वता लाते हैं। शनि विवाह में थोड़ी देरी इसलिए करते हैं ताकि आपका रिश्ता गहरा, टिकाऊ और जीवनभर साथ निभाने वाला बने।",
+              "कई बार कुंडली में सभी गुण मौजूद होते हैं, और ग्रह केवल सप्तमेश, शुक्र या गुरु की शुभ अंतर्दशा की प्रतीक्षा कर रहे होते हैं, जिसके आते ही रिश्ते की बात तेज़ी से आगे बढ़ती है। यह इंतज़ार बेकार नहीं जाता — इसी दौरान आप उस व्यक्ति में ढलते हैं जो विवाह को अच्छी तरह निभा सके। खुद को बेहतर बनाने पर ध्यान दें, और खुले मन से लोगों से मिलते रहें। देरी आपको सज़ा नहीं दे रही, वह आपको बेहतर साथी के लिए तैयार कर रही है।",
+            ],
+          },
+          {
+            heading: "कुंडली मिलान (गुण मिलान) क्या है और क्यों ज़रूरी है?",
+            paragraphs: [
+              "कुंडली मिलान (अष्टकूट मिलान) के ज़रिए वर और वधू की कुंडलियों का 8 अलग-अलग पहलुओं — जैसे स्वभाव, मानसिक तालमेल, संवाद और जीवन के लक्ष्यों — के आधार पर 36 गुणों में से विश्लेषण किया जाता है। यह भारतीय विवाहों में सबसे ज़्यादा इस्तेमाल होने वाला अनुकूलता परीक्षण है, और इसकी एक व्यावहारिक वजह है: दो अच्छे लोग भी साथ में संघर्ष कर सकते हैं, अगर उनके स्वभाव विपरीत दिशाओं में खींचते हों।",
+              "मिलान कोई कठोर पास-फेल परीक्षा नहीं है। अंक एक जाँच का साधन है, विवाह पर फैसला नहीं। यह दो लोगों को शादी से पहले एक-दूसरे के स्वभाव को समझने में मदद करता है, ताकि वे जान सकें कि कहाँ धैर्य रखना है और कहाँ वे स्वाभाविक रूप से सहमत होंगे। लव मैरिज में भी कुंडली मिलान करने से यह स्पष्टता मिलती है कि किन बातों में आपसी समझ बढ़ाकर रिश्ते को और मजबूत बनाया जा सकता है।",
+              "GitaTalk का कुंडली मिलान टूल मिलान को कूटा दर कूटा दिखाता है, ताकि आप साफ़ देख सकें कि मिलान कहाँ मज़बूत है और कहाँ सावधानी चाहिए — और फिर उसे दोनों की 7वें भाव की कुंडलियों और चल रही दशाओं के साथ पढ़ें, उनकी जगह नहीं।",
+            ],
+          },
+          {
+            heading: "सुखद विवाह के 3 आसान और व्यावहारिक उपाय",
+            paragraphs: [
+              "वैदिक ज्योतिष में उपाय छोटी, व्यावहारिक आदतें होते हैं — महंगे कर्मकांड नहीं। ये तीन उपाय आसान हैं, और वे उन ग्रहों पर काम करते हैं जो विवाह को संचालित करते हैं:",
+            ],
+            bullets: [
+              "गुरुवार को केले के वृक्ष या पीपल को जल अर्पित करें। देवगुरु बृहस्पति विवाह और सौभाग्य के कारक हैं। गुरुवार के दिन श्रद्धा से जल चढ़ाने और पीले फल या मिठाई का दान करने से शुभ विवाह के योग प्रबल होते हैं।",
+              "वाणी में मधुरता और अपनों का सम्मान रखें। शुक्र ग्रह प्रेम, स्वच्छता और सौम्य व्यवहार से प्रसन्न होते हैं। परिवार और जीवनसाथी के प्रति सम्मान व धैर्य रखने से वैवाहिक भाव अपने आप मजबूत होता है।",
+              "शुक्रवार को घी का दीपक जलाकर शांत मन से प्रार्थना करें। शुक्रवार की शाम कुछ पल शांत बैठकर सकारात्मक प्रार्थना करने से मन की बेचैनी दूर होती है और रिश्तों में मधुरता आती है।",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "मेरी शादी कब होगी?",
+            a: "जब घर-परिवार में शादी की चर्चाएं तेज़ हों और सही रिश्ता न मिल रहा हो, तो मन में चिंता होना स्वाभाविक है। वैदिक ज्योतिष के अनुसार, जब आपकी चल रही दशा सप्तम भाव को सक्रिय करती है और गुरु का शुभ गोचर साथ देता है, तब विवाह का अनुकूल समय आता है। धैर्य और सकारात्मकता बनाए रखें — सही समय पर योग्य जीवनसाथी से आपका मिलन ज़रूर होगा। अपनी कुंडली के लिए दशा किसी एक ग्रह से ज़्यादा मायने रखती है, इसलिए पहले देखें कि अभी कौन सी दशा चल रही है।",
+          },
+          {
+            q: "मेरी लव मैरिज होगी या अरेंज मैरिज?",
+            a: "यह जानने की उत्सुकता हर किसी को होती है कि जीवनसाथी अपनी पसंद से मिलेगा या परिवार की पसंद से। कुंडली में पंचम और सप्तम भाव का गहरा संबंध प्रेम विवाह की ओर संकेत करता है, जबकि गुरु और परिवार के भावों की मजबूती अरेंज मैरिज का योग बनाती है। अपनी जन्म कुंडली देखकर आप अपने स्वभाव के सबसे अनुकूल रास्ते को आसानी से समझ सकते हैं — और कई कुंडलियों में दोनों का संगम भी दिखता है।",
+          },
+          {
+            q: "शादी से पहले कुंडली मिलान कितना ज़रूरी है?",
+            a: "हर कोई चाहता है कि उसका आने वाला वैवाहिक जीवन सुखद, शांत और प्रेमपूर्ण रहे। कुंडली मिलान दो व्यक्तियों के स्वभाव, भावनात्मक समझ और भविष्य के तालमेल को परखने का एक बेहद उपयोगी माध्यम है। शादी का फैसला लेने से पहले गुण मिलान करके आप अपने रिश्ते की नींव को और अधिक मजबूत बना सकते हैं — और याद रखें, अंक समझने का साधन है, फैसला नहीं।",
+          },
+          {
+            q: "मेरी शादी में देरी क्यों हो रही है?",
+            a: "जब आप विवाह के लिए तैयार हों और फिर भी बात आगे न बढ़े, तो निराशा महसूस होना लाज़मी है, लेकिन इसमें डरने की कोई बात नहीं है। अक्सर कुंडली में शनि का प्रभाव या किसी ग्रह की दशा इसलिए थोड़ा समय लेती है ताकि आपको एक समझदार और सच्चा जीवनसाथी मिल सके। इस समय का उपयोग खुद को बेहतर बनाने में करें — आने वाला अनुकूल समय आपके लिए शुभ समाचार लाएगा। अगर इंतज़ार भारी लग रहा हो, तो चैट में बात करके समझें; संदर्भ में समझाई गई देरी बिना संदर्भ के डरी हुई देरी से कहीं हल्की होती है।",
+          },
+          {
+            q: "मुझे जीवनसाथी कैसा मिलेगा?",
+            a: "हर व्यक्ति ऐसे जीवनसाथी की कामना करता है जो हर सुख-दुख में साथ दे और भावनाओं को समझे। आपकी कुंडली के सप्तम भाव की राशि, सप्तमेश और शुक्र-गुरु की स्थिति आपके जीवनसाथी के स्वभाव, संस्कार और गुणों का सुंदर परिचय देती है। अपनी कुंडली का विश्लेषण देखकर आप अपने भावी जीवनसाथी की विशेषताओं को स्पष्ट रूप से जान सकते हैं — और दशा बताती है कि वह मुलाकात कब सबसे ज़्यादा संभव है।",
+          },
+        ],
+        ctaTitle: "विवाह के समय के बारे में पूछें — शांति से, बिना डर के",
+        ctaText:
+          "पहली चैट FREE — विवाह के समय, अपने 7वें भाव और कुंडली मिलान के बारे में human-like AI ज्योतिषी से कभी भी बात करें, 24x7। हर टूल के पहले 2 उपयोग फ्री हैं, कोई कार्ड नहीं और कोई पर-मिनट मीटर नहीं।",
+        ctaLabel: "पहली फ्री चैट में पूछें",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "फ्री AI कुंडली — अपनी कुंडली कैसे बनाएं" },
+          { href: "/blog/talk-to-astrologer-for-free", label: "ज्योतिषी से फ्री में बात करें" },
+          { href: "/blog/how-to-read-your-kundli", label: "कुंडली कैसे पढ़ें — विवाह के लिए 7वां भाव" },
+          { href: "/astrologers/gita", label: "गीता — टैरो और प्रेम ज्योतिषी" },
+        ],
+      },
+    },
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
