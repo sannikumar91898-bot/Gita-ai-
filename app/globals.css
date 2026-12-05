@@ -279,3 +279,134 @@ html[data-theme="light"] ::selection {
   color: #241b35;
   background: #ddd6fe;
 }
+
+/* ---------- Kundli print (PDF) — SANNI rule, 2026-12-05 ----------
+ * "PDF download" is window.print(). Without print rules the browser
+ * prints the WHOLE mobile screen — SiteHeader, wallet pill
+ * ("Free left: 0/2 Paid"), form, FAQ, footer, and the fixed bottom
+ * nav (Home / Chat / Daily / Profile). A fixed nav repeats on EVERY
+ * printed page, so Ram's PDF had the nav 3 times — like 3 mobile
+ * screens stitched into one PDF.
+ * Two layers, both needed:
+ *  1. .no-print (display:none) removes the known page chrome
+ *     entirely — header, bottom nav, page header + wallet pill,
+ *     buttons, FAQ, footer — so it takes no space at all.
+ *  2. visibility scoping hides anything else outside #kundli-result
+ *     (belt and braces — an untagged element can never print).
+ * Print shows ONLY #kundli-result — Lagna, Rashi, Nakshatra, Dasha,
+ * planet positions, AI reading, calculation summary, one next step —
+ * once, in a single A4 flow with clean page breaks.
+ * Deliberately NO position:absolute on the result: in some print
+ * engines absolutely-positioned content that overflows the first
+ * page is CLIPPED instead of paginated (verified in a test render:
+ * the last two cards vanished). In normal flow the result paginates
+ * cleanly to page 2 when it is long. */
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body * {
+    visibility: hidden !important;
+  }
+  #kundli-result,
+  #kundli-result * {
+    visibility: visible !important;
+  }
+  /* One clean flow: never split a result card or a table row across pages. */
+  #kundli-result > div {
+    break-inside: avoid;
+  }
+  #kundli-result table tr {
+    break-inside: avoid;
+  }
+  /* Blank-page-2 fix (2026-12-05): visibility:hidden elements still take
+     layout space in print. The invisible trailing flow after
+     #kundli-result — container py-6 bottom padding (24px) + root pb-24
+     (96px) — used to spill onto a second page when the result ended near
+     the bottom of page 1, printing a fully blank page 2 (worse when the
+     AI reading is missing and the result is short). Zero the trailing
+     padding in print and hide every sibling after the result. The
+     @page 12mm margin still frames the page, so no padding is needed. */
+  #kundli-page-root {
+    padding-bottom: 0 !important;
+    min-height: 0 !important;
+  }
+  #kundli-page {
+    padding: 0 !important;
+  }
+  #kundli-result {
+    margin-top: 0 !important;
+  }
+  /* Belt-and-braces: nothing after the result (FAQ, footer, review
+     prompt) may take space in print — they are display:none anyway via
+     .no-print, this also covers any future sibling (e.g. ReviewPrompt
+     from the unmerged reviews PR, which has no .no-print yet). */
+  #kundli-result ~ * {
+    display: none !important;
+  }
+  /* Print is always light-on-white, even in dark mode. */
+  #kundli-result,
+  #kundli-result * {
+    background: transparent !important;
+    color: #111827 !important;
+    border-color: #d1d5db !important;
+    box-shadow: none !important;
+  }
+  #kundli-result a {
+    text-decoration: none !important;
+  }
+
+  /* ---------- Matching print (PDF) — POORA-BLANK-PDF fix (2026-12-05) ----------
+   * SANNI's Matching PDF printed 3 pages with ZERO text: the print rule
+   * above shows ONLY #kundli-result, which does not exist on the Matching
+   * page, so `body * { visibility: hidden }` hid everything and Chrome's
+   * print-to-PDF (Skia) produced an empty 3-page PDF. Same treatment as
+   * Kundli: show only #matching-result (both Matching pages — the
+   * /[lang]/matching client and the legacy /matching page — use this id).
+   * The legacy page's PDF button is window.print() directly; the client
+   * falls back to window.print() if html2pdf.js fails (html2canvas is
+   * known to throw on Tailwind v4 oklch colours), so the print path must
+   * work on its own. No break-inside:avoid on the big cards — the score
+   * card alone is longer than one page, avoiding it would push it whole
+   * onto page 2 and leave page 1 mostly blank; only small list items
+   * are kept together. */
+  #matching-result,
+  #matching-result * {
+    visibility: visible !important;
+  }
+  #matching-result li {
+    break-inside: avoid;
+  }
+  /* Trailing flow that would spill a blank last page: the roots carry
+     pb-36 (client) / pb-28 (legacy) bottom padding and min-height 100dvh. */
+  #matching-page-root {
+    padding-bottom: 0 !important;
+    min-height: 0 !important;
+  }
+  /* Nothing after the result (SEO intro, FAQ, footer) may take space. */
+  #matching-result ~ * {
+    display: none !important;
+  }
+  /* Buttons inside the result (chat / do-again / download) are screen-only. */
+  #matching-result button {
+    display: none !important;
+  }
+  /* Matching result is dark-on-dark on screen (white/slate text, dark
+     cards); print is light-on-white — otherwise white text on white
+     paper would look blank even with visibility fixed. */
+  #matching-result,
+  #matching-result * {
+    background: transparent !important;
+    color: #111827 !important;
+    border-color: #d1d5db !important;
+    box-shadow: none !important;
+  }
+  #matching-result a {
+    text-decoration: none !important;
+  }
+}

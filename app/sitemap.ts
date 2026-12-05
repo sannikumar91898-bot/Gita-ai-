@@ -17,45 +17,66 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const fixedDate = new Date('2026-12-03');
   const isDailyPage = (path: string) => path === '' || path === '/daily' || path === '/panchang';
 
-  const mainRoutes = [
-    { path: '', changeFreq: 'daily' as const, priority: 1.0 },
+  // About Us (PR #85, SANNI FINAL 2026-12-05): sirf 9 real languages —
+  // en, hi, te, ta, kn, bn, mr, gu, ml. Hinglish koi language nahi hai,
+  // isliye /hinglish/about sitemap/hreflang me nahi aata — /hinglish/about
+  // fallback (English content) se khulta hai, par Google ko nahi batana.
+  const aboutLocales = ['en', 'hi', 'te', 'ta', 'kn', 'bn', 'mr', 'gu', 'ml'];
+
+  type SitemapRoute = {
+    path: string;
+    changeFreq: 'daily' | 'weekly' | 'monthly' | 'yearly';
+    priority: number;
+    // Kuch routes sabhi 10 locales me nahi hote (jaise /about sirf 9 me) —
+    // diya ho to URL + hreflang dono sirf in locales me bante hain.
+    locales?: string[];
+  };
+
+  const mainRoutes: SitemapRoute[] = [
+    { path: '', changeFreq: 'daily', priority: 1.0 },
     // /chat hata diya (SEO Phase 1): login-gated + noindex page sitemap me
     // nahi hona chahiye — Google use crawl karke bhi index nahi karega.
-    { path: '/kundli', changeFreq: 'weekly' as const, priority: 0.9 },
-    { path: '/matching', changeFreq: 'weekly' as const, priority: 0.9 },
-    { path: '/daily', changeFreq: 'daily' as const, priority: 0.9 },
-    { path: '/remedies', changeFreq: 'weekly' as const, priority: 0.9 },
-    { path: '/palmistry', changeFreq: 'monthly' as const, priority: 0.8 },
-    { path: '/face-reading', changeFreq: 'monthly' as const, priority: 0.8 },
-    { path: '/panchang', changeFreq: 'daily' as const, priority: 0.8 },
+    { path: '/kundli', changeFreq: 'weekly', priority: 0.9 },
+    { path: '/matching', changeFreq: 'weekly', priority: 0.9 },
+    { path: '/daily', changeFreq: 'daily', priority: 0.9 },
+    { path: '/remedies', changeFreq: 'weekly', priority: 0.9 },
+    { path: '/palmistry', changeFreq: 'monthly', priority: 0.8 },
+    { path: '/face-reading', changeFreq: 'monthly', priority: 0.8 },
+    { path: '/panchang', changeFreq: 'daily', priority: 0.8 },
   ];
 
   // SEO: ये पेज पहले sitemap में थे ही नहीं (या सिर्फ bare URL थे)।
   // हर एक का app/[lang]/<page> wrapper मौजूद है, इसलिए 10-भाषा versions।
-  const infoRoutes = [
-    { path: '/compatibility', changeFreq: 'weekly' as const, priority: 0.7 },
-    { path: '/career', changeFreq: 'weekly' as const, priority: 0.6 },
-    { path: '/family', changeFreq: 'weekly' as const, priority: 0.6 },
-    { path: '/health', changeFreq: 'weekly' as const, priority: 0.6 },
-    { path: '/help', changeFreq: 'monthly' as const, priority: 0.6 },
-    { path: '/contact', changeFreq: 'monthly' as const, priority: 0.5 },
-    { path: '/support', changeFreq: 'monthly' as const, priority: 0.5 },
+  const infoRoutes: SitemapRoute[] = [
+    { path: '/compatibility', changeFreq: 'weekly', priority: 0.7 },
+    { path: '/career', changeFreq: 'weekly', priority: 0.6 },
+    { path: '/family', changeFreq: 'weekly', priority: 0.6 },
+    { path: '/health', changeFreq: 'weekly', priority: 0.6 },
+    { path: '/help', changeFreq: 'monthly', priority: 0.6 },
+    { path: '/contact', changeFreq: 'monthly', priority: 0.5 },
+    { path: '/about', changeFreq: 'monthly', priority: 0.5, locales: aboutLocales },
+    { path: '/support', changeFreq: 'monthly', priority: 0.5 },
     // /premium hata diya (SEO Phase 1): /{lang}/premium, /{lang}/wallet par
     // redirect karta hai — redirect wala URL sitemap me nahi hona chahiye।
-    { path: '/privacy-policy', changeFreq: 'yearly' as const, priority: 0.3 },
-    { path: '/refund', changeFreq: 'yearly' as const, priority: 0.3 },
-    { path: '/terms', changeFreq: 'yearly' as const, priority: 0.3 },
+    { path: '/privacy-policy', changeFreq: 'yearly', priority: 0.3 },
+    { path: '/refund', changeFreq: 'yearly', priority: 0.3 },
+    { path: '/terms', changeFreq: 'yearly', priority: 0.3 },
+    // /reviews (2026-12-05): real user reviews page — app/[lang]/reviews
+    // wrapper hai, isliye 10-भाषा versions. Page approved reviews ke
+    // bina khaali shuru hota hai — ye sahi hai, koi fake content nahi.
+    { path: '/reviews', changeFreq: 'monthly', priority: 0.6 },
   ];
 
   const sitemapEntries: MetadataRoute.Sitemap = [];
 
-  // 1. Main + Info Routes (सभी 10 भाषाओं में, hreflang के साथ)
-  // 8 main + 10 info = 18 routes x 10 = 180 URLs
+  // 1. Main + Info Routes (hreflang के साथ; /about sirf 9 locales me)
+  // 8 main + 11 info = 19 routes x 10 = 190 URLs, /about 1 kam = 189 URLs
   [...mainRoutes, ...infoRoutes].forEach((route) => {
-    locales.forEach((locale) => {
+    const routeLocales = route.locales ?? locales;
+    routeLocales.forEach((locale) => {
       const languages: Record<string, string> = {};
 
-      hreflangLocales.forEach((l) => {
+      routeLocales.forEach((l) => {
         languages[hreflangTag(l)] = `${baseUrl}/${l}${route.path}`;
       });
       languages['x-default'] = `${baseUrl}/en${route.path}`;
@@ -291,6 +312,405 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
+  // 15. Blog post: santan-yog (Santan Yog article)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogSantanPostPath = "/blog/santan-yog";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogSantanPostPath}`,
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogSantanPostPath}`,
+          hi: `${baseUrl}/hi${blogSantanPostPath}`,
+          "x-default": `${baseUrl}/en${blogSantanPostPath}`,
+        },
+      },
+    });
+  });
+
+  // 16. Blog post: rajyog (Rajyog article)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogRajyogPostPath = "/blog/rajyog";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogRajyogPostPath}`,
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogRajyogPostPath}`,
+          hi: `${baseUrl}/hi${blogRajyogPostPath}`,
+          "x-default": `${baseUrl}/en${blogRajyogPostPath}`,
+        },
+      },
+    });
+  });
+
+  // 17. Blog post: budh-vakri-2026 (Budh Vakri 2026 article)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogBudhVakriPostPath = "/blog/budh-vakri-2026";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogBudhVakriPostPath}`,
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogBudhVakriPostPath}`,
+          hi: `${baseUrl}/hi${blogBudhVakriPostPath}`,
+          "x-default": `${baseUrl}/en${blogBudhVakriPostPath}`,
+        },
+      },
+    });
+  });
+
+  // 18. Blog post: videsh-yog (Foreign Travel & Settlement Yog)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogVideshYogPath = "/blog/videsh-yog";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogVideshYogPath}`,
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogVideshYogPath}`,
+          hi: `${baseUrl}/hi${blogVideshYogPath}`,
+          "x-default": `${baseUrl}/en${blogVideshYogPath}`,
+        },
+      },
+    });
+  });
+
+  // 19. Blog post: bachche-ki-kundli (Child's Horoscope)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogBachchePostPath = "/blog/bachche-ki-kundli";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogBachchePostPath}`,
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogBachchePostPath}`,
+          hi: `${baseUrl}/hi${blogBachchePostPath}`,
+          "x-default": `${baseUrl}/en${blogBachchePostPath}`,
+        },
+      },
+    });
+  });
+
+  // 20. Blog post: padhai-me-safalta (Padhai Me Safalta article)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogPadhaiPostPath = "/blog/padhai-me-safalta";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogPadhaiPostPath}`,
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogPadhaiPostPath}`,
+          hi: `${baseUrl}/hi${blogPadhaiPostPath}`,
+          "x-default": `${baseUrl}/en${blogPadhaiPostPath}`,
+        },
+      },
+    });
+  });
+
+  // 21. Blog post: pitra-dosh — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogPitraDoshPath = "/blog/pitra-dosh";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogPitraDoshPath}`,
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogPitraDoshPath}`,
+          hi: `${baseUrl}/hi${blogPitraDoshPath}`,
+          "x-default": `${baseUrl}/en${blogPitraDoshPath}`,
+        },
+      },
+    });
+  });
+
+  // 22. Blog post: business-me-safalta (Success in Business article)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogBusinessPostPath = "/blog/business-me-safalta";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogBusinessPostPath}`,
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogBusinessPostPath}`,
+          hi: `${baseUrl}/hi${blogBusinessPostPath}`,
+          "x-default": `${baseUrl}/en${blogBusinessPostPath}`,
+        },
+      },
+    });
+  });
+
+  // 23. Blog post: rudraksha (Rudraksha article)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogRudrakshaPostPath = "/blog/rudraksha";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogRudrakshaPostPath}`,
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogRudrakshaPostPath}`,
+          hi: `${baseUrl}/hi${blogRudrakshaPostPath}`,
+          "x-default": `${baseUrl}/en${blogRudrakshaPostPath}`,
+        },
+      },
+    });
+  });
+
+  // 24. Blog post: dhan-yog (Dhan Yog article)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogDhanYogPostPath = "/blog/dhan-yog";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogDhanYogPostPath}`,
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogDhanYogPostPath}`,
+          hi: `${baseUrl}/hi${blogDhanYogPostPath}`,
+          "x-default": `${baseUrl}/en${blogDhanYogPostPath}`,
+        },
+      },
+    });
+  });
+
+  // 25. Blog post: ghar-ka-vastu (Ghar Ka Vastu article)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogVastuPostPath = "/blog/ghar-ka-vastu";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogVastuPostPath}`,
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogVastuPostPath}`,
+          hi: `${baseUrl}/hi${blogVastuPostPath}`,
+          "x-default": `${baseUrl}/en${blogVastuPostPath}`,
+        },
+      },
+    });
+  });
+
+  // 26. Blog post: love-compatibility (Love Compatibility article)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogLovePostPath = "/blog/love-compatibility";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogLovePostPath}`,
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogLovePostPath}`,
+          hi: `${baseUrl}/hi${blogLovePostPath}`,
+          "x-default": `${baseUrl}/en${blogLovePostPath}`,
+        },
+      },
+    });
+  });
+
+  // 27. Blog post: karz-mukti (Karz Mukti / Debt Relief)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogKarzMuktiPath = "/blog/karz-mukti";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogKarzMuktiPath}`,
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogKarzMuktiPath}`,
+          hi: `${baseUrl}/hi${blogKarzMuktiPath}`,
+          "x-default": `${baseUrl}/en${blogKarzMuktiPath}`,
+        },
+      },
+    });
+  });
+
+  // 28. Blog post: naam-rashi (Naam Rashi article)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogNaamRashiPostPath = "/blog/naam-rashi";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogNaamRashiPostPath}`,
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogNaamRashiPostPath}`,
+          hi: `${baseUrl}/hi${blogNaamRashiPostPath}`,
+          "x-default": `${baseUrl}/en${blogNaamRashiPostPath}`,
+        },
+      },
+    });
+  });
+
+  // 29. Blog post: mangal-dosh (Mangal Dosh article)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogMangalPostPath = "/blog/mangal-dosh";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogMangalPostPath}`,
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogMangalPostPath}`,
+          hi: `${baseUrl}/hi${blogMangalPostPath}`,
+          "x-default": `${baseUrl}/en${blogMangalPostPath}`,
+        },
+      },
+    });
+  });
+
+  // 30. Blog post: job-change (Job Change article)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogJobChangePostPath = "/blog/job-change";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogJobChangePostPath}`,
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogJobChangePostPath}`,
+          hi: `${baseUrl}/hi${blogJobChangePostPath}`,
+          "x-default": `${baseUrl}/en${blogJobChangePostPath}`,
+        },
+      },
+    });
+  });
+
+  // 31. Blog post: gemstone (Gemstone Guide)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogGemstonePath = "/blog/gemstone";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogGemstonePath}`,
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogGemstonePath}`,
+          hi: `${baseUrl}/hi${blogGemstonePath}`,
+          "x-default": `${baseUrl}/en${blogGemstonePath}`,
+        },
+      },
+    });
+  });
+
+  // 32. Blog post: vivah-muhurat-2026 (Vivah Muhurat 2026 article)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogVivahMuhuratPath = "/blog/vivah-muhurat-2026";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogVivahMuhuratPath}`,
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogVivahMuhuratPath}`,
+          hi: `${baseUrl}/hi${blogVivahMuhuratPath}`,
+          "x-default": `${baseUrl}/en${blogVivahMuhuratPath}`,
+        },
+      },
+    });
+  });
+
+  // 33. Blog post: griha-pravesh-muhurat-2026 (Griha Pravesh Muhurat 2026)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogGrihaPraveshPostPath = "/blog/griha-pravesh-muhurat-2026";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogGrihaPraveshPostPath}`,
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogGrihaPraveshPostPath}`,
+          hi: `${baseUrl}/hi${blogGrihaPraveshPostPath}`,
+          "x-default": `${baseUrl}/en${blogGrihaPraveshPostPath}`,
+        },
+      },
+    });
+  });
+
+  // 34. Blog post: shani-sade-sati (Shani Sade Sati guide)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogShaniPostPath = "/blog/shani-sade-sati";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogShaniPostPath}`,
+      lastModified: new Date("2026-12-04"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogShaniPostPath}`,
+          hi: `${baseUrl}/hi${blogShaniPostPath}`,
+          "x-default": `${baseUrl}/en${blogShaniPostPath}`,
+        },
+      },
+    });
+  });
+
   // 2. Rashi sign pages (SEO Phase 1) — 12 signs x 10 locales = 120 URLs.
   // List lib/seo-index-data.ts se aati hai, taaki sitemap aur pages sync rahen.
   // Language rule: en + hi me poora asli content; baaki 8 locale me naam,
@@ -368,6 +788,6 @@ ASTROLOGERS.forEach((a) => {
   // 7. /terms अब 10-locale versions में ऊपर infoRoutes में है — bare
   // /en/terms entry हटाई गई (duplicate entry बनती थी)।
 
-  // Total: 180 + 120 + 50 + 10 (blog list) + 2 (Kundli blog post) + 2 (chat blog post) + 2 (how-to-read-your-kundli) + 2 (kundli-matching blog post) + 2 (shani-transit-2026 blog post) + 2 (navagraha-simple-guide blog post) + 2 (grahan-2026 blog post) + 2 (rashifal-2026 blog post) + 2 (ekadashi blog post) + 2 (rishta-tootne-ke-baad blog post) = 380 URLs
+  // Total: 189 + 120 + 50 + 10 (blog list) + 2 (Kundli blog post) + 2 (chat blog post) + 2 (how-to-read-your-kundli) + 2 (kundli-matching blog post) + 2 (shani-transit-2026 blog post) + 2 (navagraha-simple-guide blog post) + 2 (grahan-2026 blog post) + 2 (rashifal-2026 blog post) + 2 (ekadashi blog post) + 2 (rishta-tootne-ke-baad blog post) + 2 (santan-yog blog post) + 2 (rajyog blog post) + 2 (budh-vakri-2026 blog post) + 2 (videsh-yog blog post) + 2 (bachche-ki-kundli blog post) + 2 (padhai-me-safalta blog post) + 2 (pitra-dosh blog post) + 2 (business-me-safalta blog post) + 2 (rudraksha blog post) + 2 (dhan-yog blog post) + 2 (ghar-ka-vastu blog post) + 2 (love-compatibility blog post) + 2 (karz-mukti blog post) + 2 (naam-rashi blog post) + 2 (mangal-dosh blog post) + 2 (job-change blog post) + 2 (gemstone blog post)+ 2 (vivah-muhurat-2026 blog post)+ 2 (griha-pravesh-muhurat-2026 blog post)+ 2 (shani-sade-sati blog post) = 429 URLs
   return sitemapEntries;
 }

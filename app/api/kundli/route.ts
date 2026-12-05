@@ -84,13 +84,14 @@ export async function GET(request: Request) {
 
   // Returning users used to lose their AI interpretation on reload —
   // GET never returned it. Read it back from the same cache POST uses,
-  // in the language the client asks for.
-  const langParam = new URL(request.url).searchParams.get("lang") || "hi";
+  // in the language the client asks for. Unknown/missing language
+  // falls back to English, never Hindi (SANNI rule, 2026-12-05).
+  const langParam = new URL(request.url).searchParams.get("lang") || "en";
   const language: SupportedLanguage = SUPPORTED_LANGUAGES.includes(
     langParam as SupportedLanguage,
   )
     ? (langParam as SupportedLanguage)
-    : "hi";
+    : "en";
   const interpretation =
     stored && stored.lagna && birthRows[0]
       ? await getCachedInterpretation({
@@ -107,7 +108,7 @@ export async function GET(request: Request) {
       chart: stored && stored.lagna ? publicChart(stored) : null,
       calculatedReport:
         stored && stored.lagna
-          ? calculatedReport(birth?.name || "", stored)
+          ? calculatedReport(birth?.name || "", stored, language)
           : null,
       interpretation,
       interpretationStatus: interpretation ? "ready" : "empty",
@@ -127,21 +128,21 @@ export async function POST(request: Request) {
   try {
     body = await request.json();
   } catch {
-    return jsonError(getKundliError("hi", "invalid_req"), 400);
+    return jsonError(getKundliError("en", "invalid_req"), 400);
   }
 
   if (!isRecord(body)) {
-    return jsonError(getKundliError("hi", "invalid_req"), 400);
+    return jsonError(getKundliError("en", "invalid_req"), 400);
   }
 
   const requestedLanguage =
-    typeof body.language === "string" ? body.language : "hi";
+    typeof body.language === "string" ? body.language : "en";
 
   const language: SupportedLanguage = SUPPORTED_LANGUAGES.includes(
     requestedLanguage as SupportedLanguage
   )
     ? (requestedLanguage as SupportedLanguage)
-    : "hi";
+    : "en";
 
   const consent = body.consent === true;
   // Chat onboarding (step 6) only needs to SAVE the birth details so
@@ -424,7 +425,7 @@ export async function POST(request: Request) {
   return NextResponse.json(
     {
       chart: publicChart(chart),
-      calculatedReport: calculatedReport(name, chart),
+      calculatedReport: calculatedReport(name, chart, language),
       interpretation: interpretation.text,
       interpretationStatus: interpretation.status,
       charged,

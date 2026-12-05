@@ -8,6 +8,10 @@
  *  - Paid deductions: `wallet_transactions` rows (₹2 per generation),
  *    recorded only from the change that introduced the ledger — earlier
  *    deductions were never stored anywhere, so they cannot be shown.
+ *  - Guru Dakshina (donations): `dakshina_donations` rows with
+ *    status='paid'. A donation is NOT a recharge — it never adds wallet
+ *    balance, so it shows as a negative (given-away) amount with no
+ *    balance-after, and `creditedPaise` (10% bonus) never applies.
  */
 
 export type HistoryKind =
@@ -15,7 +19,8 @@ export type HistoryKind =
   | "kundli"
   | "matching"
   | "palmistry"
-  | "face-reading";
+  | "face-reading"
+  | "dakshina";
 
 export interface HistoryItem {
   id: string;
@@ -52,10 +57,19 @@ export interface ChargeRow {
   createdAt: Date;
 }
 
-/** Merge the two sources into one newest-first list, capped at `limit`. */
+/** A paid Guru Dakshina row (donation, never a recharge). */
+export interface DakshinaRow {
+  id: string;
+  amountPaise: number;
+  paidAt: Date | null;
+  createdAt: Date;
+}
+
+/** Merge the sources into one newest-first list, capped at `limit`. */
 export function mergeHistory(
   recharges: RechargeRow[],
   charges: ChargeRow[],
+  donations: DakshinaRow[] = [],
   limit = 50
 ): HistoryItem[] {
   const items: HistoryItem[] = [
@@ -72,6 +86,15 @@ export function mergeHistory(
       amountPaise: c.amountPaise,
       balanceAfterPaise: c.balanceAfterPaise,
       createdAt: c.createdAt.toISOString(),
+    })),
+    // Donation: money given away, wallet balance unchanged — negative
+    // amount, no bonus, no balance-after.
+    ...donations.map((d) => ({
+      id: `dak-${d.id}`,
+      kind: "dakshina" as const,
+      amountPaise: -Math.abs(d.amountPaise),
+      balanceAfterPaise: null,
+      createdAt: (d.paidAt ?? d.createdAt).toISOString(),
     })),
   ];
   items.sort(

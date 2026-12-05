@@ -32,7 +32,7 @@ export default function SiteHeader() {
 
   return (
     <header
-      className={`sticky top-0 z-40 flex w-full items-center justify-between border-b px-4 py-3.5 backdrop-blur-md ${
+      className={`no-print sticky top-0 z-40 flex w-full items-center justify-between border-b px-4 py-3.5 backdrop-blur-md ${
         isDark
           ? "border-white/5 bg-[#070b14]/95"
           : "border-orange-100 bg-[#FEF8EF]/95"

@@ -9,6 +9,9 @@ import { birthDetails, charts, conversations, messages, remedies, users } from "
 import { checkAILimit } from "@/rate-limit"; 
 // 🔥 FIX: Import Knowledge Base
 import { getKnowledgeAnswerText } from "@/lib/knowledge-base";
+// Chat reply language: detect the language the user actually wrote in
+// (lib/chat-language.ts) — the astrologer replies in that language.
+import { detectChatLanguage } from "@/lib/chat-language";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -97,7 +100,7 @@ function getLanguageInstruction(lang: string): string {
     mr: "Reply strictly in Marathi (मराठी).", gu: "Reply strictly in Gujarati (ગુજરાતી).",
     ml: "Reply strictly in Malayalam (മലയാളം).",
   };
-  return map[lang] || map["hinglish"];
+  return map[lang] || map["en"];
 }
 
 function getUnauthorizedChatMessage(lang: string): string {
@@ -241,7 +244,7 @@ export async function POST(request: Request) {
   let deductedType: "wallet" | "free" | "none" = "none";
   let userId = "";
   let savedUserMsgId: string | null = null;
-  let userLang = "hinglish";
+  let userLang = "en";
 
   try {
     // LOGIN-FIRST fix: a getUser() failure must be a 401, never a 500
@@ -273,16 +276,26 @@ export async function POST(request: Request) {
     const userMessage = cleanText(formData.get("message"));
     const rawPersona = formData.get("persona");
     const persona = isPersona(rawPersona) ? rawPersona : "gita";
-    const language = cleanText(formData.get("language")) || "hinglish";
+    // Site / Settings language. Primary default is English (SANNI).
+    const language = cleanText(formData.get("language")) || "en";
     const requestedConversationId = cleanText(formData.get("conversationId"));
     const imageFile = formData.get("image") as File | null;
-    userLang = language;
+
+    // Reply language: the language the USER WROTE IN wins over the site
+    // language. A user on the English site who writes in Hindi gets a
+    // Hindi reply; Marathi gets Marathi; Hinglish gets Hinglish, etc.
+    // If the message carries no language signal (photo only, "Hi", emoji),
+    // the site language is used. Settings still changes the whole UI +
+    // chat default, exactly as before — this only overrides the reply
+    // language for the message in front of us.
+    const replyLanguage = detectChatLanguage(userMessage, language as any);
+    userLang = replyLanguage;
 
     if (!userMessage && !imageFile) return NextResponse.json({ error: "Message khali hai." }, { status: 400 });
 
     if (requestedConversationId) {
       const [existingConv] = await db.select({ id: conversations.id }).from(conversations).where(and(eq(conversations.id, requestedConversationId), eq(conversations.userId, userId))).limit(1);
-      if (!existingConv) return NextResponse.json({ error: getUnauthorizedChatMessage(language) }, { status: 404 });
+      if (!existingConv) return NextResponse.json({ error: getUnauthorizedChatMessage(replyLanguage) }, { status: 404 });
     }
 
     const isPremium = Boolean(user.premiumUntil && new Date(user.premiumUntil) > new Date());
@@ -323,7 +336,16 @@ export async function POST(request: Request) {
     const history = previousMessages.reverse().map(m => ({ role: m.role, content: m.content }));
 
     // 🔥 KNOWLEDGE BASE CHECK (AI Call se pehle)
-    const knowledgeAnswer = getKnowledgeAnswerText(userMessage, language as any, personaConfig.specializations);
+    // The knowledge base only has hi / hinglish / en answers. If the user
+    // wrote in another language (te, ta, kn, bn, mr, gu, ml), skip it and
+    // let the AI answer in the detected language instead of returning a
+    // canned answer in the wrong language.
+    const knowledgeAnswer =
+      replyLanguage === "hi" ||
+      replyLanguage === "hinglish" ||
+      replyLanguage === "en"
+        ? getKnowledgeAnswerText(userMessage, replyLanguage, personaConfig.specializations)
+        : null;
     
     if (knowledgeAnswer) {
       // Agar direct answer mil gaya, toh AI ko call mat karo
@@ -415,7 +437,8 @@ Every response must follow this exact psychological and logical flow:
 - Keep responses concise (150–220 words max), warm, and easy to read on a mobile screen.
 
 🌍 LANGUAGE:
-${getLanguageInstruction(language)}
+${getLanguageInstruction(replyLanguage)}
+The user wrote this message in "${replyLanguage}" (detected from their message, not from the site language "${language}"). Reply in exactly that language — never switch to English or Hindi on your own. If the user writes in a different language next time, switch to that language for that reply.
 
 ### USER KUNDLI DATA (INJECTED FROM BACKEND):
 ${userKundliJson}

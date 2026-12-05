@@ -363,6 +363,7 @@ export default function HomePage({ lang: langProp }: { lang?: string } = {}) {
         {/* FOOTER — legal links only. Social links live in Profile ("Follow on Social Media"), not here. */}
         <footer className={`w-full rounded-[1.5rem] border p-5 text-center ${isDark ? "border-slate-800/80 bg-[#151d2c]" : "border-orange-100 bg-white shadow-sm"}`}>
           <div className={`mt-4 flex flex-wrap justify-center gap-4 text-[12px] font-semibold ${isDark ? "text-slate-400" : "text-slate-500"}`}>
+            <Link href={`/${lang}/about`} className="hover:text-[#ff6b00]">About Us</Link>
             <Link href={`/${lang}/privacy`} className="hover:text-[#ff6b00]">Privacy Policy</Link>
             <Link href={`/${lang}/terms`} className="hover:text-[#ff6b00]">Terms &amp; Refund Policy</Link>
             <Link href={`/${lang}/contact`} className="hover:text-[#ff6b00]">Contact Us</Link>

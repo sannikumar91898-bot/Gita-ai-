@@ -31,6 +31,7 @@ import {
   isMatchingWorryId,
   worryLabel,
   matchingHook,
+  matchingPdfCredit,
   worryQuestion,
   reassuranceForScore,
   scoreNote,
@@ -53,11 +54,19 @@ const MATCH_LABEL_KEY: Record<string, string> = {
   "needs-improvement": "needsImprovement",
 };
 
-// Dosha names — hi / hinglish / en full, baaki 7 bhashaon me English fallback.
+// Dosha names — 10 bhashaon me poore (te/ta/kn/bn/mr/gu/ml me "Manglik Dosha"
+// jaisi English technical terms hi rehti hain, translator ke anusaar).
 const DOSHA_LABEL: Record<string, Record<string, string>> = {
   hi: { manglik: "मंगल दोष", nadi: "नाड़ी दोष", bhakoot: "भकूट दोष" },
   hinglish: { manglik: "Manglik Dosh", nadi: "Nadi Dosh", bhakoot: "Bhakoot Dosh" },
   en: { manglik: "Manglik Dosha", nadi: "Nadi Dosha", bhakoot: "Bhakoot Dosha" },
+  te: { manglik: "Manglik Dosha", nadi: "Nadi Dosha", bhakoot: "Bhakoot Dosha" },
+  ta: { manglik: "Manglik Dosha", nadi: "Nadi Dosha", bhakoot: "Bhakoot Dosha" },
+  kn: { manglik: "Manglik Dosha", nadi: "Nadi Dosha", bhakoot: "Bhakoot Dosha" },
+  bn: { manglik: "Manglik Dosha", nadi: "Nadi Dosha", bhakoot: "Bhakoot Dosha" },
+  mr: { manglik: "Manglik Dosha", nadi: "Nadi Dosha", bhakoot: "Bhakoot Dosha" },
+  gu: { manglik: "Manglik Dosha", nadi: "Nadi Dosha", bhakoot: "Bhakoot Dosha" },
+  ml: { manglik: "Manglik Dosha", nadi: "Nadi Dosha", bhakoot: "Bhakoot Dosha" },
 };
 
 const getUIText = (lang: string, key: string) => {
@@ -87,25 +96,60 @@ const getUIText = (lang: string, key: string) => {
       goWallet: "Recharge in Wallet", loginMethods: "Google • Email • Phone OTP",
     },
     te: {
-      title: "కుండలి మిలనం", subtitle: "మీ మరియు మీ భాగస్వామి కుండలిలను సరిపోల్చండి", boy: "వరుని వివరాలు", girl: "వధువు వివరాలు", name: "పూర్తి పేరు", dob: "పుట్టిన తేదీ", time: "పుట్టిన సమయం", place: "పుట్టిన స్థలం", matchBtn: "కుండలిలను సరిపోల్చండి", loading: "మిలనం జరుగుతోంది...", resultTitle: "మిలనం ఫలితం", score: "మిలనం స్కోరు", findingLoc: "స్థలం వెతుకుతున్నాము...", chatCTA: "జ్యోతిష్యుడితో మాట్లాడండి — మొదటి చాట్ ఉచితం", excellent: "అద్భుతం", veryGood: "చాలా బాగుంది", good: "బాగుంది", average: "సగటు", needsImprovement: "మెరుగుపడాలి"
+      title: "కుండలి మిలనం", subtitle: "మీ మరియు మీ భాగస్వామి కుండలిలను సరిపోల్చండి", boy: "వరుని వివరాలు", girl: "వధువు వివరాలు", name: "పూర్తి పేరు", dob: "పుట్టిన తేదీ", time: "పుట్టిన సమయం", place: "పుట్టిన స్థలం", matchBtn: "కుండలిలను సరిపోల్చండి", loading: "మిలనం జరుగుతోంది...", resultTitle: "మిలనం ఫలితం", score: "మిలనం స్కోరు", findingLoc: "స్థలం వెతుకుతున్నాము...", chatCTA: "జ్యోతిష్యుడితో మాట్లాడండి — మొదటి చాట్ ఉచితం", excellent: "అద్భుతం", veryGood: "చాలా బాగుంది", good: "బాగుంది", average: "సగటు", needsImprovement: "మెరుగుపడాలి",
+      navHome: "Home", navKundli: "Kundli", navPanchang: "Panchang", navRashifal: "Horoscope", navChat: "Chat",
+      doAgain: "మళ్ళీ చేయండి", downloadPdf: "PDF డౌన్‌లోడ్ చేయండి", goodTitle: "ఏది బాగుంది", careTitle: "దేనికి జాగ్రత్త అవసరం", doshaTitle: "Dosha, రద్దు", nextStepTitle: "ఈ రోజు ఒక అడుగు", kootaTitle: "పూర్తి 8-koota వివరాలు",
+      worryOptional: "చింతను ఎంచుకోవడం ఐచ్ఛికం — దాని లేకుండా కూడా match చేయవచ్చు.", loginTitle: "ముందు తెలుసుకోవడం మంచిది", loginCta: "Login",
+      cancelledBadge: "రద్దు అయింది", presentBadge: "ఉంది", noDoshaBadge: "Dosha లేదు",
+      goWallet: "Wallet లో Recharge చేయండి", loginMethods: "Google • Email • Phone OTP",
     },
     ta: {
-      title: "ஜாதகப் பொருத்தம்", subtitle: "உங்கள் ஜாதகத்தையும் துணையின் ஜாதகத்தையும் பொருத்துங்கள்", boy: "மணமகன் விவரங்கள்", girl: "மணமகள் விவரங்கள்", name: "முழு பெயர்", dob: "பிறந்த தேதி", time: "பிறந்த நேரம்", place: "பிறந்த இடம்", matchBtn: "ஜாதகத்தைப் பொருத்து", loading: "பொருத்தம் பார்க்கப்படுகிறது...", resultTitle: "பொருத்த முடிவு", score: "பொருத்த மதிப்பெண்", findingLoc: "இடம் தேடப்படுகிறது...", chatCTA: "ஜோதிடரிடம் பேசுங்கள் — முதல் அரட்டை இலவசம்", excellent: "சிறப்பு", veryGood: "மிக நல்லது", good: "நல்லது", average: "சராசரி", needsImprovement: "மேம்பட வேண்டும்"
+      title: "ஜாதகப் பொருத்தம்", subtitle: "உங்கள் ஜாதகத்தையும் துணையின் ஜாதகத்தையும் பொருத்துங்கள்", boy: "மணமகன் விவரங்கள்", girl: "மணமகள் விவரங்கள்", name: "முழு பெயர்", dob: "பிறந்த தேதி", time: "பிறந்த நேரம்", place: "பிறந்த இடம்", matchBtn: "ஜாதகத்தைப் பொருத்து", loading: "பொருத்தம் பார்க்கப்படுகிறது...", resultTitle: "பொருத்த முடிவு", score: "பொருத்த மதிப்பெண்", findingLoc: "இடம் தேடப்படுகிறது...", chatCTA: "ஜோதிடரிடம் பேசுங்கள் — முதல் அரட்டை இலவசம்", excellent: "சிறப்பு", veryGood: "மிக நல்லது", good: "நல்லது", average: "சராசரி", needsImprovement: "மேம்பட வேண்டும்",
+      navHome: "Home", navKundli: "Kundli", navPanchang: "Panchang", navRashifal: "Horoscope", navChat: "Chat",
+      doAgain: "மீண்டும் செய்யுங்கள்", downloadPdf: "PDF பதிவிறக்கம்", goodTitle: "எது நல்லது", careTitle: "எதில் கவனம் தேவை", doshaTitle: "Dosha, நீக்கம்", nextStepTitle: "இன்று ஒரு படி", kootaTitle: "முழு 8-koota விவரங்கள்",
+      worryOptional: "கவலையை தேர்ந்தெடுப்பது விருப்பம் — அது இல்லாமலும் match செய்யலாம்.", loginTitle: "முதலில் தெரிந்துகொள்வது நல்லது", loginCta: "Login",
+      cancelledBadge: "நீங்கியது", presentBadge: "உள்ளது", noDoshaBadge: "Dosha இல்லை",
+      goWallet: "Wallet இல் Recharge செய்யுங்கள்", loginMethods: "Google • Email • Phone OTP",
     },
     kn: {
-      title: "ಕುಂಡಲಿ ಹೊಂದಾಣಿಕೆ", subtitle: "ನಿಮ್ಮ ಮತ್ತು ನಿಮ್ಮ ಸಂಗಾತಿಯ ಕುಂಡಲಿಗಳನ್ನು ಹೊಂದಿಸಿ", boy: "ವರನ ವಿವರಗಳು", girl: "ವಧುವಿನ ವಿವರಗಳು", name: "ಪೂರ್ಣ ಹೆಸರು", dob: "ಜನ್ಮ ದಿನಾಂಕ", time: "ಜನ್ಮ ಸಮಯ", place: "ಜನ್ಮ ಸ್ಥಳ", matchBtn: "ಕುಂಡಲಿ ಹೊಂದಿಸಿ", loading: "ಹೊಂದಾಣಿಕೆ ನಡೆಯುತ್ತಿದೆ...", resultTitle: "ಹೊಂದಾಣಿಕೆ ಫಲಿತಾಂಶ", score: "ಹೊಂದಾಣಿಕೆ ಅಂಕ", findingLoc: "ಸ್ಥಳ ಹುಡುಕಲಾಗುತ್ತಿದೆ...", chatCTA: "ಜ್ಯೋತಿಷಿಯೊಂದಿಗೆ ಮಾತನಾಡಿ — ಮೊದಲ ಚಾಟ್ ಉಚಿತ", excellent: "ಅತ್ಯುತ್ತಮ", veryGood: "ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ", good: "ಚೆನ್ನಾಗಿದೆ", average: "ಸರಾಸರಿ", needsImprovement: "ಸುಧಾರಣೆ ಬೇಕು"
+      title: "ಕುಂಡಲಿ ಹೊಂದಾಣಿಕೆ", subtitle: "ನಿಮ್ಮ ಮತ್ತು ನಿಮ್ಮ ಸಂಗಾತಿಯ ಕುಂಡಲಿಗಳನ್ನು ಹೊಂದಿಸಿ", boy: "ವರನ ವಿವರಗಳು", girl: "ವಧುವಿನ ವಿವರಗಳು", name: "ಪೂರ್ಣ ಹೆಸರು", dob: "ಜನ್ಮ ದಿನಾಂಕ", time: "ಜನ್ಮ ಸಮಯ", place: "ಜನ್ಮ ಸ್ಥಳ", matchBtn: "ಕುಂಡಲಿ ಹೊಂದಿಸಿ", loading: "ಹೊಂದಾಣಿಕೆ ನಡೆಯುತ್ತಿದೆ...", resultTitle: "ಹೊಂದಾಣಿಕೆ ಫಲಿತಾಂಶ", score: "ಹೊಂದಾಣಿಕೆ ಅಂಕ", findingLoc: "ಸ್ಥಳ ಹುಡುಕಲಾಗುತ್ತಿದೆ...", chatCTA: "ಜ್ಯೋತಿಷಿಯೊಂದಿಗೆ ಮಾತನಾಡಿ — ಮೊದಲ ಚಾಟ್ ಉಚಿತ", excellent: "ಅತ್ಯುತ್ತಮ", veryGood: "ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ", good: "ಚೆನ್ನಾಗಿದೆ", average: "ಸರಾಸರಿ", needsImprovement: "ಸುಧಾರಣೆ ಬೇಕು",
+      navHome: "Home", navKundli: "Kundli", navPanchang: "Panchang", navRashifal: "Horoscope", navChat: "Chat",
+      doAgain: "ಮತ್ತೆ ಮಾಡಿ", downloadPdf: "PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ", goodTitle: "ಯಾವುದು ಚೆನ್ನಾಗಿದೆ", careTitle: "ಯಾವುದಕ್ಕೆ ಕಾಳಜಿ ಬೇಕು", doshaTitle: "Dosha, ರದ್ದು", nextStepTitle: "ಇಂದು ಒಂದು ಹೆಜ್ಜೆ", kootaTitle: "ಪೂರ್ಣ 8-koota ವಿವರಗಳು",
+      worryOptional: "ಚಿಂತೆ ಆಯ್ಕೆ ಮಾಡುವುದು ಐಚ್ಛಿಕ — ಅದಿಲ್ಲದೆಯೂ match ಮಾಡಬಹುದು.", loginTitle: "ಮೊದಲು ತಿಳಿದುಕೊಳ್ಳುವುದು ಒಳ್ಳೆಯದು", loginCta: "Login",
+      cancelledBadge: "ರದ್ದಾಗಿದೆ", presentBadge: "ಇದೆ", noDoshaBadge: "Dosha ಇಲ್ಲ",
+      goWallet: "Wallet ನಲ್ಲಿ Recharge ಮಾಡಿ", loginMethods: "Google • Email • Phone OTP",
     },
     bn: {
-      title: "কুণ্ডলী মিলন", subtitle: "আপনার ও সঙ্গীর কুণ্ডলী মেলান", boy: "বরের বিবরণ", girl: "কনের বিবরণ", name: "পুরো নাম", dob: "জন্ম তারিখ", time: "জন্ম সময়", place: "জন্মস্থান", matchBtn: "কুণ্ডলী মেলান", loading: "মিলন চলছে...", resultTitle: "মিলন ফলাফল", score: "মিলন নম্বর", findingLoc: "স্থান খোঁজা হচ্ছে...", chatCTA: "জ্যোতিষীর সাথে কথা বলুন — প্রথম চ্যাট ফ্রি", excellent: "চমৎকার", veryGood: "খুব ভালো", good: "ভালো", average: "গড়", needsImprovement: "উন্নতি দরকার"
+      title: "কুণ্ডলী মিলন", subtitle: "আপনার ও সঙ্গীর কুণ্ডলী মেলান", boy: "বরের বিবরণ", girl: "কনের বিবরণ", name: "পুরো নাম", dob: "জন্ম তারিখ", time: "জন্ম সময়", place: "জন্মস্থান", matchBtn: "কুণ্ডলী মেলান", loading: "মিলন চলছে...", resultTitle: "মিলন ফলাফল", score: "মিলন নম্বর", findingLoc: "স্থান খোঁজা হচ্ছে...", chatCTA: "জ্যোতিষীর সাথে কথা বলুন — প্রথম চ্যাট ফ্রি", excellent: "চমৎকার", veryGood: "খুব ভালো", good: "ভালো", average: "গড়", needsImprovement: "উন্নতি দরকার",
+      navHome: "Home", navKundli: "Kundli", navPanchang: "Panchang", navRashifal: "Horoscope", navChat: "Chat",
+      doAgain: "আবার করুন", downloadPdf: "PDF ডাউনলোড করুন", goodTitle: "কী ভালো", careTitle: "কীসে যত্ন দরকার", doshaTitle: "Dosha ও বাতিল", nextStepTitle: "আজকের একটি ধাপ", kootaTitle: "সম্পূর্ণ 8-koota বিবরণ",
+      worryOptional: "চিন্তা বেছে নেওয়া ঐচ্ছিক — তা ছাড়াও match করতে পারেন।", loginTitle: "আগে জেনে রাখা ভালো", loginCta: "Login",
+      cancelledBadge: "বাতিল হয়েছে", presentBadge: "আছে", noDoshaBadge: "কোনো dosha নেই",
+      goWallet: "Wallet-এ Recharge করুন", loginMethods: "Google • Email • Phone OTP",
     },
     mr: {
-      title: "कुंडली मिलन", subtitle: "तुमची आणि जोडीदाराची कुंडली जुळवा", boy: "वराचे तपशील", girl: "वधूचे तपशील", name: "पूर्ण नाव", dob: "जन्म तारीख", time: "जन्म वेळ", place: "जन्म ठिकाण", matchBtn: "कुंडली जुळवा", loading: "मिलन सुरू आहे...", resultTitle: "मिलन निकाल", score: "मिलन गुण", findingLoc: "ठिकाण शोधत आहे...", chatCTA: "ज्योतिषाशी बोला — पहिली चॅट मोफत", excellent: "उत्तम", veryGood: "खूप चांगले", good: "चांगले", average: "सरासरी", needsImprovement: "सुधारणा हवी"
+      title: "कुंडली मिलन", subtitle: "तुमची आणि जोडीदाराची कुंडली जुळवा", boy: "वराचे तपशील", girl: "वधूचे तपशील", name: "पूर्ण नाव", dob: "जन्म तारीख", time: "जन्म वेळ", place: "जन्म ठिकाण", matchBtn: "कुंडली जुळवा", loading: "मिलन सुरू आहे...", resultTitle: "मिलन निकाल", score: "मिलन गुण", findingLoc: "ठिकाण शोधत आहे...", chatCTA: "ज्योतिषाशी बोला — पहिली चॅट मोफत", excellent: "उत्तम", veryGood: "खूप चांगले", good: "चांगले", average: "सरासरी", needsImprovement: "सुधारणा हवी",
+      navHome: "Home", navKundli: "Kundli", navPanchang: "Panchang", navRashifal: "Horoscope", navChat: "Chat",
+      doAgain: "पुन्हा करा", downloadPdf: "PDF डाउनलोड करा", goodTitle: "काय चांगले आहे", careTitle: "कशाची काळजी घ्यायची आहे", doshaTitle: "Dosha आणि रद्द होणे", nextStepTitle: "आजची एक पायरी", kootaTitle: "पूर्ण 8-koota तपशील",
+      worryOptional: "चिंता निवडणे ऐच्छिक आहे — त्याशिवायही match करू शकता.", loginTitle: "आधी जाणून घेणे चांगले", loginCta: "Login",
+      cancelledBadge: "रद्द झाले", presentBadge: "आहे", noDoshaBadge: "Dosha नाही",
+      goWallet: "Wallet मध्ये Recharge करा", loginMethods: "Google • Email • Phone OTP",
     },
     gu: {
-      title: "કુંડળી મિલન", subtitle: "તમારી અને જીવનસાથીની કુંડળી મેળવો", boy: "વરની વિગતો", girl: "વધૂની વિગતો", name: "પૂરું નામ", dob: "જન્મ તારીખ", time: "જન્મ સમય", place: "જન્મ સ્થળ", matchBtn: "કુંડળી મેળવો", loading: "મિલન થઈ રહ્યું છે...", resultTitle: "મિલન પરિણામ", score: "મિલન સ્કોર", findingLoc: "સ્થળ શોધી રહ્યા છીએ...", chatCTA: "જ્યોતિષી સાથે વાત કરો — પ્રથમ ચેટ મફત", excellent: "ઉત્તમ", veryGood: "ખૂબ સારું", good: "સારું", average: "સરેરાશ", needsImprovement: "સુધારો જરૂરી"
+      title: "કુંડળી મિલન", subtitle: "તમારી અને જીવનસાથીની કુંડળી મેળવો", boy: "વરની વિગતો", girl: "વધૂની વિગતો", name: "પૂરું નામ", dob: "જન્મ તારીખ", time: "જન્મ સમય", place: "જન્મ સ્થળ", matchBtn: "કુંડળી મેળવો", loading: "મિલન થઈ રહ્યું છે...", resultTitle: "મિલન પરિણામ", score: "મિલન સ્કોર", findingLoc: "સ્થળ શોધી રહ્યા છીએ...", chatCTA: "જ્યોતિષી સાથે વાત કરો — પ્રથમ ચેટ મફત", excellent: "ઉત્તમ", veryGood: "ખૂબ સારું", good: "સારું", average: "સરેરાશ", needsImprovement: "સુધારો જરૂરી",
+      navHome: "Home", navKundli: "Kundli", navPanchang: "Panchang", navRashifal: "Horoscope", navChat: "Chat",
+      doAgain: "ફરી કરો", downloadPdf: "PDF ડાઉનલોડ કરો", goodTitle: "શું સારું છે", careTitle: "શાની કાળજી જોઈએ છે", doshaTitle: "Dosha અને રદ", nextStepTitle: "આજે એક પગલું", kootaTitle: "સંપૂર્ણ 8-koota વિગતો",
+      worryOptional: "ચિંતા પસંદ કરવી વૈકલ્પિક છે — તેના વિના પણ match કરી શકો છો.", loginTitle: "પહેલા જાણવું સારું", loginCta: "Login",
+      cancelledBadge: "રદ થયું", presentBadge: "છે", noDoshaBadge: "Dosha નથી",
+      goWallet: "Wallet માં Recharge કરો", loginMethods: "Google • Email • Phone OTP",
     },
     ml: {
-      title: "കുണ്ഡലി പൊരുത്തം", subtitle: "നിങ്ങളുടെയും പങ്കാളിയുടെയും കുണ്ഡലികൾ പൊരുത്തപ്പെടുത്തൂ", boy: "വരന്റെ വിവരങ്ങൾ", girl: "വധുവിന്റെ വിവരങ്ങൾ", name: "മുഴുവൻ പേര്", dob: "ജനന തീയതി", time: "ജനന സമയം", place: "ജനന സ്ഥലം", matchBtn: "കുണ്ഡലി പൊരുത്തപ്പെടുത്തൂ", loading: "പൊരുത്തം നോക്കുന്നു...", resultTitle: "പൊരുത്ത ഫലം", score: "പൊരുത്ത സ്കോർ", findingLoc: "സ്ഥലം തിരയുന്നു...", chatCTA: "ജ്യോതിഷിയുമായി സംസാരിക്കൂ — ആദ്യ ചാറ്റ് സൗജന്യം", excellent: "മികച്ചത്", veryGood: "വളരെ നല്ലത്", good: "നല്ലത്", average: "ശരാശരി", needsImprovement: "മെച്ചപ്പെടണം"
+      title: "കുണ്ഡലി പൊരുത്തം", subtitle: "നിങ്ങളുടെയും പങ്കാളിയുടെയും കുണ്ഡലികൾ പൊരുത്തപ്പെടുത്തൂ", boy: "വരന്റെ വിവരങ്ങൾ", girl: "വധുവിന്റെ വിവരങ്ങൾ", name: "മുഴുവൻ പേര്", dob: "ജനന തീയതി", time: "ജനന സമയം", place: "ജനന സ്ഥലം", matchBtn: "കുണ്ഡലി പൊരുത്തപ്പെടുത്തൂ", loading: "പൊരുത്തം നോക്കുന്നു...", resultTitle: "പൊരുത്ത ഫലം", score: "പൊരുത്ത സ്കോർ", findingLoc: "സ്ഥലം തിരയുന്നു...", chatCTA: "ജ്യോതിഷിയുമായി സംസാരിക്കൂ — ആദ്യ ചാറ്റ് സൗജന്യം", excellent: "മികച്ചത്", veryGood: "വളരെ നല്ലത്", good: "നല്ലത്", average: "ശരാശരി", needsImprovement: "മെച്ചപ്പെടണം",
+      navHome: "Home", navKundli: "Kundli", navPanchang: "Panchang", navRashifal: "Horoscope", navChat: "Chat",
+      doAgain: "വീണ്ടും ചെയ്യൂ", downloadPdf: "PDF ഡൗൺലോഡ് ചെയ്യൂ", goodTitle: "എന്താണ് നല്ലത്", careTitle: "എന്തിന് ശ്രദ്ധ വേണം", doshaTitle: "Dosha, റദ്ദ്", nextStepTitle: "ഇന്ന് ഒരു ചുവട്", kootaTitle: "മുഴുവൻ 8-koota വിശദാംശങ്ങൾ",
+      worryOptional: "വിഷമം തിരഞ്ഞെടുക്കുന്നത് ഓപ്ഷണൽ ആണ് — അതില്ലാതെയും match ചെയ്യാം.", loginTitle: "ആദ്യം അറിയുന്നത് നല്ലത്", loginCta: "Login",
+      cancelledBadge: "റദ്ദ് ആയി", presentBadge: "ഉണ്ട്", noDoshaBadge: "Dosha ഇല്ല",
+      goWallet: "Wallet ൽ Recharge ചെയ്യൂ", loginMethods: "Google • Email • Phone OTP",
     },
   };
   return ui[lang]?.[key] || ui["en"][key] || ui["hi"][key] || "";
@@ -352,7 +396,7 @@ export default function MatchingClient() {
   // editable draft ke roop me jaati hain, user ki bhasha me. Never auto-sent.
   const handleChatNow = () => {
     if (!result) return;
-    const labelKey = MATCH_LABEL_KEY[result.label];
+    const labelKey = MATCH_LABEL_KEY[displayLabel];
     const summaryText = buildChatSummary(
       "matching",
       {
@@ -361,7 +405,7 @@ export default function MatchingClient() {
         boyDob,
         girlDob,
         worry: worry ? worryLabel(worry, lang) : undefined,
-        totalScore: result.totalScore,
+        totalScore: displayScore,
         label: labelKey ? t(labelKey) : result.label,
         doshaNotes: result.messages?.doshaNotes,
         details: Array.isArray(result.details)
@@ -384,6 +428,25 @@ export default function MatchingClient() {
 
   // Result helpers — order: reassurance → score → GOOD → CARE → dosha → 1 step → chat
   const details = Array.isArray(result?.details) ? result.details : [];
+  // Score guard (SANNI, 2026-12-05): the number in the circle must ALWAYS
+  // show — never a bare "/ 36". If the API ever sends no usable score,
+  // rebuild it from the 8 koota scores (they always add up to /36).
+  const displayScore: number = (() => {
+    if (typeof result?.totalScore === "number" && Number.isFinite(result.totalScore))
+      return Math.min(36, Math.max(0, result.totalScore));
+    const sum = details.reduce((a: number, d: any) => a + (Number(d?.score) || 0), 0);
+    return Math.min(36, Math.max(0, sum));
+  })();
+  // Label guard: if the API label is ever missing, derive it from the
+  // score with the same bands the API uses — the band word must never
+  // disappear either.
+  const displayLabel: string = result?.label || (
+    displayScore >= 32 ? "excellent"
+      : displayScore >= 25 ? "very-good"
+        : displayScore >= 18 ? "good"
+          : displayScore >= 12 ? "average"
+            : "needs-improvement"
+  );
   const weakestKoota: string | null = (() => {
     let w: any = null;
     for (const d of details) {
@@ -433,7 +496,7 @@ export default function MatchingClient() {
   };
 
   return (
-    <main className={`min-h-[100dvh] w-full pb-36 ${pageClass} font-sans`}>
+    <main id="matching-page-root" className={`min-h-[100dvh] w-full pb-36 ${pageClass} font-sans`}>
       {/* Full-screen width, homepage jaisi — pehle max-w-4xl narrow tha. */}
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-4 space-y-5">
 
@@ -441,7 +504,7 @@ export default function MatchingClient() {
             /{lang}, /{lang}/kundli, /{lang}/panchang locale routes hain;
             /daily aur /chat middleware MAIN_ROUTES hain. /en/settings jaisi
             404 links yahan nahi hain. */}
-        <nav className={`flex flex-wrap items-center gap-1 rounded-2xl border p-2 text-[13px] font-bold ${cardClass}`}>
+        <nav className={`flex flex-wrap items-center gap-1 rounded-2xl border p-2 text-[13px] font-bold no-print ${cardClass}`}>
           <Link href={`/${lang}`} className="rounded-xl px-3 py-2 hover:bg-[#ff6b00]/10 text-[#ff6b00]">{t("navHome")}</Link>
           <span className={isDark ? "text-slate-600" : "text-gray-300"}>|</span>
           <Link href={`/${lang}/kundli`} className="rounded-xl px-3 py-2 hover:bg-[#ff6b00]/10">{t("navKundli")}</Link>
@@ -454,7 +517,7 @@ export default function MatchingClient() {
         </nav>
 
         {/* HEADER — look unchanged */}
-        <header className={`flex items-center gap-3 rounded-2xl border p-4 ${cardClass}`}>
+        <header className={`flex items-center gap-3 rounded-2xl border p-4 no-print ${cardClass}`}>
           <Link href={`/${lang}`} className={`rounded-xl p-2.5 ${isDark ? "bg-[#0A0F19] text-slate-300" : "bg-orange-50 text-[#ff6b00]"}`}>
             <ArrowLeft size={20} />
           </Link>
@@ -576,23 +639,33 @@ export default function MatchingClient() {
           /* RESULT SCREEN — order: reassurance → score → GOOD → CARE → dosha
              (cancellation FIRST) → ONE next step → chat button → below fold:
              8-koota table, Download PDF, Do again. */
-          <div ref={resultRef} className="space-y-5">
+          <div ref={resultRef} id="matching-result" className="space-y-5">
             <div className={`p-6 sm:p-8 rounded-[1.5rem] border text-center animate-in fade-in slide-in-from-bottom-4 ${cardClass}`}>
               <h2 className="text-xl font-black text-[#ff6b00] mb-4">{t("resultTitle")}</h2>
 
               {/* (1) One-line reassurance */}
               <p className={`text-[14.5px] font-bold leading-relaxed mb-6 ${isDark ? "text-slate-200" : "text-gray-800"}`}>
-                {reassuranceForScore(result.totalScore, lang)}
+                {reassuranceForScore(displayScore, lang)}
               </p>
 
               {/* (2) Score big + words */}
               <div className="flex flex-col items-center justify-center mb-6">
                 <div className="w-32 h-32 rounded-full border-4 border-[#ff6b00] flex items-center justify-center flex-col mb-4 shadow-[0_0_20px_rgba(255,107,0,0.3)]">
-                  <span className="text-4xl font-black text-slate-800 dark:text-white">{result.totalScore}</span>
+                  {/* Circle number — SANNI, 2026-12-05, 22:13 screenshot:
+                      number DOM me tha (PDF me "28" dikha) par screen par
+                      GAYAB tha. Wajah: `dark:text-white` — Tailwind v4 me
+                      `dark:` OS ke prefers-color-scheme se chalta hai, app
+                      ke `theme` (isDark) se nahi. Raat ko phone dark mode
+                      me tha par app theme light thi, to number safed
+                      (white-on-white) ho gaya aur "/ 36" (jo `dark:` use
+                      nahi karta) dikhta raha. Isiliye number ka rang bhi
+                      baaki screen ki tarah isDark se lo — `dark:` yahan
+                      kabhi mat lagao. */}
+                  <span className={`text-4xl font-black ${isDark ? "text-white" : "text-slate-800"}`}>{displayScore}</span>
                   <span className="text-[12px] font-bold text-gray-500 uppercase tracking-widest">/ 36</span>
                 </div>
                 <p className="text-xl font-black text-green-500 uppercase tracking-wide">
-                  {MATCH_LABEL_KEY[result.label] ? t(MATCH_LABEL_KEY[result.label]) : (result.label || "")}
+                  {t(MATCH_LABEL_KEY[displayLabel])}
                 </p>
                 <p className={`mt-1 text-[12.5px] font-bold ${isDark ? "text-slate-400" : "text-gray-500"}`}>{scoreNote(lang)}</p>
                 {result.boy?.rashi && result.girl?.rashi && (
@@ -696,6 +769,13 @@ export default function MatchingClient() {
                 <Download size={18} /> {t("downloadPdf")}
               </button>
             </div>
+
+            {/* PDF branding — #matching-result ke ANDAR, isliye html2pdf
+                PDF aur window.print() dono me aata hai (print CSS sirf
+                #matching-result dikhata hai). Screen par halki line. */}
+            <p className="text-center text-xs text-gray-500 pt-2">
+              {matchingPdfCredit(lang)}
+            </p>
           </div>
         )}
 

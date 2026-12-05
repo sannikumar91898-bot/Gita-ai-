@@ -16,16 +16,16 @@ declare global {
 // 🔥 10 Language Translation Helper
 const getUIText = (lang: string, key: string) => {
   const ui: Record<string, Record<string, string>> = {
-    hi: { title: "मेरा वॉलेट", total: "कुल बैलेंस", secured: "सुरक्षित", choose: "दक्षिणा चुनें", bonus: "10% एक्स्ट्रा बोनस", noBonus: "कोई बोनस नहीं", totalDakshina: "कुल दक्षिणा", pay: "₹X दक्षिणा दें", processing: "प्रोसेस हो रहा है...", verifying: "पेमेंट वेरिफाई हो रहा है...", recovering: "पेमेंट रिकवर हो रहा है...", success: "दक्षिणा सफल! बैलेंस अपडेट हो गया है।", failMsg: "पेमेंट वेरिफाई नहीं हो पाया। कृपया 1 मिनट बाद रिफ्रेश करें, पैसा सुरक्षित है।", securePay: "100% सुरक्षित भुगतान • UPI / कार्ड", sticky: "ज्योतिषी • 24x7 उपलब्ध", stickySub: "अभी बात करें — पहली चैट FREE", chat: "चैट", history: "लेन-देन इतिहास", showHistory: "लेन-देन इतिहास देखें", hideHistory: "इतिहास छिपाएँ", noHistory: "अभी कोई लेन-देन नहीं है। आपका रिचार्ज और कटौती यहाँ दिखेगी।", loginHistory: "लेन-देन इतिहास देखने के लिए लॉगिन करें।", login: "लॉगिन करें", balanceAfter: "बैलेंस", recharge: "रिचार्ज", kundli: "कुंडली", matching: "कुंडली मिलान", palmistry: "हस्तरेखा", faceReading: "चेहरा वाचन", freeLeftTitle: "मुफ्त जनरेशन बाकी — हर टूल पर 2 फ्री", bonusOn51: "₹51+ पर 10% बोनस", limitTitle: "आपकी 2 फ्री {tool} पूरी हो गईं", limitSub: "आगे बढ़ने के लिए रिचार्ज करें — रिचार्ज होते ही आप वापस उसी टूल पर पहुँच जाएँगे।", backToTool: "{tool} पर वापस जाएँ", returnTitle: "रिचार्ज हो गया! अब {tool} पर वापस चलते हैं", returnNow: "अभी {tool} पर जाएँ", returningIn: "{s} सेकंड में अपने आप वापस ले जाया जाएगा…", dakshinaTitle: "🙏 गुरु दक्षिणा", dakshinaSub: "भविष्यवाणी सच हुई या काम बन गया? श्रद्धा से कोई भी राशि दें — कोई सीमा नहीं।", dakshinaCustom: "अपनी राशि लिखें (₹)", dakshinaInvalid: "कृपया ₹1 से ₹1,00,000 के बीच की राशि लिखें।", autoTitle: "🔁 Auto Recharge", autoSub: "Balance ₹2 से कम होते ही अपने आप रिचार्ज — बार-बार रिचार्ज करना याद नहीं रखना पड़ेगा।", autoOff: "अभी बंद है (default)। सिर्फ वॉलेट रिचार्ज के लिए ON कर सकते हैं।", autoOn: "ON है — बैलेंस ₹2 से कम होते ही ₹{amt} का रिचार्ज होगा।", autoAmount: "हर बार कितना रिचार्ज हो", autoCap: "महीने में ज़्यादा से ज़्यादा ₹500 ही कटेगा — इससे ज़्यादा कभी नहीं।", autoRbi: "RBI नियम: पहले OTP से आपकी permission, हर debit से 24 घंटे पहले notice, और 1 tap में बंद।", autoMandatePending: "Mandate pending — OTP से permission अभी बाकी है। Permission के बिना एक रुपया भी नहीं कटेगा।", autoTurnOn: "Auto Recharge ON करें", autoTurnOff: "Auto Recharge बंद करें (1 tap)", autoSaved: "Setting save हो गई।", autoLogin: "Auto Recharge के लिए लॉगिन करें।", autoNotReady: "Setting अभी save नहीं हो रही — थोड़ी देर बाद try करें।", autoDakshinaNote: "गुरु दक्षिणा पर auto-pay कभी नहीं लगता — वो हमेशा आप खुद, अपनी मर्ज़ी से देते हैं।" },
-    hinglish: { title: "My Wallet", total: "Total Balance", secured: "Secured", choose: "Choose Dakshina", bonus: "10% Extra Bonus", noBonus: "No Bonus", totalDakshina: "Total Dakshina", pay: "Pay ₹X Dakshina", processing: "Processing...", verifying: "Verifying payment...", recovering: "Recovering payment...", success: "Dakshina successful! Balance updated.", failMsg: "Payment verify failed. Please refresh after 1 min, money is safe.", securePay: "100% Secure Payments • UPI / Card", sticky: "Astrologer • 24x7 Available", stickySub: "Talk Now — First Chat FREE", chat: "Chat", history: "Transaction History", showHistory: "Show transaction history", hideHistory: "Hide transaction history", noHistory: "No transactions yet. Your recharges and deductions will show here.", loginHistory: "Login to see your transaction history.", login: "Login", balanceAfter: "Balance", recharge: "Recharge", kundli: "Kundli", matching: "Kundli Matching", palmistry: "Palmistry", faceReading: "Face Reading", freeLeftTitle: "Free Generations Left — 2 free per tool", bonusOn51: "10% bonus on ₹51+", limitTitle: "Aapki 2 free {tool} poori ho gayi", limitSub: "Aage badhne ke liye recharge karein — recharge hote hi aap wapas usi tool par pahunch jayenge.", backToTool: "{tool} par wapas jayein", returnTitle: "Recharge ho gaya! Ab {tool} par wapas chalte hain", returnNow: "Abhi {tool} par jayein", returningIn: "{s} second mein apne aap wapas le jaya jayega…", dakshinaTitle: "🙏 Guru Dakshina", dakshinaSub: "Prediction sach hui ya kaam ban gaya? Shraddha se koi bhi amount dein — koi limit nahi.", dakshinaCustom: "Apni amount likhein (₹)", dakshinaInvalid: "Kripya ₹1 se ₹1,00,000 ke beech ki amount likhein.", autoTitle: "🔁 Auto Recharge", autoSub: "Balance ₹2 se kam hote hi apne aap recharge — baar-baar recharge karna yaad nahi rakhna padega.", autoOff: "Abhi band hai (default). Sirf wallet recharge ke liye ON kar sakte hain.", autoOn: "ON hai — balance ₹2 se kam hote hi ₹{amt} ka recharge hoga.", autoAmount: "Har baar kitna recharge ho", autoCap: "Mahine me zyada se zyada ₹500 hi katega — isse zyada kabhi nahi.", autoRbi: "RBI niyam: pehle OTP se aapki permission, har debit se 24 ghante pehle notice, aur 1 tap me band.", autoMandatePending: "Mandate pending — OTP se permission abhi baaki hai. Permission ke bina ek rupaya bhi nahi katega.", autoTurnOn: "Auto Recharge ON karein", autoTurnOff: "Auto Recharge band karein (1 tap)", autoSaved: "Setting save ho gayi.", autoLogin: "Auto Recharge ke liye login karein.", autoNotReady: "Setting abhi save nahi ho rahi — thodi der baad try karein.", autoDakshinaNote: "Guru Dakshina par auto-pay kabhi nahi lagta — wo hamesha aap khud, apni marzi se dete hain." },
-    en: { title: "My Wallet", total: "Total Balance", secured: "Secured", choose: "Choose Dakshina", bonus: "10% Extra Bonus", noBonus: "No Bonus", totalDakshina: "Total Dakshina", pay: "Pay ₹X Dakshina", processing: "Processing...", verifying: "Verifying payment...", recovering: "Recovering payment...", success: "Dakshina successful! Balance updated.", failMsg: "Payment verify failed. Please refresh after 1 min, money is safe.", securePay: "100% Secure Payments • UPI / Card", sticky: "Astrologer • 24x7 Available", stickySub: "Talk Now — First Chat FREE", chat: "Chat", history: "Transaction History", showHistory: "Show transaction history", hideHistory: "Hide transaction history", noHistory: "No transactions yet. Your recharges and deductions will show here.", loginHistory: "Login to see your transaction history.", login: "Login", balanceAfter: "Balance", recharge: "Recharge", kundli: "Kundli", matching: "Kundli Matching", palmistry: "Palmistry", faceReading: "Face Reading", freeLeftTitle: "Free Generations Left — 2 free per tool", bonusOn51: "10% bonus on ₹51+", limitTitle: "Your 2 free {tool} are done", limitSub: "Recharge to continue — right after recharge we will take you back to the same tool.", backToTool: "Back to {tool}", returnTitle: "Recharge done! Taking you back to {tool}", returnNow: "Go to {tool} now", returningIn: "Taking you back automatically in {s} seconds…", dakshinaTitle: "🙏 Guru Dakshina", dakshinaSub: "Did a prediction come true or your work get done? Give any amount with gratitude — no limit.", dakshinaCustom: "Enter your amount (₹)", dakshinaInvalid: "Please enter an amount between ₹1 and ₹1,00,000.", autoTitle: "🔁 Auto Recharge", autoSub: "Auto-recharge when balance falls below ₹2 — no need to remember to recharge.", autoOff: "Currently off (default). You can turn it on for wallet recharge only.", autoOn: "On — when balance falls below ₹2, a ₹{amt} recharge will happen.", autoAmount: "Recharge amount each time", autoCap: "Maximum ₹500 per month — never more than that.", autoRbi: "RBI rules: OTP permission first, 24-hour notice before every debit, and 1-tap cancel.", autoMandatePending: "Mandate pending — OTP permission is still needed. Not a single rupee will be deducted without it.", autoTurnOn: "Turn on Auto Recharge", autoTurnOff: "Turn off Auto Recharge (1 tap)", autoSaved: "Setting saved.", autoLogin: "Login to use Auto Recharge.", autoNotReady: "Setting could not be saved right now — please try again later.", autoDakshinaNote: "Auto-pay never applies to Guru Dakshina — that is always given by you, manually, whenever you wish." },
-    te: { title: "నా వాలెట్", total: "మొత్తం నిల్వ", secured: "సురక్షితం", choose: "దక్షిణ ఎంచుకోండి", bonus: "10% అదనపు బోనస్", noBonus: "బోనస్ లేదు", totalDakshina: "మొత్తం దక్షిణ", pay: "₹X దక్షిణ చెల్లించండి", processing: "ప్రాసెస్ అవుతోంది...", verifying: "చెల్లింపు ధృవీకరిస్తోంది...", recovering: "చెల్లింపు రికవరీ అవుతోంది...", success: "దక్షిణ విజయవంతం! బ్యాలెన్స్ అప్‌డేట్ అయింది.", failMsg: "చెల్లింపు ధృవీకరణ విఫలమైంది. దయచేసి 1 నిమిషం తర్వాత రిఫ్రెష్ చేయండి, డబ్బు సురక్షితం.", securePay: "100% సురక్షిత చెల్లింపులు • UPI / కార్డ్", sticky: "జ్యోతిష్యుడు • 24x7 అందుబాటులో", stickySub: "ఇప్పుడే మాట్లాడండి — మొదటి చాట్ ఉచితం", chat: "చాట్" },
-    ta: { title: "எனது பணப்பை", total: "மொத்த இருப்பு", secured: "பாதுகாப்பானது", choose: "தட்சிணை தேர்ந்தெடுக்கவும்", bonus: "10% கூடுதல் போனஸ்", noBonus: "போனஸ் இல்லை", totalDakshina: "மொத்த தட்சிணை", pay: "₹X தட்சிணை செலுத்துங்கள்", processing: "செயலாக்கப்படுகிறது...", verifying: "பணம் சரிபார்க்கப்படுகிறது...", recovering: "பணம் மீட்டெடுக்கப்படுகிறது...", success: "தட்சிணை வெற்றி! இருப்பு புதுப்பிக்கப்பட்டது.", failMsg: "பணம் சரிபார்க்க முடியவில்லை. 1 நிமிடம் கழித்து புதுப்பிக்கவும், பணம் பாதுகாப்பானது.", securePay: "100% பாதுகாப்பான பணம் • UPI / கார்டு", sticky: "ஜோதிடர் • 24x7 கிடைக்கும்", stickySub: "இப்போது பேசுங்கள் — முதல் அரட்டை இலவசம்", chat: "அரட்டை" },
-    kn: { title: "ನನ್ನ ವಾಲೆಟ್", total: "ಒಟ್ಟು ಬಾಕಿ", secured: "ಸುರಕ್ಷಿತ", choose: "ದಕ್ಷಿಣೆ ಆಯ್ಕೆಮಾಡಿ", bonus: "10% ಹೆಚ್ಚುವರಿ ಬೋನಸ್", noBonus: "ಬೋನಸ್ ಇಲ್ಲ", totalDakshina: "ಒಟ್ಟು ದಕ್ಷಿಣೆ", pay: "₹X ದಕ್ಷಿಣೆ ಪಾವತಿಸಿ", processing: "ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿದೆ...", verifying: "ಪಾವತಿ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...", recovering: "ಪಾವತಿ ಮರುಪಡೆಯಲಾಗುತ್ತಿದೆ...", success: "ದಕ್ಷಿಣೆ ಯಶಸ್ವಿ! ಬ್ಯಾಲೆನ್ಸ್ ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ.", failMsg: "ಪಾವತಿ ಪರಿಶೀಲನೆ ವಿಫಲವಾಗಿದೆ. 1 ನಿಮಿಷದ ನಂತರ ರಿಫ್ರೆಶ್ ಮಾಡಿ, ಹಣ ಸುರಕ್ಷಿತವಾಗಿದೆ.", securePay: "100% ಸುರಕ್ಷಿತ ಪಾವತಿಗಳು • UPI / ಕಾರ್ಡ್", sticky: "ಜ್ಯೋತಿಷಿ • 24x7 ಲಭ್ಯವಿದೆ", stickySub: "ಈಗ ಮಾತನಾಡಿ — ಮೊದಲ ಚಾಟ್ ಉಚಿತ", chat: "ಚಾಟ್" },
-    bn: { title: "আমার ওয়ালেট", total: "মোট ব্যালেন্স", secured: "সুরক্ষিত", choose: "দক্ষিণা চয়ন করুন", bonus: "10% অতিরিক্ত বোনাস", noBonus: "কোনো বোনাস নেই", totalDakshina: "মোট দক্ষিণা", pay: "₹X দক্ষিণা দিন", processing: "প্রসেস হচ্ছে...", verifying: "পেমেন্ট যাচাই করা হচ্ছে...", recovering: "পেমেন্ট পুনরুদ্ধার করা হচ্ছে...", success: "দক্ষিণা সফল! ব্যালেন্স আপডেট হয়েছে।", failMsg: "পেমেন্ট যাচাই ব্যর্থ হয়েছে। 1 মিনিট পরে রিফ্রেশ করুন, টাকা নিরাপদ।", securePay: "100% সুরক্ষিত পেমেন্ট • UPI / কার্ড", sticky: "জ্যোতিষী • 24x7 উপলব্ধ", stickySub: "এখনই কথা বলুন — প্রথম চ্যাট ফ্রি", chat: "চ্যাট" },
-    mr: { title: "माझे वॉलेट", total: "एकूण शिल्लक", secured: "सुरक्षित", choose: "दक्षिणा निवडा", bonus: "10% अतिरिक्त बोनस", noBonus: "बोनस नाही", totalDakshina: "एकूण दक्षिणा", pay: "₹X दक्षिणा द्या", processing: "प्रक्रिया सुरू आहे...", verifying: "पेमेंट तपासत आहे...", recovering: "पेमेंट रिकव्हर करत आहे...", success: "दक्षिणा यशस्वी! बॅलन्स अपडेट झाला.", failMsg: "पेमेंट पडताळणी अयशस्वी. 1 मिनिटानंतर रिफ्रेश करा, पैसे सुरक्षित आहेत.", securePay: "100% सुरक्षित पेमेंट • UPI / कार्ड", sticky: "ज्योतिषी • 24x7 उपलब्ध", stickySub: "आता बोला — पहिली चॅट मोफत", chat: "चॅट" },
-    gu: { title: "મારું વોલેટ", total: "કુલ બેલેન્સ", secured: "સુરક્ષિત", choose: "દક્ષિણા પસંદ કરો", bonus: "10% વધારાનું બોનસ", noBonus: "કોઈ બોનસ નથી", totalDakshina: "કુલ દક્ષિણા", pay: "₹X દક્ષિણા આપો", processing: "પ્રોસેસ થઈ રહ્યું છે...", verifying: "પેમેન્ટ ચકાસી રહ્યું છે...", recovering: "પેમેન્ટ રિકવર થઈ રહ્યું છે...", success: "દક્ષિણા સફળ! બેલેન્સ અપડેટ થયું.", failMsg: "પેમેન્ટ ચકાસણી નિષ્ફળ. 1 મિનિટ પછી રિફ્રેશ કરો, પૈસા સુરક્ષિત છે.", securePay: "100% સુરક્ષિત પેમેન્ટ • UPI / કાર્ડ", sticky: "જ્યોતિષી • 24x7 ઉપલબ્ધ", stickySub: "હમણાં વાત કરો — પ્રથમ ચેટ મફત", chat: "ચેટ" },
-    ml: { title: "എന്റെ വാലറ്റ്", total: "മൊത്തം ബാലൻസ്", secured: "സുരക്ഷിതം", choose: "ദക്ഷിണ തിരഞ്ഞെടുക്കുക", bonus: "10% അധിക ബോണസ്", noBonus: "ബോണസ് ഇല്ല", totalDakshina: "മൊത്തം ദക്ഷിണ", pay: "₹X ദക്ഷിണ നൽകുക", processing: "പ്രോസസ്സ് ചെയ്യുന്നു...", verifying: "പേയ്‌മെന്റ് സ്ഥിരീകരിക്കുന്നു...", recovering: "പേയ്‌മെന്റ് വീണ്ടെടുക്കുന്നു...", success: "ദക്ഷിണ വിജയകരം! ബാലൻസ് അപ്‌ഡേറ്റ് ചെയ്തു.", failMsg: "പേയ്‌മെന്റ് സ്ഥിരീകരണം പരാജയപ്പെട്ടു. 1 മിനിറ്റ് കഴിഞ്ഞ് റിഫ്രെഷ് ചെയ്യുക, പണം സുരക്ഷിതമാണ്.", securePay: "100% സുരക്ഷിത പേയ്‌മെന്റുകൾ • UPI / കാർഡ്", sticky: "ജ്യോതിഷി • 24x7 ലഭ്യമാണ്", stickySub: "ഇപ്പോൾ സംസാരിക്കുക — ആദ്യ ചാറ്റ് സൗജന്യം", chat: "ചാറ്റ്" },
+    hi: { title: "मेरा वॉलेट", total: "कुल बैलेंस", secured: "सुरक्षित", choose: "रिचार्ज चुनें", bonus: "10% एक्स्ट्रा बोनस", noBonus: "कोई बोनस नहीं", totalDakshina: "कुल रिचार्ज", pay: "₹X रिचार्ज करें", processing: "प्रोसेस हो रहा है...", verifying: "पेमेंट वेरिफाई हो रहा है...", recovering: "पेमेंट रिकवर हो रहा है...", success: "रिचार्ज सफल! बैलेंस अपडेट हो गया है।", failMsg: "पेमेंट वेरिफाई नहीं हो पाया। कृपया 1 मिनट बाद रिफ्रेश करें, पैसा सुरक्षित है।", securePay: "100% सुरक्षित भुगतान • UPI / कार्ड", sticky: "ज्योतिषी • 24x7 उपलब्ध", stickySub: "अभी बात करें — पहली चैट FREE", chat: "चैट", history: "लेन-देन इतिहास", showHistory: "लेन-देन इतिहास देखें", hideHistory: "इतिहास छिपाएँ", noHistory: "अभी कोई लेन-देन नहीं है। आपका रिचार्ज और कटौती यहाँ दिखेगी।", loginHistory: "लेन-देन इतिहास देखने के लिए लॉगिन करें।", login: "लॉगिन करें", balanceAfter: "बैलेंस", recharge: "रिचार्ज", kundli: "कुंडली", matching: "कुंडली मिलान", palmistry: "हस्तरेखा", faceReading: "चेहरा वाचन", freeLeftTitle: "मुफ्त जनरेशन बाकी — हर टूल पर 2 फ्री", bonusOn51: "₹51+ पर 10% बोनस", limitTitle: "आपकी 2 फ्री {tool} पूरी हो गईं", limitSub: "आगे बढ़ने के लिए रिचार्ज करें — रिचार्ज होते ही आप वापस उसी टूल पर पहुँच जाएँगे।", backToTool: "{tool} पर वापस जाएँ", returnTitle: "रिचार्ज हो गया! अब {tool} पर वापस चलते हैं", returnNow: "अभी {tool} पर जाएँ", returningIn: "{s} सेकंड में अपने आप वापस ले जाया जाएगा…", dakshinaTitle: "🙏 गुरु दक्षिणा — शुद्ध दान", dakshinaSub: "भविष्यवाणी सच हुई या काम बन गया? श्रद्धा से कोई भी राशि दें — ₹1 से ₹1,00,000 तक।", dakshinaCustom: "अपनी राशि लिखें (₹)", dakshinaInvalid: "कृपया ₹1 से ₹1,00,000 के बीच की राशि लिखें।", autoTitle: "🔁 Auto Recharge", autoSub: "Balance ₹2 से कम होते ही अपने आप रिचार्ज — बार-बार रिचार्ज करना याद नहीं रखना पड़ेगा।", autoOff: "अभी बंद है (default)। सिर्फ वॉलेट रिचार्ज के लिए ON कर सकते हैं।", autoOn: "ON है — बैलेंस ₹2 से कम होते ही ₹{amt} का रिचार्ज होगा।", autoAmount: "हर बार कितना रिचार्ज हो", autoCap: "महीने में ज़्यादा से ज़्यादा ₹500 ही कटेगा — इससे ज़्यादा कभी नहीं।", autoRbi: "RBI नियम: पहले OTP से आपकी permission, हर debit से 24 घंटे पहले notice, और 1 tap में बंद।", autoMandatePending: "Mandate pending — OTP से permission अभी बाकी है। Permission के बिना एक रुपया भी नहीं कटेगा।", autoTurnOn: "Auto Recharge ON करें", autoTurnOff: "Auto Recharge बंद करें (1 tap)", autoSaved: "Setting save हो गई।", autoLogin: "Auto Recharge के लिए लॉगिन करें।", autoNotReady: "Setting अभी save नहीं हो रही — थोड़ी देर बाद try करें।", autoDakshinaNote: "गुरु दक्षिणा पर auto-pay कभी नहीं लगता — वो हमेशा आप खुद, अपनी मर्ज़ी से देते हैं।", dakshina: "गुरु दक्षिणा (दान)", dakshinaWarn: "⚠️ ये DAAN है, RECHARGE नहीं — इससे आपके वॉलेट में बैलेंस नहीं मिलेगा और कोई बोनस नहीं मिलेगा। ये रकम GitaTalk को दान के रूप में जाएगी।", dakshinaNoBonus: "इस पर कोई बोनस नहीं मिलेगा — ये शुद्ध दान है।", dakshinaRefund: "Refund automatic नहीं है — गलत amount भरने पर support से संपर्क करें।", dakshinaDonate: "₹X दान दें", dakshinaChooseFirst: "पहले amount चुनें — ₹500 / ₹1000 / ₹2000 या अपनी राशि लिखें", dakshinaConfirmTitle: "₹X दान confirm करें?", dakshinaConfirmBody: "ये ₹X शुद्ध DAAN है — इससे आपके वॉलेट में बैलेंस नहीं मिलेगा, कोई बोनस नहीं मिलेगा, और refund automatic नहीं है। आगे बढ़ना है?", dakshinaConfirmYes: "हाँ, ₹X दान देना है", dakshinaCancel: "रद्द करें", dakshinaReceiptTitle: "🙏 धन्यवाद! आपकी दक्षिणा मिल गई।", dakshinaReceiptNote: "ये दान है — आपके वॉलेट बैलेंस में कुछ नहीं जुड़ा।", dakshinaPaymentId: "Payment ID", dakshinaDismiss: "बंद करें", dakshinaFailMsg: "दक्षिणा verify नहीं हो पाई। पैसा सुरक्षित है — 1 मिनट बाद refresh करें या support से संपर्क करें।" },
+    hinglish: { title: "My Wallet", total: "Total Balance", secured: "Secured", choose: "Choose Recharge", bonus: "10% Extra Bonus", noBonus: "No Bonus", totalDakshina: "Total Recharge", pay: "Recharge ₹X", processing: "Processing...", verifying: "Verifying payment...", recovering: "Recovering payment...", success: "Recharge successful! Balance updated.", failMsg: "Payment verify failed. Please refresh after 1 min, money is safe.", securePay: "100% Secure Payments • UPI / Card", sticky: "Astrologer • 24x7 Available", stickySub: "Talk Now — First Chat FREE", chat: "Chat", history: "Transaction History", showHistory: "Show transaction history", hideHistory: "Hide transaction history", noHistory: "No transactions yet. Your recharges and deductions will show here.", loginHistory: "Login to see your transaction history.", login: "Login", balanceAfter: "Balance", recharge: "Recharge", kundli: "Kundli", matching: "Kundli Matching", palmistry: "Palmistry", faceReading: "Face Reading", freeLeftTitle: "Free Generations Left — 2 free per tool", bonusOn51: "10% bonus on ₹51+", limitTitle: "Aapki 2 free {tool} poori ho gayi", limitSub: "Aage badhne ke liye recharge karein — recharge hote hi aap wapas usi tool par pahunch jayenge.", backToTool: "{tool} par wapas jayein", returnTitle: "Recharge ho gaya! Ab {tool} par wapas chalte hain", returnNow: "Abhi {tool} par jayein", returningIn: "{s} second mein apne aap wapas le jaya jayega…", dakshinaTitle: "🙏 Guru Dakshina — Pure Donation", dakshinaSub: "Prediction sach hui ya kaam ban gaya? Shraddha se koi bhi amount dein — ₹1 se ₹1,00,000 tak.", dakshinaCustom: "Apni amount likhein (₹)", dakshinaInvalid: "Kripya ₹1 se ₹1,00,000 ke beech ki amount likhein.", autoTitle: "🔁 Auto Recharge", autoSub: "Balance ₹2 se kam hote hi apne aap recharge — baar-baar recharge karna yaad nahi rakhna padega.", autoOff: "Abhi band hai (default). Sirf wallet recharge ke liye ON kar sakte hain.", autoOn: "ON hai — balance ₹2 se kam hote hi ₹{amt} ka recharge hoga.", autoAmount: "Har baar kitna recharge ho", autoCap: "Mahine me zyada se zyada ₹500 hi katega — isse zyada kabhi nahi.", autoRbi: "RBI niyam: pehle OTP se aapki permission, har debit se 24 ghante pehle notice, aur 1 tap me band.", autoMandatePending: "Mandate pending — OTP se permission abhi baaki hai. Permission ke bina ek rupaya bhi nahi katega.", autoTurnOn: "Auto Recharge ON karein", autoTurnOff: "Auto Recharge band karein (1 tap)", autoSaved: "Setting save ho gayi.", autoLogin: "Auto Recharge ke liye login karein.", autoNotReady: "Setting abhi save nahi ho rahi — thodi der baad try karein.", autoDakshinaNote: "Guru Dakshina par auto-pay kabhi nahi lagta — wo hamesha aap khud, apni marzi se dete hain.", dakshina: "Guru Dakshina (Donation)", dakshinaWarn: "⚠️ Ye DONATION hai, RECHARGE nahi — isse aapke wallet me balance NAHI milega aur koi bonus NAHI milega. Ye amount GitaTalk ko daan ke roop me jayega.", dakshinaNoBonus: "Is par koi bonus nahi milega — ye shuddh daan hai.", dakshinaRefund: "Refund automatic nahi hai — galat amount bharne par support se sampark karein.", dakshinaDonate: "Donate ₹X", dakshinaChooseFirst: "Pehle amount chunein — ₹500 / ₹1000 / ₹2000 ya apni amount likhein", dakshinaConfirmTitle: "Confirm donating ₹X?", dakshinaConfirmBody: "Ye ₹X shuddh DONATION hai — isse aapke wallet me balance NAHI milega, koi bonus NAHI milega, aur refund automatic NAHI hai. Aage badhna hai?", dakshinaConfirmYes: "Haan, ₹X daan dena hai", dakshinaCancel: "Cancel karein", dakshinaReceiptTitle: "🙏 Dhanyavaad! Aapki Dakshina mil gayi.", dakshinaReceiptNote: "Ye daan hai — aapke wallet balance me kuch nahi juda.", dakshinaPaymentId: "Payment ID", dakshinaDismiss: "Band karein", dakshinaFailMsg: "Dakshina verify nahi ho payi. Paisa surakshit hai — 1 minute baad refresh karein ya support se sampark karein." },
+    en: { title: "My Wallet", total: "Total Balance", secured: "Secured", choose: "Choose Recharge", bonus: "10% Extra Bonus", noBonus: "No Bonus", totalDakshina: "Total Recharge", pay: "Recharge ₹X", processing: "Processing...", verifying: "Verifying payment...", recovering: "Recovering payment...", success: "Recharge successful! Balance updated.", failMsg: "Payment verify failed. Please refresh after 1 min, money is safe.", securePay: "100% Secure Payments • UPI / Card", sticky: "Astrologer • 24x7 Available", stickySub: "Talk Now — First Chat FREE", chat: "Chat", history: "Transaction History", showHistory: "Show transaction history", hideHistory: "Hide transaction history", noHistory: "No transactions yet. Your recharges and deductions will show here.", loginHistory: "Login to see your transaction history.", login: "Login", balanceAfter: "Balance", recharge: "Recharge", kundli: "Kundli", matching: "Kundli Matching", palmistry: "Palmistry", faceReading: "Face Reading", freeLeftTitle: "Free Generations Left — 2 free per tool", bonusOn51: "10% bonus on ₹51+", limitTitle: "Your 2 free {tool} are done", limitSub: "Recharge to continue — right after recharge we will take you back to the same tool.", backToTool: "Back to {tool}", returnTitle: "Recharge done! Taking you back to {tool}", returnNow: "Go to {tool} now", returningIn: "Taking you back automatically in {s} seconds…", dakshinaTitle: "🙏 Guru Dakshina — Pure Donation", dakshinaSub: "Did a prediction come true or your work get done? Give any amount with gratitude — ₹1 to ₹1,00,000.", dakshinaCustom: "Enter your amount (₹)", dakshinaInvalid: "Please enter an amount between ₹1 and ₹1,00,000.", autoTitle: "🔁 Auto Recharge", autoSub: "Auto-recharge when balance falls below ₹2 — no need to remember to recharge.", autoOff: "Currently off (default). You can turn it on for wallet recharge only.", autoOn: "On — when balance falls below ₹2, a ₹{amt} recharge will happen.", autoAmount: "Recharge amount each time", autoCap: "Maximum ₹500 per month — never more than that.", autoRbi: "RBI rules: OTP permission first, 24-hour notice before every debit, and 1-tap cancel.", autoMandatePending: "Mandate pending — OTP permission is still needed. Not a single rupee will be deducted without it.", autoTurnOn: "Turn on Auto Recharge", autoTurnOff: "Turn off Auto Recharge (1 tap)", autoSaved: "Setting saved.", autoLogin: "Login to use Auto Recharge.", autoNotReady: "Setting could not be saved right now — please try again later.", autoDakshinaNote: "Auto-pay never applies to Guru Dakshina — that is always given by you, manually, whenever you wish.", dakshina: "Guru Dakshina (Donation)", dakshinaWarn: "⚠️ This is a DONATION, NOT a recharge — you will NOT get any wallet balance from it and NO bonus. This amount goes to GitaTalk as a donation.", dakshinaNoBonus: "No bonus on this — it is a pure donation.", dakshinaRefund: "No automatic refund — if you enter a wrong amount, please contact support.", dakshinaDonate: "Donate ₹X", dakshinaChooseFirst: "Choose an amount first — ₹500 / ₹1000 / ₹2000 or enter your own", dakshinaConfirmTitle: "Confirm donating ₹X?", dakshinaConfirmBody: "This ₹X is a pure DONATION — you will NOT get wallet balance from it, NO bonus, and NO automatic refund. Continue?", dakshinaConfirmYes: "Yes, donate ₹X", dakshinaCancel: "Cancel", dakshinaReceiptTitle: "🙏 Thank you! Your Dakshina has been received.", dakshinaReceiptNote: "This is a donation — nothing was added to your wallet balance.", dakshinaPaymentId: "Payment ID", dakshinaDismiss: "Dismiss", dakshinaFailMsg: "Dakshina could not be verified. Your money is safe — refresh after 1 minute or contact support." },
+    te: { title: "నా వాలెట్", total: "మొత్తం నిల్వ", secured: "సురక్షితం", choose: "రీఛార్జ్ ఎంచుకోండి", bonus: "10% అదనపు బోనస్", noBonus: "బోనస్ లేదు", totalDakshina: "మొత్తం రీఛార్జ్", pay: "₹X రీఛార్జ్ చేయండి", processing: "ప్రాసెస్ అవుతోంది...", verifying: "చెల్లింపు ధృవీకరిస్తోంది...", recovering: "చెల్లింపు రికవరీ అవుతోంది...", success: "రీఛార్జ్ విజయవంతం! బ్యాలెన్స్ అప్‌డేట్ అయింది.", failMsg: "చెల్లింపు ధృవీకరణ విఫలమైంది. దయచేసి 1 నిమిషం తర్వాత రిఫ్రెష్ చేయండి, డబ్బు సురక్షితం.", securePay: "100% సురక్షిత చెల్లింపులు • UPI / కార్డ్", sticky: "జ్యోతిష్యుడు • 24x7 అందుబాటులో", stickySub: "ఇప్పుడే మాట్లాడండి — మొదటి చాట్ ఉచితం", chat: "చాట్" },
+    ta: { title: "எனது பணப்பை", total: "மொத்த இருப்பு", secured: "பாதுகாப்பானது", choose: "ரீசார்ஜ் தேர்ந்தெடுக்கவும்", bonus: "10% கூடுதல் போனஸ்", noBonus: "போனஸ் இல்லை", totalDakshina: "மொத்த ரீசார்ஜ்", pay: "₹X ரீசார்ஜ் செய்யுங்கள்", processing: "செயலாக்கப்படுகிறது...", verifying: "பணம் சரிபார்க்கப்படுகிறது...", recovering: "பணம் மீட்டெடுக்கப்படுகிறது...", success: "ரீசார்ஜ் வெற்றி! இருப்பு புதுப்பிக்கப்பட்டது.", failMsg: "பணம் சரிபார்க்க முடியவில்லை. 1 நிமிடம் கழித்து புதுப்பிக்கவும், பணம் பாதுகாப்பானது.", securePay: "100% பாதுகாப்பான பணம் • UPI / கார்டு", sticky: "ஜோதிடர் • 24x7 கிடைக்கும்", stickySub: "இப்போது பேசுங்கள் — முதல் அரட்டை இலவசம்", chat: "அரட்டை" },
+    kn: { title: "ನನ್ನ ವಾಲೆಟ್", total: "ಒಟ್ಟು ಬಾಕಿ", secured: "ಸುರಕ್ಷಿತ", choose: "ರೀಚಾರ್ಜ್ ಆಯ್ಕೆಮಾಡಿ", bonus: "10% ಹೆಚ್ಚುವರಿ ಬೋನಸ್", noBonus: "ಬೋನಸ್ ಇಲ್ಲ", totalDakshina: "ಒಟ್ಟು ರೀಚಾರ್ಜ್", pay: "₹X ರೀಚಾರ್ಜ್ ಮಾಡಿ", processing: "ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿದೆ...", verifying: "ಪಾವತಿ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...", recovering: "ಪಾವತಿ ಮರುಪಡೆಯಲಾಗುತ್ತಿದೆ...", success: "ರೀಚಾರ್ಜ್ ಯಶಸ್ವಿ! ಬ್ಯಾಲೆನ್ಸ್ ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ.", failMsg: "ಪಾವತಿ ಪರಿಶೀಲನೆ ವಿಫಲವಾಗಿದೆ. 1 ನಿಮಿಷದ ನಂತರ ರಿಫ್ರೆಶ್ ಮಾಡಿ, ಹಣ ಸುರಕ್ಷಿತವಾಗಿದೆ.", securePay: "100% ಸುರಕ್ಷಿತ ಪಾವತಿಗಳು • UPI / ಕಾರ್ಡ್", sticky: "ಜ್ಯೋತಿಷಿ • 24x7 ಲಭ್ಯವಿದೆ", stickySub: "ಈಗ ಮಾತನಾಡಿ — ಮೊದಲ ಚಾಟ್ ಉಚಿತ", chat: "ಚಾಟ್" },
+    bn: { title: "আমার ওয়ালেট", total: "মোট ব্যালেন্স", secured: "সুরক্ষিত", choose: "রিচার্জ চয়ন করুন", bonus: "10% অতিরিক্ত বোনাস", noBonus: "কোনো বোনাস নেই", totalDakshina: "মোট রিচার্জ", pay: "₹X রিচার্জ দিন", processing: "প্রসেস হচ্ছে...", verifying: "পেমেন্ট যাচাই করা হচ্ছে...", recovering: "পেমেন্ট পুনরুদ্ধার করা হচ্ছে...", success: "রিচার্জ সফল! ব্যালেন্স আপডেট হয়েছে।", failMsg: "পেমেন্ট যাচাই ব্যর্থ হয়েছে। 1 মিনিট পরে রিফ্রেশ করুন, টাকা নিরাপদ।", securePay: "100% সুরক্ষিত পেমেন্ট • UPI / কার্ড", sticky: "জ্যোতিষী • 24x7 উপলব্ধ", stickySub: "এখনই কথা বলুন — প্রথম চ্যাট ফ্রি", chat: "চ্যাট" },
+    mr: { title: "माझे वॉलेट", total: "एकूण शिल्लक", secured: "सुरक्षित", choose: "रिचार्ज निवडा", bonus: "10% अतिरिक्त बोनस", noBonus: "बोनस नाही", totalDakshina: "एकूण रिचार्ज", pay: "₹X रिचार्ज करा", processing: "प्रक्रिया सुरू आहे...", verifying: "पेमेंट तपासत आहे...", recovering: "पेमेंट रिकव्हर करत आहे...", success: "रिचार्ज यशस्वी! बॅलन्स अपडेट झाला.", failMsg: "पेमेंट पडताळणी अयशस्वी. 1 मिनिटानंतर रिफ्रेश करा, पैसे सुरक्षित आहेत.", securePay: "100% सुरक्षित पेमेंट • UPI / कार्ड", sticky: "ज्योतिषी • 24x7 उपलब्ध", stickySub: "आता बोला — पहिली चॅट मोफत", chat: "चॅट" },
+    gu: { title: "મારું વોલેટ", total: "કુલ બેલેન્સ", secured: "સુરક્ષિત", choose: "રિચાર્જ પસંદ કરો", bonus: "10% વધારાનું બોનસ", noBonus: "કોઈ બોનસ નથી", totalDakshina: "કુલ રિચાર્જ", pay: "₹X રિચાર્જ કરો", processing: "પ્રોસેસ થઈ રહ્યું છે...", verifying: "પેમેન્ટ ચકાસી રહ્યું છે...", recovering: "પેમેન્ટ રિકવર થઈ રહ્યું છે...", success: "રિચાર્જ સફળ! બેલેન્સ અપડેટ થયું.", failMsg: "પેમેન્ટ ચકાસણી નિષ્ફળ. 1 મિનિટ પછી રિફ્રેશ કરો, પૈસા સુરક્ષિત છે.", securePay: "100% સુરક્ષિત પેમેન્ટ • UPI / કાર્ડ", sticky: "જ્યોતિષી • 24x7 ઉપલબ્ધ", stickySub: "હમણાં વાત કરો — પ્રથમ ચેટ મફત", chat: "ચેટ" },
+    ml: { title: "എന്റെ വാലറ്റ്", total: "മൊത്തം ബാലൻസ്", secured: "സുരക്ഷിതം", choose: "റീചാർജ് തിരഞ്ഞെടുക്കുക", bonus: "10% അധിക ബോണസ്", noBonus: "ബോണസ് ഇല്ല", totalDakshina: "മൊത്തം റീചാർജ്", pay: "₹X റീചാർജ് ചെയ്യുക", processing: "പ്രോസസ്സ് ചെയ്യുന്നു...", verifying: "പേയ്‌മെന്റ് സ്ഥിരീകരിക്കുന്നു...", recovering: "പേയ്‌മെന്റ് വീണ്ടെടുക്കുന്നു...", success: "റീചാർജ് വിജയകരം! ബാലൻസ് അപ്‌ഡേറ്റ് ചെയ്തു.", failMsg: "പേയ്‌മെന്റ് സ്ഥിരീകരണം പരാജയപ്പെട്ടു. 1 മിനിറ്റ് കഴിഞ്ഞ് റിഫ്രെഷ് ചെയ്യുക, പണം സുരക്ഷിതമാണ്.", securePay: "100% സുരക്ഷിത പേയ്‌മെന്റുകൾ • UPI / കാർഡ്", sticky: "ജ്യോതിഷി • 24x7 ലഭ്യമാണ്", stickySub: "ഇപ്പോൾ സംസാരിക്കുക — ആദ്യ ചാറ്റ് സൗജന്യം", chat: "ചാറ്റ്" },
   };
   return ui[lang]?.[key] || ui["en"][key];
 };
@@ -72,10 +72,19 @@ function WalletContent() {
   const returnPath = reasonTool ? reasonTool.path(lang) : null;
 
   const [amount, setAmount] = useState(11);
-  // Guru Dakshina: custom amount (gratitude). The input text is kept
-  // separately so typing / deleting never fights the numeric amount.
-  const [customText, setCustomText] = useState("");
-  const [customError, setCustomError] = useState(false);
+  // Guru Dakshina — REAL donation (SANNI 2026-12-05): apna ALAG state.
+  // Recharge packs se bilkul alag — pack chunne se Dakshina amount nahi
+  // badalta, Dakshina likhne se pack nahi badalta. Default 0 = kuch nahi
+  // chuna (daan me default amount thopna nahi chahiye).
+  const [dakshinaAmount, setDakshinaAmount] = useState(0);
+  // Input text alag rakha hai taaki typing / deleting numeric amount
+  // se na ladhe (wahi pattern jo pehle custom amount me tha).
+  const [dakshinaText, setDakshinaText] = useState("");
+  const [dakshinaError, setDakshinaError] = useState(false);
+  const [dakshinaLoading, setDakshinaLoading] = useState(false);
+  const [dakshinaVerifying, setDakshinaVerifying] = useState(false);
+  const [showDakshinaConfirm, setShowDakshinaConfirm] = useState(false);
+  const [dakshinaReceipt, setDakshinaReceipt] = useState<{ amountRupees: number; paymentId: string | null; paidAt: string | null } | null>(null);
   const [loading, setLoading] = useState(false);
   const [verifying, setVerifying] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -256,15 +265,39 @@ function WalletContent() {
     }
   };
 
-  // Guru Dakshina custom amount: whole rupees, ₹1–₹1,00,000 (no ₹151
-  // cap). A valid value becomes the amount the Pay button charges.
-  const applyCustomAmount = (raw: string) => {
-    setCustomText(raw);
-    if (raw.trim() === "") { setCustomError(false); return; }
+  // Dakshina verify fail hone par reconcile: captured donation ho to
+  // receipt dikhao (wahi amount wali), nahi to fail message — paisa
+  // surakshit hai, user ko jhootha "successful" kabhi mat dikhao.
+  const reconcileDakshina = async () => {
+    try {
+      setDakshinaVerifying(true);
+      const res = await fetch("/api/dakshina/reconcile", { method: "POST" });
+      const data = await res.json();
+      const receipts = Array.isArray(data.receipts) ? data.receipts : [];
+      const mine = receipts.find((r: any) => r.amountRupees === dakshinaAmount) || receipts[0];
+      if (res.ok && data.success && (data.recoveredCount ?? 0) > 0 && mine) {
+        setDakshinaReceipt(mine);
+        if (showHistory) void fetchHistory();
+      } else {
+        alert(t("dakshinaFailMsg"));
+      }
+    } catch (err) {
+      console.error("Dakshina reconcile error:", err);
+      alert(t("dakshinaFailMsg"));
+    } finally {
+      setDakshinaVerifying(false);
+    }
+  };
+
+  // Guru Dakshina custom amount: whole rupees, ₹1–₹1,00,000.
+  // Recharge `amount` se bilkul alag state — pack selection nahi badalti.
+  const applyDakshinaAmount = (raw: string) => {
+    setDakshinaText(raw);
+    if (raw.trim() === "") { setDakshinaError(false); setDakshinaAmount(0); return; }
     const n = Number(raw);
-    if (!Number.isInteger(n) || n < 1 || n > 100000) { setCustomError(true); return; }
-    setCustomError(false);
-    setAmount(n);
+    if (!Number.isInteger(n) || n < 1 || n > 100000) { setDakshinaError(true); return; }
+    setDakshinaError(false);
+    setDakshinaAmount(n);
   };
 
   const handlePayment = async () => {
@@ -305,7 +338,7 @@ function WalletContent() {
         amount: orderData.amount,
         currency: "INR",
         name: "Gita AI Astrologer",
-        description: `Dakshina - ₹${amount}`,
+        description: `Wallet Recharge - ₹${amount}`,
         order_id: orderData.orderId,
         image: "/icon-192.png",
         handler: async function (response: any) {
@@ -364,6 +397,104 @@ function WalletContent() {
       alert(err.message || "Payment failed.");
       setLoading(false);
       setVerifying(false);
+    }
+  };
+
+  // Guru Dakshina — REAL donation flow (alag API/ledger, wallet se alag).
+  // Step 1: amount chunein → Step 2: confirm karein (bina confirm ke
+  // Razorpay nahi khulta) → Step 3: Razorpay → receipt.
+  const handleDakshinaPay = () => {
+    if (!isLoggedIn) {
+      const backTo = returnPath ? `/wallet?reason=${reason}` : "/wallet";
+      router.push(`/login?redirect=${encodeURIComponent(backTo)}`);
+      return;
+    }
+    if (dakshinaAmount < 1 || dakshinaAmount > 100000) { setDakshinaError(true); return; }
+    setShowDakshinaConfirm(true);
+  };
+
+  const confirmDakshinaPay = async () => {
+    setShowDakshinaConfirm(false);
+
+    if (typeof window === "undefined" || !window.Razorpay) {
+      alert("Razorpay is loading. Please wait 2 seconds.");
+      return;
+    }
+
+    setDakshinaLoading(true);
+    setDakshinaVerifying(false);
+    setDakshinaReceipt(null);
+
+    try {
+      const orderRes = await fetch("/api/dakshina/create-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amount: dakshinaAmount }),
+      });
+      const orderData = await orderRes.json();
+
+      if (!orderRes.ok || !orderData.orderId) throw new Error(orderData.error || "Order creation failed");
+
+      const options = {
+        key: orderData.key,
+        amount: orderData.amount,
+        currency: "INR",
+        name: "GitaTalk",
+        description: `Guru Dakshina (donation) - ₹${dakshinaAmount}`,
+        order_id: orderData.orderId,
+        image: "/icon-192.png",
+        handler: async function (response: any) {
+          setDakshinaVerifying(true);
+          setDakshinaLoading(false);
+
+          try {
+            const verifyRes = await fetch("/api/dakshina/verify", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+              }),
+            });
+            const verifyData = await verifyRes.json();
+
+            if (verifyRes.ok && verifyData.success && verifyData.receipt) {
+              setDakshinaReceipt(verifyData.receipt);
+              setDakshinaVerifying(false);
+              if (showHistory) void fetchHistory();
+            } else {
+              // Verify fail hone par automatic Reconcile (recharge jaisa hi).
+              console.log("Dakshina verify failed, trying Reconcile...");
+              await reconcileDakshina();
+            }
+          } catch (error) {
+            console.error("Dakshina verify error:", error);
+            await reconcileDakshina();
+          }
+        },
+        prefill: { name: userName || "GitaTalk User", email: userEmail || "" },
+        theme: { color: "#B45309" },
+        modal: {
+          ondismiss: function () {
+            setDakshinaLoading(false);
+            setDakshinaVerifying(false);
+          }
+        },
+      };
+
+      const rzp = new window.Razorpay(options);
+      rzp.on("payment.failed", function () {
+        alert("Payment failed. Please try again.");
+        setDakshinaLoading(false);
+        setDakshinaVerifying(false);
+      });
+      rzp.open();
+    } catch (err: any) {
+      console.error("Dakshina payment error:", err);
+      alert(err.message || "Payment failed.");
+      setDakshinaLoading(false);
+      setDakshinaVerifying(false);
     }
   };
 
@@ -515,7 +646,7 @@ function WalletContent() {
               return (
                 <button
                   key={offer.price}
-                  onClick={() => { setAmount(offer.price); setCustomText(String(offer.price)); setCustomError(false); }}
+                  onClick={() => { setAmount(offer.price); }}
                   disabled={verifying || loading}
                   className={`relative flex flex-col items-center justify-center rounded-2xl border-2 p-4 transition-all duration-200 disabled:opacity-60 ${
                     isSelected
@@ -552,50 +683,120 @@ function WalletContent() {
           </div>
         </section>
 
-        {/* GURU DAKSHINA — custom amount (gratitude when a prediction
-            comes true or work gets done). Any amount, no ₹151 cap:
-            quick buttons ₹101 / ₹501 / ₹1001 / ₹1100, or type any
-            amount from ₹1 to ₹1,00,000. Uses the same Pay flow below,
-            and the same 10% bonus on ₹51+ applies. */}
-        <section className={`rounded-2xl border p-5 space-y-3 ${isDark ? "border-slate-800 bg-[#151E2E]" : "border-orange-100 bg-white shadow-lg"}`}>
+        {/* GURU DAKSHINA — REAL DONATION (SANNI 2026-12-05). Shuddh daan:
+            paisa seedha GitaTalk ko jata hai, user ko wallet balance ya
+            bonus KUCH nahi milta. Recharge se alag dikhta hai (amber/gold,
+            orange recharge se alag), alag state, payment se pehle confirm
+            step, payment ke baad receipt. Refund automatic nahi hai. */}
+        <section className={`rounded-2xl border-2 p-5 space-y-3 ${isDark ? "border-amber-500/60 bg-[#1C1507]" : "border-amber-300 bg-amber-50 shadow-lg"}`}>
           <div>
-            <h2 className={`text-sm font-bold ${isDark ? "text-slate-100" : "text-gray-800"}`}>{t("dakshinaTitle")}</h2>
-            <p className={`mt-1 text-xs leading-relaxed ${isDark ? "text-slate-400" : "text-gray-500"}`}>{t("dakshinaSub")}</p>
+            <h2 className={`text-sm font-bold ${isDark ? "text-amber-200" : "text-amber-900"}`}>{t("dakshinaTitle")}</h2>
+            <p className={`mt-1 text-xs leading-relaxed ${isDark ? "text-amber-200/70" : "text-amber-800/80"}`}>{t("dakshinaSub")}</p>
           </div>
+          <p className={`rounded-xl border px-3 py-2.5 text-[12px] font-bold leading-relaxed ${isDark ? "border-amber-500/50 bg-amber-500/10 text-amber-200" : "border-amber-300 bg-white text-amber-900"}`}>
+            {t("dakshinaWarn")}
+          </p>
           <div className="grid grid-cols-4 gap-2">
-            {[101, 501, 1001, 1100].map((v) => (
+            {[500, 1000, 2000, 5000].map((v) => (
               <button
                 key={v}
                 type="button"
-                onClick={() => { setAmount(v); setCustomText(String(v)); setCustomError(false); }}
-                disabled={verifying || loading}
-                className={`rounded-xl border-2 py-2.5 text-sm font-black transition-all disabled:opacity-60 ${amount === v ? "border-[#ff6b00] bg-[#ff6b00]/10 text-[#ff6b00] shadow-md" : isDark ? "border-slate-700/50 bg-[#0B0F19] text-slate-200 hover:border-slate-600" : "border-gray-200 bg-white text-gray-800 hover:border-orange-300"}`}
+                onClick={() => { setDakshinaAmount(v); setDakshinaText(String(v)); setDakshinaError(false); }}
+                disabled={dakshinaVerifying || dakshinaLoading}
+                className={`rounded-xl border-2 py-2.5 text-sm font-black transition-all disabled:opacity-60 ${dakshinaAmount === v ? "border-[#B45309] bg-[#B45309]/15 text-[#B45309] shadow-md" : isDark ? "border-amber-500/30 bg-[#0B0F19] text-amber-100/90 hover:border-amber-500/60" : "border-amber-200 bg-white text-amber-900 hover:border-amber-400"}`}
               >
                 ₹{v}
               </button>
             ))}
           </div>
-          <div className={`flex items-center gap-2 rounded-xl border-2 px-4 py-1 ${isDark ? "border-slate-700 bg-[#0B0F19]" : "border-gray-200 bg-white"} focus-within:border-[#ff6b00]`}>
-            <span className="text-lg font-black text-[#ff6b00]">₹</span>
+          <div className={`flex items-center gap-2 rounded-xl border-2 px-4 py-1 ${isDark ? "border-amber-500/40 bg-[#0B0F19]" : "border-amber-200 bg-white"} focus-within:border-[#B45309]`}>
+            <span className="text-lg font-black text-[#B45309]">₹</span>
             <input
               type="number"
               inputMode="numeric"
               min={1}
               max={100000}
-              value={customText}
-              onChange={(e) => applyCustomAmount(e.target.value)}
+              value={dakshinaText}
+              onChange={(e) => applyDakshinaAmount(e.target.value)}
               placeholder={t("dakshinaCustom")}
-              disabled={verifying || loading}
+              disabled={dakshinaVerifying || dakshinaLoading}
               className={`w-full bg-transparent py-3 text-[15px] font-bold outline-none disabled:opacity-60 ${isDark ? "text-white placeholder-slate-500" : "text-gray-900 placeholder-gray-400"}`}
             />
           </div>
-          {customError && (
+          {dakshinaError && (
             <p className="text-xs font-semibold text-rose-500">{t("dakshinaInvalid")}</p>
           )}
-          <p className={`text-[11px] font-semibold ${isDark ? "text-slate-400" : "text-gray-500"}`}>
-            {amount >= 51 ? t("bonus") : t("bonusOn51")}
-          </p>
-          <p className={`text-[11px] leading-relaxed ${isDark ? "text-slate-400" : "text-gray-500"}`}>{t("autoDakshinaNote")}</p>
+          <p className={`text-[11px] font-semibold ${isDark ? "text-amber-200/70" : "text-amber-800/80"}`}>{t("dakshinaNoBonus")}</p>
+          <p className={`text-[11px] leading-relaxed ${isDark ? "text-amber-200/70" : "text-amber-800/80"}`}>{t("dakshinaRefund")}</p>
+          <p className={`text-[11px] leading-relaxed ${isDark ? "text-amber-200/70" : "text-amber-800/80"}`}>{t("autoDakshinaNote")}</p>
+
+          {/* CONFIRM STEP — bina confirm ke Razorpay nahi khulta. */}
+          {showDakshinaConfirm ? (
+            <div className={`rounded-xl border-2 p-4 space-y-3 ${isDark ? "border-amber-500 bg-amber-500/10" : "border-amber-400 bg-white"}`}>
+              <p className={`text-sm font-black ${isDark ? "text-amber-200" : "text-amber-900"}`}>{t("dakshinaConfirmTitle").replace("₹X", `₹${dakshinaAmount}`)}</p>
+              <p className={`text-xs font-semibold leading-relaxed ${isDark ? "text-amber-200/80" : "text-amber-800"}`}>{t("dakshinaConfirmBody").replace("₹X", `₹${dakshinaAmount}`)}</p>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={confirmDakshinaPay}
+                  disabled={dakshinaLoading || dakshinaVerifying}
+                  className="flex-1 rounded-xl bg-gradient-to-r from-[#B45309] to-[#D97706] px-4 py-3 text-sm font-black text-white shadow-md transition-all active:scale-95 disabled:opacity-60"
+                >
+                  {t("dakshinaConfirmYes").replace("₹X", `₹${dakshinaAmount}`)}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowDakshinaConfirm(false)}
+                  disabled={dakshinaLoading || dakshinaVerifying}
+                  className={`rounded-xl border-2 px-4 py-3 text-sm font-black transition-all disabled:opacity-60 ${isDark ? "border-slate-600 text-slate-200" : "border-gray-300 text-gray-700"}`}
+                >
+                  {t("dakshinaCancel")}
+                </button>
+              </div>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={handleDakshinaPay}
+              disabled={dakshinaLoading || dakshinaVerifying || dakshinaAmount < 1}
+              className="w-full rounded-xl bg-gradient-to-r from-[#B45309] to-[#D97706] px-4 py-3.5 text-sm font-black text-white shadow-md transition-all active:scale-95 disabled:opacity-60"
+            >
+              {dakshinaLoading ? (
+                <span className="inline-flex items-center justify-center gap-2"><Loader2 size={18} className="animate-spin" />{t("processing")}</span>
+              ) : dakshinaVerifying ? (
+                <span className="inline-flex items-center justify-center gap-2"><Clock size={18} className="animate-pulse" />{t("verifying")}</span>
+              ) : dakshinaAmount >= 1 ? (
+                t("dakshinaDonate").replace("₹X", `₹${dakshinaAmount}`)
+              ) : (
+                t("dakshinaChooseFirst")
+              )}
+            </button>
+          )}
+
+          {/* RECEIPT — payment ke baad, user khud band kare tabhi gayab. */}
+          {dakshinaReceipt && (
+            <div className={`rounded-xl border p-4 space-y-1.5 ${isDark ? "border-emerald-500/40 bg-emerald-500/10" : "border-emerald-300 bg-emerald-50"}`}>
+              <p className="flex items-center gap-2 text-sm font-black text-emerald-600">
+                <CheckCircle2 size={18} />
+                {t("dakshinaReceiptTitle")}
+              </p>
+              <p className={`text-sm font-bold ${isDark ? "text-slate-100" : "text-gray-800"}`}>₹{dakshinaReceipt.amountRupees} — {t("dakshina")}</p>
+              {dakshinaReceipt.paymentId && (
+                <p className={`text-xs ${isDark ? "text-slate-400" : "text-gray-500"}`}>{t("dakshinaPaymentId")}: {dakshinaReceipt.paymentId}</p>
+              )}
+              {dakshinaReceipt.paidAt && (
+                <p className={`text-xs ${isDark ? "text-slate-400" : "text-gray-500"}`}>{formatHistoryDate(dakshinaReceipt.paidAt)}</p>
+              )}
+              <p className={`text-[11px] leading-relaxed ${isDark ? "text-slate-400" : "text-gray-500"}`}>{t("dakshinaReceiptNote")}</p>
+              <button
+                type="button"
+                onClick={() => setDakshinaReceipt(null)}
+                className={`text-xs font-bold underline ${isDark ? "text-slate-300" : "text-gray-600"}`}
+              >
+                {t("dakshinaDismiss")}
+              </button>
+            </div>
+          )}
         </section>
 
         {/* AUTO RECHARGE — SANNI decision 2026-12-03 10:52 IST: DEFAULT
