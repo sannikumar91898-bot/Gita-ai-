@@ -9,6 +9,8 @@ import {
   type ChatLanguage,
 } from "@/lib/chat-prompts";
 
+import { detectChatLanguage } from "@/lib/chat-language";
+
 export type ChatServiceMessage = {
   role: "user" | "model";
   content: string;
@@ -89,12 +91,13 @@ export async function processChatMessage(
 ): Promise<string> {
   const message = validateMessage(options.message);
 
-  const language: ChatLanguage =
-    options.language === "hi" ||
-    options.language === "en" ||
-    options.language === "hinglish"
-      ? options.language
-      : "hinglish";
+  // Reply in the language the user actually wrote in. `options.language`
+  // is the site / Settings language (primary default English) and is only
+  // the fallback when the message itself carries no language signal.
+  const language: ChatLanguage = detectChatLanguage(
+    message,
+    options.language ?? "en",
+  );
 
   const systemPrompt = buildChatSystemPrompt({
     language,
