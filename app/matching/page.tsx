@@ -11,6 +11,7 @@ import {
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useApp } from "../Providers";
+import { matchingPdfCredit } from "@/lib/matching-copy";
 
 // ============================================================
 // 1. CITIES DATA FOR SEARCH
@@ -1065,6 +1066,10 @@ export default function MatchingPage() {
             </div>
 
             <p className="text-center text-xs text-gray-500 mt-6">{t("disclaimer")}</p>
+
+            {/* PDF branding — #matching-result ke ANDAR, isliye print/PDF
+                me aata hai. Legacy page dark hai, isliye halki line. */}
+            <p className="text-center text-xs text-gray-500 pt-2">{matchingPdfCredit(language)}</p>
           </div>
         )}
 

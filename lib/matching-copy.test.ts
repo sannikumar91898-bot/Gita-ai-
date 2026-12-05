@@ -8,6 +8,7 @@ import {
   loginWarning,
   matchingFaq,
   matchingHook,
+  matchingPdfCredit,
   nextStepFor,
   placeNotFoundError,
   reassuranceForScore,
@@ -33,6 +34,19 @@ test("resolveMatchingLang: all 10 langs pass through, unknown falls back to en",
   assert.equal(resolveMatchingLang(undefined), "en");
   assert.equal(resolveMatchingLang(""), "en");
   assert.equal(resolveMatchingLang("pa"), "en");
+});
+
+test("matchingPdfCredit: branding line in all 10 langs, GitaTalk + gitatalk.in", () => {
+  const langs = ["hi", "hinglish", "en", "te", "ta", "kn", "bn", "mr", "gu", "ml"];
+  for (const l of langs) {
+    const s = matchingPdfCredit(l);
+    assert.ok(s.length > 0, l);
+    assert.ok(s.includes("GitaTalk"), l);
+    assert.ok(s.includes("gitatalk.in"), l);
+  }
+  assert.equal(matchingPdfCredit("hi"), "Ye Milan GitaTalk dwara taiyar kiya gaya hai — gitatalk.in");
+  assert.equal(matchingPdfCredit("en"), "This Match was prepared by GitaTalk — gitatalk.in");
+  assert.equal(matchingPdfCredit(null), matchingPdfCredit("en"));
 });
 
 test("worry picker: exactly 4 options, all have a label in all 10 langs", () => {
