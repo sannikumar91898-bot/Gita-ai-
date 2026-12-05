@@ -3768,6 +3768,190 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     },
   },
+  {
+    slug: "dhan-yog",
+    datePublished: "2026-12-05",
+    content: {
+      en: {
+        title: "Dhan Yog: Signs of Prosperity, Stability and Auspicious Gains in Your Kundli | GitaTalk",
+        description:
+          "Dhan Yog explained simply — the houses and planets behind financial stability, Lakshmi Yog and Chandra-Mangal Yog, and how gratitude and discipline nurture prosperity.",
+        intro: [
+          "In Vedic astrology, Dhan Yog refers to harmonious planetary combinations in a birth chart that support financial stability, steady income, and overall prosperity. Rather than promising effortless riches overnight, a true Dhan Yog reflects how a person's skills, patience, wisdom, and good karma align to create abundance and peace of mind.",
+          "At GitaTalk, our human-like AI astrologers explain Dhan Yog and every yoga in your Kundli in simple words, available 24x7 to help you understand what they mean for your own chart.",
+        ],
+        sections: [
+          {
+            heading: "What is Dhan Yog?",
+            paragraphs: [
+              "In Vedic astrology, Dhan Yog refers to harmonious planetary combinations in a birth chart that support financial stability, steady income, and overall prosperity. Rather than promising effortless riches overnight, a true Dhan Yog reflects how a person's skills, patience, wisdom, and good karma align to create abundance and peace of mind.",
+            ],
+          },
+          {
+            heading: "Key Houses Behind Financial Harmony",
+            paragraphs: [
+              "A birth chart indicates financial growth through supportive connections among four primary houses:",
+            ],
+            bullets: [
+              "Second House (Savings): Represents savings, family resources, and the ability to preserve what you earn.",
+              "Eleventh House (Income and Gains): Governs steady income, fulfillment of goals, and gains through career or business.",
+              "Fifth & Ninth Houses (Intellect and Fortune): The fifth house reflects creative intelligence and wise planning, while the ninth house brings good fortune and blessings.",
+            ],
+          },
+          {
+            heading: "Influential Planets for Prosperity",
+            paragraphs: [
+              "Certain planets naturally bring wisdom, balance, and growth to material life:",
+            ],
+            bullets: [
+              "Jupiter (Knowledge and Expansion): Known as the natural significator of wealth and wisdom, a well-placed Jupiter encourages ethical growth, sound judgment, and lasting stability.",
+              "Venus & Mercury (Art and Skill): Venus brings comfort, harmony, and appreciation for quality, while Mercury sharpens business sense, communication, and financial planning.",
+            ],
+          },
+          {
+            heading: "Famous & Auspicious Dhan Yogas",
+            paragraphs: [
+              "When the lords of wealth and fortune houses connect gracefully, several uplifting yogas are formed:",
+            ],
+            bullets: [
+              "Lakshmi Yog: Formed when the lord of the ninth house and Venus are strong in auspicious positions, blessing a person with grace, dignity, and abundance.",
+              "Chandra-Mangal Yog: Created by a harmonious link between the Moon and Mars, combining emotional balance with energetic action to achieve financial goals.",
+            ],
+          },
+          {
+            heading: "Nurturing Prosperity with Gratitude & Discipline",
+            paragraphs: [
+              "Astrology reminds us that a peaceful mindset and honest habits awaken the best potential of any horoscope:",
+            ],
+            bullets: [
+              "Mindful Planning & Honesty: Combining sincere hard work with thoughtful saving and ethical choices creates true financial peace.",
+              "Gratitude & Generosity: Sharing what you have with a grateful heart, helping those in need, and keeping your living space clean and welcoming naturally invite positive energy.",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "Which houses in a Kundli represent Dhan Yog?",
+            a: "The second house (savings), eleventh house (income), fifth house (intellect), and ninth house (fortune) are the primary houses linked with Dhan Yog.",
+          },
+          {
+            q: "Does having Dhan Yog mean money comes without effort?",
+            a: "Not at all; Dhan Yog simply indicates supportive opportunities that blossom through sincere work, skill-building, and wise decisions.",
+          },
+          {
+            q: "What if a birth chart does not show a major Dhan Yog?",
+            a: "Even without a specific yoga, strong tenth-house career efforts, discipline, and positive habits bring steady prosperity and contentment.",
+          },
+          {
+            q: "When does Dhan Yog give its best results?",
+            a: "It becomes most active during the planetary periods (Dasha) of the planets forming the yoga, supported by favorable transits.",
+          },
+          {
+            q: "What is the best daily habit to invite financial peace?",
+            a: "Practicing gratitude for what you have, spending mindfully, and helping others with kindness create lasting harmony and abundance.",
+          },
+        ],
+        ctaTitle: "First Chat FREE",
+        ctaText:
+          "Explore more peaceful Vedic astrology guides and life insights on GitaTalk — make your Kundli and ask our human-like AI astrologers, 24x7.",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "Free AI Kundli — how to make your Kundli" },
+          { href: "/blog/how-to-read-your-kundli", label: "How to Read Your Kundli — a simple guide" },
+          { href: "/blog/kundli-matching-guna-milan-explained", label: "Kundli Matching — Guna Milan explained" },
+          { href: "/astrologers/acharya-kriti", label: "Acharya Kriti — Vedic and Kundli expert" },
+        ],
+      },
+      hi: {
+        title: "धन योग: कुंडली में समृद्धि, स्थिरता और शुभ लाभ के संकेत | GitaTalk",
+        description:
+          "धन योग सरल भाषा में — आर्थिक स्थिरता के पीछे के भाव और ग्रह, लक्ष्मी योग और चंद्र-मंगल योग, और कैसे कृतज्ञता व अनुशासन समृद्धि को बढ़ाते हैं।",
+        intro: [
+          "वैदिक ज्योतिष में धन योग ग्रहों के उन शुभ संयोगों को कहा जाता है जो जीवन में आर्थिक स्थिरता, निरंतर आय और समृद्धि का मार्ग प्रशस्त करते हैं। धन योग का अर्थ किसी चमत्कार या बिना मेहनत के लाभ से नहीं है, बल्कि यह दर्शाता है कि व्यक्ति की बुद्धि, परिश्रम और शुभ कर्म मिलकर जीवन में सुख-संपन्नता और संतोष लेकर आते हैं।",
+          "GitaTalk पर हमारे human-like AI एस्ट्रोलॉजर्स धन योग और आपकी कुंडली के हर योग को सरल शब्दों में समझाते हैं, ताकि आप 24x7 जान सकें कि वे आपके अपने चार्ट के लिए क्या मायने रखते हैं।",
+        ],
+        sections: [
+          {
+            heading: "धन योग क्या है?",
+            paragraphs: [
+              "वैदिक ज्योतिष में धन योग ग्रहों के उन शुभ संयोगों को कहा जाता है जो जीवन में आर्थिक स्थिरता, निरंतर आय और समृद्धि का मार्ग प्रशस्त करते हैं। धन योग का अर्थ किसी चमत्कार या बिना मेहनत के लाभ से नहीं है, बल्कि यह दर्शाता है कि व्यक्ति की बुद्धि, परिश्रम और शुभ कर्म मिलकर जीवन में सुख-संपन्नता और संतोष लेकर आते हैं।",
+            ],
+          },
+          {
+            heading: "समृद्धि से जुड़े कुंडली के मुख्य भाव",
+            paragraphs: [
+              "जन्म कुंडली में मुख्य रूप से चार भाव आर्थिक उन्नति की आधारशिला रखते हैं।",
+            ],
+            bullets: [
+              "द्वितीय भाव (संचित धन): संचित धन और बचत की क्षमता को दर्शाता है, और कमाए हुए को संभालकर रखने की योग्यता।",
+              "एकादश भाव (लाभ और आय): निरंतर आय, लक्ष्यों की पूर्ति और करियर या व्यापार से लाभ का कारक है।",
+              "पंचम और नवम भाव (बुद्धि और भाग्य): पंचम भाव की रचनात्मक बुद्धि और नवम भाव का सौभाग्य मिलकर जीवन में स्थायी समृद्धि का निर्माण करते हैं।",
+            ],
+          },
+          {
+            heading: "समृद्धि के कारक प्रमुख ग्रह",
+            paragraphs: [
+              "कुछ ग्रह स्वाभाविक रूप से भौतिक जीवन में ज्ञान, संतुलन और वृद्धि लाते हैं:",
+            ],
+            bullets: [
+              "बृहस्पति (ज्ञान और विस्तार): धन और ज्ञान के स्वाभाविक कारक माने जाते हैं; शुभ स्थिति में बृहस्पति नैतिक विकास, सही निर्णय और स्थायी स्थिरता को प्रोत्साहन देते हैं।",
+              "शुक्र और बुध (कला और कौशल): शुक्र जीवन में सुख-सुविधा और कलात्मक संतुलन लाते हैं, और बुध संवाद कौशल व व्यावहारिक बुद्धि को प्रखर बनाते हैं।",
+            ],
+          },
+          {
+            heading: "प्रसिद्ध और शुभ धन योग",
+            paragraphs: [
+              "जब धन और भाग्य भाव के स्वामी आपस में शुभ संबंध बनाते हैं, तो कुंडली में अनेक कल्याणकारी योग बनते हैं:",
+            ],
+            bullets: [
+              "लक्ष्मी योग: जब नवम भाव के स्वामी और शुक्र शुभ स्थिति में मजबूत होते हैं, तो व्यक्ति को सद्गुण, सम्मान और समृद्धि प्रदान करते हैं।",
+              "चंद्र-मंगल योग: चंद्रमा और मंगल के शुभ संबंध से बनता है, जो मन की स्थिरता और कर्मठ ऊर्जा के मेल से आर्थिक लक्ष्यों को पूरा करने की शक्ति देता है।",
+            ],
+          },
+          {
+            heading: "कृतज्ञता और अनुशासन से समृद्धि बढ़ाना",
+            paragraphs: [
+              "ज्योतिष हमें यह सिखाता है कि ग्रहों का शुभ फल हमारी सकारात्मक सोच, ईमानदारी और अनुशासित प्रयासों से ही पूर्ण रूप से खिलता है।",
+            ],
+            bullets: [
+              "सही योजना और ईमानदारी: ईमानदार परिश्रम, समझदारी से बचत और नैतिक चुनावों का मेल सच्ची आर्थिक शांति बनाता है।",
+              "कृतज्ञता और दान: कृतज्ञ हृदय से जो है उसे बाँटना, जरूरतमंदों की सहायता करना और घर को स्वच्छ व स्वागतपूर्ण रखना सकारात्मक ऊर्जा को स्वाभाविक रूप से आकर्षित करता है।",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "कुंडली में कौन से भाव धन योग को दर्शाते हैं?",
+            a: "कुंडली का दूसरा भाव (बचत), ग्यारहवां भाव (आय), पांचवां भाव (बुद्धि) और नौवां भाव (भाग्य) मुख्य रूप से धन योग से जुड़े होते हैं।",
+          },
+          {
+            q: "क्या धन योग होने का अर्थ बिना मेहनत के धन मिलना है?",
+            a: "बिल्कुल नहीं; धन योग केवल अनुकूल अवसरों का संकेत देता है, जो ईमानदार परिश्रम, कौशल विकास और समझदारी भरे फैसलों से फलीभूत होते हैं।",
+          },
+          {
+            q: "यदि जन्म कुंडली में कोई बड़ा धन योग न हो तो क्या होता है?",
+            a: "यदि कोई विशेष योग न भी हो, तब भी दशम भाव के कर्म, अनुशासन और सकारात्मक आदतों के बल पर व्यक्ति निरंतर उन्नति और संतोष प्राप्त करता है।",
+          },
+          {
+            q: "धन योग का सबसे अच्छा फल कब मिलता है?",
+            a: "यह योग तब सबसे अधिक सक्रिय होता है जब इसे बनाने वाले ग्रहों की महादशा या अंतर्दशा चलती है और गोचर का सहयोग मिलता है।",
+          },
+          {
+            q: "आर्थिक शांति और स्थिरता के लिए सबसे अच्छी दैनिक आदत क्या है?",
+            a: "जो आपके पास है उसके प्रति आभार व्यक्त करना, सोच-समझकर खर्च करना और प्रेमपूर्वक दूसरों की मदद करना जीवन में स्थायी शांति और समृद्धि लाता है।",
+          },
+        ],
+        ctaTitle: "पहली चैट FREE",
+        ctaText:
+          "GitaTalk पर और शांत वैदिक ज्योतिष गाइड और जीवन से जुड़ी जानकारियाँ पाएँ — अपनी कुंडली बनाएँ और हमारे human-like AI एस्ट्रोलॉजर्स से 24x7 पूछें।",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "फ्री AI कुंडली — अपनी कुंडली कैसे बनाएं" },
+          { href: "/blog/how-to-read-your-kundli", label: "अपनी कुंडली कैसे पढ़ें — सरल गाइड" },
+          { href: "/blog/kundli-matching-guna-milan-explained", label: "कुंडली मिलान — गुण मिलान समझें" },
+          { href: "/astrologers/acharya-kriti", label: "आचार्य कृति — वैदिक और कुंडली विशेषज्ञ" },
+        ],
+      },
+    },
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
