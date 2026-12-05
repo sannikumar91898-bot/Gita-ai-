@@ -1,5 +1,5 @@
 // lib/blog.ts — GitaTalk blog posts ka shared data (SEO Phase 1: Kundli +
-// Free Astrologer Chat + How to Read Your Kundli + Kundli Matching + Shani Transit 2026 articles).
+// Free Astrologer Chat + How to Read Your Kundli + Kundli Matching + Shani Transit 2026 + Guru Transit 2026 articles).
 // Ek hi file se aata hai: blog list page, article page, sitemap.
 // Isliye sitemap aur pages kabhi out-of-sync nahi hote.
 // Content GitaTalk ka apna hai — kisi competitor ka text copy nahi kiya gaya.
@@ -6185,6 +6185,216 @@ export const BLOG_POSTS: BlogPost[] = [
           { href: "/blog/free-ai-kundli-online", label: "फ्री AI कुंडली — अपनी कुंडली कैसे बनाएं" },
           { href: "/astrologers/gita", label: "गीता — टैरो और प्रेम ज्योतिषी" },
           { href: "/astrologers/acharya-kriti", label: "आचार्य कृति — वैदिक और कुंडली विशेषज्ञ" },
+        ],
+      },
+    },
+  },
+  // Guru Transit 2026 article — Google/Gemini draft (en + hi), search-first:
+  // "guru gochar 2026" is a fresh 2026 transit query. General guidance only —
+  // Moon-sign transit is an overview; the personal reading depends on the
+  // birth chart and running Dasha. No dates, no prices, no fear.
+  {
+    slug: "guru-transit-2026",
+    datePublished: "2026-12-04",
+    content: {
+      en: {
+        title: "Guru Transit 2026: What It Means for Each Rashi | GitaTalk",
+        description:
+          "Guru Transit 2026 — Jupiter moves through Gemini, its exalted sign Cancer, and Leo. Gentle, general guidance for all 12 Moon signs, why the transit matters, and 3 simple remedies.",
+        intro: [
+          "In Vedic astrology, Lord Jupiter (Devaguru Brihaspati) is known as the planet of wisdom, growth, blessings, and positivity. Whenever Jupiter changes signs — a movement called Guru Gochar — it brings fresh opportunities, clearer thinking, and supportive guidance into different areas of life. During 2026, Jupiter's journey through Gemini, its exalted sign Cancer, and Leo encourages both emotional maturity and steady progress across all 12 zodiac signs.",
+          "At GitaTalk, our human-like AI astrologers explain planetary transits with warmth and clarity, available 24x7 to help you make the most of every season. This article explains what Guru Gochar is, why 2026 is special, what it may mean for each Moon sign in general, how your own Kundli shapes the transit, and three simple remedies — calmly, without fear.",
+        ],
+        sections: [
+          {
+            heading: "What is Guru Gochar (Jupiter Transit)?",
+            paragraphs: [
+              "Jupiter takes roughly one year to move through a single zodiac sign, making its transit one of the most meaningful yearly events in a birth chart.",
+              "Wherever Jupiter sits or casts its gentle aspect, it brings expansion, learning, and constructive solutions. Rather than forcing sudden changes, Jupiter works like a wise mentor — helping you see the bigger picture and choose paths that bring long-term peace and stability.",
+            ],
+            bullets: [
+              "Jupiter brings wisdom and positive expansion to the house it sits in and the houses it aspects.",
+              "Its guidance is slow and steady — like a mentor, not a sudden push.",
+            ],
+          },
+          {
+            heading: "Why Jupiter's Movement in 2026 is Special",
+            paragraphs: [
+              "Throughout 2026, Jupiter's path highlights three important themes: communication and skill-building in Gemini, emotional security and family warmth in its exalted sign Cancer, and confident leadership and creativity in Leo.",
+            ],
+            bullets: [
+              "A Time for Review and Refinement: When Jupiter turns retrograde later in the cycle, it simply invites you to pause, review past decisions, and refine your plans calmly.",
+            ],
+          },
+          {
+            heading: "Gentle Effects on All 12 Moon Signs",
+            paragraphs: [
+              "These are general Moon-sign directions for 2026 — a helpful overview, not a personal prediction. Your own chart and Dasha decide how strongly each theme shows up for you.",
+            ],
+            bullets: [
+              "Aries (Mesh): Focus turns toward home comfort, emotional peace, and creative confidence.",
+              "Taurus (Vrishabha): Communication improves, bringing supportive conversations with siblings and steady progress at home.",
+              "Gemini (Mithun): Financial planning becomes clearer, and your words carry warmth and respect in family matters.",
+              "Cancer (Karka): Jupiter's exalted presence lifts self-confidence, personal clarity, and overall optimism.",
+              "Leo (Simha): Spiritual reflection, mindful spending, and renewed personal leadership take center stage.",
+              "Virgo (Kanya): Social connections, teamwork, and long-term wishes receive encouraging support.",
+              "Libra (Tula): Career efforts gain visibility, bringing steady recognition and helpful mentors.",
+              "Scorpio (Vrishchik): Luck, higher learning, and spiritual faith bring fresh hope and broader horizons.",
+              "Sagittarius (Dhanu): Deep self-reflection leads to inner strength, better financial discipline, and gradual luck.",
+              "Capricorn (Makar): Partnerships, marriage harmony, and collaborative work grow stronger with mutual respect.",
+              "Aquarius (Kumbh): Daily routines become more organized, supporting disciplined work and steady relationship harmony.",
+              "Pisces (Meen): Creativity, learning, and joyful moments with loved ones bring brightness to your routine.",
+            ],
+          },
+          {
+            heading: "How Your Personal Kundli Shapes This Transit",
+            paragraphs: [
+              "While Moon-sign transit readings give a helpful overview, the exact experience of Guru Gochar depends on Jupiter's placement in your birth chart and your running Vimshottari Dasha. Even when Jupiter moves through a house that asks for patience, honest effort and thoughtful planning always turn that phase into valuable learning.",
+            ],
+          },
+          {
+            heading: "Three Simple and Peaceful Remedies for Guru's Blessings",
+            paragraphs: [
+              "You do not need expensive or complicated rituals. Simple, calm practices are enough:",
+            ],
+            bullets: [
+              "Offer Water to a Banana or Peepal Tree on Thursdays: Spending a quiet moment in gratitude on Thursdays nurtures wisdom and inner calm.",
+              "Apply a Mild Turmeric or Saffron Tilak: Wearing a small tilak of turmeric (Haldi) or sandalwood brings clarity and positive focus to your day.",
+              "Respect Teachers, Elders, and Knowledge: Reading something uplifting, sharing knowledge, or offering yellow sweets or fruits to someone in need invites Jupiter's warmth into your life.",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "Is Guru Transit 2026 positive for everyone?",
+            a: "Jupiter is naturally a supportive planet that encourages learning, wisdom, and steady progress. Depending on your Moon sign, it either brings visible expansion or helps you organize your plans for future success. The exact experience still depends on your own chart and Dasha.",
+          },
+          {
+            q: "Should I check Jupiter's transit from my Moon sign or Sun sign?",
+            a: "In Vedic astrology, planetary transits like Guru Gochar are traditionally read from your birth Moon sign (Chandra Rashi) and Ascendant (Lagna) for the most accurate personal guidance.",
+          },
+          {
+            q: "What does Jupiter retrograde mean during this transit?",
+            a: "Jupiter retrograde is never a reason to worry. It simply acts as a gentle review window where you can revisit pending ideas, refine financial plans, and strengthen important commitments.",
+          },
+          {
+            q: "How can I make the most of Guru Gochar in my career and family life?",
+            a: "Stay honest in your commitments, keep learning new skills, and maintain respectful communication with elders and colleagues. Jupiter always rewards sincerity and patience.",
+          },
+          {
+            q: "How do I know Jupiter's exact role in my personal birth chart?",
+            a: "Checking your complete Kundli shows which houses Jupiter rules for you and what your current Dasha highlights. This gives you clear, personalized clarity for the year ahead.",
+          },
+        ],
+        ctaTitle: "First Kundli FREE",
+        ctaText:
+          "See how Guru Transit 2026 aligns with your own birth chart, and ask our human-like AI astrologers about your Jupiter, your Dasha, and your next step, 24x7.",
+        ctaLabel: "See your Kundli",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "Free AI Kundli — how to make your chart" },
+          { href: "/blog/how-to-read-your-kundli", label: "How to read your Kundli — a beginner's guide" },
+          { href: "/blog/kundli-matching-guna-milan-explained", label: "Kundli Matching — Guna Milan explained" },
+          { href: "/daily", label: "Daily Rashifal — today's guidance for your rashi" },
+        ],
+      },
+      hi: {
+        title: "गुरु गोचर 2026: किस राशि पर क्या असर? | GitaTalk",
+        description:
+          "गुरु गोचर 2026 — देवगुरु बृहस्पति मिथुन, अपनी उच्च राशि कर्क और सिंह से गुज़रते हैं। सभी 12 चंद्र राशियों के लिए सामान्य मार्गदर्शन, गोचर क्यों खास है, और 3 आसान उपाय।",
+        intro: [
+          "वैदिक ज्योतिष में देवगुरु बृहस्पति (Jupiter) को ज्ञान, सौभाग्य, संस्कार और सकारात्मक विस्तार का कारक माना जाता है। जब भी गुरु अपनी राशि बदलते हैं — जिसे गुरु गोचर कहा जाता है — तो जीवन के अलग-अलग क्षेत्रों में नई उम्मीदें, स्पष्ट सोच और उन्नति के अवसर बनते हैं। वर्ष 2026 में देवगुरु बृहस्पति का मिथुन, अपनी उच्च राशि कर्क और सिंह राशि में संचरण सभी 12 राशियों को भावनात्मक परिपक्वता और स्थिर प्रगति की ओर प्रेरित कर रहा है।",
+          "GitaTalk पर हमारे human-like AI एस्ट्रोलॉजर्स ग्रहों के गोचर को बेहद शांत और सरल भाषा में समझाते हैं, ताकि आप 24x7 पूरे आत्मविश्वास के साथ अपने निर्णय ले सकें। इस लेख में समझाया गया है कि गुरु गोचर क्या है, 2026 की चाल क्यों खास है, हर चंद्र राशि के लिए इसका सामान्य असर क्या हो सकता है, आपकी अपनी कुंडली इस गोचर को कैसे तय करती है, और तीन आसान उपाय — शांति से, बिना डर के।",
+        ],
+        sections: [
+          {
+            heading: "गुरु गोचर क्या है?",
+            paragraphs: [
+              "देवगुरु बृहस्पति एक राशि में लगभग एक वर्ष तक रहते हैं, इसलिए उनका राशि परिवर्तन वर्ष की सबसे महत्वपूर्ण खगोलीय घटनाओं में गिना जाता है।",
+              "गुरु जिस भाव में बैठते हैं या जिस भाव पर अपनी शुभ दृष्टि डालते हैं, वहां ज्ञान, समझदारी और सकारात्मक समाधान लाते हैं। गुरु अचानक दबाव बनाने के बजाय एक अनुभवी मार्गदर्शक की तरह काम करते हैं और आपको दीर्घकालिक सुख व स्थिरता की राह दिखाते हैं।",
+            ],
+            bullets: [
+              "गुरु जिस भाव में बैठते हैं, वहां ज्ञान और सकारात्मक विस्तार लाते हैं।",
+              "उनका मार्गदर्शन धीमा और स्थिर होता है — किसी गुरु की तरह, अचानक धक्के की तरह नहीं।",
+            ],
+          },
+          {
+            heading: "2026 में गुरु की चाल क्यों खास है?",
+            paragraphs: [
+              "साल 2026 में गुरु का सफर तीन मुख्य संदेश देता है — मिथुन में संवाद और नई स्किल्स सीखना, अपनी उच्च राशि कर्क में पारिवारिक सुख और मानसिक शांति पाना, तथा सिंह में आत्मविश्वास और रचनात्मक नेतृत्व को निखारना।",
+            ],
+            bullets: [
+              "आत्म-मंथन का समय: जब गुरु वक्री (Retrograde) अवस्था में आते हैं, तो यह घबराने का नहीं बल्कि अपने पुराने फैसलों और योजनाओं को शांति से सुधारने का समय होता है।",
+            ],
+          },
+          {
+            heading: "सभी 12 राशियों पर गुरु गोचर का हल्का और सकारात्मक असर",
+            paragraphs: [
+              "ये 2026 के लिए चंद्र राशि के अनुसार सामान्य दिशाएँ हैं — एक उपयोगी अवलोकन, निजी भविष्यवाणी नहीं। आपकी अपनी कुंडली और दशा तय करती हैं कि हर विषय आपके लिए कितना मज़बूत होगा।",
+            ],
+            bullets: [
+              "मेष (Aries): घर-परिवार में सुख-शांति बढ़ेगी और रचनात्मक कार्यों में आत्मविश्वास मजबूत होगा।",
+              "वृषभ (Taurus): आपकी वाणी में मधुरता आएगी, भाई-बहनों से सहयोग मिलेगा और घरेलू जीवन में स्थिरता रहेगी।",
+              "मिथुन (Gemini): आर्थिक योजनाएं बेहतर होंगी और परिवार में आपकी समझदारी भरी बातों का सम्मान बढ़ेगा।",
+              "कर्क (Cancer): गुरु का उच्च प्रभाव आपके आत्मबल, स्पष्ट सोच और सकारात्मक ऊर्जा को नई ऊंचाई देगा।",
+              "सिंह (Leo): आध्यात्मिक रुचि बढ़ेगी, खर्चों में संतुलन आएगा और नेतृत्व क्षमता में निखार दिखेगा।",
+              "कन्या (Virgo): सामाजिक संपर्क बढ़ेंगे, टीमवर्क में सफलता मिलेगी और लंबे समय से सोची गई इच्छाएं पूरी होने की दिशा में बढ़ेंगी।",
+              "तुला (Libra): कार्यक्षेत्र में आपकी मेहनत को पहचान मिलेगी और अनुभवी लोगों का मार्गदर्शन प्राप्त होगा।",
+              "वृश्चिक (Scorpio): भाग्य का सहयोग मिलेगा, उच्च शिक्षा और आध्यात्मिक विश्वास से मन में नई उम्मीद जागेगी।",
+              "धनु (Sagittarius): गहरे आत्म-चिंतन से मानसिक मजबूती आएगी और धीरे-धीरे आर्थिक अनुशासन व भाग्य का साथ मिलेगा।",
+              "मकर (Capricorn): जीवनसाथी के साथ तालमेल गहरा होगा और साझेदारी के कार्यों में आपसी सम्मान बढ़ेगा।",
+              "कुंभ (Aquarius): दैनिक दिनचर्या व्यवस्थित होगी, जिससे काम में अनुशासन और रिश्तों में मधुरता बनी रहेगी।",
+              "मीन (Pisces): रचनात्मकता, पढ़ाई और अपनों के साथ बिताए सुखद पल आपके जीवन में नई ऊर्जा भरेंगे।",
+            ],
+          },
+          {
+            heading: "आपकी व्यक्तिगत कुंडली इस गोचर को कैसे तय करती है?",
+            paragraphs: [
+              "चंद्र राशि के अनुसार गोचर एक सामान्य दिशा दिखाता है, लेकिन इसका वास्तविक अनुभव आपकी जन्म कुंडली में गुरु की स्थिति और आपकी चल रही विंशोत्तरी दशा पर निर्भर करता है। जिस भाव में गुरु आपसे धैर्य की अपेक्षा रखते हैं, वहां ईमानदार मेहनत और सही योजना हमेशा शुभ परिणाम देती है।",
+            ],
+          },
+          {
+            heading: "देवगुरु बृहस्पति की कृपा के 3 आसान उपाय",
+            paragraphs: [
+              "इसके लिए किसी महंगे या कठिन अनुष्ठान की ज़रूरत नहीं है। रोज़मर्रा के ये सरल उपाय काफी हैं:",
+            ],
+            bullets: [
+              "गुरुवार को केले के वृक्ष या पीपल को जल अर्पित करें: गुरुवार के दिन शांत मन से जल अर्पित करने और आभार व्यक्त करने से मानसिक स्पष्टता और सौभाग्य बढ़ता है।",
+              "हल्दी या केसर का हल्का तिलक लगाएं: माथे या कंठ पर हल्दी या चंदन का तिलक लगाने से एकाग्रता और सकारात्मक सोच मजबूत होती है।",
+              "बड़ों, गुरुजनों और ज्ञान का सम्मान करें: अच्छी पुस्तकें पढ़ना, किसी को सही सलाह देना या गुरुवार को पीले फल या मिठाई का दान करना गुरु की शुभ ऊर्जा को बढ़ाता है।",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "क्या गुरु गोचर 2026 सभी राशियों के लिए शुभ है?",
+            a: "देवगुरु बृहस्पति स्वभाव से शुभ और मार्गदर्शक ग्रह हैं जो ज्ञान और प्रगति की ओर ले जाते हैं। आपकी राशि के अनुसार वे या तो सीधे अवसर बढ़ाते हैं या भविष्य की सफलता के लिए आपकी योजनाओं को मजबूत करते हैं। सटीक अनुभव फिर भी आपकी अपनी कुंडली और दशा पर निर्भर करता है।",
+          },
+          {
+            q: "गोचर का फल चंद्र राशि से देखना चाहिए या सूर्य राशि से?",
+            a: "वैदिक ज्योतिष में गुरु गोचर जैसे ग्रह परिवर्तनों को अपनी जन्म चंद्र राशि (Moon Sign) और लग्न कुंडली से देखना सबसे सटीक माना जाता है।",
+          },
+          {
+            q: "गुरु के वक्री (Retrograde) होने का क्या मतलब है?",
+            a: "गुरु के वक्री होने से डरने की कोई ज़रूरत नहीं है। यह केवल एक ऐसा समय होता है जब आप अपने अधूरे कार्यों को पूरा कर सकते हैं और अपनी योजनाओं की शांति से समीक्षा कर सकते हैं।",
+          },
+          {
+            q: "इस गोचर में करियर और परिवार में शुभ फल पाने के लिए क्या करें?",
+            a: "अपने कार्यों में ईमानदारी रखें, नई चीज़ें सीखते रहें और घर के बड़ों व सहकर्मियों के साथ विनम्र व्यवहार बनाए रखें। गुरु सदैव सत्य और धैर्य का सम्मान करते हैं।",
+          },
+          {
+            q: "मेरी कुंडली में गुरु की स्थिति कैसी है, यह कैसे पता चलेगा?",
+            a: "अपनी जन्म कुंडली की जांच करने से यह स्पष्ट हो जाता है कि गुरु आपके किन भावों के स्वामी हैं और आपकी वर्तमान दशा क्या संकेत दे रही है।",
+          },
+        ],
+        ctaTitle: "Pehli Kundli FREE",
+        ctaText:
+          "देखें कि गुरु गोचर 2026 आपकी अपनी कुंडली से कैसे जुड़ता है, और अपने गुरु, अपनी दशा और अपने अगले कदम के बारे में हमारे human-like AI एस्ट्रोलॉजर्स से पूछें, 24x7।",
+        ctaLabel: "अपनी कुंडली देखें",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "फ्री AI कुंडली — अपनी कुंडली कैसे बनाएं" },
+          { href: "/blog/how-to-read-your-kundli", label: "अपनी कुंडली कैसे पढ़ें — शुरुआती गाइड" },
+          { href: "/blog/kundli-matching-guna-milan-explained", label: "कुंडली मिलान — गुण मिलान समझें" },
+          { href: "/daily", label: "आज का राशिफल — अपनी राशि का मार्गदर्शन" },
         ],
       },
     },
