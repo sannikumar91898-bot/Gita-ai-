@@ -170,6 +170,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
+
+  // 9. Blog post: rudraksha (Rudraksha article)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogRudrakshaPostPath = "/blog/rudraksha";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogRudrakshaPostPath}`,
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogRudrakshaPostPath}`,
+          hi: `${baseUrl}/hi${blogRudrakshaPostPath}`,
+          "x-default": `${baseUrl}/en${blogRudrakshaPostPath}`,
+        },
+      },
+    });
+  });
+
   // 2. Rashi sign pages (SEO Phase 1) — 12 signs x 10 locales = 120 URLs.
   // List lib/seo-index-data.ts se aati hai, taaki sitemap aur pages sync rahen.
   // Language rule: en + hi me poora asli content; baaki 8 locale me naam,
