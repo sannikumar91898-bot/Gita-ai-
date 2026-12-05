@@ -164,6 +164,39 @@ export const webhookEvents = pgTable("webhook_events", {
   processedAt: timestamp("processed_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+// Guru Dakshina — REAL donation ledger (SANNI decision 2026-12-05).
+// Ye `payments` table se BILKUL ALAG hai, isiliye:
+//  - is par kabhi wallet credit NAHI hota, kabhi 10% bonus NAHI milta;
+//  - verify / webhook / reconcile ke wallet-credit paths is table ko
+//    chhoote hi nahi — paisa seedha Razorpay merchant (SANNI) account
+//    me jata hai, user ko badle me kuch nahi milta.
+//  - AutoPay se koi lena-dena nahi — Dakshina hamesha manual hai.
+//  - Refund automatic NAHI hai — galat amount par refund manual hoga
+//    (Razorpay dashboard se), isiliye UI me confirm step + saaf warning hai.
+export const dakshinaDonations = pgTable(
+  "dakshina_donations",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    orderId: text("order_id").notNull().unique(),
+    paymentId: text("payment_id").unique(),
+    amountPaise: integer("amount_paise").notNull(),
+    currency: text("currency").notNull().default("INR"),
+    status: text("status").notNull().default("created"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    paidAt: timestamp("paid_at", { withTimezone: true }),
+  },
+  (table) => ({
+    amountCheck: check("dakshina_amount_check", sql`${table.amountPaise} > 0`),
+    statusCheck: check(
+      "dakshina_status_check",
+      sql`${table.status} IN ('created', 'paid', 'failed')`
+    ),
+  })
+);
+
 // Wallet ledger — one row per PAID wallet deduction (₹2 per generation
 // for kundli / matching / palmistry / face-reading, see lib/tool-pricing.ts).
 // Free generations are NOT recorded here (no money moved). Recharges are
