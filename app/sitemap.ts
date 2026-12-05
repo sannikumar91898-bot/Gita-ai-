@@ -271,6 +271,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
+  // 14. Blog post: rishta-tootne-ke-baad (Rishta Tootne Ke Baad / Life After a Breakup)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogRishtaPostPath = "/blog/rishta-tootne-ke-baad";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogRishtaPostPath}`,
+      lastModified: new Date("2026-12-05"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogRishtaPostPath}`,
+          hi: `${baseUrl}/hi${blogRishtaPostPath}`,
+          "x-default": `${baseUrl}/en${blogRishtaPostPath}`,
+        },
+      },
+    });
+  });
+
   // 2. Rashi sign pages (SEO Phase 1) — 12 signs x 10 locales = 120 URLs.
   // List lib/seo-index-data.ts se aati hai, taaki sitemap aur pages sync rahen.
   // Language rule: en + hi me poora asli content; baaki 8 locale me naam,
@@ -348,6 +368,6 @@ ASTROLOGERS.forEach((a) => {
   // 7. /terms अब 10-locale versions में ऊपर infoRoutes में है — bare
   // /en/terms entry हटाई गई (duplicate entry बनती थी)।
 
-  // Total: 180 + 120 + 50 + 10 (blog list) + 2 (Kundli blog post) + 2 (chat blog post) + 2 (how-to-read-your-kundli) + 2 (kundli-matching blog post) + 2 (shani-transit-2026 blog post) + 2 (navagraha-simple-guide blog post) + 2 (grahan-2026 blog post) + 2 (rashifal-2026 blog post) + 2 (ekadashi blog post) = 378 URLs
+  // Total: 180 + 120 + 50 + 10 (blog list) + 2 (Kundli blog post) + 2 (chat blog post) + 2 (how-to-read-your-kundli) + 2 (kundli-matching blog post) + 2 (shani-transit-2026 blog post) + 2 (navagraha-simple-guide blog post) + 2 (grahan-2026 blog post) + 2 (rashifal-2026 blog post) + 2 (ekadashi blog post) + 2 (rishta-tootne-ke-baad blog post) = 380 URLs
   return sitemapEntries;
 }
