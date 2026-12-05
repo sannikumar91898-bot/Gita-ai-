@@ -279,3 +279,60 @@ html[data-theme="light"] ::selection {
   color: #241b35;
   background: #ddd6fe;
 }
+
+/* ---------- Kundli print (PDF) — SANNI rule, 2026-12-05 ----------
+ * "PDF download" is window.print(). Without print rules the browser
+ * prints the WHOLE mobile screen — SiteHeader, wallet pill
+ * ("Free left: 0/2 Paid"), form, FAQ, footer, and the fixed bottom
+ * nav (Home / Chat / Daily / Profile). A fixed nav repeats on EVERY
+ * printed page, so Ram's PDF had the nav 3 times — like 3 mobile
+ * screens stitched into one PDF.
+ * Two layers, both needed:
+ *  1. .no-print (display:none) removes the known page chrome
+ *     entirely — header, bottom nav, page header + wallet pill,
+ *     buttons, FAQ, footer — so it takes no space at all.
+ *  2. visibility scoping hides anything else outside #kundli-result
+ *     (belt and braces — an untagged element can never print).
+ * Print shows ONLY #kundli-result — Lagna, Rashi, Nakshatra, Dasha,
+ * planet positions, AI reading, calculation summary, one next step —
+ * once, in a single A4 flow with clean page breaks.
+ * Deliberately NO position:absolute on the result: in some print
+ * engines absolutely-positioned content that overflows the first
+ * page is CLIPPED instead of paginated (verified in a test render:
+ * the last two cards vanished). In normal flow the result paginates
+ * cleanly to page 2 when it is long. */
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body * {
+    visibility: hidden !important;
+  }
+  #kundli-result,
+  #kundli-result * {
+    visibility: visible !important;
+  }
+  /* One clean flow: never split a result card or a table row across pages. */
+  #kundli-result > div {
+    break-inside: avoid;
+  }
+  #kundli-result table tr {
+    break-inside: avoid;
+  }
+  /* Print is always light-on-white, even in dark mode. */
+  #kundli-result,
+  #kundli-result * {
+    background: transparent !important;
+    color: #111827 !important;
+    border-color: #d1d5db !important;
+    box-shadow: none !important;
+  }
+  #kundli-result a {
+    text-decoration: none !important;
+  }
+}

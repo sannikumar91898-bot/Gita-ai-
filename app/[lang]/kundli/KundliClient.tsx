@@ -74,6 +74,8 @@ const dict: Record<LangKey, Record<string, string>> = {
     limitOver: "आपकी 2 फ्री कुंडली पूरी हो गईं — आगे बढ़ने के लिए वॉलेट में रिचार्ज करें।",
     goWallet: "वॉलेट में रिचार्ज करें",
     loginMethods: "Google • Email • Phone OTP",
+    genError: "कुंडली नहीं बन पाई। फिर कोशिश करें।",
+    until: "तक",
   },
   hinglish: {
     title: "Online Kundli",
@@ -117,6 +119,8 @@ const dict: Record<LangKey, Record<string, string>> = {
     limitOver: "Aapki 2 free Kundli poori ho gayi — aage badhne ke liye wallet mein recharge karein.",
     goWallet: "Wallet mein recharge karein",
     loginMethods: "Google • Email • Phone OTP",
+    genError: "Kundli nahi ban payi. Phir try karein.",
+    until: "tak",
   },
   en: {
     title: "Online Kundli",
@@ -160,6 +164,8 @@ const dict: Record<LangKey, Record<string, string>> = {
     limitOver: "Your 2 free Kundlis are done — recharge your wallet to continue.",
     goWallet: "Recharge in Wallet",
     loginMethods: "Google • Email • Phone OTP",
+    genError: "Kundli could not be generated. Please try again.",
+    until: "until",
   },
   // te / ta / kn / bn / mr / gu / ml — sourced from the old
   // app/kundli/page.tsx 10-language table (same strings, same keys);
@@ -175,6 +181,15 @@ const dict: Record<LangKey, Record<string, string>> = {
     planet: "గ్రహం", sign: "రాశి", house: "ఇల్లు",
     interpretation: "జ్యోతిష్య విశ్లేషణ", download: "PDF డౌన్‌లోడ్",
     talkAstro: "జ్యోతిషిని సంప్రదించండి", freeChat: "మొదటి చాట్ ఉచితం",
+    namePh: "మీ పేరు", pobPh: "City పేరు type చేయండి",
+    your: "మీ Kundli", bornOn: "పుట్టిన", degree: "డిగ్రీ",
+    interpNote: "AI reading ఇప్పుడు అందుబాటులో లేదు — మీ Kundli సేవ్ అయింది, దయచేసి కొద్దిసేపట్లో మళ్ళీ చూడండి.",
+    calcTitle: "లెక్కల సారాంశం", needLogin: "Kundli generate చేయడానికి Login చేయండి",
+    errorTitle: "దయచేసి చూడండి", freeLeft: "Free మిగిలింది", paid: "చెల్లించిన",
+    oneNextStep: "తదుపరి ఒక అడుగు", worryChip: "మీ చింత",
+    limitOver: "మీ 2 free Kundlis పూర్తయ్యాయి — కొనసాగడానికి మీ wallet ని recharge చేయండి.",
+    goWallet: "Wallet లో Recharge చేయండి", loginMethods: "Google • Email • Phone OTP",
+    genError: "Kundli generate చేయలేకపోయాం. దయచేసి మళ్ళీ ప్రయత్నించండి.", until: "వరకు",
   },
   ta: {
     title: "ஜனன ஜாதகம்", subtitle: "கீதா ஜோதிடரால் தயாரிக்கப்பட்டது",
@@ -187,6 +202,15 @@ const dict: Record<LangKey, Record<string, string>> = {
     planet: "கிரகம்", sign: "ராசி", house: "வீடு",
     interpretation: "ஜோதிட பகுப்பாய்வு", download: "PDF பதிவிறக்கம்",
     talkAstro: "ஜோதிடரிடம் பேசுங்கள்", freeChat: "முதல் அரட்டை இலவசம்",
+    namePh: "உங்கள் பெயர்", pobPh: "City பெயரை type செய்யுங்கள்",
+    your: "உங்கள் Kundli", bornOn: "பிறந்த", degree: "டிகிரி",
+    interpNote: "AI reading இப்போது கிடைக்கவில்லை — உங்கள் Kundli சேமிக்கப்பட்டுள்ளது, தயவுசெய்து சிறிது நேரத்தில் மீண்டும் பாருங்கள்.",
+    calcTitle: "கணக்கீட்டுச் சுருக்கம்", needLogin: "Kundli generate செய்ய Login செய்யுங்கள்",
+    errorTitle: "தயவுசெய்து சரிபாருங்கள்", freeLeft: "Free மீதம்", paid: "கட்டணம் செலுத்தியது",
+    oneNextStep: "அடுத்த ஒரு படி", worryChip: "உங்கள் கவலை",
+    limitOver: "உங்கள் 2 free Kundli-கள் முடிந்துவிட்டன — தொடர உங்கள் wallet-ஐ recharge செய்யுங்கள்.",
+    goWallet: "Wallet-இல் Recharge செய்யுங்கள்", loginMethods: "Google • Email • Phone OTP",
+    genError: "Kundli generate செய்ய முடியவில்லை. தயவுசெய்து மீண்டும் முயற்சிக்கவும்.", until: "வரை",
   },
   kn: {
     title: "ಜನ್ಮ ಕುಂಡಲಿ", subtitle: "ಗೀತಾ ಜ್ಯೋತಿಷಿಯಿಂದ ತಯಾರಿಸಲಾಗಿದೆ",
@@ -199,6 +223,15 @@ const dict: Record<LangKey, Record<string, string>> = {
     planet: "ಗ್ರಹ", sign: "ರಾಶಿ", house: "ಮನೆ",
     interpretation: "ಜ್ಯೋತಿಷ್ಯ ವಿಶ್ಲೇಷಣೆ", download: "PDF ಡೌನ್‌ಲೋಡ್",
     talkAstro: "ಜ್ಯೋತಿಷಿಯೊಂದಿಗೆ ಮಾತನಾಡಿ", freeChat: "ಮೊದಲ ಚಾಟ್ ಉಚಿತ",
+    namePh: "ನಿಮ್ಮ ಹೆಸರು", pobPh: "City ಹೆಸರನ್ನು type ಮಾಡಿ",
+    your: "ನಿಮ್ಮ Kundli", bornOn: "ಜನನ", degree: "ಡಿಗ್ರಿ",
+    interpNote: "AI reading ಈಗ ಲಭ್ಯವಿಲ್ಲ — ನಿಮ್ಮ Kundli ಉಳಿಸಲಾಗಿದೆ, ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪರಿಶೀಲಿಸಿ.",
+    calcTitle: "ಲೆಕ್ಕದ ಸಾರಾಂಶ", needLogin: "Kundli generate ಮಾಡಲು Login ಮಾಡಿ",
+    errorTitle: "ದಯವಿಟ್ಟು ಪರಿಶೀಲಿಸಿ", freeLeft: "Free ಉಳಿದಿದೆ", paid: "ಪಾವತಿಸಲಾಗಿದೆ",
+    oneNextStep: "ಮುಂದಿನ ಒಂದು ಹೆಜ್ಜೆ", worryChip: "ನಿಮ್ಮ ಚಿಂತೆ",
+    limitOver: "ನಿಮ್ಮ 2 free Kundli ಗಳು ಮುಗಿದಿವೆ — ಮುಂದುವರಿಯಲು ನಿಮ್ಮ wallet recharge ಮಾಡಿ.",
+    goWallet: "Wallet ನಲ್ಲಿ Recharge ಮಾಡಿ", loginMethods: "Google • Email • Phone OTP",
+    genError: "Kundli generate ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.", until: "ವರೆಗೆ",
   },
   bn: {
     title: "জন্ম কুণ্ডলী", subtitle: "গীতা জ্যোতিষী দ্বারা তৈরি",
@@ -211,6 +244,15 @@ const dict: Record<LangKey, Record<string, string>> = {
     planet: "গ্রহ", sign: "রাশি", house: "ঘর",
     interpretation: "জ্যোতিষ বিশ্লেষণ", download: "PDF ডাউনলোড",
     talkAstro: "জ্যোতিষীর সাথে কথা বলুন", freeChat: "প্রথম চ্যাট ফ্রি",
+    namePh: "আপনার নাম", pobPh: "City-র নাম type করুন",
+    your: "আপনার Kundli", bornOn: "জন্ম", degree: "ডিগ্রি",
+    interpNote: "AI reading এখন পাওয়া যাচ্ছে না — আপনার Kundli সংরক্ষিত হয়েছে, অনুগ্রহ করে কিছুক্ষণ পরে আবার দেখুন।",
+    calcTitle: "হিসাবের সারাংশ", needLogin: "Kundli generate করতে Login করুন",
+    errorTitle: "অনুগ্রহ করে দেখুন", freeLeft: "Free বাকি", paid: "পরিশোধিত",
+    oneNextStep: "পরের একটি ধাপ", worryChip: "আপনার চিন্তা",
+    limitOver: "আপনার 2টি free Kundli শেষ হয়ে গেছে — চালিয়ে যেতে আপনার wallet recharge করুন।",
+    goWallet: "Wallet-এ Recharge করুন", loginMethods: "Google • Email • Phone OTP",
+    genError: "Kundli তৈরি করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।", until: "পর্যন্ত",
   },
   mr: {
     title: "जन्म कुंडली", subtitle: "गीता ज्योतिषी द्वारे तयार",
@@ -223,6 +265,15 @@ const dict: Record<LangKey, Record<string, string>> = {
     planet: "ग्रह", sign: "राशी", house: "घर",
     interpretation: "ज्योतिष विश्लेषण", download: "PDF डाउनलोड",
     talkAstro: "ज्योतिषाशी बोला", freeChat: "पहिली चॅट मोफत",
+    namePh: "तुमचं नाव", pobPh: "City चं नाव type करा",
+    your: "तुमची Kundli", bornOn: "जन्म", degree: "डिग्री",
+    interpNote: "AI reading सध्या उपलब्ध नाही — तुमची Kundli जतन झाली आहे, कृपया थोड्या वेळाने पुन्हा तपासा.",
+    calcTitle: "मोजणीचा सारांश", needLogin: "Kundli generate करण्यासाठी Login करा",
+    errorTitle: "कृपया तपासा", freeLeft: "Free शिल्लक", paid: "पैसे भरलेले",
+    oneNextStep: "पुढचं एक पाऊल", worryChip: "तुमची चिंता",
+    limitOver: "तुमच्या 2 free Kundli संपल्या आहेत — पुढे जाण्यासाठी तुमचं wallet recharge करा.",
+    goWallet: "Wallet मध्ये Recharge करा", loginMethods: "Google • Email • Phone OTP",
+    genError: "Kundli तयार करता आली नाही. कृपया पुन्हा प्रयत्न करा.", until: "पर्यंत",
   },
   gu: {
     title: "જન્મ કુંડળી", subtitle: "ગીતા જ્યોતિષી દ્વારા તૈયાર",
@@ -235,6 +286,15 @@ const dict: Record<LangKey, Record<string, string>> = {
     planet: "ગ્રહ", sign: "રાશિ", house: "ઘર",
     interpretation: "જ્યોતિષ વિશ્લેષણ", download: "PDF ડાઉનલોડ",
     talkAstro: "જ્યોતિષી સાથે વાત કરો", freeChat: "પ્રથમ ચેટ મફત",
+    namePh: "તમારું નામ", pobPh: "City નું નામ type કરો",
+    your: "તમારી Kundli", bornOn: "જન્મ", degree: "ડિગ્રી",
+    interpNote: "AI reading અત્યારે ઉપલબ્ધ નથી — તમારી Kundli સાચવાઈ ગઈ છે, કૃપા કરીને થોડી વારમાં ફરી તપાસો.",
+    calcTitle: "ગણતરીનો સારાંશ", needLogin: "Kundli generate કરવા Login કરો",
+    errorTitle: "કૃપા કરીને તપાસો", freeLeft: "Free બાકી", paid: "ચૂકવેલ",
+    oneNextStep: "આગળનું એક પગલું", worryChip: "તમારી ચિંતા",
+    limitOver: "તમારી 2 free Kundli પૂરી થઈ ગઈ છે — આગળ વધવા માટે તમારું wallet recharge કરો.",
+    goWallet: "Wallet માં Recharge કરો", loginMethods: "Google • Email • Phone OTP",
+    genError: "Kundli generate થઈ શકી નહીં. કૃપા કરીને ફરી પ્રયત્ન કરો.", until: "સુધી",
   },
   ml: {
     title: "ജന്മ കുണ്ഡലി", subtitle: "ഗീത ജ്യോതിഷി തയ്യാറാക്കിയത്",
@@ -247,6 +307,15 @@ const dict: Record<LangKey, Record<string, string>> = {
     planet: "ഗ്രഹം", sign: "രാശി", house: "ഭാവം",
     interpretation: "ജ്യോതിഷ വിശകലനം", download: "PDF ഡൗൺലോഡ്",
     talkAstro: "ജ്യോതിഷിയോട് സംസാരിക്കുക", freeChat: "ആദ്യ ചാറ്റ് സൗജന്യം",
+    namePh: "നിങ്ങളുടെ പേര്", pobPh: "City യുടെ പേര് type ചെയ്യൂ",
+    your: "നിങ്ങളുടെ Kundli", bornOn: "ജനനം", degree: "ഡിഗ്രി",
+    interpNote: "AI reading ഇപ്പോൾ ലഭ്യമല്ല — നിങ്ങളുടെ Kundli സേവ് ചെയ്തിട്ടുണ്ട്, ദയവായി കുറച്ച് കഴിഞ്ഞ് വീണ്ടും നോക്കൂ.",
+    calcTitle: "കണക്കുകൂട്ടലിന്റെ സംഗ്രഹം", needLogin: "Kundli generate ചെയ്യാൻ Login ചെയ്യൂ",
+    errorTitle: "ദയവായി പരിശോധിക്കൂ", freeLeft: "Free ബാക്കി", paid: "അടച്ചത്",
+    oneNextStep: "അടുത്ത ഒരു ഘട്ടം", worryChip: "നിങ്ങളുടെ വിഷമം",
+    limitOver: "നിങ്ങളുടെ 2 free Kundli കഴിഞ്ഞു — തുടരാൻ നിങ്ങളുടെ wallet recharge ചെയ്യൂ.",
+    goWallet: "Wallet ൽ Recharge ചെയ്യൂ", loginMethods: "Google • Email • Phone OTP",
+    genError: "Kundli generate ചെയ്യാൻ കഴിഞ്ഞില്ല. ദയവായി വീണ്ടും ശ്രമിക്കൂ.", until: "വരെ",
   },
 };
 
@@ -488,7 +557,7 @@ export default function KundliClient() {
         return;
       }
       if (!res.ok) {
-        setError(data.error || "Kundli nahi ban payi. Phir try karein.");
+        setError(data.error || t("genError"));
         return;
       }
 
@@ -503,7 +572,7 @@ export default function KundliClient() {
         document.getElementById("kundli-result")?.scrollIntoView({ behavior: "smooth" });
       }, 100);
     } catch {
-      setError("Network error. Phir try karein.");
+      setError(t("genError"));
     } finally {
       setLoading(false);
     }
@@ -519,9 +588,9 @@ export default function KundliClient() {
         dob: formatDate(formData.dob),
         time: formatTime12h(effectiveTime),
         place: formData.place,
-        lagna: `${displayRashi(chart.lagna.rashiName, lang)} (${chart.lagna.rashiName})`,
+        lagna: displayRashi(chart.lagna.rashiName, lang),
         lagnaDegree: chart.lagna.degreeInSign,
-        moonSign: `${displayRashi(chart.moonSign.rashiName, lang)} (${chart.moonSign.rashiName})`,
+        moonSign: displayRashi(chart.moonSign.rashiName, lang),
         nakshatra: displayNakshatra(chart.nakshatra.name, lang),
         nakshatraPada: chart.nakshatra.pada,
         dashaMaha: chart.currentDasha
@@ -546,8 +615,9 @@ export default function KundliClient() {
 
   // ---------- PDF ----------
   const handleDownloadPdf = () => {
-    // Browsers have no reliable "download this div as PDF" without a
-    // library; printing to PDF is the honest fallback — never an alert.
+    // Print CSS (app/globals.css @media print) shows ONLY #kundli-result:
+    // no header, no bottom nav, no wallet pill, no buttons, no FAQ,
+    // no footer — one clean A4 document, never the whole mobile screen.
     window.print();
   };
 
@@ -576,7 +646,7 @@ export default function KundliClient() {
 
       <div className="max-w-7xl mx-auto px-4 py-6">
         {/* Header */}
-        <div className="flex items-center justify-between gap-4 flex-wrap">
+        <div className="no-print flex items-center justify-between gap-4 flex-wrap">
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold">{t("title")}</h1>
             <p className={`${muted} mt-1 text-sm sm:text-base`}>{t("subtitle")}</p>
@@ -779,14 +849,14 @@ export default function KundliClient() {
                 <div className={`${card2} rounded-xl p-4`}>
                   <p className={`${muted} text-xs`}>{t("lagna")}</p>
                   <p className="font-bold mt-1">
-                    {displayRashi(chart.lagna.rashiName, lang)} ({chart.lagna.rashiName})
+                    {displayRashi(chart.lagna.rashiName, lang)}
                   </p>
                   <p className={`${muted} text-xs mt-1`}>{chart.lagna.degreeInSign}°</p>
                 </div>
                 <div className={`${card2} rounded-xl p-4`}>
                   <p className={`${muted} text-xs`}>{t("moon")}</p>
                   <p className="font-bold mt-1">
-                    {displayRashi(chart.moonSign.rashiName, lang)} ({chart.moonSign.rashiName})
+                    {displayRashi(chart.moonSign.rashiName, lang)}
                   </p>
                 </div>
                 <div className={`${card2} rounded-xl p-4`}>
@@ -804,7 +874,7 @@ export default function KundliClient() {
                         {displayPlanet(chart.currentDasha.maha, lang)} Mahadasha
                       </p>
                       <p className={`${muted} text-xs mt-1`}>
-                        {displayPlanet(chart.currentDasha.antar, lang)} Antardasha · {formatDate(chart.currentDasha.antarUntil)} tak
+                        {displayPlanet(chart.currentDasha.antar, lang)} Antardasha · {formatDate(chart.currentDasha.antarUntil)} {t("until")}
                       </p>
                     </>
                   ) : (
@@ -834,11 +904,11 @@ export default function KundliClient() {
                     {chart.planets.map((p) => (
                       <tr key={p.planet} className={`border-t ${border}`}>
                         <td className="py-2 pr-3 font-medium">
-                          {displayPlanet(p.planet, lang)} ({p.planet})
+                          {displayPlanet(p.planet, lang)}
                           {p.retrograde ? " (R)" : ""}
                         </td>
                         <td className="py-2 pr-3">
-                          {displayRashi(p.rashiName, lang)} ({p.rashiName})
+                          {displayRashi(p.rashiName, lang)}
                         </td>
                         <td className="py-2 pr-3">{p.house}</td>
                         <td className="py-2">{p.degreeInSign}°</td>
@@ -873,7 +943,7 @@ export default function KundliClient() {
               <p className="text-sm leading-relaxed">{kundliNextStepFor(worry, lang)}</p>
             </div>
 
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-3 no-print">
               <button
                 onClick={handleChatNow}
                 className="flex-1 min-w-[220px] py-3.5 rounded-xl bg-[#ff6b00] hover:bg-[#e65c00] text-white font-semibold"
@@ -897,7 +967,7 @@ export default function KundliClient() {
         )}
 
         {/* FAQ + footer — ALWAYS below the form AND below the result */}
-        <section className="mt-10">
+        <section className="mt-10 no-print">
           <h2 className="text-lg font-bold mb-3">{faq.introTitle}</h2>
           <p className={`${muted} text-sm leading-relaxed mb-4`}>{faq.introBody}</p>
           <div className="space-y-3">
@@ -910,7 +980,7 @@ export default function KundliClient() {
           </div>
         </section>
 
-        <footer className={`mt-10 pt-5 border-t ${border} text-sm ${muted} flex flex-wrap gap-x-6 gap-y-2`}>
+        <footer className={`no-print mt-10 pt-5 border-t ${border} text-sm ${muted} flex flex-wrap gap-x-6 gap-y-2`}>
           <Link href={`/${lang}/privacy-policy`} className="hover:underline">Privacy Policy</Link>
           <Link href={`/${lang}/terms`} className="hover:underline">Terms</Link>
           <Link href={`/${lang}/contact`} className="hover:underline">Contact</Link>
