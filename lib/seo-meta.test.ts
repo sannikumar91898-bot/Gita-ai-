@@ -24,7 +24,7 @@ function robotsOf(meta: Metadata): { index?: boolean; follow?: boolean } {
 
 const PAGES = [
   "home", "daily", "horoscope", "chat", "kundli", "matching", "panchang",
-  "palmistry", "face-reading", "remedies", "help", "contact", "support",
+  "palmistry", "face-reading", "remedies", "help", "contact", "about", "support",
   "refund", "career", "compatibility", "family", "health", "premium",
   "terms", "privacy", "login", "orders", "profile", "profile-edit",
   "settings", "wallet",

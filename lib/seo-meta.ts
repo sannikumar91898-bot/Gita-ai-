@@ -22,7 +22,7 @@ const HREFLANG_TAG: Record<string, string> = {
 
 export type SeoPage =
   | "home" | "daily" | "horoscope" | "chat" | "kundli" | "matching" | "panchang"
-  | "palmistry" | "face-reading" | "remedies" | "help" | "contact"
+  | "palmistry" | "face-reading" | "remedies" | "help" | "contact" | "about"
   | "support" | "refund" | "career" | "compatibility" | "family"
   | "health" | "premium" | "terms" | "privacy" | "login"
   | "orders" | "profile" | "profile-edit" | "settings" | "wallet";
@@ -31,7 +31,7 @@ const PAGE_PATH: Record<SeoPage, string> = {
   home: "", daily: "/daily", horoscope: "/horoscope", chat: "/chat", kundli: "/kundli",
   matching: "/matching", panchang: "/panchang", palmistry: "/palmistry",
   "face-reading": "/face-reading", remedies: "/remedies", help: "/help",
-  contact: "/contact", support: "/support", refund: "/refund",
+  contact: "/contact", about: "/about", support: "/support", refund: "/refund",
   career: "/career", compatibility: "/compatibility", family: "/family",
   health: "/health", premium: "/premium", terms: "/terms",
   // /privacy redirect karta hai /privacy-policy par — hreflang/canonical
@@ -308,6 +308,28 @@ const PAGE_META: Record<SeoPage, Record<SeoLocale, MetaPair>> = {
       "તમારા એકાઉન્ટ, ઓર્ડર અથવા રીડિંગમાં મદદ માટે GitaTalk સપોર્ટનો સંપર્ક કરો."],
     ml: ["ഞങ്ങളെ ബന്ധപ്പെടൂ",
       "നിങ്ങളുടെ അക്കൗണ്ട്, ഓർഡറുകൾ അല്ലെങ്കിൽ റീഡിംഗുകളിൽ സഹായത്തിന് GitaTalk സപ്പോർട്ടുമായി ബന്ധപ്പെടൂ."],
+  },
+  about: {
+    en: ["About Us | GitaTalk",
+      "What is GitaTalk, who founded it and how it works — free AI Vedic astrology, kundli, chat and daily rashifal in 10 languages."],
+    hi: ["हमारे बारे में | GitaTalk",
+      "GitaTalk क्या है, इसे किसने बनाया और यह कैसे काम करता है — 10 भाषाओं में फ्री AI वैदिक ज्योतिष, कुंडली, चैट और दैनिक राशिफल।"],
+    hinglish: ["About Us | GitaTalk",
+      "GitaTalk kya hai, ise kisne banaya aur ye kaise kaam karta hai — 10 bhashaon mein free AI Vedic jyotish, kundli, chat aur daily rashifal."],
+    te: ["మా గురించి | GitaTalk",
+      "GitaTalk అంటే ఏమిటి, దీనిని ఎవరు స్థాపించారు మరియు ఇది ఎలా పనిచేస్తుంది — 10 భాషల్లో ఉచిత AI వేద జ్యోతిష్యం, జాతకం, చాట్ మరియు దినసరి రాశిఫలం."],
+    ta: ["எங்களைப் பற்றி | GitaTalk",
+      "GitaTalk என்றால் என்ன, இதை யார் நிறுவினார், இது எப்படி வேலை செய்கிறது — 10 மொழிகளில் இலவச AI வேத ஜோதிடம், ஜாதகம், சாட் மற்றும் தினசரி ராசிபலன்."],
+    kn: ["ನಮ್ಮ ಬಗ್ಗೆ | GitaTalk",
+      "GitaTalk ಎಂದರೇನು, ಇದನ್ನು ಯಾರು ಸ್ಥಾಪಿಸಿದರು ಮತ್ತು ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ — 10 ಭಾಷೆಗಳಲ್ಲಿ ಉಚಿತ AI ವೈದಿಕ ಜ್ಯೋತಿಷ್ಯ, ಕುಂಡಲಿ, ಚಾಟ್ ಮತ್ತು ದಿನದ ರಾಶಿಫಲ."],
+    bn: ["আমাদের সম্পর্কে | GitaTalk",
+      "GitaTalk কী, কে এটি তৈরি করেছেন এবং এটি কীভাবে কাজ করে — ১০টি ভাষায় ফ্রি AI বৈদিক জ্যোতিষ, কুণ্ডলী, চ্যাট এবং দৈনিক রাশিফল।"],
+    mr: ["आमच्याबद्दल | GitaTalk",
+      "GitaTalk म्हणजे काय, ते कोणी सुरू केले आणि ते कसे काम करते — 10 भाषांमध्ये मोफत AI वैदिक ज्योतिष, कुंडली, चॅट आणि दैनिक राशिभविष्य."],
+    gu: ["અમારા વિશે | GitaTalk",
+      "GitaTalk શું છે, તે કોણે શરૂ કર્યું અને તે કેવી રીતે કામ કરે છે — 10 ભાષાઓમાં મફત AI વૈદિક જ્યોતિષ, કુંડળી, ચેટ અને દૈનિક રાશિફળ."],
+    ml: ["ഞങ്ങളെക്കുറിച്ച് | GitaTalk",
+      "GitaTalk എന്താണ്, ആരാണ് ഇത് തുടങ്ങിയത്, ഇത് എങ്ങനെ പ്രവർത്തിക്കുന്നു — 10 ഭാഷകളിൽ സൗജന്യ AI വേദ ജ്യോതിഷം, ജാതകം, ചാറ്റ്, ദിന രാശിഫലം."],
   },
   support: {
     en: ["Support | GitaTalk",

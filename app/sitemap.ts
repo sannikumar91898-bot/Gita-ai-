@@ -39,6 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/health', changeFreq: 'weekly' as const, priority: 0.6 },
     { path: '/help', changeFreq: 'monthly' as const, priority: 0.6 },
     { path: '/contact', changeFreq: 'monthly' as const, priority: 0.5 },
+    { path: '/about', changeFreq: 'monthly' as const, priority: 0.5 },
     { path: '/support', changeFreq: 'monthly' as const, priority: 0.5 },
     // /premium hata diya (SEO Phase 1): /{lang}/premium, /{lang}/wallet par
     // redirect karta hai — redirect wala URL sitemap me nahi hona chahiye।
@@ -50,7 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const sitemapEntries: MetadataRoute.Sitemap = [];
 
   // 1. Main + Info Routes (सभी 10 भाषाओं में, hreflang के साथ)
-  // 8 main + 10 info = 18 routes x 10 = 180 URLs
+  // 8 main + 11 info = 19 routes x 10 = 190 URLs
   [...mainRoutes, ...infoRoutes].forEach((route) => {
     locales.forEach((locale) => {
       const languages: Record<string, string> = {};
@@ -707,6 +708,6 @@ ASTROLOGERS.forEach((a) => {
   // 7. /terms अब 10-locale versions में ऊपर infoRoutes में है — bare
   // /en/terms entry हटाई गई (duplicate entry बनती थी)।
 
-  // Total: 180 + 120 + 50 + 10 (blog list) + 2 (Kundli blog post) + 2 (chat blog post) + 2 (how-to-read-your-kundli) + 2 (kundli-matching blog post) + 2 (shani-transit-2026 blog post) + 2 (navagraha-simple-guide blog post) + 2 (grahan-2026 blog post) + 2 (rashifal-2026 blog post) + 2 (ekadashi blog post) + 2 (rishta-tootne-ke-baad blog post) + 2 (santan-yog blog post) + 2 (rajyog blog post) + 2 (budh-vakri-2026 blog post) + 2 (videsh-yog blog post) + 2 (bachche-ki-kundli blog post) + 2 (padhai-me-safalta blog post) + 2 (pitra-dosh blog post) + 2 (business-me-safalta blog post) + 2 (rudraksha blog post) + 2 (dhan-yog blog post) + 2 (ghar-ka-vastu blog post) + 2 (love-compatibility blog post) + 2 (karz-mukti blog post) + 2 (naam-rashi blog post) + 2 (mangal-dosh blog post) + 2 (job-change blog post) + 2 (gemstone blog post) = 414 URLs
+  // Total: 190 + 120 + 50 + 10 (blog list) + 2 (Kundli blog post) + 2 (chat blog post) + 2 (how-to-read-your-kundli) + 2 (kundli-matching blog post) + 2 (shani-transit-2026 blog post) + 2 (navagraha-simple-guide blog post) + 2 (grahan-2026 blog post) + 2 (rashifal-2026 blog post) + 2 (ekadashi blog post) + 2 (rishta-tootne-ke-baad blog post) + 2 (santan-yog blog post) + 2 (rajyog blog post) + 2 (budh-vakri-2026 blog post) + 2 (videsh-yog blog post) + 2 (bachche-ki-kundli blog post) + 2 (padhai-me-safalta blog post) + 2 (pitra-dosh blog post) + 2 (business-me-safalta blog post) + 2 (rudraksha blog post) + 2 (dhan-yog blog post) + 2 (ghar-ka-vastu blog post) + 2 (love-compatibility blog post) + 2 (karz-mukti blog post) + 2 (naam-rashi blog post) + 2 (mangal-dosh blog post) + 2 (job-change blog post) + 2 (gemstone blog post) = 424 URLs
   return sitemapEntries;
 }
