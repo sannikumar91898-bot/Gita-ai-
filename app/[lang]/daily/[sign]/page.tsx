@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import SignPageContent from "@/components/SignPageContent";
 import { SEO_LOCALES, hreflangForPath } from "@/lib/seo-meta";
-import { ZODIAC_SIGNS, getSign, contentLangFor, SITE_URL } from "@/lib/seo-index-data";
+import { ZODIAC_SIGNS, getSign, dailyContentLangFor, SITE_URL } from "@/lib/seo-index-data";
 
 export const dynamicParams = false;
 export const revalidate = 86400;
@@ -26,9 +26,9 @@ export async function generateMetadata({
   if (!sign || !SEO_LOCALES.includes(params.lang as (typeof SEO_LOCALES)[number])) {
     return {};
   }
-  const cl = contentLangFor(params.lang);
-  const title = cl === "hi" ? sign.metaTitleHi : sign.metaTitleEn;
-  const description = cl === "hi" ? sign.metaDescHi : sign.metaDescEn;
+  const cl = dailyContentLangFor(params.lang);
+  const title = cl === "mr" ? sign.metaTitleMr : cl === "hi" ? sign.metaTitleHi : sign.metaTitleEn;
+  const description = cl === "mr" ? sign.metaDescMr : cl === "hi" ? sign.metaDescHi : sign.metaDescEn;
   const path = `/daily/${sign.slug}`;
   const url = `${SITE_URL}/${params.lang}${path}`;
   return {
