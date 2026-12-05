@@ -1111,6 +1111,192 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     },
   },
+  // Ekadashi article — Google/Gemini draft (2026-12-05), Muse-reviewed:
+  // 5 sections + 5 FAQs, en + hi full content, calm tone, no fear, no price,
+  // no exact-date promise. Gemini meta line removed. GitaTalk's own words —
+  // no competitor text copied, zero external links.
+  {
+    slug: "ekadashi",
+    datePublished: "2026-12-05",
+    content: {
+      en: {
+        title: "Ekadashi: A Sacred Day of Self-Purification, Calm Mind and Spiritual Energy | GitaTalk",
+        description:
+          "Ekadashi explained simply — the eleventh lunar day of Shukla and Krishna Paksha, gentle sattvic observance, mantra and gratitude — twice a month, without fear or strict rules.",
+        intro: [
+          "In Vedic tradition, Ekadashi refers to the eleventh lunar day (Tithi) of both the waxing (Shukla Paksha) and waning (Krishna Paksha) phases of the Moon. Rather than being a strict or difficult ritual, Ekadashi is a gentle, twice-monthly invitation to pause, rest the digestive system, quiet the mind, and reconnect with inner peace and gratitude.",
+          "At GitaTalk, our human-like AI astrologers explain Ekadashi and every tithi in simple words, available 24x7 to help you understand what they mean for your own Kundli.",
+        ],
+        sections: [
+          {
+            heading: "The Peaceful Essence of Ekadashi",
+            paragraphs: [
+              "In Vedic tradition, Ekadashi refers to the eleventh lunar day (Tithi) of both the waxing (Shukla Paksha) and waning (Krishna Paksha) phases of the Moon. Rather than being a strict or difficult ritual, Ekadashi is a gentle, twice-monthly invitation to pause, rest the digestive system, quiet the mind, and reconnect with inner peace and gratitude.",
+            ],
+          },
+          {
+            heading: "Mind, Moon, and Natural Rhythm",
+            paragraphs: [
+              "In Indian philosophy, the Moon is closely connected with the human mind (Chandra Manaso Jatah) and water balance in nature.",
+            ],
+            bullets: [
+              "Emotional Calmness: Around the eleventh lunar day, mindful fasting or light eating helps soothe restlessness and brings clarity to thoughts.",
+              "Physical Refreshment: Giving the body a light, sattvic break supports natural energy, digestion, and mental alertness.",
+            ],
+          },
+          {
+            heading: "Simple Ways to Observe Ekadashi",
+            paragraphs: [
+              "Observing Ekadashi is meant to bring joy and lightness, adapting gracefully to your health and daily routine.",
+            ],
+            bullets: [
+              "Sattvic & Light Food: Many people avoid grains and heavy meals, choosing fruits, milk, nuts, or simple sattvic foods that keep the body energetic and calm.",
+              "Kindness & Mindfulness: Practicing patience, speaking gently, helping others, and avoiding unnecessary arguments are considered the purest forms of devotion.",
+            ],
+          },
+          {
+            heading: "Spiritual Practices for Inner Joy",
+            paragraphs: [
+              "Spending a few quiet moments in spiritual reflection turns Ekadashi into a deeply refreshing experience.",
+            ],
+            bullets: [
+              "Mantra & Prayer: Chanting peaceful mantras like Om Namo Bhagavate Vasudevaya or reading inspiring verses from the Bhagavad Gita brings warmth and optimism to the heart.",
+              "Gratitude & Silence: Sitting in quiet meditation or expressing thanks for life's blessings helps release daily stress.",
+            ],
+          },
+          {
+            heading: "Parana: Completing the Fast with Gratitude",
+            paragraphs: [
+              "On the following morning (Dwadashi), the fast is gently concluded with Parana — a simple, nourishing meal shared with gratitude.",
+            ],
+            bullets: [
+              "Balanced Nourishment: Breaking the fast slowly with warm, wholesome food and water helps the body transition smoothly back to its regular routine.",
+              "Sharing & Generosity: Offering food or kindness to someone in need before eating completes the spiritual cycle with joy.",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "How many Ekadashis occur in a month?",
+            a: "Two Ekadashis occur every lunar month — one during the bright fortnight (Shukla Paksha) and one during the dark fortnight (Krishna Paksha).",
+          },
+          {
+            q: "Is strict fasting without water necessary on Ekadashi?",
+            a: "Not at all; health and peace of mind come first, so eating fruits, drinking water, or having light sattvic meals is completely wonderful.",
+          },
+          {
+            q: "Why are grains traditionally avoided on Ekadashi?",
+            a: "Avoiding heavy grains gives the digestive system a gentle rest, helping the mind feel lighter, clearer, and more focused for meditation.",
+          },
+          {
+            q: "Can students and working professionals observe Ekadashi easily?",
+            a: "Yes, staying hydrated, eating fresh fruits or nuts, and practicing calm mindfulness fit easily into a busy schedule.",
+          },
+          {
+            q: "What is the main message of Ekadashi?",
+            a: "The core message is balance, self-care, gratitude, and nurturing inner peace alongside daily responsibilities.",
+          },
+        ],
+        ctaTitle: "First Chat FREE",
+        ctaText:
+          "Discover more peaceful Vedic traditions and spiritual guides on GitaTalk — make your Kundli and ask our human-like AI astrologers, 24x7.",
+        relatedLinks: [
+          { href: "/panchang", label: "Daily Panchang — today's tithi, nakshatra and muhurat" },
+          { href: "/blog/free-ai-kundli-online", label: "Free AI Kundli — how to make your Kundli" },
+          { href: "/blog/how-to-read-your-kundli", label: "How to Read Your Kundli — a simple guide" },
+          { href: "/astrologers/acharya-kriti", label: "Acharya Kriti — Vedic and Kundli expert" },
+        ],
+      },
+      hi: {
+        title: "एकादशी: आत्म-शुद्धि, शांत मन और आध्यात्मिक ऊर्जा का पावन दिन | GitaTalk",
+        description:
+          "एकादशी सरल भाषा में — शुक्ल और कृष्ण पक्ष की ग्यारहवीं तिथि, हल्का सात्विक पालन, मंत्र और कृतज्ञता — महीने में दो बार, बिना डर और बिना कठिन नियमों के।",
+        intro: [
+          "वैदिक परंपरा में एकादशी चंद्र मास के शुक्ल पक्ष और कृष्ण पक्ष की ग्यारहवीं तिथि को कहा जाता है। यह कोई कठिन नियम या डर का विषय नहीं है, बल्कि महीने में दो बार आने वाला एक शांत और पवित्र अवसर है जो हमें शरीर को विश्राम देने, मन को एकाग्र करने और भीतर की शांति व कृतज्ञता से जुड़ने की प्रेरणा देता है।",
+          "GitaTalk पर हमारे human-like AI एस्ट्रोलॉजर्स एकादशी और हर तिथि को सरल शब्दों में समझाते हैं, ताकि आप 24x7 जान सकें कि वे आपकी अपनी कुंडली के लिए क्या मायने रखते हैं।",
+        ],
+        sections: [
+          {
+            heading: "एकादशी का आध्यात्मिक महत्व",
+            paragraphs: [
+              "वैदिक परंपरा में एकादशी चंद्र मास के शुक्ल पक्ष और कृष्ण पक्ष की ग्यारहवीं तिथि को कहा जाता है। यह कोई कठिन नियम या डर का विषय नहीं है, बल्कि महीने में दो बार आने वाला एक शांत और पवित्र अवसर है जो हमें शरीर को विश्राम देने, मन को एकाग्र करने और भीतर की शांति व कृतज्ञता से जुड़ने की प्रेरणा देता है।",
+            ],
+          },
+          {
+            heading: "मन, चंद्रमा और प्रकृति का संतुलन",
+            paragraphs: [
+              "भारतीय दर्शन में चंद्रमा को मन का कारक माना गया है।",
+            ],
+            bullets: [
+              "मानसिक संतुलन: एकादशी तिथि के आसपास हल्का और सात्विक आहार लेने या उपवास करने से मन की चंचलता शांत होती है और विचारों में स्पष्टता आती है।",
+              "शारीरिक विश्राम: शरीर को हल्का सात्विक विश्राम देने से ऊर्जा, पाचन और मानसिक सजगता बनी रहती है।",
+            ],
+          },
+          {
+            heading: "एकादशी पालन के सरल और सहज तरीके",
+            paragraphs: [
+              "एकादशी का पालन अपनी शारीरिक क्षमता और स्वास्थ्य के अनुसार सहजता से करना चाहिए, ताकि मन में आनंद और हल्कापन बना रहे।",
+            ],
+            bullets: [
+              "सात्विक और हल्का आहार: इस दिन भारी अनाज के बजाय फल, दूध, मेवे या हल्का सात्विक भोजन लेना शरीर को स्फूर्ति देता है।",
+              "सद्भाव और ध्यान: शांत वाणी बोलना, धैर्य रखना और जरूरतमंदों की सेवा करना सबसे श्रेष्ठ साधना मानी जाती है।",
+            ],
+          },
+          {
+            heading: "आंतरिक आनंद के लिए आध्यात्मिक अभ्यास",
+            paragraphs: [
+              "एकादशी के दिन कुछ समय आध्यात्मिक चिंतन में बिताने से मन को गहरा सुकून मिलता है।",
+            ],
+            bullets: [
+              "मंत्र जप और प्रार्थना: ॐ नमो भगवते वासुदेवाय जैसे शांत मंत्रों का जप करना और श्रीमद्भगवद्गीता के प्रेरक श्लोक पढ़ना मन को गर्मजोशी और सकारात्मकता से भर देता है।",
+              "कृतज्ञता और मौन: कुछ देर मौन रहकर ध्यान लगाना और जीवन की blessings के लिए आभार व्यक्त करना रोज़मर्रा के तनाव को दूर करता है।",
+            ],
+          },
+          {
+            heading: "पारण: कृतज्ञता के साथ व्रत का समापन",
+            paragraphs: [
+              "एकादशी के अगले दिन यानी द्वादशी को प्रातःकाल कृतज्ञता के साथ पारण किया जाता है।",
+            ],
+            bullets: [
+              "संतुलित आहार: व्रत खोलने के लिए हल्का, सुपाच्य और पौष्टिक भोजन लेना शरीर के लिए उत्तम रहता है।",
+              "दान और सेवा: भोजन से पहले किसी जरूरतमंद को अन्न या सहायता देना इस पावन दिन के आनंद को कई गुना बढ़ा देता है।",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "एक महीने में कितनी एकादशी आती हैं?",
+            a: "प्रत्येक चंद्र मास में दो एकादशी आती हैं — एक शुक्ल पक्ष में और एक कृष्ण पक्ष में।",
+          },
+          {
+            q: "क्या एकादशी पर बिना पानी के कठिन उपवास करना जरूरी है?",
+            a: "बिल्कुल नहीं, स्वास्थ्य और मानसिक शांति सर्वोपरि है; इसलिए जल, फल या हल्का सात्विक आहार लेकर भी एकादशी का पूर्ण लाभ उठाया जा सकता है।",
+          },
+          {
+            q: "एकादशी पर पारंपरिक रूप से अनाज क्यों नहीं खाया जाता?",
+            a: "भारी अनाज से परहेज करने से पाचन तंत्र को विश्राम मिलता है, जिससे शरीर में हल्कापन रहता है और ध्यान व चिंतन में मन आसानी से लगता है।",
+          },
+          {
+            q: "क्या विद्यार्थी और कामकाजी लोग आसानी से एकादशी का पालन कर सकते हैं?",
+            a: "हाँ, पर्याप्त पानी पीकर, ताजे फल या सूखे मेवे खाकर और शांत मन से अपने कर्तव्यों का पालन करते हुए व्यस्त दिनचर्या में भी एकादशी आसानी से मनाई जा सकती है।",
+          },
+          {
+            q: "एकादशी का मुख्य संदेश क्या है?",
+            a: "इसका मुख्य संदेश जीवन में संतुलन, आत्म-देखभाल, कृतज्ञता और दैनिक जिम्मेदारियों के साथ आंतरिक शांति बनाए रखना है।",
+          },
+        ],
+        ctaTitle: "पहली चैट FREE",
+        ctaText:
+          "GitaTalk पर और शांत वैदिक परंपराएँ और आध्यात्मिक मार्गदर्शन पाएँ — अपनी कुंडली बनाएँ और हमारे human-like AI एस्ट्रोलॉजर्स से 24x7 पूछें।",
+        relatedLinks: [
+          { href: "/panchang", label: "आज का पंचांग — आज की तिथि, नक्षत्र और मुहूर्त" },
+          { href: "/blog/free-ai-kundli-online", label: "फ्री AI कुंडली — अपनी कुंडली कैसे बनाएं" },
+          { href: "/blog/how-to-read-your-kundli", label: "अपनी कुंडली कैसे पढ़ें — सरल गाइड" },
+          { href: "/astrologers/acharya-kriti", label: "आचार्य कृति — वैदिक और कुंडली विशेषज्ञ" },
+        ],
+      },
+    },
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
