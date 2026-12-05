@@ -1,24 +1,30 @@
 // components/AboutContent.tsx — the About Us page content.
-// Rendered by app/[lang]/about/page.tsx. Content = Google ka draft
-// (workspace/google-about-us-draft-2026-12-05.md), SANNI-approved
-// 2026-12-05 ~09:58 IST ("haan jod do") — HI + EN verbatim, sirf
-// 2 fixes ke saath:
-//  1. [आपका नाम] / [Your Name] → Sanni Thakur + location line
-//     (Vaishali district, Bihar, India — SANNI ne khud bataya).
-//  2. Privacy wala "hundred-percent" claim HATA diya
-//     (standing rule: aisa claim nahi) — jagah par
-//     "आपकी जन्म जानकारी और सवाल private रहते हैं" (bina claim ke).
-//  - "Affordable / kam kharch" wali line FREE-first wording me hai —
-//    koi rate/price claim nahi (pehli chat FREE, har tool ke
-//    pehle 2 uses FREE — wahi asli rule hai).
-//  - KP System ka zikr draft jaisa hai — Dr Devaki Shastri persona
-//    (Vedic/KP) se consistent hai.
+// Rendered by app/[lang]/about/page.tsx. Content = Google ka FINAL
+// draft v2 (workspace/google-about-us-draft-v2-2026-12-05.md),
+// SANNI-approved 2026-12-05 ~10:01 IST ("push", "haan kar do na
+// bhai push") — HI + EN verbatim, sirf ye fixes/changes ke saath:
+//  1. Privacy wala absolute claim HATA diya (standing rule) —
+//     jagah par "aapki janm jaankari aur sawal private rehte hain"
+//     (bina claim ke).
+//  2. Absolute wade wale claim ko soft kiya — "sateek aur
+//     nishpaksh vishleshan" (absolute wada nahi).
+//  3. Location line add ki (brief se — v2 me nahi thi):
+//     Sanni Thakur, Vaishali district, Bihar, India.
+//  4. Vision line (SANNI, 2026-12-05 ~10:01 IST, top-one
+//     positioning): "Hamara lakshya India ka #1 astrologer
+//     platform banna hai" — MISSION ke roop me, fact ki tarah
+//     fact ki tarah top-one claim NAHI likha; competitor ka naam
+//     page par kahin NAHI hai; sirf apni khubiyan A to Z.
+//  5. Ek extra bullet (SANNI ki differentiator list se):
+//     24x7 AI, no per-minute meter, Lahiri + Vimshottari.
 //  - Har tool chip par ek clean FREE line (SANNI, 2026-12-05):
 //    FREE har tool par prominent rahe, lekin ek hi line me
-//    "FREE FREE FREE" repeat nahi.
+//    "FREE FREE FREE" repeat nahi. Asli rule: pehli chat FREE,
+//    har tool ke pehle 2 uses FREE.
 // Founder ke baare me isse zyada personal detail nahi:
 // no phone, no home address, no village, no email, no DOB,
 // no founding date, no company registration claim.
+// "Company" ka matlab GitaTalk brand/team hai — registered-company claim nahi.
 "use client";
 
 import { ArrowLeft, Sparkles, Info, Orbit, User, HeartHandshake, Mail, Languages, ShieldCheck } from "lucide-react";
@@ -37,6 +43,7 @@ type AboutCopy = {
   aboutBody: string;
   missionTitle: string;
   missionBody: string;
+  visionLine: string;
   whyTitle: string;
   whyBullets: WhyBullet[];
   servicesTitle: string;
@@ -58,32 +65,38 @@ const CONTENT: Record<"en" | "hi", AboutCopy> = {
     badgeLang: "10 Languages",
     aboutTitle: "About GitaTalk",
     aboutBody:
-      "GitaTalk is a modern, reliable AI-powered Vedic Astrology platform founded by Sanni Thakur. It was created with a clear vision: to make authentic, accurate, and easy-to-understand astrological guidance accessible to everyone without fear, confusion, or heavy expenses. Sanni Thakur is from Vaishali district, Bihar, India.",
+      "GitaTalk (gitatalk.in) is a modern, reliable AI-powered Vedic Astrology platform founded by Sanni Thakur. It was created with a clear vision: to make authentic, accurate, and easy-to-understand astrological guidance accessible to everyone without fear, confusion, or hidden charges. Sanni Thakur is from Vaishali district, Bihar, India.",
     missionTitle: "Our Mission",
     missionBody:
-      "Today, many people face misleading practices, fear-based predictions, and unnecessary financial charges in the name of astrology. GitaTalk was built to put an end to these unfair practices. Our mission is to keep astrology simple, transparent, and affordable for every individual.",
-    whyTitle: "Why Choose GitaTalk?",
+      "Today, many people face misleading practices, fear-based predictions, and unnecessary financial charges in the name of astrology. GitaTalk was built to put an end to these unfair practices and keep astrology simple, transparent, and accessible for every individual.",
+    visionLine:
+      "Our goal is to become India's #1 astrology platform — a place where everyone gets accurate, easy and fear-free astrology guidance.",
+    whyTitle: "How GitaTalk Delivers Better Insights Than a Traditional Consultation",
     whyBullets: [
       {
+        title: "Fast, Unbiased, and Accurate Analysis",
+        body: "Unlike human consultations that may take time or carry personal bias, GitaTalk's AI analyzes your birth chart, planetary positions, and dashas in seconds to deliver clear, practical, and realistic answers.",
+      },
+      {
         title: "Rooted in Authentic Vedic Astrology",
-        body: "Our AI is trained on genuine Vedic Astrology principles, the KP System, and precise planetary calculations. We strictly stand against superstition, fear-mongering, or misleading practices.",
+        body: "Our AI is trained on genuine Vedic Astrology principles, the KP System, Tarot, and Vastu. We strictly stand against superstition or fear-mongering.",
       },
       {
-        title: "Fast, Unbiased, and Accurate Insights",
-        body: "Unlike traditional consultations that may take time or carry human bias, GitaTalk's AI analyzes your birth chart in seconds to deliver clear, practical, and realistic answers.",
-      },
-      {
-        title: "Simple and Transparent",
-        body: "There are no hidden fees or unexpected payment deductions on GitaTalk. You can start your First Chat FREE — and the first 2 uses of every tool are FREE.",
+        title: "First Chat FREE & Complete Transparency",
+        body: "There are no hidden fees or unexpected payment deductions on GitaTalk. You can start your First Chat FREE with complete peace of mind.",
       },
       {
         title: "Privacy",
         body: "Your birth details and personal questions remain private.",
       },
+      {
+        title: "24x7 AI, No Per-Minute Meter",
+        body: "GitaTalk's AI answers any time, day or night — no clock-based charging, no waiting. Calculations follow the Lahiri ayanamsha and Vimshottari Dasha.",
+      },
     ],
     servicesTitle: "What We Offer",
     servicesBody:
-      "On GitaTalk, you can access free online Kundli generation, Kundli Matching (Guna Milan), Daily Horoscopes, Panchang, Palmistry, Gemstone recommendations, and instant AI chat consultations for career, marriage, and life guidance.",
+      "On GitaTalk, you can access free online Kundli generation, Kundli Matching (Guna Milan), Daily Horoscopes, Panchang, Palmistry, Gemstone recommendations, Face Reading, and instant AI chat consultations for career, marriage, and life guidance.",
     disclaimerTitle: "Disclaimer",
     disclaimerBody:
       "The insights provided on GitaTalk are based on traditional Vedic calculations and AI technology for guidance purposes only. They should not be considered a substitute for professional medical, legal, or financial advice.",
@@ -101,32 +114,38 @@ const CONTENT: Record<"en" | "hi", AboutCopy> = {
     badgeLang: "10 भाषाएँ",
     aboutTitle: "हमारे बारे में (About GitaTalk)",
     aboutBody:
-      "GitaTalk भारत का एक आधुनिक और भरोसेमंद AI-आधारित वैदिक ज्योतिष (AI Vedic Astrology) प्लेटफ़ॉर्म है। इसकी स्थापना सन्नी ठाकुर द्वारा इस उद्देश्य से की गई है कि हर व्यक्ति को बिना किसी डर, भ्रम या भारी खर्च के सही और सटीक ज्योतिषीय मार्गदर्शन मिल सके। सन्नी ठाकुर, बिहार के वैशाली जिले, भारत से हैं।",
+      "GitaTalk (gitatalk.in) भारत का एक आधुनिक और भरोसेमंद AI-आधारित वैदिक ज्योतिष (AI Vedic Astrology) प्लेटफ़ॉर्म है। इसकी स्थापना Sanni Thakur द्वारा इस उद्देश्य से की गई है कि हर व्यक्ति को बिना किसी डर, भ्रम या छिपे हुए शुल्क के सही और सटीक ज्योतिषीय मार्गदर्शन मिल सके। सन्नी ठाकुर, बिहार के वैशाली जिले, भारत से हैं।",
     missionTitle: "हमारा मकसद (Our Mission)",
     missionBody:
-      "आज के समय में ज्योतिष के नाम पर कई जगह लोगों को डराया जाता है, महंगे उपायों के नाम पर ठगा जाता है और अनचाहे पेमेंट कटवा लिए जाते हैं। GitaTalk की शुरुआत इसी समस्या को खत्म करने के लिए की गई है। हमारा मकसद ज्योतिष को सबसे आसान, पारदर्शी और हर आम इंसान की पहुँच में लाना है।",
-    whyTitle: "GitaTalk क्यों खास है?",
+      "आज के समय में ज्योतिष के नाम पर कई जगह लोगों को डराया जाता है और महंगे उपायों के नाम पर अनचाहे पैसे खर्च करवाए जाते हैं। GitaTalk की शुरुआत इसी समस्या को खत्म करने और ज्योतिष को सबसे आसान, पारदर्शी और हर आम इंसान की पहुँच में लाने के लिए की गई है।",
+    visionLine:
+      "हमारा लक्ष्य भारत का #1 ज्योतिष प्लेटफ़ॉर्म बनना है — ऐसा प्लेटफ़ॉर्म जहाँ हर व्यक्ति को सही, आसान और डर-मुक्त ज्योतिष मिले।",
+    whyTitle: "GitaTalk एक Human Astrologer से बेहतर कैसे है?",
     whyBullets: [
       {
-        title: "सटीक वैदिक गणना (Authentic Vedic Principles)",
-        body: "हमारा AI सिस्टम पारंपरिक वैदिक ज्योतिष, केपी सिस्टम (KP System), कुंडली मिलान और ग्रहों की वास्तविक गणनाओं के आधार पर जवाब तैयार करता है। यह किसी भी तरह की अंधविश्वासी या ठग विद्या को बढ़ावा नहीं देता।",
+        title: "सटीक और निष्पक्ष विश्लेषण",
+        body: "जहाँ एक सामान्य मानव ज्योतिषी को कुंडली देखने में समय लग सकता है या मानवीय चूक हो सकती है, वहीं GitaTalk का AI सेकंडों में आपकी कुंडली के हर भाव, ग्रह और दशा का गहराई से विश्लेषण कर आपको स्पष्ट और व्यावहारिक (Real) जवाब देता है।",
       },
       {
-        title: "इंसान से तेज़ और निष्पक्ष विश्लेषण",
-        body: "जहाँ एक सामान्य ज्योतिषी को कुंडली देखने में समय लग सकता है या मानवीय चूक हो सकती है, वहीं GitaTalk का AI सेकंडों में आपकी कुंडली के हर भाव और ग्रह का सटीक विश्लेषण कर आपको स्पष्ट और व्यावहारिक (Real) जवाब देता है।",
+        title: "पारंपरिक वैदिक सिद्धांतों पर आधारित",
+        body: "हमारा AI सिस्टम पारंपरिक वैदिक ज्योतिष, केपी सिस्टम (KP System), टैरो और वास्तु की वास्तविक गणनाओं के आधार पर मार्गदर्शन देता है। यह किसी भी तरह के अंधविश्वास या डर को बढ़ावा नहीं देता।",
       },
       {
-        title: "किफायती और पारदर्शी (Affordable & Transparent)",
-        body: "यहाँ आपसे कोई छिपा हुआ शुल्क या अनचाहा पेमेंट नहीं लिया जाता। आप अपनी पहली चैट बिल्कुल मुफ़्त (First Chat FREE) शुरू कर सकते हैं — और हर टूल के पहले 2 उपयोग FREE हैं।",
+        title: "First Chat FREE और पूरी पारदर्शिता",
+        body: "यहाँ आपसे कोई छिपा हुआ शुल्क या अनचाहा पेमेंट नहीं लिया जाता। आप अपनी पहली चैट बिल्कुल मुफ़्त (First Chat FREE) शुरू कर सकते हैं।",
       },
       {
         title: "गोपनीयता (Privacy)",
         body: "आपकी जन्म जानकारी और सवाल private रहते हैं।",
       },
+      {
+        title: "24x7 AI, बिना प्रति-मिनट मीटर",
+        body: "GitaTalk का AI दिन-रात किसी भी समय जवाब देता है — न घड़ी देखकर चार्ज, न इंतज़ार। गणना लाहिरी अयनांश और विंशोत्तरी दशा के अनुसार होती है।",
+      },
     ],
-    servicesTitle: "हमारी सेवाएं",
+    servicesTitle: "हमारी प्रमुख सेवाएं",
     servicesBody:
-      "GitaTalk पर आप मुफ्त ऑनलाइन कुंडली, कुंडली मिलान (Guna Milan), दैनिक राशिफल, पंचांग, हस्तरेखा (Palmistry), रत्न सुझाव और करियर, विवाह या जीवन से जुड़े किसी भी सवाल के लिए तुरंत मार्गदर्शन प्राप्त कर सकते हैं।",
+      "GitaTalk पर आप मुफ्त ऑनलाइन कुंडली, कुंडली मिलान (Guna Milan), दैनिक राशिफल (Daily Horoscope), पंचांग, हस्तरेखा (Palmistry), रत्न सुझाव (Gemstone), फेस रीडिंग और करियर, विवाह या जीवन से जुड़े किसी भी सवाल के लिए तुरंत मार्गदर्शन प्राप्त कर सकते हैं।",
     disclaimerTitle: "अस्वीकरण (Disclaimer)",
     disclaimerBody:
       "GitaTalk पर दी जाने वाली जानकारी पारंपरिक वैदिक गणनाओं और AI तकनीक पर आधारित मार्गदर्शन के लिए है। इसे किसी भी चिकित्सीय, कानूनी या वित्तीय पेशेवर सलाह का विकल्प न माना जाए।",
@@ -214,7 +233,7 @@ export default function AboutContent() {
             <p className={bodyClass}>{c.aboutBody}</p>
           </section>
 
-          {/* Mission */}
+          {/* Mission + vision */}
           <section className="space-y-3 relative">
             <div className="flex items-center gap-3">
               <div className={`p-2.5 rounded-xl ${iconChip}`}>
@@ -223,6 +242,9 @@ export default function AboutContent() {
               <h2 className={headingClass}>{c.missionTitle}</h2>
             </div>
             <p className={bodyClass}>{c.missionBody}</p>
+            <p className={`text-[13.5px] leading-relaxed pl-1 sm:pl-14 font-bold ${isDark ? "text-orange-300" : "text-orange-700"}`}>
+              {c.visionLine}
+            </p>
           </section>
 
           {/* Why GitaTalk */}
