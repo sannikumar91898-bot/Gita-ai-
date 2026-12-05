@@ -1111,6 +1111,175 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     },
   },
+  {
+    slug: "videsh-yog",
+    datePublished: "2026-12-05",
+    content: {
+      en: {
+        title: "Videsh Yog: Foreign Travel, Studies & Settlement Signs in Your Kundli | GitaTalk",
+        description:
+          "Videsh Yog in Vedic astrology — the 9th and 12th houses, Rahu, Moon, Jupiter and Venus, and how foreign travel, studies abroad, career and settlement show up in a Kundli. Calm, clear guidance from GitaTalk.",
+        intro: [
+          "In Vedic astrology, Videsh Yog represents the planetary combinations that open doors to international travel, higher studies abroad, global career opportunities, or settling in a distant land. Rather than separating us from our roots, foreign journeys in astrology signify expanding our worldview, learning from diverse cultures, and growing through fresh experiences.",
+          "This article explains that yoga in plain language: which houses point to foreign travel, which planets open global opportunities, how the signs differ for studies, career and settlement, and how to prepare for the journey with a calm and practical mind.",
+        ],
+        sections: [
+          {
+            heading: "What is Videsh Yog in Vedic Astrology?",
+            paragraphs: [
+              "In Vedic astrology, Videsh Yog represents the planetary combinations that open doors to international travel, higher studies abroad, global career opportunities, or settling in a distant land. Rather than separating us from our roots, foreign journeys in astrology signify expanding our worldview, learning from diverse cultures, and growing through fresh experiences.",
+            ],
+          },
+          {
+            heading: "Which houses point to foreign travel?",
+            paragraphs: [
+              "A birth chart reveals opportunities for travel and relocation through specific houses working in harmony:",
+            ],
+            bullets: [
+              "Ninth House (fortune and long journeys) — governs long-distance journeys, higher education, cultural exploration, and spiritual growth.",
+              "Twelfth House (foreign land and new experiences) — represents distant lands, global connections, research, and peaceful living away from one's birthplace.",
+              "Third and Seventh Houses — the third house brings short journeys and the courage to explore, while the seventh house often links travel with business partnerships or marriage.",
+            ],
+          },
+          {
+            heading: "Which planets open the door to global opportunities?",
+            paragraphs: [
+              "Certain planets naturally inspire movement, curiosity, and adaptability in a new environment:",
+            ],
+            bullets: [
+              "Rahu and the Moon — Rahu encourages stepping beyond familiar boundaries into global spaces, while the Moon brings adaptability, travel, and emotional comfort in new places.",
+              "Jupiter and Venus — Jupiter supports higher studies, teaching, and wisdom abroad, while Venus brings comfort, creativity, and harmonious living in foreign lands.",
+            ],
+          },
+          {
+            heading: "Studies, career, or settlement abroad — how the signs differ",
+            paragraphs: [
+              "Depending on which houses connect with the twelfth house, foreign opportunities take different rewarding shapes:",
+            ],
+            bullets: [
+              "Higher Studies — a strong connection between the fourth, fifth, ninth, and twelfth houses often brings scholarships and academic success overseas.",
+              "Career and Business — links between the tenth and twelfth houses favour multinational roles, global projects, and international recognition.",
+            ],
+          },
+          {
+            heading: "Preparing mindfully for a global journey",
+            paragraphs: [
+              "Astrology works best when paired with practical preparation, openness, and gratitude:",
+            ],
+            bullets: [
+              "Adaptability and learning — learning new skills, respecting local traditions, and staying curious make settling into a new country smooth and joyful.",
+              "Staying connected to your roots — practising daily gratitude, keeping in touch with family, and maintaining a balanced routine bring inner peace anywhere in the world.",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "Which house in a Kundli is most important for foreign travel?",
+            a: "The twelfth house represents foreign lands, while the ninth house governs long-distance travel and higher education abroad.",
+          },
+          {
+            q: "Can Rahu help in going abroad?",
+            a: "Yes, Rahu naturally signifies cross-cultural experiences, innovation, and stepping outside one's comfort zone to explore global opportunities.",
+          },
+          {
+            q: "How do we know if travel is for studies or career?",
+            a: "Connections involving the fifth and ninth houses point toward education, whereas links with the tenth house highlight career and business opportunities.",
+          },
+          {
+            q: "When does Videsh Yog become active in life?",
+            a: "It usually activates during the planetary period (Dasha) of planets connected to the ninth or twelfth house, supported by favourable transits.",
+          },
+          {
+            q: "What mindset brings the greatest success abroad?",
+            a: "Patience, continuous learning, respect for new cultures, and gratitude for your roots create lasting happiness and progress anywhere.",
+          },
+        ],
+        ctaTitle: "First Chat FREE",
+        ctaText:
+          "Your Kundli already holds the signs — the 9th house, the 12th house, and the Dasha running for you now. Bring your birth details to the chat and ask Acharya Kriti or Gita what they say about your journey, in plain words and without fear.",
+        ctaLabel: "Ask Acharya Kriti in the chat",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "Free AI Kundli — how to make your chart" },
+          { href: "/blog/kundli-matching-guna-milan-explained", label: "Kundli Matching — Guna Milan explained" },
+          { href: "/blog/talk-to-astrologer-for-free", label: "Talk to an astrologer for free — first chat FREE" },
+          { href: "/astrologers/acharya-kriti", label: "Acharya Kriti — Vedic & Kundli specialist" },
+        ],
+      },
+      hi: {
+        title: "विदेश योग: कुंडली में विदेश यात्रा, शिक्षा और नए अवसरों के संकेत | GitaTalk",
+        description:
+          "वैदिक ज्योतिष में विदेश योग — नवम और द्वादश भाव, राहु, चंद्रमा, बृहस्पति और शुक्र, और कुंडली में विदेश यात्रा, विदेश में पढ़ाई, करियर व स्थायी निवास के संकेत। GitaTalk से शांत और स्पष्ट मार्गदर्शन।",
+        intro: [
+          "वैदिक ज्योतिष में विदेश योग उन शुभ ग्रह स्थितियों को दर्शाता है जो विदेश यात्रा, उच्च शिक्षा, अंतरराष्ट्रीय करियर या नए स्थान पर बसने के अवसर प्रदान करती हैं। ज्योतिष की दृष्टि से विदेश गमन का अर्थ अपनी जड़ों से दूर होना नहीं, बल्कि अपने ज्ञान, अनुभव और दृष्टिकोण को व्यापक बनाकर जीवन में नए क्षितिज तलाशना है।",
+          "इस लेख में वह योग सरल भाषा में समझाया गया है: कौन से भाव विदेश यात्रा की ओर इशारा करते हैं, कौन से ग्रह वैश्विक अवसर खोलते हैं, पढ़ाई, करियर और स्थायी निवास के संकेत कैसे अलग होते हैं, और यात्रा की तैयारी शांत व व्यावहारिक मन से कैसे करें।",
+        ],
+        sections: [
+          {
+            heading: "विदेश योग क्या है?",
+            paragraphs: [
+              "वैदिक ज्योतिष में विदेश योग उन शुभ ग्रह स्थितियों को दर्शाता है जो विदेश यात्रा, उच्च शिक्षा, अंतरराष्ट्रीय करियर या नए स्थान पर बसने के अवसर प्रदान करती हैं। ज्योतिष की दृष्टि से विदेश गमन का अर्थ अपनी जड़ों से दूर होना नहीं, बल्कि अपने ज्ञान, अनुभव और दृष्टिकोण को व्यापक बनाकर जीवन में नए क्षितिज तलाशना है।",
+            ],
+          },
+          {
+            heading: "विदेश यात्रा से जुड़े मुख्य भाव",
+            paragraphs: [
+              "जन्म कुंडली में मुख्य रूप से नवम भाव (लंबी यात्रा और उच्च शिक्षा) तथा द्वादश भाव (विदेश भूमि और नए वातावरण) का आपसी संबंध विदेश योग का निर्माण करता है। इसके साथ ही जब तृतीय भाव का साहस और सप्तम भाव की साझेदारी जुड़ती है, तो व्यापार, शिक्षा या परिवार के माध्यम से विदेश जाने के मार्ग सहजता से खुलते हैं।",
+            ],
+          },
+          {
+            heading: "विदेश योग बनाने वाले प्रमुख ग्रह",
+            paragraphs: [
+              "कुंडली में राहु और चंद्रमा की शुभ स्थिति व्यक्ति को सीमाओं से आगे बढ़कर नई जगहों पर घुलने-मिलने और आगे बढ़ने की प्रेरणा देती है। वहीं बृहस्पति उच्च शिक्षा और ज्ञान के माध्यम से विदेश में सम्मान दिलाते हैं, और शुक्र नए वातावरण में सुख-सुविधा तथा रचनात्मक सफलता प्रदान करते हैं।",
+            ],
+          },
+          {
+            heading: "शिक्षा, करियर या स्थायी निवास के संकेत",
+            paragraphs: [
+              "जब चतुर्थ, पंचम और नवम भाव का संबंध द्वादश भाव से बनता है, तो विद्यार्थी उच्च शिक्षा और शोध के लिए विदेश जाते हैं। इसी प्रकार जब कर्म भाव यानी दशम भाव का संबंध द्वादश भाव से होता है, तो व्यक्ति को अंतरराष्ट्रीय कंपनियों, वैश्विक प्रोजेक्ट्स या विदेशी व्यापार में शानदार सफलता मिलती है।",
+            ],
+          },
+          {
+            heading: "विदेश यात्रा की सकारात्मक तैयारी",
+            paragraphs: [
+              "विदेश यात्रा या वहां बसने की तैयारी में व्यावहारिक कौशल के साथ-साथ मानसिक लचीलापन और सकारात्मक सोच बेहद सहायक होती है। नई भाषा या कौशल सीखना, स्थानीय संस्कृति का सम्मान करना और अपने परिवार व संस्कारों से जुड़े रहना दुनिया के किसी भी कोने में सुख, शांति और सफलता दिलाता है।",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "कुंडली में विदेश यात्रा के लिए सबसे महत्वपूर्ण भाव कौन सा है?",
+            a: "कुंडली का द्वादश भाव मुख्य रूप से विदेश भूमि को दर्शाता है, जबकि नवम भाव लंबी दूरी की यात्राओं और विदेश में उच्च शिक्षा का कारक है।",
+          },
+          {
+            q: "क्या राहु विदेश जाने में सहायक होता है?",
+            a: "हाँ, राहु स्वाभाविक रूप से नई संस्कृतियों, आधुनिक सोच और अपनी परिचित सीमाओं से बाहर निकलकर वैश्विक अवसर पाने में मदद करता है।",
+          },
+          {
+            q: "यह कैसे पता चलता है कि विदेश यात्रा पढ़ाई के लिए होगी या करियर के लिए?",
+            a: "पंचम और नवम भाव का संबंध शिक्षा की ओर संकेत करता है, जबकि दशम भाव से जुड़ने पर करियर और व्यापार के अवसर बनते हैं।",
+          },
+          {
+            q: "जीवन में विदेश योग कब सक्रिय होता है?",
+            a: "यह योग आमतौर पर नवम या द्वादश भाव से जुड़े ग्रहों की महादशा या अंतर्दशा और अनुकूल गोचर के समय सक्रिय होता है।",
+          },
+          {
+            q: "विदेश में सबसे अधिक सफलता किस सोच से मिलती है?",
+            a: "धैर्य, निरंतर सीखने की इच्छा, नई संस्कृति के प्रति सम्मान और अपनी जड़ों के प्रति कृतज्ञता दुनिया में कहीं भी स्थायी खुशी और प्रगति देती है।",
+          },
+        ],
+        ctaTitle: "पहली चैट FREE",
+        ctaText:
+          "आपकी कुंडली में संकेत पहले से मौजूद हैं — नवम भाव, द्वादश भाव और आपकी चल रही दशा। अपनी जन्म जानकारी लेकर चैट में आएं और आचार्य कृति या गीता से पूछें कि आपकी यात्रा के बारे में वे क्या कहते हैं — सरल शब्दों में, बिना डर के।",
+        ctaLabel: "चैट में आचार्य कृति से पूछें",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "फ्री AI कुंडली — अपनी कुंडली कैसे बनाएं" },
+          { href: "/blog/kundli-matching-guna-milan-explained", label: "कुंडली मिलान — गुण मिलान समझें" },
+          { href: "/blog/talk-to-astrologer-for-free", label: "ज्योतिषी से फ्री में बात करें — पहली चैट FREE" },
+          { href: "/astrologers/acharya-kriti", label: "आचार्य कृति — वैदिक और कुंडली विशेषज्ञ" },
+        ],
+      },
+    },
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
