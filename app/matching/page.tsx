@@ -459,6 +459,20 @@ const normaliseKootas = (r: any) => {
   }));
 };
 
+// Score guard (SANNI, 2026-12-05): circle me number HAMESHA dikhna chahiye —
+// kabhi akela "/ 36" nahi. `??` sirf null/undefined par kaam karta hai, NaN par
+// nahi — isiliye Number(result?.totalScore ?? ...) NaN ho sakta tha aur React
+// NaN ko khaali render karta hai. totalScore finite ho to wahi (0–36 clamp),
+// nahi to 8 koota scores ka sum (normaliseKootas se), uske baad bhi na mile to 0.
+// PR #90 ka guard sirf app/[lang]/matching/MatchingClient.tsx me tha — legacy
+// app/matching/page.tsx me chhoot gaya tha, isiliye wahan abhi bhi "/ 36" dikhta tha.
+const guardedScore = (r: any): number => {
+  const raw = Number(r?.totalScore ?? r?.score ?? r?.total ?? 0);
+  if (Number.isFinite(raw)) return Math.min(36, Math.max(0, raw));
+  const sum = normaliseKootas(r).reduce((a: number, k: any) => a + (Number(k?.score) || 0), 0);
+  return Math.min(36, Math.max(0, sum));
+};
+
 const doshaStatus = (v: any): "present" | "cancelled" | "absent" => {
   const s = String(typeof v === "object" ? v?.status ?? v?.state ?? "" : v ?? "").toLowerCase();
   if (v === true || s === "present" || s === "true" || s === "yes") return "present";
@@ -634,13 +648,13 @@ export default function MatchingPage() {
   };
 
   const handleShare = () => {
-    const score = Number(result?.totalScore ?? result?.score ?? result?.total ?? 0);
+    const score = guardedScore(result);
     const text = `${t("title")}: ${boyName || t("boyPrefix")} ❤️ ${girlName || t("girlPrefix")} — ${score}/36 (${getScoreMeta(score, t).label})`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
   };
 
   // ---------- derived result data ----------
-  const score = Number(result?.totalScore ?? result?.score ?? result?.total ?? 0);
+  const score = guardedScore(result);
   const meta = getScoreMeta(score, t);
   const kootas = result ? normaliseKootas(result) : [];
   const rawDoshas = result?.doshas ?? result?.dosha ?? {};
