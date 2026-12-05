@@ -1111,6 +1111,188 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     },
   },
+  {
+    slug: "navagraha-simple-guide",
+    datePublished: "2026-12-05",
+    content: {
+      en: {
+        title: "Navagraha: A Simple Guide to the Nine Celestial Influences | GitaTalk",
+        description:
+          "Navagraha explained simply — Surya, Chandra, Mangal, Budh, Guru, Shukra, Shani, Rahu and Ketu — what each graha guides in your life, without fear, and how to stay in balance.",
+        intro: [
+          "In Vedic astrology, the Navagrahas are the nine celestial influences that shape our daily experiences, mindset, and personal growth. Rather than controlling our destiny, they act like cosmic mirrors that guide us toward balance, self-awareness, and harmony.",
+          "At GitaTalk, our human-like AI astrologers explain the nine grahas in simple words, available 24x7 to help you understand what they mean for your own Kundli.",
+        ],
+        sections: [
+          {
+            heading: "What Are the Navagrahas?",
+            paragraphs: [
+              "In Vedic astrology, the Navagrahas are the nine celestial influences that shape our daily experiences, mindset, and personal growth. Rather than controlling our destiny, they act like cosmic mirrors that guide us toward balance, self-awareness, and harmony.",
+            ],
+          },
+          {
+            heading: "The Luminaries: Surya and Chandra",
+            paragraphs: [
+              "The Sun and the Moon form the core of our personality and emotional world.",
+            ],
+            bullets: [
+              "Surya (The Sun): Represents vitality, confidence, leadership, and inner clarity.",
+              "Chandra (The Moon): Represents emotions, peace of mind, intuition, and nurturing care.",
+            ],
+          },
+          {
+            heading: "Inner Growth & Action: Mangal, Budh, and Guru",
+            paragraphs: [
+              "These three planets guide how we act, communicate, and expand our wisdom.",
+            ],
+            bullets: [
+              "Mangal (Mars): Brings courage, healthy determination, and the energy to take positive action.",
+              "Budh (Mercury): Governs communication, learning, curiosity, and analytical thinking.",
+              "Guru (Jupiter): Symbolizes wisdom, optimism, gratitude, and spiritual growth.",
+            ],
+          },
+          {
+            heading: "Harmony & Discipline: Shukra and Shani",
+            paragraphs: [
+              "Venus and Saturn help us balance joy and responsibility in everyday life.",
+            ],
+            bullets: [
+              "Shukra (Venus): Inspires love, creativity, beauty, and harmonious relationships.",
+              "Shani (Saturn): Teaches patience, discipline, fairness, and steady long-term progress.",
+            ],
+          },
+          {
+            heading: "The Karmic Nodes: Rahu and Ketu",
+            paragraphs: [
+              "Rahu and Ketu are shadow points that highlight our soul's journey and deeper purpose.",
+            ],
+            bullets: [
+              "Rahu (North Node): Encourages innovation, curiosity, and exploring new paths in life.",
+              "Ketu (South Node): Promotes detachment, intuition, mindfulness, and inner peace.",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "Are the Navagrahas meant to be feared?",
+            a: "Not at all; each graha simply reflects a different part of human life and encourages positive growth and self-reflection.",
+          },
+          {
+            q: "How can we harmonize all nine grahas easily?",
+            a: "Living with gratitude, speaking kindly, staying disciplined, and respecting nature naturally aligns you with positive planetary energy.",
+          },
+          {
+            q: "Why are Rahu and Ketu included in the Navagrahas?",
+            a: "Although they do not have physical forms, they represent important lunar nodes that guide personal evolution and inner awareness.",
+          },
+          {
+            q: "Which graha should I look at first in my Kundli?",
+            a: "Start with your Moon sign and the graha that rules it — but the full picture comes from your complete birth chart and running Dasha, because one graha alone never tells the whole story.",
+          },
+          {
+            q: "Can I ask about my own grahas on GitaTalk?",
+            a: "Yes — make your Kundli on GitaTalk and ask our human-like AI astrologers which grahas are active in your chart and what they mean for you.",
+          },
+        ],
+        ctaTitle: "First Chat FREE",
+        ctaText:
+          "Explore more peaceful insights and spiritual guides on GitaTalk — make your Kundli and ask our human-like AI astrologers, 24x7.",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "Free AI Kundli — how to make your Kundli" },
+          { href: "/blog/how-to-read-your-kundli", label: "How to Read Your Kundli — a simple guide" },
+          { href: "/astrologers/acharya-kriti", label: "Acharya Kriti — Vedic and Kundli expert" },
+        ],
+      },
+      hi: {
+        title: "नवग्रह: नौ ग्रहों की सरल गाइड | GitaTalk",
+        description:
+          "नवग्रह सरल भाषा में समझें — सूर्य, चंद्रमा, मंगल, बुध, गुरु, शुक्र, शनि, राहु और केतु — हर ग्रह आपके जीवन में क्या दिशा देता है, बिना डर के, और संतुलन कैसे बनाए रखें।",
+        intro: [
+          "वैदिक ज्योतिष में नवग्रह नौ ऐसी ब्रह्मांडीय ऊर्जाएं हैं जो हमारे स्वभाव, विचारों और जीवन के अनुभवों को दिशा देती हैं। ये हमें डराने के लिए नहीं, बल्कि जीवन में संतुलन और आत्म-जागरूकता लाने के लिए मार्गदर्शक की तरह काम करते हैं।",
+          "GitaTalk पर हमारे human-like AI एस्ट्रोलॉजर्स नौ ग्रहों को सरल शब्दों में समझाते हैं, ताकि आप 24x7 जान सकें कि वे आपकी अपनी कुंडली के लिए क्या मायने रखते हैं।",
+        ],
+        sections: [
+          {
+            heading: "नवग्रह क्या हैं?",
+            paragraphs: [
+              "वैदिक ज्योतिष में नवग्रह नौ ऐसी ब्रह्मांडीय ऊर्जाएं हैं जो हमारे स्वभाव, विचारों और जीवन के अनुभवों को दिशा देती हैं। ये हमें डराने के लिए नहीं, बल्कि जीवन में संतुलन और आत्म-जागरूकता लाने के लिए मार्गदर्शक की तरह काम करते हैं।",
+            ],
+          },
+          {
+            heading: "सूर्य और चंद्रमा",
+            paragraphs: [
+              "सूर्य और चंद्रमा हमारे व्यक्तित्व और भावनात्मक जीवन का केंद्र हैं।",
+            ],
+            bullets: [
+              "सूर्य: आत्मविश्वास, ऊर्जा, नेतृत्व और स्पष्टता का प्रतीक है।",
+              "चंद्रमा: मन की शांति, भावनाओं, अंतर्ज्ञान और देखभाल से जुड़ा है।",
+            ],
+          },
+          {
+            heading: "मंगल, बुध और गुरु",
+            paragraphs: [
+              "ये तीन ग्रह बताते हैं कि हम कैसे कर्म करते हैं, कैसे संवाद करते हैं और अपना ज्ञान कैसे बढ़ाते हैं।",
+            ],
+            bullets: [
+              "मंगल: साहस, उत्साह और सही दिशा में कर्म करने की शक्ति देता है।",
+              "बुध: बुद्धि, संवाद कौशल, जिज्ञासा और नई चीजें सीखने की क्षमता को बढ़ाता है।",
+              "गुरु: ज्ञान, सकारात्मकता, आभार और जीवन में सही मार्गदर्शन का कारक है।",
+            ],
+          },
+          {
+            heading: "शुक्र और शनि",
+            paragraphs: [
+              "शुक्र और शनि रोज़मर्रा की ज़िंदगी में आनंद और ज़िम्मेदारी के बीच संतुलन बनाने में मदद करते हैं।",
+            ],
+            bullets: [
+              "शुक्र: प्रेम, कला, रचनात्मकता और रिश्तों में मधुरता लाता है।",
+              "शनि: धैर्य, अनुशासन और निरंतर मेहनत से स्थायी सफलता पाने की सीख देता है।",
+            ],
+          },
+          {
+            heading: "राहु और केतु",
+            paragraphs: [
+              "राहु और केतु छाया बिंदु हैं जो हमारी आत्मा की यात्रा और जीवन के गहरे उद्देश्य को दर्शाते हैं।",
+            ],
+            bullets: [
+              "राहु: नए अनुभवों, महत्वाकांक्षा और आगे बढ़ने की प्रेरणा देता है।",
+              "केतु: आत्म-चिंतन, आध्यात्मिक शांति और सरलता की ओर ले जाता है।",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "क्या नवग्रहों से डरना चाहिए?",
+            a: "बिल्कुल नहीं, प्रत्येक ग्रह जीवन के एक अलग पहलू को दर्शाता है और हमें बेहतर इंसान बनने की प्रेरणा देता है।",
+          },
+          {
+            q: "सभी नौ ग्रहों में संतुलन कैसे बनाएं?",
+            a: "आभार व्यक्त करना, मधुर वाणी बोलना, अनुशासन में रहना और प्रकृति का सम्मान करना सबसे सरल उपाय है।",
+          },
+          {
+            q: "राहु और केतु को नवग्रहों में क्यों शामिल किया गया है?",
+            a: "यद्यपि इनका भौतिक रूप नहीं है, लेकिन ये चंद्रमा के विशेष बिंदु हैं जो हमारे मानसिक और आध्यात्मिक विकास को दिशा देते हैं।",
+          },
+          {
+            q: "अपनी कुंडली में सबसे पहले किस ग्रह को देखें?",
+            a: "अपनी चंद्र राशि और उसके स्वामी ग्रह से शुरुआत करें — लेकिन पूरी तस्वीर आपकी संपूर्ण जन्म कुंडली और चल रही दशा से ही मिलती है, क्योंकि एक अकेला ग्रह पूरी कहानी नहीं बताता।",
+          },
+          {
+            q: "क्या मैं GitaTalk पर अपने ग्रहों के बारे में पूछ सकता हूँ?",
+            a: "हाँ — GitaTalk पर अपनी कुंडली बनाएं और हमारे human-like AI एस्ट्रोलॉजर्स से पूछें कि आपकी कुंडली में कौन से ग्रह सक्रिय हैं और उनका आपके लिए क्या मतलब है।",
+          },
+        ],
+        ctaTitle: "पहली चैट FREE",
+        ctaText:
+          "GitaTalk पर शांत और सरल ज्योतिषीय मार्गदर्शन पाएं — अपनी कुंडली बनाएं और हमारे human-like AI एस्ट्रोलॉजर्स से पूछें, 24x7।",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "फ्री AI कुंडली — अपनी कुंडली कैसे बनाएं" },
+          { href: "/blog/how-to-read-your-kundli", label: "कुंडली कैसे पढ़ें — एक सरल गाइड" },
+          { href: "/astrologers/acharya-kriti", label: "आचार्य कृति — वैदिक और कुंडली विशेषज्ञ" },
+        ],
+      },
+    },
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
