@@ -18,6 +18,7 @@ import {
   kundliHook,
   kundliLoginWarning,
   kundliNextStepFor,
+  kundliPdfCredit,
   kundliReassurance,
   kundliTermGloss,
   kundliWorryLabel,
@@ -963,6 +964,12 @@ export default function KundliClient() {
                 {t("reset")}
               </button>
             </div>
+
+            {/* PDF branding — inside #kundli-result, so it prints at the end
+                of the PDF and shows who made this Kundli: GitaTalk. */}
+            <p className="text-center text-xs text-gray-500 pt-2">
+              {kundliPdfCredit(lang)}
+            </p>
           </div>
         )}
 
