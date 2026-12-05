@@ -96,15 +96,19 @@ const CONTENT: Record<"en" | "hi", AboutCopy> = {
   },
 };
 
+// Har tool chip par ek clean FREE line — EN + HI (SANNI, 2026-12-05):
+// FREE har tool par prominent rahe, lekin ek hi line me "FREE FREE FREE"
+// repeat nahi. Ye wahi sach hai jo site par hai: pehli chat FREE,
+// har tool ke pehle 2 uses FREE.
 const TOOLS: { en: string; hi: string; href: string }[] = [
   { en: "Free Kundli", hi: "फ्री कुंडली", href: "/kundli" },
   { en: "Free Chat", hi: "फ्री चैट", href: "/chat" },
-  { en: "Daily Rashifal", hi: "दैनिक राशिफल", href: "/daily" },
-  { en: "Kundli Matching", hi: "कुंडली मिलान", href: "/matching" },
-  { en: "Panchang", hi: "पंचांग", href: "/panchang" },
-  { en: "Remedies", hi: "उपाय", href: "/remedies" },
-  { en: "Palmistry", hi: "हस्तरेखा", href: "/palmistry" },
-  { en: "Face Reading", hi: "चेहरा पढ़ना", href: "/face-reading" },
+  { en: "Free Daily Rashifal", hi: "फ्री दैनिक राशिफल", href: "/daily" },
+  { en: "Free Matching", hi: "फ्री कुंडली मिलान", href: "/matching" },
+  { en: "Free Panchang", hi: "फ्री पंचांग", href: "/panchang" },
+  { en: "Free Remedies", hi: "फ्री उपाय", href: "/remedies" },
+  { en: "Free Palmistry", hi: "फ्री हस्तरेखा", href: "/palmistry" },
+  { en: "Free Face Reading", hi: "फ्री फेस रीडिंग", href: "/face-reading" },
 ];
 
 export default function AboutContent() {
