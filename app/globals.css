@@ -324,6 +324,31 @@ html[data-theme="light"] ::selection {
   #kundli-result table tr {
     break-inside: avoid;
   }
+  /* Blank-page-2 fix (2026-12-05): visibility:hidden elements still take
+     layout space in print. The invisible trailing flow after
+     #kundli-result — container py-6 bottom padding (24px) + root pb-24
+     (96px) — used to spill onto a second page when the result ended near
+     the bottom of page 1, printing a fully blank page 2 (worse when the
+     AI reading is missing and the result is short). Zero the trailing
+     padding in print and hide every sibling after the result. The
+     @page 12mm margin still frames the page, so no padding is needed. */
+  #kundli-page-root {
+    padding-bottom: 0 !important;
+    min-height: 0 !important;
+  }
+  #kundli-page {
+    padding: 0 !important;
+  }
+  #kundli-result {
+    margin-top: 0 !important;
+  }
+  /* Belt-and-braces: nothing after the result (FAQ, footer, review
+     prompt) may take space in print — they are display:none anyway via
+     .no-print, this also covers any future sibling (e.g. ReviewPrompt
+     from the unmerged reviews PR, which has no .no-print yet). */
+  #kundli-result ~ * {
+    display: none !important;
+  }
   /* Print is always light-on-white, even in dark mode. */
   #kundli-result,
   #kundli-result * {
