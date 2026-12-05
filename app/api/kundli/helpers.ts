@@ -5,6 +5,13 @@ import { db } from "@/index";
 import { aiResponseCache, users } from "@/schema";
 import { TOOL_PRICE_PAISE } from "@/lib/tool-pricing";
 import { findIndianCity } from "@/lib/indian-cities";
+import {
+  displayNakshatra,
+  displayPlanet,
+  displayRashi,
+  resolveKundliLang,
+  type KundliLang,
+} from "@/lib/kundli-i18n";
 import { RASHIS_HI, chartSummary, type KundliChart } from "@/vedic";
 
 const REQUEST_TIMEOUT_MS = 18_000;
@@ -122,55 +129,203 @@ export function publicChart(chart: KundliChart) {
 }
    
 // ---------- Calculated report ----------
-export function calculatedReport(name: string, chart: KundliChart): string {
+// SANNI's rule (2026-12-05): the calculated Kundli summary must be in the
+// language the user chose — it used to be hardcoded Hindi ("Ram ki ganana
+// ki gayi Kundli") on every locale. Terms use the same display rule as the
+// client (chosen language first, light English aid in parentheses); the
+// language itself never falls back to Hindi — unknown codes fall back
+// to English via resolveKundliLang.
+type CalcLabels = {
+  title: string; // contains "{name}"
+  lagna: string;
+  moon: string;
+  nakshatra: string;
+  pada: string;
+  dasha: string;
+  antar: string;
+  until: string;
+  planets: string;
+  house: string;
+  retro: string;
+  closing: string;
+};
+
+const CALC_LABELS: Record<KundliLang, CalcLabels> = {
+  hi: {
+    title: "{name} की गणना की गई कुंडली",
+    lagna: "लग्न",
+    moon: "चंद्र राशि",
+    nakshatra: "जन्म नक्षत्र",
+    pada: "पद",
+    dasha: "वर्तमान महादशा",
+    antar: "अंतरदशा",
+    until: "तक",
+    planets: "ग्रह स्थिति",
+    house: "भाव",
+    retro: "(वक्री)",
+    closing: "✨ ये कुंडली आपके जन्म के ग्रहों की स्थिति पर आधारित है।",
+  },
+  hinglish: {
+    title: "{name} ki ganana ki gayi Kundli",
+    lagna: "Lagna",
+    moon: "Chandra Rashi",
+    nakshatra: "Janm Nakshatra",
+    pada: "Pada",
+    dasha: "Current Mahadasha",
+    antar: "Antardasha",
+    until: "tak",
+    planets: "Planet Positions",
+    house: "House",
+    retro: "(Vakri)",
+    closing: "✨ Ye Kundli aapke janm ke grahon ki sthiti par based hai.",
+  },
+  en: {
+    title: "{name}'s calculated Kundli",
+    lagna: "Lagna",
+    moon: "Moon Sign",
+    nakshatra: "Birth Nakshatra",
+    pada: "Pada",
+    dasha: "Current Mahadasha",
+    antar: "Antardasha",
+    until: "until",
+    planets: "Planet Positions",
+    house: "House",
+    retro: "(retrograde)",
+    closing: "✨ This Kundli is based on the positions of the planets at your birth.",
+  },
+  te: {
+    title: "{name} గారి లెక్కించిన Kundli",
+    lagna: "Lagna",
+    moon: "Moon Sign",
+    nakshatra: "Birth Nakshatra",
+    pada: "Pada",
+    dasha: "Current Mahadasha",
+    antar: "Antardasha",
+    until: "వరకు",
+    planets: "Planet Positions",
+    house: "భావం",
+    retro: "(retrograde)",
+    closing: "ఈ Kundli మీ పుట్టిన సమయంలో planets యొక్క స్థానాలపై ఆధారపడి ఉంది.",
+  },
+  ta: {
+    title: "{name}-இன் கணக்கிடப்பட்ட Kundli",
+    lagna: "Lagna",
+    moon: "Moon Sign",
+    nakshatra: "Birth Nakshatra",
+    pada: "Pada",
+    dasha: "Current Mahadasha",
+    antar: "Antardasha",
+    until: "வரை",
+    planets: "Planet Positions",
+    house: "பாவம்",
+    retro: "(retrograde)",
+    closing: "இந்த Kundli உங்கள் பிறப்பின்போது planets இருந்த நிலைகளை அடிப்படையாகக் கொண்டது.",
+  },
+  kn: {
+    title: "{name} ಅವರ ಲೆಕ್ಕ ಹಾಕಿದ Kundli",
+    lagna: "Lagna",
+    moon: "Moon Sign",
+    nakshatra: "Birth Nakshatra",
+    pada: "Pada",
+    dasha: "Current Mahadasha",
+    antar: "Antardasha",
+    until: "ವರೆಗೆ",
+    planets: "Planet Positions",
+    house: "ಭಾವ",
+    retro: "(retrograde)",
+    closing: "ಈ Kundli ನಿಮ್ಮ ಜನನದ ಸಮಯದಲ್ಲಿ planets ಇದ್ದ ಸ್ಥಾನಗಳನ್ನು ಆಧರಿಸಿದೆ.",
+  },
+  bn: {
+    title: "{name}-এর হিসাব করা Kundli",
+    lagna: "Lagna",
+    moon: "Moon Sign",
+    nakshatra: "Birth Nakshatra",
+    pada: "Pada",
+    dasha: "Current Mahadasha",
+    antar: "Antardasha",
+    until: "পর্যন্ত",
+    planets: "Planet Positions",
+    house: "ভাব",
+    retro: "(retrograde)",
+    closing: "এই Kundli আপনার জন্মের সময় planets-এর অবস্থানের উপর ভিত্তি করে তৈরি।",
+  },
+  mr: {
+    title: "{name} ची मोजलेली Kundli",
+    lagna: "Lagna",
+    moon: "Moon Sign",
+    nakshatra: "Birth Nakshatra",
+    pada: "Pada",
+    dasha: "Current Mahadasha",
+    antar: "Antardasha",
+    until: "पर्यंत",
+    planets: "Planet Positions",
+    house: "भाव",
+    retro: "(retrograde)",
+    closing: "ही Kundli तुमच्या जन्माच्या वेळी planets च्या स्थानांवर आधारित आहे.",
+  },
+  gu: {
+    title: "{name} ની ગણતરી કરેલી Kundli",
+    lagna: "Lagna",
+    moon: "Moon Sign",
+    nakshatra: "Birth Nakshatra",
+    pada: "Pada",
+    dasha: "Current Mahadasha",
+    antar: "Antardasha",
+    until: "સુધી",
+    planets: "Planet Positions",
+    house: "ભાવ",
+    retro: "(retrograde)",
+    closing: "આ Kundli તમારા જન્મ સમયે planets ની સ્થિતિ પર આધારિત છે.",
+  },
+  ml: {
+    title: "{name} ന്റെ കണക്കുകൂട്ടിയ Kundli",
+    lagna: "Lagna",
+    moon: "Moon Sign",
+    nakshatra: "Birth Nakshatra",
+    pada: "Pada",
+    dasha: "Current Mahadasha",
+    antar: "Antardasha",
+    until: "വരെ",
+    planets: "Planet Positions",
+    house: "ഭാവം",
+    retro: "(retrograde)",
+    closing: "ഈ Kundli നിങ്ങളുടെ ജനന സമയത്ത് planets ന്റെ സ്ഥാനങ്ങളെ അടിസ്ഥാനമാക്കിയുള്ളതാണ്.",
+  },
+};
+
+export function calculatedReport(
+  name: string,
+  chart: KundliChart,
+  lang: string | null | undefined = "en",
+): string {
+  const l = resolveKundliLang(lang);
+  const t = CALC_LABELS[l];
   const view = publicChart(chart);
 
   const lines = [
-    name + " की गणना की गई कुंडली",
-    "लग्न: " +
-      view.lagna.rashiNameHi +
-      " (" +
-      view.lagna.rashiName +
-      ") " +
-      view.lagna.degreeInSign +
-      "°",
-    "चंद्र राशि: " +
-      view.moonSign.rashiNameHi +
-      " (" +
-      view.moonSign.rashiName +
-      ")",
-    "जन्म नक्षत्र: " +
-      view.nakshatra.name +
-      ", पद " +
-      view.nakshatra.pada,
+    t.title.replace("{name}", name),
+    `${t.lagna}: ${displayRashi(view.lagna.rashiName, l)} ${view.lagna.degreeInSign}°`,
+    `${t.moon}: ${displayRashi(view.moonSign.rashiName, l)}`,
+    `${t.nakshatra}: ${displayNakshatra(view.nakshatra.name, l)}, ${t.pada} ${view.nakshatra.pada}`,
   ];
 
   if (view.currentDasha) {
     lines.push(
-      "वर्तमान महादशा: " +
-        view.currentDasha.maha +
-        " (" +
-        view.currentDasha.mahaUntil +
-        " तक), अंतरदशा: " +
-        view.currentDasha.antar
+      `${t.dasha}: ${displayPlanet(view.currentDasha.maha, l)} (${view.currentDasha.mahaUntil} ${t.until}), ${t.antar}: ${displayPlanet(view.currentDasha.antar, l)}`,
     );
   }
 
-  lines.push("ग्रह स्थिति:");
+  lines.push(`${t.planets}:`);
 
   for (const planet of view.planets) {
     lines.push(
-      planet.planet +
-        " — " +
-        planet.rashiName +
-        ", भाव " +
-        planet.house +
-        (planet.retrograde ? " (वक्री)" : "")
+      `${displayPlanet(planet.planet, l)} — ${displayRashi(planet.rashiName, l)}, ${t.house} ${planet.house}` +
+        (planet.retrograde ? ` ${t.retro}` : ""),
     );
   }
 
   // Disclaimer yahan nahi. Legal line app footer / Terms mein ek baar rakho.
-  lines.push("✨ ये कुंडली आपके जन्म के ग्रहों की स्थिति पर आधारित है।");
+  lines.push(t.closing);
 
   return lines.join("\n");
 }
@@ -315,7 +470,9 @@ function getLangInstruction(lang: string): string {
     ml: "Write strictly in Malayalam script.",
   };
 
-  return map[lang] || map.hi;
+  // Unknown language: fall back to English, never Hindi — the page must
+  // stay in the language the user chose (SANNI rule, 2026-12-05).
+  return map[lang] || map.en;
 }
 
 // Cache key for a Kundli interpretation — shared by write + read so a
