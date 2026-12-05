@@ -1111,6 +1111,179 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     },
   },
+  // Bachche Ki Kundli / Child's Horoscope article — Google draft
+  // (2026-12-05) se, en + hi full content. GitaTalk's own words.
+  // Child horoscope = temperament/talents samajhna, career fix karna nahi.
+  {
+    slug: "bachche-ki-kundli",
+    datePublished: "2026-12-05",
+    content: {
+      en: {
+        title: "Child's Horoscope (Bachche Ki Kundli): Temperament, Talents & a Bright Future | GitaTalk",
+        description:
+          "A child's Kundli explained gently — Moon sign and Nakshatra, Mercury and Jupiter for learning, hidden talents, and how loving parenting nurtures a bright future. No fear, no labels.",
+        intro: [
+          "In Vedic astrology, a child's birth chart (Janam Kundli) is a gentle roadmap of their natural temperament, creative gifts, and emotional needs. Rather than limiting a child with rigid labels, looking at their chart helps parents understand how their child learns best, what makes them feel secure, and how to nurture their unique strengths with love and patience.",
+          "A chart never decides a child's exact career — it highlights natural inclinations and talents, helping parents offer the right exposure while letting the child choose freely.",
+        ],
+        sections: [
+          {
+            heading: "Understanding a Child's Birth Chart",
+            paragraphs: [
+              "A child's birth chart is a gentle roadmap of their natural temperament, creative gifts, and emotional needs. It helps parents understand how their child learns best, what makes them feel secure, and how to nurture their unique strengths with love and patience.",
+              "It is not a label and not a verdict on a career. No chart decides a child's exact future — it highlights inclinations and talents so parents can offer the right exposure and let the child choose freely.",
+            ],
+          },
+          {
+            heading: "Moon Sign & Nakshatra: Your Child's Emotional World",
+            paragraphs: [
+              "In childhood, the Moon (Chandra) and birth Nakshatra play a central role in shaping feelings, comfort, and early habits.",
+            ],
+            bullets: [
+              "Emotional Comfort — Understanding the Moon sign reveals whether a child thrives with quiet encouragement, playful activity, or structured routines.",
+              "Natural Temperament — The birth Nakshatra highlights innate qualities like curiosity, artistic sensitivity, leadership, or gentle kindness.",
+            ],
+          },
+          {
+            heading: "Mercury & Jupiter: Learning Style and Wisdom",
+            paragraphs: [
+              "Mercury (Budh) and Jupiter (Guru) guide how a child absorbs knowledge, asks questions, and develops values.",
+            ],
+            bullets: [
+              "Curiosity & Communication (Mercury) — A supportive Mercury shows how a child expresses ideas — whether through storytelling, music, numbers, or hands-on exploration.",
+              "Wisdom & Values (Jupiter) — Jupiter reflects moral curiosity, optimism, and the joy of learning from mentors and family traditions.",
+            ],
+          },
+          {
+            heading: "Discovering Hidden Talents & Interests",
+            paragraphs: [
+              "Every child carries special creative or analytical gifts waiting to blossom in a supportive environment.",
+            ],
+            bullets: [
+              "Creative & Artistic Gifts — Harmonic influences of Venus and the Moon often inspire love for music, painting, dance, or expressive arts.",
+              "Active & Analytical Strengths — Well-placed Mars or Sun highlights sportsmanship, leadership, problem-solving, and healthy confidence.",
+            ],
+          },
+          {
+            heading: "Nurturing a Child with Love, Patience, and Positivity",
+            paragraphs: [
+              "Astrology reminds parents that a warm, encouraging home environment is the greatest blessing in any child's life.",
+            ],
+            bullets: [
+              "Celebrate Effort Over Comparison — Every child blooms at their own pace, so appreciating small efforts builds lasting self-esteem.",
+              "Peaceful Family Atmosphere — Daily gratitude, bedtime stories, open listening, and joyful family time nurture both emotional balance and bright character.",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "What is the right time to look at a child's Kundli?",
+            a: "Parents can explore a child's chart anytime to understand their personality, learning style, and emotional needs gently and constructively.",
+          },
+          {
+            q: "Does a child's horoscope decide their exact career?",
+            a: "No, it simply highlights natural inclinations and talents, helping parents offer the right exposure while letting the child choose freely.",
+          },
+          {
+            q: "Why are Moon sign and Nakshatra important for children?",
+            a: "Because childhood is deeply connected to emotions, habits, and security, which are governed by the Moon and birth Nakshatra.",
+          },
+          {
+            q: "Should parents worry about planetary placements in a child's chart?",
+            a: "Not at all; every chart has unique strengths, and loving parenting, good values, and encouragement bring out the best in every child.",
+          },
+          {
+            q: "How can parents support a child's overall growth daily?",
+            a: "Encouraging curiosity, maintaining healthy routines, speaking kindly, and celebrating small achievements nurture confidence and happiness.",
+          },
+        ],
+        ctaTitle: "First Chat FREE",
+        ctaText:
+          "A child's Kundli is a gentle map of temperament and talent — not a label, not a fixed career. Your first 2 uses of every tool are free — no card, no per-minute meter. Bring your child's birth details to the chat and ask Gita or Acharya Kriti what makes your child shine.",
+        ctaLabel: "Ask in your first free chat",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "Free AI Kundli — how to make your chart" },
+          { href: "/blog/how-to-read-your-kundli", label: "How to read your Kundli — houses, planets and Dashas" },
+          { href: "/astrologers/acharya-kriti", label: "Acharya Kriti — Vedic & Kundli specialist" },
+          { href: "/astrologers/gita", label: "Gita — Tarot & Love astrologer" },
+        ],
+      },
+      hi: {
+        title: "बच्चे की कुंडली: स्वभाव, प्रतिभा और उज्ज्वल भविष्य की समझ | GitaTalk",
+        description:
+          "बच्चे की कुंडली सरल भाषा में — चंद्र राशि और नक्षत्र, बुध और बृहस्पति से सीखने की शैली, छिपी हुई प्रतिभा, और प्रेमपूर्ण परवरिश से उज्ज्वल भविष्य। बिना डर, बिना लेबल।",
+        intro: [
+          "वैदिक ज्योतिष में बच्चे की जन्म कुंडली उसके स्वभाव, छिपी हुई प्रतिभाओं और भावनात्मक जरूरतों को समझने का एक सुंदर माध्यम है। यह बच्चे को किसी बंधन या डर में बाँधने के लिए नहीं होती, बल्कि माता-पिता को यह समझने में मदद करती है कि उनका बच्चा किस तरह सबसे अच्छी तरह सीखता है और किन गुणों को प्रोत्साहन देकर उसके भविष्य को उज्ज्वल बनाया जा सकता है।",
+          "कोई भी कुंडली बच्चे का सटीक करियर तय नहीं करती — वह सिर्फ उसकी स्वाभाविक रुचियों और क्षमताओं का संकेत देती है, जिससे माता-पिता उसे सही अवसर दे सकें और बच्चा अपनी पसंद से आगे बढ़ सके।",
+        ],
+        sections: [
+          {
+            heading: "बच्चे की कुंडली का सकारात्मक उद्देश्य",
+            paragraphs: [
+              "बच्चे की जन्म कुंडली उसके स्वभाव, रचनात्मक गुणों और भावनात्मक जरूरतों का एक सौम्य नक्शा है। यह माता-पिता को समझने में मदद करती है कि उनका बच्चा सबसे अच्छी तरह कैसे सीखता है, किस चीज़ से उसे सुरक्षा का एहसास होता है, और प्रेम व धैर्य के साथ उसकी अनूठी शक्तियों को कैसे निखारा जाए।",
+              "यह कोई लेबल नहीं है और करियर का फैसला नहीं है। कोई कुंडली बच्चे का सटीक भविष्य तय नहीं करती — वह सिर्फ रुझान और प्रतिभा दिखाती है, ताकि माता-पिता सही अवसर दे सकें और बच्चा अपनी पसंद से आगे बढ़ सके।",
+            ],
+          },
+          {
+            heading: "चंद्र राशि और नक्षत्र: बच्चे का मन और स्वभाव",
+            paragraphs: [
+              "बचपन में चंद्रमा और जन्म नक्षत्र बच्चे की भावनाओं, आदतों और संवेदनशीलता को सबसे अधिक प्रभावित करते हैं। चंद्र राशि को समझने से माता-पिता यह जान पाते हैं कि बच्चे को शांत वातावरण में प्रोत्साहन की आवश्यकता है या रचनात्मक खेलों की, जिससे उसकी परवरिश अधिक सहज और प्रेमपूर्ण बनती है।",
+            ],
+          },
+          {
+            heading: "बुध और बृहस्पति: सीखने की शैली और ज्ञान",
+            paragraphs: [
+              "बुध ग्रह बच्चे की जिज्ञासा, तर्कशक्ति और संवाद शैली को दर्शाता है, जबकि बृहस्पति उसके संस्कारों, नैतिक समझ और सीखने के उत्साह का कारक है। इन ग्रहों की स्थिति यह संकेत देती है कि बच्चा कहानियों, कला, गणित या व्यावहारिक अनुभवों में से किस माध्यम से अधिक रुचि और सहजता के साथ सीखता है।",
+            ],
+          },
+          {
+            heading: "छिपी हुई प्रतिभा और रुचियों की पहचान",
+            paragraphs: [
+              "हर बच्चे में कोई न कोई अनूठी प्रतिभा जन्म से ही मौजूद होती है। कुंडली में शुक्र और चंद्रमा का शुभ प्रभाव जहाँ संगीत, चित्रकला और रचनात्मकता की ओर रुझान दिखाता है, वहीं सूर्य और मंगल का संतुलन खेलकूद, नेतृत्व क्षमता और आत्मविश्वास को बढ़ावा देता है।",
+            ],
+          },
+          {
+            heading: "प्रेम, धैर्य और सकारात्मकता के साथ परवरिश",
+            paragraphs: [
+              "ज्योतिष शास्त्र यही सिखाता है कि माता-पिता का स्नेह, धैर्य और सकारात्मक वातावरण किसी भी बच्चे के जीवन का सबसे बड़ा आशीर्वाद होता है। दूसरे बच्चों से तुलना करने के बजाय अपने बच्चे के छोटे-छोटे प्रयासों की सराहना करना, उसकी बातें ध्यान से सुनना और घर में शांतिपूर्ण माहौल रखना उसके आत्मविश्वास और उज्ज्वल भविष्य की नींव रखता है।",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "बच्चे की कुंडली देखने का सही उद्देश्य और समय क्या है?",
+            a: "माता-पिता बच्चे के स्वभाव, सीखने की शैली और भावनात्मक जरूरतों को समझने के लिए कभी भी सकारात्मक दृष्टिकोण से कुंडली देख सकते हैं।",
+          },
+          {
+            q: "क्या बच्चे की कुंडली से उसका सटीक करियर तय हो जाता है?",
+            a: "नहीं, यह केवल बच्चे की स्वाभाविक रुचियों और क्षमताओं का संकेत देती है, जिससे माता-पिता उसे सही अवसर दे सकें और बच्चा अपनी पसंद से आगे बढ़ सके।",
+          },
+          {
+            q: "बच्चों के लिए चंद्र राशि और नक्षत्र क्यों महत्वपूर्ण हैं?",
+            a: "क्योंकि बचपन भावनाओं, आदतों और सुरक्षा की भावना से जुड़ा होता है, जिनका संचालन चंद्रमा और जन्म नक्षत्र करते हैं।",
+          },
+          {
+            q: "क्या माता-पिता को बच्चे की कुंडली में ग्रहों की स्थिति से चिंतित होना चाहिए?",
+            a: "बिल्कुल नहीं, हर कुंडली की अपनी विशेषताएं होती हैं और प्रेमपूर्ण परवरिश, अच्छे संस्कार व प्रोत्साहन हर बच्चे को श्रेष्ठ बनाते हैं।",
+          },
+          {
+            q: "माता-पिता प्रतिदिन बच्चे के समग्र विकास में कैसे सहयोग कर सकते हैं?",
+            a: "जिज्ञासा को बढ़ावा देना, स्वस्थ दिनचर्या बनाए रखना, प्रेम से बात करना और छोटी उपलब्धियों की सराहना करना बच्चे में आत्मविश्वास और खुशी लाता है।",
+          },
+        ],
+        ctaTitle: "पहली चैट FREE",
+        ctaText:
+          "बच्चे की कुंडली स्वभाव और प्रतिभा का सौम्य नक्शा है — कोई लेबल नहीं, कोई तयशुदा करियर नहीं। हर टूल के पहले 2 उपयोग फ्री हैं — कोई कार्ड नहीं, कोई प्रति-मिनट मीटर नहीं। बच्चे की जन्म जानकारी लेकर चैट में आएं और गीता या आचार्य कृति से पूछें कि आपके बच्चे की चमक किसमें है।",
+        ctaLabel: "अपनी पहली फ्री चैट में पूछें",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "फ्री AI कुंडली — अपनी कुंडली कैसे बनाएं" },
+          { href: "/blog/how-to-read-your-kundli", label: "कुंडली कैसे पढ़ें — भाव, ग्रह और दशाएँ" },
+          { href: "/astrologers/acharya-kriti", label: "आचार्य कृति — वैदिक और कुंडली विशेषज्ञ" },
+          { href: "/astrologers/gita", label: "गीता — टैरो और प्रेम ज्योतिषी" },
+        ],
+      },
+    },
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
