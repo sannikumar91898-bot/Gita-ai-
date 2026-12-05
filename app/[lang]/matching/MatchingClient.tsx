@@ -495,7 +495,7 @@ export default function MatchingClient() {
   };
 
   return (
-    <main className={`min-h-[100dvh] w-full pb-36 ${pageClass} font-sans`}>
+    <main id="matching-page-root" className={`min-h-[100dvh] w-full pb-36 ${pageClass} font-sans`}>
       {/* Full-screen width, homepage jaisi — pehle max-w-4xl narrow tha. */}
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-4 space-y-5">
 
@@ -503,7 +503,7 @@ export default function MatchingClient() {
             /{lang}, /{lang}/kundli, /{lang}/panchang locale routes hain;
             /daily aur /chat middleware MAIN_ROUTES hain. /en/settings jaisi
             404 links yahan nahi hain. */}
-        <nav className={`flex flex-wrap items-center gap-1 rounded-2xl border p-2 text-[13px] font-bold ${cardClass}`}>
+        <nav className={`flex flex-wrap items-center gap-1 rounded-2xl border p-2 text-[13px] font-bold no-print ${cardClass}`}>
           <Link href={`/${lang}`} className="rounded-xl px-3 py-2 hover:bg-[#ff6b00]/10 text-[#ff6b00]">{t("navHome")}</Link>
           <span className={isDark ? "text-slate-600" : "text-gray-300"}>|</span>
           <Link href={`/${lang}/kundli`} className="rounded-xl px-3 py-2 hover:bg-[#ff6b00]/10">{t("navKundli")}</Link>
@@ -516,7 +516,7 @@ export default function MatchingClient() {
         </nav>
 
         {/* HEADER — look unchanged */}
-        <header className={`flex items-center gap-3 rounded-2xl border p-4 ${cardClass}`}>
+        <header className={`flex items-center gap-3 rounded-2xl border p-4 no-print ${cardClass}`}>
           <Link href={`/${lang}`} className={`rounded-xl p-2.5 ${isDark ? "bg-[#0A0F19] text-slate-300" : "bg-orange-50 text-[#ff6b00]"}`}>
             <ArrowLeft size={20} />
           </Link>
@@ -638,7 +638,7 @@ export default function MatchingClient() {
           /* RESULT SCREEN — order: reassurance → score → GOOD → CARE → dosha
              (cancellation FIRST) → ONE next step → chat button → below fold:
              8-koota table, Download PDF, Do again. */
-          <div ref={resultRef} className="space-y-5">
+          <div ref={resultRef} id="matching-result" className="space-y-5">
             <div className={`p-6 sm:p-8 rounded-[1.5rem] border text-center animate-in fade-in slide-in-from-bottom-4 ${cardClass}`}>
               <h2 className="text-xl font-black text-[#ff6b00] mb-4">{t("resultTitle")}</h2>
 
