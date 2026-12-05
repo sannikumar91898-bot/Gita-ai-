@@ -4,6 +4,10 @@ import crypto from "crypto";
 import { db } from "@/index";
 import { users, payments, dakshinaDonations } from "@/schema";
 import { eq, sql, and } from "drizzle-orm";
+import {
+  subscriptionEventToDbStatus,
+} from "@/lib/premium-subscription";
+import { syncSubscriptionFromRazorpay } from "@/lib/premium-sync";
 
 export async function POST(req: Request) {
   try {
@@ -38,7 +42,45 @@ export async function POST(req: Request) {
 
     // 3. Body ko parse karein
     const body = JSON.parse(rawBody);
-    
+
+    // 🔥 PREMIUM SUBSCRIPTIONS (₹499/month AutoPay, SANNI 2026-12-05):
+    // `subscription.*` events yahan handle hote hain — payment.captured
+    // wale flow se pehle, kyunki subscription charge ka koi order
+    // `payments` table me nahi hota. Webhook ko order nahi, DB me
+    // `subscriptions` row ko `razorpay_subscription_id` se dhoondhna
+    // hai (wahi jo create API ne save ki thi). Premium grant/revoke
+    // ka poora hisaab lib/premium-sync.ts me hai (webhook + daily
+    // reconcile dono wahi use karte hain) — idempotent: dobara aaye
+    // to premiumUntil wahi rehta hai.
+    // NOTE: dashboard link se bana subscription (jiska DB me koi row
+    // nahi) yahan 200-ignored dega — retry se user nahi milega.
+    // Aise subscription se Premium NAHI milega; user ko site se
+    // subscribe karna hoga (PR body me flag hai).
+    if (typeof body.event === "string" && body.event.startsWith("subscription.")) {
+      const dbStatus = subscriptionEventToDbStatus(body.event);
+      if (!dbStatus) {
+        return NextResponse.json({ status: "ignored" }, { status: 200 });
+      }
+      const entity = body.payload?.subscription?.entity;
+      if (!entity || typeof entity.id !== "string") {
+        console.error("[premium] subscription webhook: entity missing", body.event);
+        return NextResponse.json({ status: "ignored" }, { status: 200 });
+      }
+      const result = await syncSubscriptionFromRazorpay(entity);
+      if (!result.updated) {
+        console.error(
+          `[premium] subscription webhook ignored (${result.reason}):`,
+          body.event,
+          entity.id
+        );
+        return NextResponse.json(
+          { status: "ignored", reason: result.reason },
+          { status: 200 }
+        );
+      }
+      return NextResponse.json({ status: "success" }, { status: 200 });
+    }
+
     // Sirf 'payment.captured' event ko handle karein
     if (body.event !== "payment.captured") {
       return NextResponse.json({ status: "ignored" }, { status: 200 });

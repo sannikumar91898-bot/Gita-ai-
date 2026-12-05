@@ -8,6 +8,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useApp } from "../Providers";
 import SiteHeader from "../../components/SiteHeader";
 import SiteBottomNav from "../../components/SiteBottomNav";
+import PremiumAutoPayCard from "../../components/PremiumAutoPayCard";
 
 declare global {
   interface Window { Razorpay: any; }
@@ -682,6 +683,12 @@ function WalletContent() {
             })}
           </div>
         </section>
+
+        {/* GitaTalk Premium ₹499/month AutoPay (SANNI 2026-12-05) —
+            ALAG section, recharge packs se neeche. Recharge packs /
+            Dakshina / Auto Recharge ko chheda nahi gaya — ye card
+            apna state, apni API, apna copy khud sambhalta hai. */}
+        <PremiumAutoPayCard lang={lang} isDark={isDark} isLoggedIn={isLoggedIn} />
 
         {/* GURU DAKSHINA — REAL DONATION (SANNI 2026-12-05). Shuddh daan:
             paisa seedha GitaTalk ko jata hai, user ko wallet balance ya
