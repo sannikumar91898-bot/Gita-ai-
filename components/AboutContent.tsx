@@ -22,9 +22,9 @@
 //    "FREE FREE FREE" repeat nahi. Asli rule: pehli chat FREE,
 //    har tool ke pehle 2 uses FREE.
 // 2026-12-05 ~10:11 IST: SANNI ke 6 translations (te/ta/kn/bn/mr/gu)
-// VERBATIM jode gaye — ek shabd nahi badla. Malayalam NAHI joda:
-// sirf 1-24 aaye, 25 truncated, 26-37 missing — baaki aane par
-// alag commit me jodega; tab tak ml = English fallback.
+// VERBATIM jode gaye — ek shabd nahi badla.
+// 2026-12-05 ~10:16 IST: Malayalam 1-37 VERBATIM jode gaye (SANNI ne
+// 25-37 bheje) — ab 9 bhashayein complete hain (en, hi + 7).
 // Founder ke baare me isse zyada personal detail nahi:
 // no phone, no home address, no village, no email, no DOB,
 // no founding date, no company registration claim.
@@ -60,7 +60,7 @@ type AboutCopy = {
   contactCta: string;
 };
 
-const CONTENT: Record<"en" | "hi" | "te" | "ta" | "kn" | "bn" | "mr" | "gu", AboutCopy> = {
+const CONTENT: Record<"en" | "hi" | "te" | "ta" | "kn" | "bn" | "mr" | "gu" | "ml", AboutCopy> = {
   en: {
     heroTitle: "About GitaTalk",
     heroSub: "A modern, reliable AI-powered Vedic Astrology platform.",
@@ -472,26 +472,77 @@ const CONTENT: Record<"en" | "hi" | "te" | "ta" | "kn" | "bn" | "mr" | "gu", Abo
     contactBody: "જો તમને GitaTalk વિશે કોઈ પ્રશ્ન હોય, તો અમને લખો — અમે મદદ કરવા માટે અહીં છીએ.",
     contactCta: "અમારો સંપર્ક કરો",
   },
+  ml: {
+    heroTitle: "GitaTalk-നെക്കുറിച്ച്",
+    heroSub: "ആധുനികവും വിശ്വസനീയവുമായ ഒരു AI-അധിഷ്ഠിത വേദ ജ്യോതിഷ പ്ലാറ്റ്‌ഫോം.",
+    badgeCalc: "യഥാർത്ഥ ജ്യോതിശാസ്ത്ര കണക്കുകൂട്ടലുകൾ",
+    badgeFear: "ഭയമില്ല, സമ്മർദ്ദമില്ല",
+    badgeLang: "10 ഭാഷകൾ",
+    aboutTitle: "GitaTalk-നെക്കുറിച്ച്",
+    aboutBody:
+      "Sanni Thakur സ്ഥാപിച്ച ആധുനികവും വിശ്വസനീയവുമായ ഒരു AI-അധിഷ്ഠിത വേദ ജ്യോതിഷ പ്ലാറ്റ്‌ഫോമാണ് GitaTalk (gitatalk.in). യാതൊരു ഭയമോ ആശയക്കുഴപ്പമോ ഒളിഞ്ഞിരിക്കുന്ന നിരക്കുകളോ ഇല്ലാതെ എല്ലാവർക്കും കൃത്യവും വിശ്വാസയോഗ്യവും എളുപ്പത്തിൽ മനസ്സിലാക്കാവുന്നതുമായ ജ്യോതിഷ മാർഗ്ഗനിർദ്ദേശം നൽകുക എന്ന വ്യക്തമായ ലക്ഷ്യത്തോടെയാണ് ഇത് നിർമ്മിച്ചിരിക്കുന്നത്. Sanni Thakur ഇന്ത്യയിലെ Bihar സംസ്ഥാനത്തെ Vaishali district സ്വദേശിയാണ്.",
+    missionTitle: "ഞങ്ങളുടെ ദൗത്യം",
+    missionBody:
+      "ഇന്ന് ജ്യോതിഷത്തിന്റെ പേരിൽ പലരും തെറ്റിദ്ധരിപ്പിക്കുന്ന രീതികളും ഭയപ്പെടുത്തുന്ന പ്രവചനങ്ങളും അനാവശ്യ സാമ്പത്തിക ചെലവുകളും നേരിടുന്നുണ്ട്. ഇത്തരം അന്യായമായ രീതികൾ അവസാനിപ്പിക്കാനും ജ്യോതിഷത്തെ എല്ലാവർക്കും ലളിതവും സുതാര്യവും പ്രാപ്യവുമാക്കാനുമാണ് GitaTalk നിർമ്മിച്ചത്.",
+    visionLine:
+      "ഇന്ത്യയിലെ #1 ജ്യോതിഷ പ്ലാറ്റ്‌ഫോമായി മാറുക എന്നതാണ് ഞങ്ങളുടെ ലക്ഷ്യം — എല്ലാവർക്കും കൃത്യവും ലളിതവും ഭയരഹിതവുമായ ജ്യോതിഷ മാർഗ്ഗനിർദ്ദേശം ലഭിക്കുന്ന ഒരിടം.",
+    whyTitle: "പരമ്പരാഗത കൺസൾട്ടേഷനേക്കാൾ മികച്ച ഉൾക്കാഴ്ചകൾ GitaTalk എങ്ങനെ നൽകുന്നു",
+    whyBullets: [
+      {
+        title: "വേഗതയേറിയതും നിഷ്പക്ഷവും കൃത്യവുമായ വിശകലനം",
+        body:
+          "സമയമെടുക്കുന്നതോ വ്യക്തിപരമായ പക്ഷപാതം ഉണ്ടായേക്കാവുന്നതോ ആയ മനുഷ്യ കൺസൾട്ടേഷനുകളിൽ നിന്ന് വ്യത്യസ്തമായി, GitaTalk-ന്റെ AI നിങ്ങളുടെ ജാതകം, ഗ്രഹനിലകൾ, ദശകൾ എന്നിവ നിമിഷങ്ങൾക്കുള്ളിൽ വിശകലനം ചെയ്ത് വ്യക്തവും പ്രായോഗികവും യാഥാർത്ഥ്യബോധമുള്ളതുമായ ഉത്തരങ്ങൾ നൽകുന്നു.",
+      },
+      {
+        title: "യഥാർത്ഥ വേദ ജ്യോതിഷത്തിൽ അധിഷ്ഠിതം",
+        body:
+          "ഞങ്ങളുടെ AI യഥാർത്ഥ വേദ ജ്യോതിഷ തത്വങ്ങൾ, KP System, Tarot, Vastu എന്നിവയിൽ പരിശീലനം നേടിയതാണ്. അന്ധവിശ്വാസങ്ങളെയോ ഭയപ്പെടുത്തുന്ന രീതികളെയോ ഞങ്ങൾ കർശനമായി എതിർക്കുന്നു.",
+      },
+      {
+        title: "First Chat FREE & പൂർണ്ണ സുതാര്യത",
+        body:
+          "GitaTalk-ൽ ഒളിഞ്ഞിരിക്കുന്ന ഫീസുകളോ അപ്രതീക്ഷിത പേയ്‌മെന്റ് കിഴിവുകളോ ഇല്ല. പൂർണ്ണ മനസ്സമാധാനത്തോടെ നിങ്ങൾക്ക് നിങ്ങളുടെ First Chat FREE ആരംഭിക്കാം.",
+      },
+      {
+        title: "സ്വകാര്യത",
+        body: "നിങ്ങളുടെ ജനന വിവരങ്ങളും വ്യക്തിപരമായ ചോദ്യങ്ങളും സ്വകാര്യമായി സൂക്ഷിക്കപ്പെടുന്നു.",
+      },
+      {
+        title: "24x7 AI, മിനിറ്റ് നിരക്കിലുള്ള മീറ്റർ ഇല്ല",
+        body:
+          "GitaTalk-ന്റെ AI രാവും പകലും ഏത് സമയത്തും മറുപടി നൽകുന്നു — സമയം നോക്കിയുള്ള നിരക്കുകളില്ല, കാത്തിരിപ്പില്ല. കണക്കുകൂട്ടലുകൾ Lahiri അയനാംശവും Vimshottari Dasha-യും പിന്തുടരുന്നു.",
+      },
+    ],
+    servicesTitle: "ഞങ്ങൾ നൽകുന്ന സേവനങ്ങൾ",
+    servicesBody:
+      "GitaTalk-ൽ നിങ്ങൾക്ക് സൗജന്യ ഓൺലൈൻ ജാതകം, ജാതകപ്പൊരുത്തം (Guna Milan), ദിവസഫലം, പഞ്ചാംഗം, ഹസ്തരേഖാശാസ്ത്രം, രത്ന നിർദ്ദേശങ്ങൾ, ഫേസ് റീഡിംഗ്, കൂടാതെ കരിയർ, വിവാഹം, ജീവിത മാർഗ്ഗനിർദ്ദേശങ്ങൾ എന്നിവയ്ക്കായി തൽക്ഷണ AI ചാറ്റ് കൺസൾട്ടേഷനുകളും ലഭ്യമാണ്.",
+    disclaimerTitle: "അറിയിപ്പ് (Disclaimer)",
+    disclaimerBody:
+      "GitaTalk-ൽ നൽകുന്ന വിവരങ്ങൾ പരമ്പരാഗത വേദ കണക്കുകൂട്ടലുകളെയും AI സാങ്കേതികവിദ്യയെയും അടിസ്ഥാനമാക്കി മാർഗ്ഗനിർദ്ദേശത്തിനായി മാത്രമുള്ളതാണ്. ഇവയെ പ്രൊഫഷണൽ മെഡിക്കൽ, നിയമ അല്ലെങ്കിൽ സാമ്പത്തിക ഉപദേശങ്ങൾക്ക് പകരമായി കണക്കാക്കരുത്.",
+    freeLine: "First Chat FREE — കൂടാതെ ഓരോ ടൂളിന്റെയും ആദ്യ 2 ഉപയോഗങ്ങൾ FREE.",
+    contactTitle: "സംശയങ്ങളുണ്ടോ?",
+    contactBody:
+      "GitaTalk-നെക്കുറിച്ച് നിങ്ങൾക്ക് എന്തെങ്കിലും ചോദ്യമുണ്ടെങ്കിൽ ഞങ്ങൾക്ക് എഴുதுക — സഹായിക്കാൻ ഞങ്ങൾ എപ്പോഴും ഒപ്പമുണ്ട്.",
+    contactCta: "ഞങ്ങളെ ബന്ധപ്പെടുക",
+  },
 };
 
 // Har tool chip par ek clean FREE line — EN + HI (SANNI, 2026-12-05):
 // FREE har tool par prominent rahe, lekin ek hi line me "FREE FREE FREE"
 // repeat nahi. Ye wahi sach hai jo site par hai: pehli chat FREE,
 // har tool ke pehle 2 uses FREE.
-// Tool chip labels — SANNI ke translations verbatim (te/ta/kn/bn/mr/gu,
-// 2026-12-05). Malayalam abhi baaki hai (25-37 missing) — ml aane par
-// ToolLabelLocale me "ml" jodo aur har chip me ml label do; tab tak
-// ml = English fallback.
-type ToolLabelLocale = "en" | "hi" | "te" | "ta" | "kn" | "bn" | "mr" | "gu";
+// Tool chip labels — SANNI ke translations verbatim (te/ta/kn/bn/mr/gu/ml,
+// 2026-12-05). Malayalam 1-37 verbatim (SANNI, 2026-12-05).
+type ToolLabelLocale = "en" | "hi" | "te" | "ta" | "kn" | "bn" | "mr" | "gu" | "ml";
 const TOOLS: { label: Record<ToolLabelLocale, string>; href: string }[] = [
-  { label: { en: "Free Kundli", hi: "फ्री कुंडली", te: "FREE కుండలి", ta: "FREE ஜாதகம்", kn: "FREE ಕುಂಡಲಿ", bn: "FREE কুণ্ডলী", mr: "FREE कुंडली", gu: "FREE કુંડળી" }, href: "/kundli" },
-  { label: { en: "Free Chat", hi: "फ्री चैट", te: "FREE చాట్", ta: "FREE அரட்டை", kn: "FREE ಚಾಟ್", bn: "FREE চ্যাট", mr: "FREE चॅट", gu: "FREE ચેટ" }, href: "/chat" },
-  { label: { en: "Free Daily Rashifal", hi: "फ्री दैनिक राशिफल", te: "FREE దినఫలాలు", ta: "FREE தினசரி ராசிபலன்", kn: "FREE ದಿನ ಭವಿಷ್ಯ", bn: "FREE দৈনিক রাশিফল", mr: "FREE दैनिक राशीभविष्य", gu: "FREE દૈનિક રાશિફળ" }, href: "/daily" },
-  { label: { en: "Free Matching", hi: "फ्री कुंडली मिलान", te: "FREE కుండలి కలయిక", ta: "FREE ஜாதகப் பொருத்தம்", kn: "FREE ಹೊಂದಾಣಿಕೆ", bn: "FREE কুণ্ডলী মিলন", mr: "FREE कुंडली मिलन", gu: "FREE કુંડળી મિલન" }, href: "/matching" },
-  { label: { en: "Free Panchang", hi: "फ्री पंचांग", te: "FREE పంచాంగం", ta: "FREE பஞ்சாங்கம்", kn: "FREE ಪಂಚಾಂಗ", bn: "FREE পঞ্জিকা", mr: "FREE पंचांग", gu: "FREE પંચાંગ" }, href: "/panchang" },
-  { label: { en: "Free Remedies", hi: "फ्री उपाय", te: "FREE పరిహారాలు", ta: "FREE பரிகாரங்கள்", kn: "FREE ಪರಿಹಾರಗಳು", bn: "FREE প্রতিকার", mr: "FREE उपाय", gu: "FREE ઉપાયો" }, href: "/remedies" },
-  { label: { en: "Free Palmistry", hi: "फ्री हस्तरेखा", te: "FREE హస్తసాముద్రికం", ta: "FREE கைரேகை", kn: "FREE ಹಸ್ತಸಾಮುದ್ರಿಕ", bn: "FREE হস্তরেখা", mr: "FREE हस्तसामुद्रिक", gu: "FREE હસ્તરેખા" }, href: "/palmistry" },
-  { label: { en: "Free Face Reading", hi: "फ्री फेस रीडिंग", te: "FREE ఫేస్ రీడింగ్", ta: "FREE முக வாசிப்பு", kn: "FREE ಫೇಸ್ ರೀಡಿಂಗ್", bn: "FREE ফেস রিডিং", mr: "FREE फेस रीडिंग", gu: "FREE ફેસ રીડિંગ" }, href: "/face-reading" },
+  { label: { en: "Free Kundli", hi: "फ्री कुंडली", te: "FREE కుండలి", ta: "FREE ஜாதகம்", kn: "FREE ಕುಂಡಲಿ", bn: "FREE কুণ্ডলী", mr: "FREE कुंडली", gu: "FREE કુંડળી", ml: "FREE ജാതകം" }, href: "/kundli" },
+  { label: { en: "Free Chat", hi: "फ्री चैट", te: "FREE చాట్", ta: "FREE அரட்டை", kn: "FREE ಚಾಟ್", bn: "FREE চ্যাট", mr: "FREE चॅट", gu: "FREE ચેટ", ml: "FREE ചാറ്റ്" }, href: "/chat" },
+  { label: { en: "Free Daily Rashifal", hi: "फ्री दैनिक राशिफल", te: "FREE దినఫలాలు", ta: "FREE தினசரி ராசிபலன்", kn: "FREE ದಿನ ಭವಿಷ್ಯ", bn: "FREE দৈনিক রাশিফল", mr: "FREE दैनिक राशीभविष्य", gu: "FREE દૈનિક રાશિફળ", ml: "FREE ദിവസഫലം" }, href: "/daily" },
+  { label: { en: "Free Matching", hi: "फ्री कुंडली मिलान", te: "FREE కుండలి కలయిక", ta: "FREE ஜாதகப் பொருத்தம்", kn: "FREE ಹೊಂದಾಣಿಕೆ", bn: "FREE কুণ্ডলী মিলন", mr: "FREE कुंडली मिलन", gu: "FREE કુંડળી મિલન", ml: "FREE പൊരുത്തം" }, href: "/matching" },
+  { label: { en: "Free Panchang", hi: "फ्री पंचांग", te: "FREE పంచాంగం", ta: "FREE பஞ்சாங்கம்", kn: "FREE ಪಂಚಾಂಗ", bn: "FREE পঞ্জিকা", mr: "FREE पंचांग", gu: "FREE પંચાંગ", ml: "FREE പഞ്ചാംഗം" }, href: "/panchang" },
+  { label: { en: "Free Remedies", hi: "फ्री उपाय", te: "FREE పరిహారాలు", ta: "FREE பரிகாரங்கள்", kn: "FREE ಪರಿಹಾರಗಳು", bn: "FREE প্রতিকার", mr: "FREE उपाय", gu: "FREE ઉપાયો", ml: "FREE പരിഹാരങ്ങൾ" }, href: "/remedies" },
+  { label: { en: "Free Palmistry", hi: "फ्री हस्तरेखा", te: "FREE హస్తసాముద్రికం", ta: "FREE கைரேகை", kn: "FREE ಹಸ್ತಸಾಮುದ್ರಿಕ", bn: "FREE হস্তরেখা", mr: "FREE हस्तसामुद्रिक", gu: "FREE હસ્તરેખા", ml: "FREE ഹസ്തരേഖ" }, href: "/palmistry" },
+  { label: { en: "Free Face Reading", hi: "फ्री फेस रीडिंग", te: "FREE ఫేస్ రీడింగ్", ta: "FREE முக வாசிப்பு", kn: "FREE ಫೇಸ್ ರೀಡಿಂಗ್", bn: "FREE ফেস রিডিং", mr: "FREE फेस रीडिंग", gu: "FREE ફેસ રીડિંગ", ml: "FREE ഫേസ് റീഡിംഗ്" }, href: "/face-reading" },
 ];
 
 export default function AboutContent() {
