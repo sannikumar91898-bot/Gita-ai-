@@ -25,7 +25,7 @@ export type SeoPage =
   | "palmistry" | "face-reading" | "remedies" | "help" | "contact" | "about"
   | "support" | "refund" | "career" | "compatibility" | "family"
   | "health" | "premium" | "terms" | "privacy" | "login"
-  | "orders" | "profile" | "profile-edit" | "settings" | "wallet";
+  | "orders" | "profile" | "profile-edit" | "settings" | "wallet" | "reviews";
 
 const PAGE_PATH: Record<SeoPage, string> = {
   home: "", daily: "/daily", horoscope: "/horoscope", chat: "/chat", kundli: "/kundli",
@@ -38,7 +38,7 @@ const PAGE_PATH: Record<SeoPage, string> = {
   // kabhi redirect wale URL par nahi hona chahiye.
   privacy: "/privacy-policy", login: "/login",
   orders: "/orders", profile: "/profile", "profile-edit": "/profile/edit",
-  settings: "/settings", wallet: "/wallet",
+  settings: "/settings", wallet: "/wallet", reviews: "/reviews",
 };
 
 // [title, description] — har page, har locale. hi/en wahi shabd hain jo
@@ -660,6 +660,31 @@ const PAGE_META: Record<SeoPage, Record<SeoLocale, MetaPair>> = {
       "તમારું GitaTalk વોલેટ રિચાર્જ કરો અને નિષ્ણાત જ્યોતિષીઓ સાથે વાત કરો. સુરક્ષિત UPI અને કાર્ડ પેમેન્ટ."],
     ml: ["എന്റെ വാലറ്റ്",
       "നിങ്ങളുടെ GitaTalk വാലറ്റ് റീചാർജ് ചെയ്ത് വിദഗ്ധ ജ്യോതിഷികളുമായി സംസാരിക്കൂ. സുരക്ഷിത UPI, കാർഡ് പേയ്‌മെന്റുകൾ."],
+  },
+  // Real user reviews page (2026-12-05): sirf asli, approved user reviews.
+  // Meta me koi rating/claim nahi — page khaali shuru hota hai, isliye
+  // description me koi number ya "best" jaisa daava nahi hai.
+  reviews: {
+    en: ["User Reviews | GitaTalk",
+      "Read genuine user reviews of GitaTalk — kundli, chat, matching, palmistry and more. Share your own experience after login."],
+    hi: ["यूज़र रिव्यू | GitaTalk",
+      "GitaTalk के असली यूज़र रिव्यू पढ़ें — कुंडली, चैट, मिलान, हस्तरेखा और और भी। लॉगिन के बाद अपना अनुभव शेयर करें।"],
+    hinglish: ["User Reviews | GitaTalk",
+      "GitaTalk ke asli user reviews padhein — kundli, chat, matching, palmistry aur aur bhi. Login ke baad apna anubhav share karein."],
+    te: ["వినియోగదారు సమీక్షలు | GitaTalk",
+      "GitaTalk గురించి నిజమైన వినియోగదారు సమీక్షలు చదవండి — జాతకం, చాట్, పొంతన, హస్తసాముద్రికం మరియు మరిన్ని. లాగిన్ తర్వాత మీ అనుభవాన్ని పంచుకోండి."],
+    ta: ["பயனர் மதிப்புரைகள் | GitaTalk",
+      "GitaTalk பற்றிய உண்மையான பயனர் மதிப்புரைகளைப் படியுங்கள் — ஜாதகம், அரட்டை, பொருத்தம், கைரேகை மற்றும் பல. உள்நுழைந்த பிறகு உங்கள் அனுபவத்தைப் பகிருங்கள்."],
+    kn: ["ಬಳಕೆದಾರರ ವಿಮರ್ಶೆಗಳು | GitaTalk",
+      "GitaTalk ಬಗ್ಗೆ ನಿಜವಾದ ಬಳಕೆದಾರರ ವಿಮರ್ಶೆಗಳನ್ನು ಓದಿ — ಕುಂಡಲಿ, ಚಾಟ್, ಹೊಂದಾಣಿಕೆ, ಹಸ್ತಸಾಮುದ್ರಿಕ ಮತ್ತು ಇನ್ನಷ್ಟು. ಲಾಗಿನ್ ನಂತರ ನಿಮ್ಮ ಅನುಭವವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ."],
+    bn: ["ব্যবহারকারীর রিভিউ | GitaTalk",
+      "GitaTalk-এর আসল ব্যবহারকারীর রিভিউ পড়ুন — কুণ্ডলী, চ্যাট, মিলন, হস্তরেখা এবং আরও অনেক কিছু। লগইনের পর আপনার অভিজ্ঞতা শেয়ার করুন।"],
+    mr: ["वापरकर्ता अभिप्राय | GitaTalk",
+      "GitaTalk चे खरे वापरकर्ता अभिप्राय वाचा — कुंडली, चॅट, मिलन, हस्तरेखा आणि बरेच काही. लॉगिननंतर तुमचा अनुभव शेअर करा."],
+    gu: ["વપરાશકર્તા સમીક્ષાઓ | GitaTalk",
+      "GitaTalk ની સાચી વપરાશકર્તા સમીક્ષાઓ વાંચો — કુંડળી, ચેટ, મિલન, હસ્તરેખા અને વધુ. લોગિન પછી તમારો અનુભવ શેર કરો."],
+    ml: ["ഉപയോക്തൃ അവലോകനങ്ങൾ | GitaTalk",
+      "GitaTalk-നെക്കുറിച്ചുള്ള യഥാർത്ഥ ഉപയോക്തൃ അവലോകനങ്ങൾ വായിക്കൂ — ജാതകം, ചാറ്റ്, പൊരുത്തം, ഹസ്തരേഖ എന്നിവയും മറ്റും. ലോഗിൻ ചെയ്ത ശേഷം നിങ്ങളുടെ അനുഭവം പങ്കുവെക്കൂ."],
   },
 };
 
