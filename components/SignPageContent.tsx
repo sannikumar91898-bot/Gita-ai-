@@ -45,6 +45,11 @@ const UI = {
     chatSub: "First chat FREE — no per-minute meter, 100% private.",
     prevSign: "Previous sign",
     nextSign: "Next sign",
+    moreRashifal: "More rashifal for this sign",
+    periodWeekly: "Weekly",
+    periodMonthly: "Monthly",
+    periodLove: "Love",
+    periodFinance: "Finance",
     readHindi: "Read in Hindi",
     disclaimerTitle: "Please note",
     disclaimer:
@@ -66,6 +71,11 @@ const UI = {
     chatSub: "पहली चैट FREE — कोई प्रति-मिनट चार्ज नहीं, 100% प्राइवेट।",
     prevSign: "पिछली राशि",
     nextSign: "अगली राशि",
+    moreRashifal: "इस राशि का और राशिफल",
+    periodWeekly: "साप्ताहिक",
+    periodMonthly: "मासिक",
+    periodLove: "प्रेम",
+    periodFinance: "आर्थिक",
     readHindi: "हिंदी में पढ़ें",
     disclaimerTitle: "कृपया ध्यान दें",
     disclaimer:
@@ -87,6 +97,11 @@ const UI = {
     chatSub: "पहिली चॅट FREE — कोणतेही प्रति-मिनिट शुल्क नाही, 100% गोपनीय.",
     prevSign: "मागील राशी",
     nextSign: "पुढील राशी",
+    moreRashifal: "या राशीचे आणखी राशिभविष्य",
+    periodWeekly: "साप्ताहिक",
+    periodMonthly: "मासिक",
+    periodLove: "प्रेम",
+    periodFinance: "आर्थिक",
     readHindi: "हिंदीत वाचा",
     disclaimerTitle: "कृपया लक्षात घ्या",
     disclaimer:
@@ -257,6 +272,28 @@ export default function SignPageContent({
                 </summary>
                 <p className={`mt-2 text-[15px] leading-relaxed ${body}`}>{item.a}</p>
               </details>
+            ))}
+          </div>
+        </section>
+
+        <section aria-label={t.moreRashifal} className="mt-8">
+          <h2 className="text-[20px] font-extrabold">{t.moreRashifal}</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {(
+              [
+                ["weekly", t.periodWeekly],
+                ["monthly", t.periodMonthly],
+                ["love", t.periodLove],
+                ["finance", t.periodFinance],
+              ] as const
+            ).map(([period, label]) => (
+              <Link
+                key={period}
+                href={`/${lang}/${period}/${sign.slug}`}
+                className={`rounded-full border px-4 py-2 text-[14px] font-bold transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}
+              >
+                {label}
+              </Link>
             ))}
           </div>
         </section>

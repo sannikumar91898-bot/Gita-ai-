@@ -39,6 +39,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/kundli', changeFreq: 'weekly', priority: 0.9 },
     { path: '/matching', changeFreq: 'weekly', priority: 0.9 },
     { path: '/daily', changeFreq: 'daily', priority: 0.9 },
+    // Rashifal periods (Issue #7) — Weekly/Monthly/Love/Finance index
+    // pages: app/[lang]/{weekly,monthly,love,finance}/page.tsx.
+    { path: '/weekly', changeFreq: 'weekly', priority: 0.8 },
+    { path: '/monthly', changeFreq: 'monthly', priority: 0.8 },
+    { path: '/love', changeFreq: 'weekly', priority: 0.7 },
+    { path: '/finance', changeFreq: 'weekly', priority: 0.7 },
     { path: '/remedies', changeFreq: 'weekly', priority: 0.9 },
     { path: '/palmistry', changeFreq: 'monthly', priority: 0.8 },
     { path: '/face-reading', changeFreq: 'monthly', priority: 0.8 },
@@ -70,7 +76,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const sitemapEntries: MetadataRoute.Sitemap = [];
 
   // 1. Main + Info Routes (hreflang के साथ; /about sirf 9 locales me)
-  // 8 main + 11 info = 19 routes x 10 = 190 URLs, /about 1 kam = 189 URLs
+  // 12 main + 11 info = 23 routes x 10 = 230 URLs, /about 1 kam = 229 URLs
   [...mainRoutes, ...infoRoutes].forEach((route) => {
     const routeLocales = route.locales ?? locales;
     routeLocales.forEach((locale) => {
@@ -1074,6 +1080,40 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
+  // 2b. Rashifal period sign pages (Issue #7) — 4 periods x 12 signs x
+  // 10 locales = 480 URLs. List lib/seo-index-data.ts se aati hai, taaki
+  // sitemap aur pages sync rahen. Content lib/rashifal-periods.ts me hai
+  // (en + hi poora; baaki 8 locale me naam + facts usi bhasha me,
+  // guidance English fallback — daily pages wala pattern).
+  const RASHIFAL_PERIODS = [
+    { path: "/weekly", changeFrequency: "weekly" as const },
+    { path: "/monthly", changeFrequency: "monthly" as const },
+    { path: "/love", changeFrequency: "weekly" as const },
+    { path: "/finance", changeFrequency: "weekly" as const },
+  ];
+  RASHIFAL_PERIODS.forEach((period) => {
+    ZODIAC_SIGNS.forEach((sign) => {
+      locales.forEach((locale) => {
+        const languages: Record<string, string> = {};
+
+        hreflangLocales.forEach((l) => {
+          languages[hreflangTag(l)] = `${baseUrl}/${l}${period.path}/${sign.slug}`;
+        });
+        languages['x-default'] = `${baseUrl}/en${period.path}/${sign.slug}`;
+
+        sitemapEntries.push({
+          url: `${baseUrl}/${locale}${period.path}/${sign.slug}`,
+          lastModified: fixedDate,
+          changeFrequency: period.changeFrequency,
+          priority: 0.7,
+          alternates: {
+            languages: languages,
+          },
+        });
+      });
+    });
+  });
+
   // 3. Astrologer pages (SEO Phase 1, PR-2) — list 1 x 10 + profiles 4 x 10 = 50 URLs.
 // Data lib/seo-index-data.ts (ASTROLOGERS) se aati hai, taaki sitemap aur
 // pages sync rahen. Language rule PR-1 jaisa: en + hi me poora asli content;
@@ -1123,6 +1163,6 @@ ASTROLOGERS.forEach((a) => {
   // 7. /terms अब 10-locale versions में ऊपर infoRoutes में है — bare
   // /en/terms entry हटाई गई (duplicate entry बनती थी)।
 
-  // Total: 199 + 120 + 50 + 10 (blog list) + 2 (Kundli blog post) + 2 (chat blog post) + 2 (how-to-read-your-kundli) + 2 (kundli-matching blog post) + 2 (shani-transit-2026 blog post) + 2 (navagraha-simple-guide blog post) + 2 (grahan-2026 blog post) + 2 (rashifal-2026 blog post) + 2 (ekadashi blog post) + 2 (rishta-tootne-ke-baad blog post) + 2 (santan-yog blog post) + 2 (rajyog blog post) + 2 (budh-vakri-2026 blog post) + 2 (videsh-yog blog post) + 2 (bachche-ki-kundli blog post) + 2 (padhai-me-safalta blog post) + 2 (pitra-dosh blog post) + 2 (business-me-safalta blog post) + 2 (rudraksha blog post) + 2 (dhan-yog blog post) + 2 (ghar-ka-vastu blog post) + 2 (love-compatibility blog post) + 2 (karz-mukti blog post) + 2 (naam-rashi blog post) + 2 (mangal-dosh blog post) + 2 (job-change blog post) + 2 (gemstone blog post)+ 2 (vivah-muhurat-2026 blog post)+ 2 (griha-pravesh-muhurat-2026 blog post)+ 2 (shani-sade-sati blog post)+ 2 (kundli-matching-guide blog post) + 2 (kaal-sarp-dosha blog post) + 2 (government-job-yog-in-kundli blog post) + 2 (shani-transit-2027 blog post) + 2 (shani-mahadasha blog post) + 2 (love-marriage-yog blog post) + 2 (guru-transit-2026 blog post) + 2 (when-will-i-get-married blog post) + 2 (marriage-yog-right-timing blog post) + 2 (daily-panchang blog post) + 2 (rahu-ketu-transit-2026 blog post) + 2 (palmistry-lines-explained blog post) + 2 (face-reading-explained blog post) + 2 (how-gitatalk-calculates-your-kundli blog post) + 2 (when-will-i-get-a-job blog post) + 1 (aaj-ka-panchang blog post) + 2 (what-to-ask-astrologer-first-chat blog post) = 472 URLs
+  // Total: 199 + 120 + 50 + 10 (blog list) + 2 (Kundli blog post) + 2 (chat blog post) + 2 (how-to-read-your-kundli) + 2 (kundli-matching blog post) + 2 (shani-transit-2026 blog post) + 2 (navagraha-simple-guide blog post) + 2 (grahan-2026 blog post) + 2 (rashifal-2026 blog post) + 2 (ekadashi blog post) + 2 (rishta-tootne-ke-baad blog post) + 2 (santan-yog blog post) + 2 (rajyog blog post) + 2 (budh-vakri-2026 blog post) + 2 (videsh-yog blog post) + 2 (bachche-ki-kundli blog post) + 2 (padhai-me-safalta blog post) + 2 (pitra-dosh blog post) + 2 (business-me-safalta blog post) + 2 (rudraksha blog post) + 2 (dhan-yog blog post) + 2 (ghar-ka-vastu blog post) + 2 (love-compatibility blog post) + 2 (karz-mukti blog post) + 2 (naam-rashi blog post) + 2 (mangal-dosh blog post) + 2 (job-change blog post) + 2 (gemstone blog post)+ 2 (vivah-muhurat-2026 blog post)+ 2 (griha-pravesh-muhurat-2026 blog post)+ 2 (shani-sade-sati blog post)+ 2 (kundli-matching-guide blog post) + 2 (kaal-sarp-dosha blog post) + 2 (government-job-yog-in-kundli blog post) + 2 (shani-transit-2027 blog post) + 2 (shani-mahadasha blog post) + 2 (love-marriage-yog blog post) + 2 (guru-transit-2026 blog post) + 2 (when-will-i-get-married blog post) + 2 (marriage-yog-right-timing blog post) + 2 (daily-panchang blog post) + 2 (rahu-ketu-transit-2026 blog post) + 2 (palmistry-lines-explained blog post) + 2 (face-reading-explained blog post) + 2 (how-gitatalk-calculates-your-kundli blog post) + 2 (when-will-i-get-a-job blog post) + 1 (aaj-ka-panchang blog post) + 2 (what-to-ask-astrologer-first-chat blog post) = 472 URLs + 40 (rashifal period index: 4 x 10) + 480 (rashifal period signs: 4 x 12 x 10) = 992 URLs
   return sitemapEntries;
 }
