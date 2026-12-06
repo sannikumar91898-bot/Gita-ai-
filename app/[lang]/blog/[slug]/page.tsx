@@ -8,12 +8,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BLOG_LOCALES, BLOG_POSTS, getBlogPost, getBlogContent, SITE_URL } from "@/lib/blog";
+import type { BlogLocale } from "@/lib/blog";
 
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return BLOG_LOCALES.flatMap((lang) =>
-    BLOG_POSTS.map((post) => ({ lang, slug: post.slug }))
+  // EN-only post (jaise aaj-ka-panchang) sirf apni maujood locales me banta hai.
+  return BLOG_POSTS.flatMap((post) =>
+    (post.locales ?? BLOG_LOCALES).map((lang) => ({ lang, slug: post.slug }))
   );
 }
 
@@ -23,7 +25,8 @@ export async function generateMetadata({
   params: { lang: string; slug: string };
 }): Promise<Metadata> {
   const post = getBlogPost(params.slug);
-  if (!post || !BLOG_LOCALES.includes(params.lang as (typeof BLOG_LOCALES)[number])) {
+  const availableLocales: BlogLocale[] = post?.locales ?? BLOG_LOCALES;
+  if (!post || !availableLocales.includes(params.lang as BlogLocale)) {
     return {};
   }
   const content = getBlogContent(post, params.lang);
@@ -34,8 +37,12 @@ export async function generateMetadata({
     alternates: {
       canonical: url,
       languages: {
-        en: `${SITE_URL}/en/blog/${post.slug}`,
-        hi: `${SITE_URL}/hi/blog/${post.slug}`,
+        ...(availableLocales.includes("en")
+          ? { en: `${SITE_URL}/en/blog/${post.slug}` }
+          : {}),
+        ...(availableLocales.includes("hi")
+          ? { hi: `${SITE_URL}/hi/blog/${post.slug}` }
+          : {}),
         "x-default": `${SITE_URL}/en/blog/${post.slug}`,
       },
     },
@@ -55,7 +62,9 @@ export default function BlogArticlePage({
   params: { lang: string; slug: string };
 }) {
   const post = getBlogPost(params.slug);
-  if (!post || !BLOG_LOCALES.includes(params.lang as (typeof BLOG_LOCALES)[number])) {
+  // EN-only post ka doosri locale wala URL 404 deta hai (dynamicParams false).
+  const available = post?.locales ?? BLOG_LOCALES;
+  if (!post || !available.includes(params.lang as (typeof BLOG_LOCALES)[number])) {
     notFound();
   }
   const lang = params.lang;
