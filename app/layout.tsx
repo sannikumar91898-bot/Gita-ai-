@@ -3,7 +3,14 @@ import "./globals.css";
 import { AppProvider } from "./Providers"; 
 import ServiceWorkerRegister from "./ServiceWorkerRegister";
 import AnalyticsTracker from "../components/AnalyticsTracker";
+import Script from "next/script";
 import type { Metadata, Viewport } from "next";
+
+// Google Analytics 4 — SANNI (2026-12-06): Measurement ID neeche ek baar.
+// Root layout me ek baar — har page / har locale par load hota hai.
+// ID sirf yahin ek baar literal likhi hai; neeche dono Script tags isi
+// constant ko use karte hain.
+const GA_MEASUREMENT_ID = "G-VJR8ZP0GMS";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.gitatalk.in"),
@@ -146,6 +153,19 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
         />
+        {/* Google Analytics 4 (gtag) — afterInteractive, har page / har locale par */}
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${GA_MEASUREMENT_ID}');
+          `}
+        </Script>
         <AppProvider>
           <AnalyticsTracker />
           <ServiceWorkerRegister />
