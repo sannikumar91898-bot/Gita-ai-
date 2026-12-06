@@ -7651,6 +7651,194 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     },
   },
+  {
+    slug: "daily-panchang",
+    datePublished: "2026-12-05",
+    content: {
+      en: {
+        title: "Daily Panchang: Tithi, Nakshatra, Yoga & Auspicious Time, Simply Explained | GitaTalk",
+        description:
+          "Daily Panchang explained in simple words — the five limbs Tithi, Vara, Nakshatra, Yoga and Karana, Abhijit Muhurat, Rahu Kaal without fear, and how to use Panchang in modern life. Calm Vedic guidance from GitaTalk.",
+        intro: [
+          "In Vedic tradition, Daily Panchang is the traditional Hindu astronomical almanac that maps the natural rhythm of the Sun, Moon, and stars each day. The word Panchang comes from Pancha (five) and Anga (limbs), representing five core elements of time. Rather than creating fear or rigid rules, checking the Daily Panchang helps us align our daily actions, prayers, and important beginnings with calm, supportive cosmic energy.",
+          "This guide explains the five limbs in plain language: what Tithi, Vara, Nakshatra, Yoga and Karana mean, how to find Abhijit Muhurat and understand Rahu Kaal calmly, and how a one-minute morning check can bring mindfulness and confidence to your whole day.",
+        ],
+        sections: [
+          {
+            heading: "What is Daily Panchang?",
+            paragraphs: [
+              "In Vedic tradition, Daily Panchang is the traditional Hindu astronomical almanac that maps the natural rhythm of the Sun, Moon, and stars each day. The word Panchang comes from Pancha (five) and Anga (limbs), representing five core elements of time. Rather than creating fear or rigid rules, checking the Daily Panchang helps us align our daily actions, prayers, and important beginnings with calm, supportive cosmic energy.",
+            ],
+          },
+          {
+            heading: "The Five Limbs of Panchang",
+            paragraphs: [
+              "Every day in the Vedic calendar is understood through five harmonious elements:",
+            ],
+            bullets: [
+              "Tithi (lunar day) — calculated from the angular distance between the Sun and the Moon, guiding festivals, fasting days like Ekadashi, and auspicious ceremonies.",
+              "Vara (weekday) — the seven days of the week, each associated with one of the primary celestial bodies and its gentle qualities.",
+              "Nakshatra (lunar constellation) — the lunar mansion occupied by the Moon on that day, reflecting the emotional and creative mood of the day.",
+              "Yoga & Karana — mathematical combinations of the Sun and Moon that highlight clarity, balance, and smooth completion of daily tasks.",
+            ],
+          },
+          {
+            heading: "Abhijit Muhurat & Auspicious Time Windows",
+            paragraphs: [
+              "One of the most helpful parts of the Daily Panchang is discovering supportive windows during the day:",
+            ],
+            bullets: [
+              "Abhijit Muhurat — a peaceful, universally auspicious midday window (lasting around 48 minutes around local noon) ideal for starting new work, sending important messages, or making calm decisions.",
+              "Brahma Muhurat — the quiet early morning hours before sunrise, cherished for meditation, study, prayer, and setting a positive tone for the whole day.",
+            ],
+          },
+          {
+            heading: "Understanding Rahu Kaal Calmly",
+            paragraphs: [
+              "Every day includes a 90-minute window known as Rahu Kaal, which is often misunderstood:",
+            ],
+            bullets: [
+              "A Time for Reflection, Not Fear — Rahu Kaal is simply a quiet pause in the day's schedule, wonderful for routine work, organizing files, resting, or inner reflection, while saving brand-new launches for clearer hours.",
+              "Practical Balance — remembering a prayer or taking a deep breath keeps your mind completely peaceful at every hour of the day.",
+            ],
+          },
+          {
+            heading: "How to Use Daily Panchang in Modern Life",
+            paragraphs: [
+              "Checking the Panchang takes less than a minute each morning and brings mindfulness to your routine:",
+            ],
+            bullets: [
+              "Plan Important Starts — use auspicious Tithis and Abhijit Muhurat to begin new projects, travel, or family celebrations with confidence.",
+              "Stay Connected to Nature's Rhythm — observing lunar phases (Shukla and Krishna Paksha) helps you balance active work periods with calm rest and gratitude.",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "What are the five elements of a Daily Panchang?",
+            a: "The five elements are Tithi (lunar day), Vara (weekday), Nakshatra (lunar constellation), Yoga, and Karana.",
+          },
+          {
+            q: "What is Abhijit Muhurat in Daily Panchang?",
+            a: "Abhijit Muhurat is an auspicious midday window of about 48 minutes considered supportive for starting important and positive tasks.",
+          },
+          {
+            q: "Should we feel scared during Rahu Kaal?",
+            a: "Not at all; Rahu Kaal is simply a quiet window suited for routine tasks, planning, and reflection rather than rushing into brand-new beginnings.",
+          },
+          {
+            q: "Why does Panchang timing vary slightly by city?",
+            a: "Because sunrise and sunset times depend on a city's geographical latitude and longitude, accurate Panchang calculations adjust to local sunrise.",
+          },
+          {
+            q: "How can checking Daily Panchang help in everyday life?",
+            a: "It brings awareness, helps choose peaceful moments for important steps, reminds you of auspicious days like Ekadashi, and keeps your routine harmonious.",
+          },
+        ],
+        ctaTitle: "First Chat FREE",
+        ctaText:
+          "Today's Panchang is ready for you — Tithi, Nakshatra, Abhijit Muhurat and the right moment for your next step. Make your Kundli on GitaTalk and ask our human-like AI astrologers what today holds for you, in plain words and without fear.",
+        ctaLabel: "Make your AI Kundli",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "AI Kundli — how to make your chart" },
+          { href: "/blog/ekadashi", label: "Ekadashi — fasting, dates and simple guidance" },
+          { href: "/blog/grahan-2026", label: "Grahan 2026 — eclipses in simple words" },
+          { href: "/panchang", label: "Daily Panchang — today's Tithi and Nakshatra" },
+        ],
+      },
+      hi: {
+        title: "दैनिक पंचांग: तिथि, नक्षत्र, योग और शुभ समय की सरल समझ | GitaTalk",
+        description:
+          "दैनिक पंचांग सरल शब्दों में — पाँच अंग तिथि, वार, नक्षत्र, योग और करण, अभिजीत मुहूर्त, राहु काल बिना डर के, और आधुनिक जीवन में पंचांग का उपयोग। GitaTalk से शांत वैदिक मार्गदर्शन।",
+        intro: [
+          "वैदिक परंपरा में दैनिक पंचांग (Daily Panchang) सूर्य, चंद्रमा और नक्षत्रों की दैनिक स्थिति को दर्शाने वाला एक प्राचीन और वैज्ञानिक कैलेंडर है। 'पंचांग' शब्द 'पंच' (पाँच) और 'अंग' से मिलकर बना है, जो समय के पाँच मुख्य तत्वों को दर्शाता है। पंचांग देखने का उद्देश्य मन में कोई डर या बंधन पैदा करना नहीं है, बल्कि अपने दैनिक कार्यों, प्रार्थना और नई शुरुआत को प्रकृति की शांत और सकारात्मक ऊर्जा के साथ जोड़ना है।",
+          "इस गाइड में पाँचों अंग सरल भाषा में समझाए गए हैं: तिथि, वार, नक्षत्र, योग और करण का क्या अर्थ है, अभिजीत मुहूर्त कैसे जानें और राहु काल को शांत मन से कैसे समझें, और सुबह की एक मिनट की जाँच पूरे दिन में सजगता और आत्मविश्वास कैसे लाती है।",
+        ],
+        sections: [
+          {
+            heading: "दैनिक पंचांग क्या है?",
+            paragraphs: [
+              "वैदिक परंपरा में दैनिक पंचांग (Daily Panchang) सूर्य, चंद्रमा और नक्षत्रों की दैनिक स्थिति को दर्शाने वाला एक प्राचीन और वैज्ञानिक कैलेंडर है। 'पंचांग' शब्द 'पंच' (पाँच) और 'अंग' से मिलकर बना है, जो समय के पाँच मुख्य तत्वों को दर्शाता है। पंचांग देखने का उद्देश्य मन में कोई डर या बंधन पैदा करना नहीं है, बल्कि अपने दैनिक कार्यों, प्रार्थना और नई शुरुआत को प्रकृति की शांत और सकारात्मक ऊर्जा के साथ जोड़ना है।",
+            ],
+          },
+          {
+            heading: "पंचांग के पाँच मुख्य अंग",
+            paragraphs: [
+              "वैदिक पंचांग के ये पाँच अंग हर दिन की ऊर्जा का संपूर्ण चित्र प्रस्तुत करते हैं:",
+            ],
+            bullets: [
+              "तिथि (चंद्र दिवस) — सूर्य और चंद्रमा के अंतर से बनती है; व्रत, एकादशी और शुभ कार्यों का मार्गदर्शन करती है।",
+              "वार (सप्ताह का दिन) — सप्ताह के सात दिन, प्रत्येक एक ग्रह से जुड़ा और उसकी शांत ऊर्जा से भरा।",
+              "नक्षत्र (चंद्र तारामंडल) — उस दिन चंद्रमा जिस नक्षत्र में हो, वह दिन के भावनात्मक और रचनात्मक स्वभाव को दर्शाता है।",
+              "योग और करण — सूर्य और चंद्रमा के गणितीय संयोग, जो स्पष्टता, संतुलन और कार्यों की सहज पूर्णता दर्शाते हैं।",
+            ],
+          },
+          {
+            heading: "अभिजीत मुहूर्त और दिन के शुभ समय",
+            paragraphs: [
+              "दैनिक पंचांग की सबसे उपयोगी विशेषता दिन के शुभ समय को जानना है:",
+            ],
+            bullets: [
+              "अभिजीत मुहूर्त — दोपहर के मध्य में लगभग 48 मिनट का शांत और शुभ समय; नए कार्य, महत्वपूर्ण संदेश या शांत निर्णय के लिए उत्तम।",
+              "ब्रह्म मुहूर्त — सूर्योदय से पहले के शांत प्रातःकालीन घंटे; ध्यान, अध्ययन, प्रार्थना और पूरे दिन की सकारात्मक शुरुआत के लिए प्रिय।",
+            ],
+          },
+          {
+            heading: "राहु काल को शांत और व्यावहारिक रूप से समझना",
+            paragraphs: [
+              "प्रत्येक दिन लगभग डेढ़ घंटे का समय राहु काल के रूप में जाना जाता है, जिसे लेकर अनावश्यक चिंता नहीं करनी चाहिए:",
+            ],
+            bullets: [
+              "आत्म-चिंतन का समय, डर का नहीं — राहु काल दिन का एक शांत विराम है; नियमित कार्य, व्यवस्था, विश्राम और आत्म-चिंतन के लिए उत्तम, जबकि बिल्कुल नए कार्य स्पष्ट समय के लिए रखें।",
+              "व्यावहारिक संतुलन — प्रार्थना का स्मरण या एक गहरी साँस दिन के हर घंटे में मन को पूरी तरह शांत रखती है।",
+            ],
+          },
+          {
+            heading: "आधुनिक जीवन में दैनिक पंचांग का सरल उपयोग",
+            paragraphs: [
+              "सुबह केवल एक मिनट दैनिक पंचांग देखने से पूरे दिन की दिनचर्या अधिक व्यवस्थित और शांत हो जाती है:",
+            ],
+            bullets: [
+              "महत्वपूर्ण कार्यों की योजना — शुभ तिथि और अभिजीत मुहूर्त में नए प्रोजेक्ट, यात्रा या पारिवारिक आयोजनों की शुरुआत आत्मविश्वास के साथ करें।",
+              "प्रकृति की लय से जुड़ाव — शुक्ल पक्ष और कृष्ण पक्ष की चंद्र कलाओं को समझने से सक्रिय कार्य और शांत विश्राम के बीच सुंदर संतुलन बना रहता है।",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "दैनिक पंचांग के पाँच मुख्य अंग कौन से हैं?",
+            a: "पंचांग के पाँच मुख्य अंग तिथि, वार, नक्षत्र, योग और करण हैं।",
+          },
+          {
+            q: "दैनिक पंचांग में अभिजीत मुहूर्त क्या होता है?",
+            a: "अभिजीत मुहूर्त दोपहर के समय का लगभग 48 मिनट का एक अत्यंत शुभ काल है, जो महत्वपूर्ण और सकारात्मक कार्यों की शुरुआत के लिए अनुकूल माना जाता है।",
+          },
+          {
+            q: "क्या राहु काल के दौरान डरना चाहिए?",
+            a: "बिल्कुल नहीं; राहु काल केवल नियमित कार्यों, योजना बनाने और आत्म-चिंतन के लिए एक शांत समय है, न कि डरने का विषय।",
+          },
+          {
+            q: "शहर के अनुसार पंचांग के समय में थोड़ा अंतर क्यों होता है?",
+            a: "क्योंकि सूर्योदय और सूर्यास्त का समय प्रत्येक शहर की भौगोलिक स्थिति पर निर्भर करता है, इसलिए सटीक पंचांग स्थानीय सूर्योदय के अनुसार गणना किया जाता है।",
+          },
+          {
+            q: "रोजमर्रा के जीवन में दैनिक पंचांग देखने से क्या लाभ होता है?",
+            a: "यह दिनचर्या में जागरूकता लाता है, महत्वपूर्ण कदमों के लिए शांत समय चुनने में मदद करता है, एकादशी जैसे पावन दिनों की याद दिलाता है और मन को संतुलित रखता है।",
+          },
+        ],
+        ctaTitle: "पहली चैट FREE",
+        ctaText:
+          "आज का पंचांग आपके लिए तैयार है — तिथि, नक्षत्र, अभिजीत मुहूर्त और आपके अगले कदम का सही समय। GitaTalk पर अपनी कुंडली बनाएं और हमारे human-like AI ज्योतिषियों से पूछें कि आज आपके लिए क्या है — सरल शब्दों में, बिना डर के।",
+        ctaLabel: "AI कुंडली बनाएं",
+        relatedLinks: [
+          { href: "/blog/free-ai-kundli-online", label: "AI कुंडली — अपनी कुंडली कैसे बनाएं" },
+          { href: "/blog/ekadashi", label: "एकादशी — व्रत, तिथियाँ और सरल मार्गदर्शन" },
+          { href: "/blog/grahan-2026", label: "ग्रहण 2026 — सरल शब्दों में" },
+          { href: "/panchang", label: "दैनिक पंचांग — आज की तिथि और नक्षत्र" },
+        ],
+      },
+    },
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
