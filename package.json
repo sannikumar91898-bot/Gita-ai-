@@ -11,7 +11,8 @@
     "test:wallet-gate": "rm -rf .tmp-wg-test && tsc lib/wallet-gate.ts lib/wallet-gate.test.ts --module commonjs --target es2022 --moduleResolution node --skipLibCheck --esModuleInterop --outDir .tmp-wg-test && node --test .tmp-wg-test/wallet-gate.test.js; RC=$?; rm -rf .tmp-wg-test; exit $RC",
     "test:premium-subscription": "rm -rf .tmp-prem-test && tsc lib/premium-subscription.ts lib/premium-subscription.test.ts --module commonjs --target es2022 --moduleResolution node --skipLibCheck --esModuleInterop --outDir .tmp-prem-test && node --test .tmp-prem-test/premium-subscription.test.js; RC=$?; rm -rf .tmp-prem-test; exit $RC",
     "test:seo-meta": "rm -rf .tmp-seo-test && tsc lib/seo-meta.ts lib/seo-meta.test.ts --module commonjs --target es2022 --moduleResolution node --skipLibCheck --esModuleInterop --outDir .tmp-seo-test && node --test .tmp-seo-test/seo-meta.test.js; RC=$?; rm -rf .tmp-seo-test; exit $RC",
-    "test:analytics-events": "rm -rf .tmp-an-test && tsc lib/analytics-events.ts lib/analytics-events.test.ts --module commonjs --target es2022 --moduleResolution node --skipLibCheck --esModuleInterop --outDir .tmp-an-test && node --test .tmp-an-test/analytics-events.test.js; RC=$?; rm -rf .tmp-an-test; exit $RC"
+    "test:analytics-events": "rm -rf .tmp-an-test && tsc lib/analytics-events.ts lib/analytics-events.test.ts --module commonjs --target es2022 --moduleResolution node --skipLibCheck --esModuleInterop --outDir .tmp-an-test && node --test .tmp-an-test/analytics-events.test.js; RC=$?; rm -rf .tmp-an-test; exit $RC",
+    "test:reviews-honesty": "rm -rf .tmp-rv-test && tsc lib/reviews-honesty.test.ts --module commonjs --target es2022 --moduleResolution node --skipLibCheck --esModuleInterop --outDir .tmp-rv-test && node --test .tmp-rv-test/reviews-honesty.test.js; RC=$?; rm -rf .tmp-rv-test; exit $RC"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",

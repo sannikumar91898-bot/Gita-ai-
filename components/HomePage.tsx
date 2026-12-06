@@ -5,7 +5,8 @@ import { useState, useEffect } from "react";
 import { useApp } from "@/app/Providers";
 import {
   Home, MessageCircle, Sun, CalendarDays, User, Star, Settings,
-  Sparkles, Hand, ScanFace, Heart, Scroll, Gem, Crown, ChevronRight
+  Sparkles, Hand, ScanFace, Heart, Scroll, Gem, Crown, ChevronRight,
+  Youtube, Instagram, Facebook
 } from "lucide-react";
 import Link from "next/link";
 
@@ -360,8 +361,23 @@ export default function HomePage({ lang: langProp }: { lang?: string } = {}) {
           </div>
         </section>
 
-        {/* FOOTER — legal links only. Social links live in Profile ("Follow on Social Media"), not here. */}
+        {/* FOOTER — legal links + verified social links (issue #10).
+            URLs verified live 2026-12-06: YouTube @gitatalkai,
+            Instagram @gitatalk.in, Facebook page 61596515702169 —
+            same URLs as layout.tsx sameAs + Profile "Follow on Social Media".
+            Only these three, never any other platform's handle. */}
         <footer className={`w-full rounded-[1.5rem] border p-5 text-center ${isDark ? "border-slate-800/80 bg-[#151d2c]" : "border-orange-100 bg-white shadow-sm"}`}>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <a href="https://www.youtube.com/@gitatalkai" target="_blank" rel="noopener noreferrer" aria-label="GitaTalk on YouTube" className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12px] font-bold transition-colors hover:text-[#ff6b00] ${isDark ? "border-slate-700 text-slate-300" : "border-orange-200 text-slate-600"}`}>
+              <Youtube size={15} aria-hidden="true" /> YouTube
+            </a>
+            <a href="https://www.instagram.com/gitatalk.in/" target="_blank" rel="noopener noreferrer" aria-label="GitaTalk on Instagram" className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12px] font-bold transition-colors hover:text-[#ff6b00] ${isDark ? "border-slate-700 text-slate-300" : "border-orange-200 text-slate-600"}`}>
+              <Instagram size={15} aria-hidden="true" /> Instagram
+            </a>
+            <a href="https://www.facebook.com/people/GitaTalk-AI-Astrologer-Free-Kundli/61596515702169/" target="_blank" rel="noopener noreferrer" aria-label="GitaTalk on Facebook" className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12px] font-bold transition-colors hover:text-[#ff6b00] ${isDark ? "border-slate-700 text-slate-300" : "border-orange-200 text-slate-600"}`}>
+              <Facebook size={15} aria-hidden="true" /> Facebook
+            </a>
+          </div>
           <div className={`mt-4 flex flex-wrap justify-center gap-4 text-[12px] font-semibold ${isDark ? "text-slate-400" : "text-slate-500"}`}>
             <Link href={`/${lang}/about`} className="hover:text-[#ff6b00]">About Us</Link>
             <Link href={`/${lang}/privacy`} className="hover:text-[#ff6b00]">Privacy Policy</Link>
