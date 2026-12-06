@@ -7839,6 +7839,209 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     },
   },
+  {
+    slug: "rahu-ketu-transit-2026",
+    datePublished: "2026-12-04",
+    content: {
+      en: {
+        title: "Rahu-Ketu Transit 2026: Which Zodiac Sign Gets What Effect? | GitaTalk",
+        description:
+          "Rahu-Ketu Transit 2026 explained without fear — what Rahu and Ketu are, their late-2026 move into Capricorn and Cancer, gentle effects on all 12 Moon signs, and 3 simple remedies.",
+        intro: [
+          "In Vedic astrology, Rahu and Ketu are often misunderstood because of dramatic myths, yet they are among the most transformative guides in a birth chart. Rather than coming to punish anyone, Rahu encourages healthy ambition and growth, while Ketu teaches emotional balance and letting go of unnecessary worries. In late 2026, Rahu moves from Aquarius into Capricorn (Makar) and Ketu shifts from Leo into Cancer (Karka) for an 18-month cycle — inviting all 12 zodiac signs to balance work goals with inner peace.",
+          "At GitaTalk, our human-like AI astrologers explain planetary shifts with calm clarity, available 24x7 to help you navigate every change with confidence.",
+        ],
+        sections: [
+          {
+            heading: "What Are Rahu and Ketu?",
+            paragraphs: [
+              "Unlike physical planets, Rahu (the North Node) and Ketu (the South Node) are astronomical points where the Moon's path intersects the Sun's apparent path.",
+            ],
+            bullets: [
+              "Always moving together: they sit exactly 180 degrees opposite each other and always move in retrograde (backward) motion across the zodiac, spending about 18 months in each sign pair.",
+              "Purpose of the nodes: Rahu pushes you forward toward new experiences and practical achievements, while Ketu helps you declutter your mind and build inner wisdom.",
+            ],
+          },
+          {
+            heading: "Where Are Rahu and Ketu Moving in 2026?",
+            paragraphs: [
+              "During their late-2026 shift, Rahu enters Capricorn (ruled by Saturn) and Ketu enters Cancer (ruled by the Moon).",
+            ],
+            bullets: [
+              "Work meets inner peace: Capricorn represents career, discipline, and steady effort, while Cancer represents home, emotional security, and family care.",
+              "Over the next 18 months, this axis encourages consistent hard work rather than shortcuts, alongside deeper emotional maturity at home.",
+            ],
+          },
+          {
+            heading: "Gentle Effects on All 12 Moon Signs",
+            paragraphs: [
+              "The effects below are a gentle overview by Moon sign — a general direction for the season, not a promise for any one person.",
+            ],
+            bullets: [
+              "Aries (Mesh): Career responsibilities grow stronger, encouraging you to balance professional ambition with peaceful home time.",
+              "Taurus (Vrishabha): New learning, travel, and supportive mentors open fresh perspectives while helping you communicate calmly.",
+              "Gemini (Mithun): Thoughtful financial planning and clear, gentle speech bring stability to family and savings.",
+              "Cancer (Karka): Self-reflection deepens your emotional clarity, while partnerships benefit from patience and mutual listening.",
+              "Leo (Simha): Organized daily routines and disciplined effort help you overcome competition smoothly.",
+              "Virgo (Kanya): Creative ideas, skill-building, and meaningful friendships bring encouraging momentum.",
+              "Libra (Tula): Home comfort and career focus find a healthier rhythm when you stay grounded and patient.",
+              "Scorpio (Vrishchik): Courage, clear communication, and renewed faith help you turn steady ideas into progress.",
+              "Sagittarius (Dhanu): Mindful budgeting and calm family conversations build long-term financial confidence.",
+              "Capricorn (Makar): Personal confidence rises as you take charge of your goals while bringing warmth into relationships.",
+              "Aquarius (Kumbh): Restful routines, spiritual reflection, and disciplined habits bring welcome relief and focus.",
+              "Pisces (Meen): Social networks, teamwork, and creative plans gain positive support when approached with clarity.",
+            ],
+          },
+          {
+            heading: "Why Your Personal Kundli Matters Most",
+            paragraphs: [
+              "A Moon-sign transit shows the broad theme of the season, but your actual experience depends on where Rahu and Ketu sit in your birth chart and your running Vimshottari Dasha.",
+              "With patience and honest karma, this time can bring a positive turn in your life.",
+            ],
+          },
+          {
+            heading: "Three Simple and Peaceful Remedies",
+            paragraphs: [
+              "You do not need expensive or complicated rituals to stay balanced. Simple daily practices bring calm and clarity:",
+            ],
+            bullets: [
+              "Offer water to a Shivling or chant \u201cOm Namah Shivaya\u201d: spending a few quiet minutes in the morning or evening offering clean water to Lord Shiva and chanting \u201cOm Namah Shivaya\u201d with a calm mind keeps the mind peaceful and steady.",
+              "Keep a disciplined routine and work honestly: since Rahu is in Saturn's sign Capricorn, a rule-bound lifestyle and avoiding shortcuts bring favourable results on their own.",
+              "Serve animals and birds, and give a small donation: feeding birds or offering food to someone in need brings positive energy and peace into life.",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "Is there anything to fear from Rahu-Ketu Transit 2026?",
+            a: "Not at all. Rahu and Ketu are planets of self-development and new learning. When you work with patience, honesty and discipline, this transit brings steady progress in career and life.",
+          },
+          {
+            q: "How long will Rahu stay in Capricorn and Ketu in Cancer?",
+            a: "Rahu and Ketu stay in one sign pair for about 18 months, so this transit remains effective from late 2026 until around the middle of 2028.",
+          },
+          {
+            q: "Why do different Panchangs show slightly different transit dates?",
+            a: "Some Panchangs use the True Node calculation and some use the Mean Node calculation. Both describe the same 18-month change.",
+          },
+          {
+            q: "Can career grow during Rahu-Ketu transit?",
+            a: "Yes, completely. Rahu in Capricorn is considered very supportive for disciplined hard work, learning new skills and moving ahead in career.",
+          },
+          {
+            q: "How do I know what this transit means for my Kundli?",
+            a: "Checking your complete birth chart and current Dasha makes it clear which houses Rahu and Ketu are activating for you.",
+          },
+        ],
+        ctaTitle: "First Kundli FREE",
+        ctaText:
+          "Want to know what Rahu-Ketu Transit 2026 means for your Kundli? Check your Kundli on GitaTalk and ask our human-like AI astrologers — 24x7.",
+        relatedLinks: [
+          { href: "/blog/how-to-read-your-kundli", label: "How to Read Your Kundli — a simple guide" },
+          { href: "/blog/free-ai-kundli-online", label: "Free AI Kundli — how to make your Kundli" },
+          { href: "/astrologers/acharya-kriti", label: "Acharya Kriti — Vedic and Kundli expert" },
+        ],
+      },
+      hi: {
+        title: "राहु-केतु गोचर 2026: किस राशि पर क्या असर? | GitaTalk",
+        description:
+          "राहु-केतु गोचर 2026 बिना डर के समझें — राहु और केतु क्या हैं, 2026 के अंत में मकर और कर्क में उनका गोचर, सभी 12 राशियों पर हल्का असर, और 3 आसान उपाय।",
+        intro: [
+          "वैदिक ज्योतिष में राहु और केतु को लेकर अक्सर कई भ्रांतियां होती हैं, जबकि वास्तविकता में ये दोनों ग्रह जीवन को सही दिशा देने वाले मार्गदर्शक हैं। राहु हमें आगे बढ़ने, नई चीज़ें सीखने और कर्म करने की प्रेरणा देते हैं, वहीं केतु मन को शांत रखने, अनावश्यक चिंताओं को छोड़ने और आत्म-चिंतन की समझ देते हैं। साल 2026 के अंत में राहु कुंभ से मकर राशि (Capricorn) में और केतु सिंह से कर्क राशि (Cancer) में प्रवेश कर रहे हैं, जो अगले 18 महीनों तक सभी 12 राशियों को कर्म और मानसिक शांति के बीच संतुलन बनाने का संदेश दे रहे हैं।",
+          "GitaTalk पर हमारे human-like AI एस्ट्रोलॉजर्स ग्रहों के इस बदलाव को बेहद शांत और सरल भाषा में समझाते हैं, ताकि आप 24x7 पूरे आत्मविश्वास के साथ आगे बढ़ सकें।",
+        ],
+        sections: [
+          {
+            heading: "राहु और केतु क्या हैं?",
+            paragraphs: [
+              "अन्य भौतिक ग्रहों के विपरीत, राहु और केतु आकाश में सूर्य और चंद्रमा के मार्ग के दो मिलन बिंदु हैं जिन्हें छाया ग्रह कहा जाता है।",
+            ],
+            bullets: [
+              "हमेशा एक साथ और वक्री चाल: ये दोनों एक-दूसरे से ठीक 180 डिग्री विपरीत रहते हैं और हमेशा उल्टी (वक्री) चाल चलते हुए एक राशि जोड़े में लगभग 18 महीने बिताते हैं।",
+              "इनका मुख्य संदेश: राहु बाहरी दुनिया में मेहनत और लक्ष्य प्राप्ति की ऊर्जा देते हैं, जबकि केतु भीतर की शांति और परिवार के प्रति समझदारी सिखाते हैं।",
+            ],
+          },
+          {
+            heading: "2026 में राहु-केतु किस राशि में जा रहे हैं?",
+            paragraphs: [
+              "2026 के इस गोचर में राहु शनि की राशि मकर में और केतु चंद्रमा की राशि कर्क में संचरण कर रहे हैं।",
+            ],
+            bullets: [
+              "कर्म और भावनाओं का संतुलन: मकर राशि अनुशासन, करियर और धैर्य का प्रतीक है, जबकि कर्क राशि घर, परिवार और मानसिक सुकून से जुड़ी है।",
+              "अगले 18 महीनों में जल्दबाजी के बजाय धैर्य और ईमानदारी से किया गया हर प्रयास ठोस सफलता दिलाएगा।",
+            ],
+          },
+          {
+            heading: "सभी 12 राशियों पर राहु-केतु गोचर का हल्का और सकारात्मक असर",
+            paragraphs: [
+              "नीचे दिया गया असर चंद्र राशि के अनुसार एक सामान्य दिशा है — यह किसी एक व्यक्ति के लिए वादा नहीं है।",
+            ],
+            bullets: [
+              "मेष (Aries): कार्यक्षेत्र में नई जिम्मेदारियां मिलेंगी; काम और परिवार के बीच संतुलन बनाकर चलने से मन प्रसन्न रहेगा।",
+              "वृषभ (Taurus): नई विद्या सीखने, यात्रा और अनुभवी लोगों के मार्गदर्शन से आगे बढ़ने के अच्छे अवसर बनेंगे।",
+              "मिथुन (Gemini): आर्थिक योजनाएं सोच-समझकर बनाने और वाणी में मधुरता रखने से परिवार में सुख-शांति बढ़ेगी।",
+              "कर्क (Cancer): आत्म-चिंतन से मानसिक स्पष्टता बढ़ेगी और जीवनसाथी व साझेदारों के साथ धैर्य से संवाद करने पर रिश्ते मजबूत होंगे।",
+              "सिंह (Leo): अनुशासित दिनचर्या और नियमित मेहनत से आप चुनौतियों को आसानी से पार कर आगे बढ़ेंगे।",
+              "कन्या (Virgo): रचनात्मक सोच, नई स्किल्स और मित्रों के सहयोग से आपके कामों को नई गति मिलेगी।",
+              "तुला (Libra): घर की सुख-सुविधाओं और करियर के लक्ष्यों के बीच सहज तालमेल बनेगा, बस धैर्य बनाए रखें।",
+              "वृश्चिक (Scorpio): आपके साहस, संवाद कौशल और आत्मविश्वास में वृद्धि होगी, जिससे रुके हुए विचार पूरे होंगे।",
+              "धनु (Sagittarius): बजट पर ध्यान देने और परिवार के साथ शांत बातचीत करने से आर्थिक स्थिरता और मन का सुकून बढ़ेगा।",
+              "मकर (Capricorn): आत्मबल और निर्णय क्षमता मजबूत होगी; रिश्तों में विनम्रता रखने से चारों ओर सम्मान मिलेगा।",
+              "कुंभ (Aquarius): मानसिक बोझ हल्का होगा, आध्यात्मिक शांति मिलेगी और व्यवस्थित दिनचर्या से काम सुचारू रूप से चलेंगे।",
+              "मीन (Pisces): सामाजिक संपर्क, टीमवर्क और भविष्य की योजनाओं में मित्रों व वरिष्ठों का अच्छा सहयोग मिलेगा।",
+            ],
+          },
+          {
+            heading: "आपकी व्यक्तिगत कुंडली क्यों सबसे महत्वपूर्ण है?",
+            paragraphs: [
+              "चंद्र राशि के अनुसार गोचर एक सामान्य दिशा बताता है, लेकिन इसका वास्तविक अनुभव आपकी जन्म कुंडली में राहु-केतु की स्थिति और आपकी चल रही विंशोत्तरी दशा पर निर्भर करता है। धैर्य और सच्चे कर्म के साथ यह समय जीवन में सकारात्मक मोड़ लाता है।",
+            ],
+          },
+          {
+            heading: "मानसिक शांति और शुभ फल के 3 आसान उपाय",
+            paragraphs: [
+              "इसके लिए किसी भी तरह के महंगे या कठिन अनुष्ठान की आवश्यकता नहीं है। रोज़मर्रा के ये सरल उपाय मन को शांत और स्थिर रखते हैं:",
+            ],
+            bullets: [
+              "शिवलिंग पर जल अर्पित करें या \u201cॐ नमः शिवाय\u201d का जाप करें: सुबह या शाम शांत मन से भगवान शिव को जल चढ़ाने और \u201cॐ नमः शिवाय\u201d का जाप करने से मन शांत और स्थिर रहता है।",
+              "अनुशासित दिनचर्या और ईमानदार मेहनत रखें: चूंकि राहु शनि की मकर राशि में हैं, इसलिए नियमबद्ध जीवनशैली अपनाने और शॉर्टकट से बचने पर ग्रह स्वतः शुभ फल देते हैं।",
+              "पशु-पक्षियों की सेवा और छोटा दान करें: पक्षियों को दाना डालना या किसी ज़रूरतमंद को भोजन कराना जीवन में सकारात्मक ऊर्जा और सुकून लाता है।",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "क्या राहु-केतु गोचर 2026 से डरने की कोई बात है?",
+            a: "बिल्कुल नहीं। राहु और केतु आत्म-विकास और नई सीख देने वाले ग्रह हैं। जब आप धैर्य, ईमानदारी और अनुशासन से काम करते हैं, तो यह गोचर करियर और जीवन में स्थिर उन्नति दिलाता है।",
+          },
+          {
+            q: "राहु मकर राशि में और केतु कर्क राशि में कब तक रहेंगे?",
+            a: "राहु और केतु एक राशि जोड़े में लगभग 18 महीने रहते हैं, अर्थात यह गोचर 2026 के अंत से लेकर 2028 के मध्य तक प्रभावी रहेगा।",
+          },
+          {
+            q: "अलग-अलग पंचांगों में गोचर की तारीख में थोड़ा अंतर क्यों दिखता है?",
+            a: "कुछ पंचांग स्पष्ट (True Node) गणना का उपयोग करते हैं और कुछ मध्यम (Mean Node) गणना का। दोनों ही एक ही 18 महीने के शुभ परिवर्तन को दर्शाते हैं।",
+          },
+          {
+            q: "क्या राहु-केतु गोचर के दौरान करियर में तरक्की हो सकती है?",
+            a: "जी हां, बिल्कुल। मकर राशि में राहु का गोचर अनुशासित मेहनत, नई स्किल्स सीखने और करियर में आगे बढ़ने के लिए बहुत सहयोगी माना जाता है।",
+          },
+          {
+            q: "मेरी कुंडली पर इस गोचर का क्या असर होगा, यह कैसे जानें?",
+            a: "अपनी पूरी जन्म कुंडली और वर्तमान दशा की जांच करने से यह स्पष्ट हो जाता है कि राहु और केतु आपके किन भावों को सक्रिय कर रहे हैं।",
+          },
+        ],
+        ctaTitle: "पहली कुंडली FREE",
+        ctaText:
+          "जानना चाहते हैं कि राहु-केतु गोचर 2026 आपकी कुंडली के अनुसार क्या संदेश ला रहा है? GitaTalk पर अपनी कुंडली देखें और हमारे human-like AI एस्ट्रोलॉजर्स से पूछें — 24x7।",
+        relatedLinks: [
+          { href: "/blog/how-to-read-your-kundli", label: "अपनी कुंडली कैसे पढ़ें — आसान गाइड" },
+          { href: "/blog/free-ai-kundli-online", label: "फ्री AI कुंडली — अपनी कुंडली कैसे बनाएं" },
+          { href: "/astrologers/acharya-kriti", label: "आचार्य कृति — वैदिक और कुंडली विशेषज्ञ" },
+        ],
+      },
+    },
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
