@@ -33,6 +33,7 @@ import {
   ShieldCheck,
   Crown,
 } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 type PremiumStatus = {
   planConfigured: boolean;
@@ -323,6 +324,7 @@ export default function PremiumAutoPayCard({
   }, [isLoggedIn, fetchStatus]);
 
   const startPremium = async () => {
+    trackEvent("premium_click");
     setMsg("");
     setStarting(true);
     try {
