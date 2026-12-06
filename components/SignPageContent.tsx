@@ -12,6 +12,7 @@ import { useApp } from "@/app/Providers";
 import SiteHeader from "@/components/SiteHeader";
 import SiteBottomNav from "@/components/SiteBottomNav";
 import DailyReadingBox from "@/components/DailyReadingBox";
+import { dateLocaleFor } from "@/lib/locale-path";
 import {
   dailyContentLangFor,
   isDailyFullContentLocale,
@@ -94,6 +95,20 @@ const UI = {
   },
 } as const;
 
+// H1 me "Horoscope" shabd bhi user ki bhasha me — pehle sirf hi/mr me tha.
+const H1_WORD: Record<string, string> = {
+  en: "Horoscope",
+  hi: "राशिफल",
+  hinglish: "Rashifal",
+  te: "రాశిఫలం",
+  ta: "ராசிபலன்",
+  kn: "ರಾಶಿಫಲ",
+  bn: "রাশিফল",
+  mr: "राशिभविष्य",
+  gu: "રાશિફળ",
+  ml: "രാശിഫലം",
+};
+
 export default function SignPageContent({
   lang,
   sign,
@@ -109,7 +124,7 @@ export default function SignPageContent({
   const labels = FACT_LABELS[lang] || FACT_LABELS.en;
   const isFallback = !isDailyFullContentLocale(lang);
   const { prev, next } = neighbourSigns(sign.slug);
-  const today = new Date().toLocaleDateString(lang === "hi" ? "hi-IN" : lang === "mr" ? "mr-IN" : "en-IN", {
+  const today = new Date().toLocaleDateString(dateLocaleFor(lang), {
     timeZone: "Asia/Kolkata",
     weekday: "long",
     day: "numeric",
@@ -146,7 +161,7 @@ export default function SignPageContent({
         </nav>
 
         <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight">
-          {name} {cl === "mr" ? "राशिभविष्य" : cl === "hi" ? "राशिफल" : "Horoscope"}
+          {name} {H1_WORD[lang] || "Horoscope"}
         </h1>
         <p className={`mt-1 text-[14px] ${muted}`}>{today}</p>
 

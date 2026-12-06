@@ -6,26 +6,14 @@ import {
 } from "react";
 import { usePathname } from "next/navigation";
 
-import { translate, type Lang } from "../i18n"; 
+import { translate, type Lang } from "../i18n";
+import { isLang, langFromPath, SUPPORTED_LANGUAGES } from "@/lib/locale-path";
 import type { Entitlement } from "../entitlement";
 
+// Baaki jagah se bhi yahi list mile — ek hi source of truth (lib/locale-path.ts).
+export { SUPPORTED_LANGUAGES };
+
 export type Theme = "dark" | "light";
-
-// 🔥 10 भाषाओं का सपोर्ट
-export const SUPPORTED_LANGUAGES = ["en", "hi", "hinglish", "te", "ta", "kn", "bn", "mr", "gu", "ml"] as const;
-
-function isLang(value: unknown): value is Lang {
-  return typeof value === "string" && (SUPPORTED_LANGUAGES as readonly string[]).includes(value);
-}
-
-// SEO: URL की पहली segment से भाषा निकालें — /hi/daily => "hi".
-// URL ही source of truth है: /hi/daily और /en/daily एक जैसे नहीं दिखने चाहिए,
-// वरना Google Hindi पेज को duplicate समझता है।
-function langFromPath(pathname: string | null): Lang | null {
-  if (!pathname) return null;
-  const first = pathname.split("/").filter(Boolean)[0];
-  return isLang(first) ? (first as Lang) : null;
-}
 
 function readSavedLanguage(): Lang | null {
   try {
@@ -102,16 +90,22 @@ type Ctx = {
 const AppContext = createContext<Ctx | null>(null);
 
 export function AppProvider({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
   const [me, setMe] = useState<Me | null>(null);
   const [loading, setLoading] = useState(true);
-  const [localLang, setLocalLang] = useState<Lang>("en");
+  // Pehla paint/server render bhi URL ki bhasha me ho — /mr/daily par
+  // shuruaat se Marathi dikhe, English nahi. Pehle yahan "en" tha aur URL
+  // ki bhasha sirf mount ke baad wale effect me lagti thi, isliye crawler
+  // aur pehli jhalak me locale page ka body English dikhta tha.
+  const [localLang, setLocalLang] = useState<Lang>(
+    () => langFromPath(pathname) ?? "en",
+  );
   const [theme, setThemeState] = useState<Theme>("dark");
 
   const mountedRef = useRef(false);
   const languageLoadedRef = useRef(false);
   const hasLocalLanguageRef = useRef(false);
   const refreshInProgressRef = useRef(false);
-  const pathname = usePathname();
   const lastPathnameRef = useRef<string | null>(null);
 
   // 1. Initial Load
