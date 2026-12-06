@@ -31,6 +31,7 @@ import {
   validTime,
   writeInterpretation,
 } from "./helpers";
+import { logFunnelEvent } from "@/lib/analytics-log";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -303,6 +304,8 @@ export async function POST(request: Request) {
     );
   }
 
+  await logFunnelEvent("tool_start", "kundli");
+
   const place = await resolvePlace(placeOfBirth);
 
   if (!place) {
@@ -421,6 +424,8 @@ export async function POST(request: Request) {
   if (charged === "paid") {
     await recordWalletCharge(userRow.id, "kundli", TOOL_PRICE_PAISE.kundli);
   }
+
+  await logFunnelEvent("tool_complete", "kundli");
 
   return NextResponse.json(
     {

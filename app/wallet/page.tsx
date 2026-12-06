@@ -9,6 +9,7 @@ import { useApp } from "../Providers";
 import SiteHeader from "../../components/SiteHeader";
 import SiteBottomNav from "../../components/SiteBottomNav";
 import PremiumAutoPayCard from "../../components/PremiumAutoPayCard";
+import { trackEvent } from "@/lib/analytics";
 
 declare global {
   interface Window { Razorpay: any; }
@@ -302,6 +303,7 @@ function WalletContent() {
   };
 
   const handlePayment = async () => {
+    trackEvent("recharge_click");
     // Guests cannot pay: /api/payment/create-order returns 401 for them,
     // so send them to login first (and back here after) instead of
     // showing a cryptic "Unauthorized" alert after they pick a pack.

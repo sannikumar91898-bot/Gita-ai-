@@ -7,6 +7,7 @@ import { db } from "@/index";
 import { users } from "@/schema";
 import { TOOL_PRICE_PAISE, TOOL_PRICE_RUPEES } from "@/lib/tool-pricing";
 import { recordWalletCharge } from "@/lib/wallet-ledger";
+import { logFunnelEvent } from "@/lib/analytics-log";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -98,6 +99,8 @@ export async function POST(request: Request) {
     language = (formData.get("language") as string) || "hinglish";
 
     if (!user || user.isGuest) return NextResponse.json({ code: "LOGIN_REQUIRED", error: "Unauthorized" }, { status: 401 });
+
+    await logFunnelEvent("tool_start", "face-reading");
 
     const [userRow] = await db.select().from(users).where(eq(users.id, user.id)).limit(1);
     if (!userRow) return NextResponse.json({ error: "User not found" }, { status: 404 });
@@ -203,6 +206,8 @@ If the image IS a clear face, return ONLY a valid JSON object with isFace: true,
         { status: 402 }
       );
     }
+
+    await logFunnelEvent("tool_complete", "face-reading");
 
     return NextResponse.json({
       success: true,

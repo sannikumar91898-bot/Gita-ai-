@@ -7,6 +7,7 @@ import { db } from "@/index";
 import { users } from "@/schema";
 import { TOOL_PRICE_PAISE, TOOL_PRICE_RUPEES } from "@/lib/tool-pricing";
 import { recordWalletCharge } from "@/lib/wallet-ledger";
+import { logFunnelEvent } from "@/lib/analytics-log";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -202,6 +203,8 @@ export async function POST(request: Request) {
         { status: 401 }
       );
     }
+
+    await logFunnelEvent("tool_start", "palmistry");
 
     // 🔥 FRESH USER DATA FOR BILLING
     const [userRow] = await db.select().from(users).where(eq(users.id, user.id)).limit(1);
@@ -407,6 +410,8 @@ CRITICAL RULES:
       const v = clampScore(rawScores[key]);
       if (v !== null) scores[key] = v;
     }
+
+    await logFunnelEvent("tool_complete", "palmistry");
 
     return NextResponse.json({
       success: true,
