@@ -198,6 +198,64 @@ export const dakshinaDonations = pgTable(
   })
 );
 
+// GitaTalk Premium ₹499/month + AutoPay (SANNI decision 2026-12-05:
+// Premium MONTHLY hai — ₹499/month FINAL. ₹49/week AB NAHI).
+// Ek row = ek user ka ek Razorpay subscription (mandate). Har
+// customer ka apna alag mandate, apna alag plan, apni alag
+// cancel/renew — ek customer ka AutoPay doosre se mix nahi hota,
+// aur wallet packs / wallet AutoPay se bhi alag rehta hai.
+// Premium ka asal switch `users.premiumUntil` hi hai — webhook /
+// reconcile usi ko set karte hain (₹49/week wale flow ke liye bana
+// tha, usi ko reuse kiya gaya hai). Is table me koi wallet credit
+// kabhi nahi hota — subscription charge ka paisa seedha Razorpay
+// merchant (SANNI) account me jata hai, wallet balance nahi badhta,
+// koi bonus nahi. Refund automatic NAHI hai (manual, Razorpay
+// dashboard se). `status` wahi strings hain jo Razorpay bhejta hai.
+export const premiumSubscriptions = pgTable(
+  "subscriptions",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    razorpaySubscriptionId: text("razorpay_subscription_id")
+      .notNull()
+      .unique(),
+    razorpayPlanId: text("razorpay_plan_id").notNull(),
+    status: text("status").notNull().default("created"),
+    currentPeriodStart: timestamp("current_period_start", {
+      withTimezone: true,
+    }),
+    currentPeriodEnd: timestamp("current_period_end", {
+      withTimezone: true,
+    }),
+    // User ne 1-tap cancel kiya (cancel_at_cycle_end): subscription
+    // Razorpay par period end tak 'active' rehta hai, uske baad
+    // 'cancelled' hota hai. Premium period end tak chalega.
+    cancelAtCycleEnd: boolean("cancel_at_cycle_end")
+      .notNull()
+      .default(false),
+    cancelledAt: timestamp("cancelled_at", { withTimezone: true }),
+    shortUrl: text("short_url"),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => ({
+    userCreatedIdx: index("subscriptions_user_created_idx").on(
+      table.userId,
+      table.createdAt
+    ),
+    statusCheck: check(
+      "subscriptions_status_check",
+      sql`${table.status} IN ('created', 'authenticated', 'active', 'pending', 'halted', 'cancelled', 'completed', 'expired')`
+    ),
+  })
+);
+
 // Wallet ledger — one row per PAID wallet deduction (₹2 per generation
 // for kundli / matching / palmistry / face-reading, see lib/tool-pricing.ts).
 // Free generations are NOT recorded here (no money moved). Recharges are
