@@ -40,6 +40,33 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // Gemstone alias (404 fix, 2026-12-06): the Gemstone tool lives at
+  // /remedies — koi /gemstone route hai hi nahi, isliye /gemstone,
+  // /en/gemstone aur /gemstones (plural) sab 404 dete the. Inhe real
+  // Remedies page par bhej do, 404 dikhane ke bajay. Bare path canonical
+  // /remedies par jata hai; locale path apni locale rakhta hai.
+  // (Trailing slash ho to pehle hata do — /en/gemstone/ bhi yahi aaye.)
+  const aliasPath =
+    pathname.length > 1 && pathname.endsWith('/')
+      ? pathname.slice(0, -1)
+      : pathname;
+  if (aliasPath === '/gemstone' || aliasPath === '/gemstones') {
+    const url = request.nextUrl.clone();
+    url.pathname = '/remedies';
+    return NextResponse.redirect(url, 308);
+  }
+  const gemstoneLocale = locales.find(function (locale) {
+    return (
+      aliasPath === '/' + locale + '/gemstone' ||
+      aliasPath === '/' + locale + '/gemstones'
+    );
+  });
+  if (gemstoneLocale) {
+    const url = request.nextUrl.clone();
+    url.pathname = '/' + gemstoneLocale + '/remedies';
+    return NextResponse.redirect(url, 308);
+  }
+
   // Locale already hai?
   const hasLocale = locales.some(function (locale) {
     return (
