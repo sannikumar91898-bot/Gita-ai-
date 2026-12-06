@@ -12,6 +12,7 @@ import { getKnowledgeAnswerText } from "@/lib/knowledge-base";
 // Chat reply language: detect the language the user actually wrote in
 // (lib/chat-language.ts) — the astrologer replies in that language.
 import { detectChatLanguage } from "@/lib/chat-language";
+import { logFunnelEvent } from "@/lib/analytics-log";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -321,6 +322,7 @@ export async function POST(request: Request) {
     if (!convId) {
       const [newConv] = await db.insert(conversations).values({ userId, title: "New Chat", persona }).returning();
       convId = newConv.id;
+      await logFunnelEvent("tool_start", "chat");
     }
 
     const [birthRows, chartRows, previousMessages] = await Promise.all([
@@ -355,6 +357,8 @@ export async function POST(request: Request) {
 
       const nextWalletBalance = !isPremium && deductedType === "wallet" ? (user.walletBalancePaise ?? 0) - COST_PER_MESSAGE_PAISE : user.walletBalancePaise;
       const nextFreeUsed = !isPremium && deductedType === "free" ? (user.freeMessagesUsed ?? 0) + 1 : user.freeMessagesUsed;
+
+      await logFunnelEvent("tool_complete", "chat");
 
       return NextResponse.json({
         success: true,
@@ -498,6 +502,8 @@ ${userKundliJson}
 
     const nextWalletBalance = !isPremium && deductedType === "wallet" ? (user.walletBalancePaise ?? 0) - COST_PER_MESSAGE_PAISE : user.walletBalancePaise;
     const nextFreeUsed = !isPremium && deductedType === "free" ? (user.freeMessagesUsed ?? 0) + 1 : user.freeMessagesUsed;
+
+    await logFunnelEvent("tool_complete", "chat");
 
     return NextResponse.json({
       success: true,
