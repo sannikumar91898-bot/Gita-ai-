@@ -6,6 +6,7 @@ import { users } from "@/schema";
 import { calculateVedicMatching } from "@/lib/vedic-matching";
 import { TOOL_PRICE_PAISE, TOOL_PRICE_RUPEES } from "@/lib/tool-pricing";
 import { recordWalletCharge } from "@/lib/wallet-ledger";
+import { logFunnelEvent } from "@/lib/analytics-log";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -565,6 +566,8 @@ export async function POST(request: Request) {
       return NextResponse.json({ code: "LOGIN_REQUIRED", error: errText(lang, "login") }, { status: 401 });
     }
 
+    await logFunnelEvent("tool_start", "matching");
+
     const boy = readPerson(body ? body.boy : null);
     const girl = readPerson(body ? body.girl : null);
     if (!boy || !girl) {
@@ -644,6 +647,8 @@ export async function POST(request: Request) {
     }
 
     const soul = g.soulSummary.replace("{boy}", boy.name).replace("{girl}", girl.name);
+
+    await logFunnelEvent("tool_complete", "matching");
 
     return NextResponse.json({
       success: true,
