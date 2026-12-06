@@ -2,6 +2,7 @@
 import "./globals.css";
 import { AppProvider } from "./Providers"; 
 import ServiceWorkerRegister from "./ServiceWorkerRegister";
+import AnalyticsTracker from "../components/AnalyticsTracker";
 import type { Metadata, Viewport } from "next";
 
 export const metadata: Metadata = {
@@ -146,6 +147,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
         />
         <AppProvider>
+          <AnalyticsTracker />
           <ServiceWorkerRegister />
           {children}
         </AppProvider>
