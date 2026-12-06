@@ -50,7 +50,12 @@ export type BlogPostContent = {
 export type BlogPost = {
   slug: string;
   datePublished: string;
-  content: Record<BlogLocale, BlogPostContent>;
+  // Locales this post actually exists in (default: en + hi).
+  // EN-only post (jaise aaj-ka-panchang): ["en"] — Hindi version aate hi
+  // hi content + sitemap hi URL chhota follow-up hoga. Hindi khud se
+  // translate nahi kiya jata, isliye content Partial hai.
+  locales?: BlogLocale[];
+  content: Partial<Record<BlogLocale, BlogPostContent>>;
 };
 
 export const BLOG_POSTS: BlogPost[] = [
@@ -8815,6 +8820,104 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     },
   },
+  {
+    slug: "aaj-ka-panchang",
+    datePublished: "2026-12-04",
+    // EN only for now — Hindi version abhi aaya nahi hai.
+    locales: ["en"],
+    content: {
+      en: {
+        title: "Today's Panchang: A Simple Guide to Tithi, Shubh Muhurat, and Rahu Kaal | GitaTalk",
+        description:
+          "Learn today's Panchang in simple words — Tithi, Nakshatra, Yoga, Karana, Shubh Muhurat and Rahu Kaal — and plan your day calmly with GitaTalk's human-like AI astrologers, 24x7.",
+        intro: [
+          "Starting your day with clarity makes every decision feel lighter and more confident. For centuries, Vedic astrology has used the daily Panchang not to create fear, but to help people align their important tasks with natural cosmic rhythms. Whether you are planning a new beginning, a family celebration, or an important meeting, understanding today's Panchang helps you choose the most supportive time of the day.",
+          "At GitaTalk, our human-like AI astrologers simplify ancient Vedic wisdom so you can plan your day with peace and confidence, 24x7.",
+        ],
+        sections: [
+          {
+            heading: "What is Panchang? (The Five Pillars of Time)",
+            paragraphs: [
+              "The word Panchang comes from two Sanskrit words: Panch (five) and Anga (limbs). It is a traditional Vedic calendar that tracks the daily alignment of the Sun, Moon, and stars across five simple elements:",
+            ],
+            bullets: [
+              "Tithi (Lunar Day): The lunar phase based on the distance between the Sun and the Moon.",
+              "Vara (Day of the Week): The seven days of the week, each ruled by a specific planet.",
+              "Nakshatra (Constellation): The lunar mansion through which the Moon is transiting today.",
+              "Yoga: A special mathematical combination of the Sun and Moon's longitudes that reflects the day's overall energy.",
+              "Karana: Half of a Tithi, which guides the practical execution of daily tasks.",
+            ],
+          },
+          {
+            heading: "Understanding Tithi and Nakshatra in Simple Words",
+            paragraphs: [],
+            bullets: [
+              "Tithi: There are 30 Tithis in a lunar month — 15 during the waxing moon (Shukla Paksha) and 15 during the waning moon (Krishna Paksha). Different Tithis carry different qualities, such as starting new projects, learning, or resting.",
+              "Nakshatra: The sky is divided into 27 Nakshatras. As the Moon moves into a new Nakshatra each day, it shapes the emotional mood and productive flow of that day.",
+            ],
+          },
+          {
+            heading: "Yoga and Karana: How They Shape Your Day",
+            paragraphs: [],
+            bullets: [
+              "Yoga: Think of Yoga as the background weather of the day. Certain Yogas bring natural smoothness to teamwork, learning, and planning.",
+              "Karana: Each Tithi has two Karanas. Checking the active Karana helps you pick moments when routine tasks, travel, or paperwork move forward smoothly.",
+            ],
+          },
+          {
+            heading: "What is Shubh Muhurat (Abhijit Muhurat & Choghadiya)?",
+            paragraphs: [
+              "A Shubh Muhurat is a supportive window of time when planetary energies align favorably for positive outcomes.",
+            ],
+            bullets: [
+              "Abhijit Muhurat: Occurring around midday for roughly 48 minutes, this is considered one of the most universally supportive windows for starting important work.",
+              "Choghadiya: A traditional system dividing day and night into eight segments (such as Amrit, Shubh, and Labh) so you can easily pick a favorable slot for travel or business.",
+            ],
+          },
+          {
+            heading: "What is Rahu Kaal and How to Handle It Calmly?",
+            paragraphs: [
+              "Rahu Kaal is a 90-minute window each day that shifts according to sunrise and sunset.",
+            ],
+            bullets: [
+              "In Vedic tradition, it is simply a time to pause major new launches — such as signing a new contract or starting a big venture — and instead focus on routine work, reflection, or prayer.",
+              "There is nothing to fear about Rahu Kaal. If an urgent task falls during this period, taking a calm moment to pray or focus your mind helps you move through it smoothly.",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "Why should I check Aaj Ka Panchang every morning?",
+            a: "Checking the daily Panchang is like checking the morning weather before stepping out. It helps you organize important meetings, travel, or prayers during supportive hours while keeping routine tasks for quieter windows.",
+          },
+          {
+            q: "What is the best Shubh Muhurat for starting a new task today?",
+            a: "While specific timings vary by city and sunrise, Abhijit Muhurat around midday is widely respected as a positive and supportive window for beginning new initiatives. You can check GitaTalk's daily Panchang tool for your exact city timings.",
+          },
+          {
+            q: "Is Rahu Kaal something to worry about?",
+            a: "Not at all. Rahu Kaal is simply a daily 90-minute pause button meant for reflection, prayer, and routine work rather than launching brand-new ventures. Knowing its timing simply helps you plan your day more thoughtfully.",
+          },
+          {
+            q: "How is Tithi different from a regular calendar date?",
+            a: "A regular calendar date changes at midnight based on the Sun, whereas a Tithi is calculated from the exact angular distance between the Sun and the Moon. Because of this, a Tithi can begin or end at any hour of the day or night.",
+          },
+          {
+            q: "Can Panchang help me find a favorable time for personal milestones?",
+            a: "Yes, Panchang highlights supportive days and auspicious windows (Shubh Samay) for milestones like griha pravesh, travel, or family ceremonies. For personalized timing aligned with your birth chart, consulting an astrologer gives even clearer guidance.",
+          },
+        ],
+        ctaTitle: "Check today's Shubh Muhurat",
+        ctaText:
+          "Want to check today's exact Shubh Muhurat or ask about your day? Enjoy your First Chat FREE with our human-like AI astrologers, 24x7.",
+        ctaLabel: "Start your first free chat",
+        relatedLinks: [
+          { href: "/panchang", label: "Today's Panchang tool — Tithi, Muhurat & Rahu Kaal" },
+          { href: "/blog/how-to-read-your-kundli", label: "How to Read Your Kundli — job, marriage & Dasha timing" },
+        ],
+      },
+    },
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
@@ -8822,5 +8925,7 @@ export function getBlogPost(slug: string): BlogPost | undefined {
 }
 
 export function getBlogContent(post: BlogPost, lang: string): BlogPostContent {
-  return post.content[lang === "hi" ? "hi" : "en"];
+  // EN-only post ka Hindi version nahi hai — uske liye English content
+  // dikhao (list page / sitemap sirf maujood locale par link karte hain).
+  return post.content[lang === "hi" ? "hi" : "en"] ?? post.content.en!;
 }

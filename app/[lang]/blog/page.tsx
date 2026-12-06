@@ -52,7 +52,9 @@ export default function BlogListPage({ params }: { params: { lang: string } }) {
         {BLOG_POSTS.map((post) => {
           const content = getBlogContent(post, params.lang);
           // Article sirf en + hi me hai — baaki locale English article par jayein.
-          const postLang = params.lang === "hi" ? "hi" : "en";
+          // EN-only post (jaise aaj-ka-panchang) ka Hindi version hai hi nahi,
+          // isliye uski list link hamesha English article par jati hai.
+          const postLang = params.lang === "hi" && post.content.hi ? "hi" : "en";
           return (
             <li key={post.slug}>
               <article>
