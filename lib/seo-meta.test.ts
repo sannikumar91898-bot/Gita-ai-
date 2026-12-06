@@ -74,6 +74,30 @@ test("chat title me har locale me FREE hai", () => {
   }
 });
 
+test("chat meta click-worthy hai — 'Talk to Astrologer' + AI Gita + ek FREE line (Issue #3)", () => {
+  const en = localizedMeta("en", "chat");
+  assert.ok(
+    String(en.title).startsWith("Talk to Astrologer"),
+    `chat/en title search intent jaisa hona chahiye: ${en.title}`,
+  );
+  // AI astrologer — human "expert astrologers" jaisa daava nahi.
+  assert.ok(
+    String(en.description).includes("AI astrologer"),
+    "chat/en description me AI astrologer hona chahiye",
+  );
+  assert.ok(
+    !/expert astrologers/i.test(String(en.description)),
+    "chat description me 'expert astrologers' nahi hona chahiye",
+  );
+  // Ek clean FREE line — description me "free" sirf ek baar.
+  const freeCount = (String(en.description).match(/free/gi) ?? []).length;
+  assert.equal(freeCount, 1, "chat/en description me FREE sirf ek baar");
+  assert.ok(
+    String(en.description).includes("First chat free"),
+    "chat/en description me 'First chat free' hona chahiye",
+  );
+});
+
 test("hreflang: 10 locale tags + x-default; hinglish = hi-Latn, 'hinglish' key nahi", () => {
   const alt = hreflangForPath("/kundli");
   assert.equal(alt["x-default"], "https://www.gitatalk.in/en/kundli");
