@@ -92,6 +92,20 @@ function LoginContent() {
   const [error, setError] = useState<string | null>(null);
   const [resetMsg, setResetMsg] = useState<string | null>(null);
 
+  // #4 Option A: login ke baad guest details confirmation ke liye ruki
+  // hui hain (firebase-login se pendingGuestDetails aaya). Null = koi
+  // pending carry nahi, normal login flow.
+  type PendingGuestDetails = {
+    name: string;
+    dob: string;
+    birthPlace: string;
+    gender: string;
+    birthTime: string;
+    isBirthTimeUnknown: boolean;
+  };
+  const [pendingGuestDetails, setPendingGuestDetails] =
+    useState<PendingGuestDetails | null>(null);
+
   const dictionaries: Record<string, Record<string, string>> = {
     hi: {
       login: "लॉगिन",
@@ -128,6 +142,13 @@ function LoginContent() {
       enterEmailFirst: "पहले ऊपर अपना ईमेल डालें।",
       returningTo: "लॉगिन करते ही आप वापस {tool} पर पहुँच जाएँगे।",
       benefits: "✓ कुंडली सेव • ✓ वॉलेट • ✓ चैट हिस्ट्री",
+      guestDetailsTitle: "आपकी details मिल गईं",
+      guestDetailsDesc:
+        "Guest के रूप में आपने ये details दी थीं — क्या ये सही हैं?",
+      guestDetailsYes: "हाँ, यही सही हैं",
+      guestDetailsChange: "बदलें — दोबारा भरूँगा",
+      guestDetailsDob: "जन्म तारीख",
+      guestDetailsBirthPlace: "जन्म स्थान",
     },
     hinglish: {
       login: "Login",
@@ -164,6 +185,13 @@ function LoginContent() {
       enterEmailFirst: "Pehle upar apna email daalein.",
       returningTo: "Login karte hi aap wapas {tool} par pahunch jayenge.",
       benefits: "✓ Kundli save • ✓ Wallet • ✓ Chat history",
+      guestDetailsTitle: "Aapki details mil gayi",
+      guestDetailsDesc:
+        "Guest ke roop mein aapne ye details di thi — kya ye sahi hain?",
+      guestDetailsYes: "Haan, yehi sahi hain",
+      guestDetailsChange: "Badlein — dobara bharunga",
+      guestDetailsDob: "Janm tareekh",
+      guestDetailsBirthPlace: "Janm sthan",
     },
     en: {
       login: "Login",
@@ -200,6 +228,13 @@ function LoginContent() {
       enterEmailFirst: "Enter your email above first.",
       returningTo: "Once you login, we will take you back to {tool}.",
       benefits: "✓ Kundli saved • ✓ Wallet • ✓ Chat history",
+      guestDetailsTitle: "We found your details",
+      guestDetailsDesc:
+        "You gave these details as a guest — are they correct?",
+      guestDetailsYes: "Yes, these are correct",
+      guestDetailsChange: "Change — I'll fill them again",
+      guestDetailsDob: "Date of birth",
+      guestDetailsBirthPlace: "Birth place",
     },
   };
 
@@ -273,6 +308,15 @@ function LoginContent() {
         throw new Error("Backend session was not created.");
       }
 
+      if (data.pendingGuestDetails) {
+        // #4 Option A: login ho gaya, par redirect se PEHLE confirmation
+        // screen dikhao — user "Haan" kahe tabhi guest details carry
+        // hongi (POST /api/auth/confirm-guest-details).
+        setPendingGuestDetails(data.pendingGuestDetails);
+        setLoading(false);
+        return;
+      }
+
       await refresh();
 
       router.replace(redirectUrl);
@@ -288,6 +332,59 @@ function LoginContent() {
 
       setLoading(false);
     }
+  };
+
+  // #4 Option A: confirmation screen ke faisle.
+  const finishLoginRedirect = async () => {
+    await refresh();
+    router.replace(redirectUrl);
+    router.refresh();
+  };
+
+  // "Haan" — guest details login account me copy karo, guest row delete
+  // karo (server par), phir redirect.
+  const handleGuestConfirm = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/auth/confirm-guest-details", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        cache: "no-store",
+        body: JSON.stringify({ decision: "confirm" }),
+      });
+      if (!res.ok) {
+        throw new Error("Details save nahi ho payi. Dobara try karein.");
+      }
+      setPendingGuestDetails(null);
+      await finishLoginRedirect();
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Details save nahi ho payi."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // "Badlein" — kuch copy/delete mat karo; user onboarding se details
+  // dobara bharega. Decline call best-effort hai — fail bhi ho to
+  // redirect phir bhi hoga, login pehle hi ho chuka hai.
+  const handleGuestDecline = async () => {
+    setLoading(true);
+    try {
+      await fetch("/api/auth/confirm-guest-details", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        cache: "no-store",
+        body: JSON.stringify({ decision: "decline" }),
+      });
+    } catch {
+      // ignore — redirect phir bhi hoga
+    }
+    setPendingGuestDetails(null);
+    await finishLoginRedirect();
+    setLoading(false);
   };
 
   // Email login and registration
@@ -490,6 +587,83 @@ function LoginContent() {
       setLoading(false);
     }
   };
+
+  // #4 Option A confirmation screen: login ho chuka hai, guest details
+  // dikhao — "Haan" par carry hongi, "Badlein" par dobara bharni hongi.
+  if (pendingGuestDetails) {
+    return (
+      <main
+        className={`min-h-[100dvh] w-full flex flex-col items-center justify-center p-4 relative overflow-hidden ${pageClass}`}
+      >
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[90vw] h-[90vw] max-w-[700px] max-h-[700px] bg-gradient-to-b from-[#ff6b00]/30 to-transparent rounded-full blur-[120px] pointer-events-none" />
+        <div className="w-full max-w-md relative z-10">
+          <div
+            className={`rounded-[2rem] border p-6 sm:p-8 ${cardClass} relative overflow-hidden`}
+          >
+            <h2
+              className={`text-2xl font-black mb-2 text-center ${
+                isDark ? "text-white" : "text-gray-900"
+              }`}
+            >
+              {t("guestDetailsTitle")}
+            </h2>
+            <p
+              className={`text-[13px] font-medium leading-relaxed text-center mb-6 ${
+                isDark ? "text-slate-400" : "text-gray-500"
+              }`}
+            >
+              {t("guestDetailsDesc")}
+            </p>
+
+            {error && (
+              <div className="mb-5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-[13px] font-bold text-rose-500 break-words relative z-10">
+                {error}
+              </div>
+            )}
+
+            <div
+              className={`mb-6 rounded-xl border p-4 text-[14px] leading-relaxed ${
+                isDark
+                  ? "border-slate-700 bg-[#0A0F19]"
+                  : "border-gray-200 bg-gray-50"
+              }`}
+            >
+              <p className="font-black text-[16px] mb-1">
+                {pendingGuestDetails.name}
+              </p>
+              <p>
+                {t("guestDetailsDob")}: {pendingGuestDetails.dob}
+              </p>
+              <p>
+                {t("guestDetailsBirthPlace")}: {pendingGuestDetails.birthPlace}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleGuestConfirm}
+              disabled={loading}
+              className="w-full py-4 rounded-xl bg-[#ff6b00] text-white font-bold text-[15px] transition-all active:scale-95 disabled:opacity-70 mb-3"
+            >
+              {loading ? t("pleaseWait") : t("guestDetailsYes")}
+            </button>
+            <button
+              type="button"
+              onClick={handleGuestDecline}
+              disabled={loading}
+              className={`w-full py-4 rounded-xl border-2 font-bold text-[15px] transition-all active:scale-95 disabled:opacity-70 ${
+                isDark
+                  ? "border-slate-700 text-slate-200 hover:bg-slate-800"
+                  : "border-gray-200 text-gray-700 hover:bg-gray-50"
+              }`}
+            >
+              {t("guestDetailsChange")}
+            </button>
+          </div>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main

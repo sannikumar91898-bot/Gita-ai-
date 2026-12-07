@@ -3,9 +3,20 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import { db } from "@/index";
-import { users } from "@/schema";
+import { users, birthDetails } from "@/schema";
 import { eq } from "drizzle-orm";
-import { createSession, setSessionCookie, destroyOtherSessions } from "@/auth";
+import {
+  createSession,
+  setSessionCookie,
+  destroyOtherSessions,
+  getUser,
+} from "@/auth";
+// #4 Guest -> login carry (Option A): faisla + pending cookie — lib/guest-carry.ts
+import {
+  decideGuestCarry,
+  GUEST_CARRY_COOKIE,
+  GUEST_CARRY_COOKIE_MAX_AGE_SECONDS,
+} from "@/lib/guest-carry";
 // FIX: Admin SDK import kiya gaya hai secure verification ke liye
 import { adminAuth } from "@/lib/firebase-admin";
 import {
@@ -163,6 +174,25 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "No email or phone found in token" }, { status: 400 });
     }
 
+    // #4 Guest -> login carry (Option A) — login se PEHLE guest ko pakdo.
+    // Browser me abhi bhi GUEST session cookie hai; neeche createSession /
+    // setSessionCookie use naye login session se overwrite kar dega, uske
+    // baad guest ka userId dobara nahi milega. getUser() yahan incoming
+    // cookie se guest ko padhta hai (koi naya session nahi banta).
+    // Koi guest session na ho to priorGuest null — normal login, koi badlav nahi.
+    const priorUser = await getUser();
+    const priorGuest =
+      priorUser && priorUser.isGuest ? priorUser : null;
+    let guestBirth: typeof birthDetails.$inferSelect | null = null;
+    if (priorGuest) {
+      const guestBirthRows = await db
+        .select()
+        .from(birthDetails)
+        .where(eq(birthDetails.userId, priorGuest.id))
+        .limit(1);
+      guestBirth = guestBirthRows[0] ?? null;
+    }
+
     // 2. Database me User Check karein
     const normalizedIdentifier = finalIdentifier.trim().toLowerCase();
 
@@ -189,7 +219,11 @@ export async function POST(request: Request) {
 
       user = newUsers[0];
     } else if (user.isGuest) {
-      // Agar pehle se guest tha, toh usey upgrade kar dein
+      // NOTE (#4): ye branch guest ke liye DEAD hai — createGuestUser()
+      // guest row me email NULL rakhta hai, aur upar lookup email se hota
+      // hai, isliye ye kabhi guest row ko nahi pakadta. Legacy row ke
+      // liye rakhi hai; asli guest carry-over neeche decideGuestCarry
+      // se hota hai (guest cookie -> pending confirmation).
       const updatedUsers = await db
         .update(users)
         .set({ isGuest: false, language: language })
@@ -197,6 +231,25 @@ export async function POST(request: Request) {
         .returning();
       user = updatedUsers[0];
     }
+
+    // #4 Option A faisla: login account me pehle se details hon to
+    // purani hi rehti hain (keep-existing, koi overwrite nahi); na hon
+    // aur guest ke paas hon to PENDING — abhi copy mat karo, client ko
+    // confirmation screen dikhane do. Copy + guest delete sirf user ke
+    // "Haan" par POST /api/auth/confirm-guest-details me hota hai.
+    const loginBirthRows = guestBirth
+      ? await db
+          .select()
+          .from(birthDetails)
+          .where(eq(birthDetails.userId, user.id))
+          .limit(1)
+      : [];
+    const carryDecision = decideGuestCarry({
+      guestUserId: priorGuest?.id ?? null,
+      loginUserId: user.id,
+      guestBirth,
+      loginHasBirth: loginBirthRows.length > 0,
+    });
 
     // 3. Session create karein aur Cookie set karein (Aapka purana logic, bilkul waisa hi)
     const session = await createSession(user.id);
@@ -231,14 +284,34 @@ export async function POST(request: Request) {
       premiumUntil: user.premiumUntil,
     };
 
-    return NextResponse.json(
+    const successResponse = NextResponse.json(
       {
         success: true,
         user: safeUser,
         welcomeMessage: getWelcomeMessage(language),
+        // #4 Option A: pending ho to hi details bhejo — warna null.
+        // lat/lng isme kabhi nahi aate (lib/guest-carry.ts).
+        pendingGuestDetails:
+          carryDecision.action === "pending" ? carryDecision.details : null,
       },
       { status: 200 }
     );
+
+    // Pending ho to guestId 15-min httpOnly cookie me rakho, taaki
+    // confirm endpoint ko pata chale kis guest ki details copy karni
+    // hain. Cookie sirf /api/auth/confirm-guest-details ko bheji jati
+    // hai; guestId random UUID hai, andaza nahi lagaya ja sakta.
+    if (carryDecision.action === "pending" && priorGuest) {
+      successResponse.cookies.set(GUEST_CARRY_COOKIE, priorGuest.id, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+        path: "/api/auth/confirm-guest-details",
+        maxAge: GUEST_CARRY_COOKIE_MAX_AGE_SECONDS,
+      });
+    }
+
+    return successResponse;
   } catch (error: any) {
     console.error("Firebase Login Error:", error);
 
