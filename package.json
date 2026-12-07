@@ -7,12 +7,18 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "test:groq-retry": "rm -rf .tmp-groq-test && tsc lib/groq-retry.ts lib/groq-retry.test.ts --module commonjs --target es2022 --moduleResolution node --skipLibCheck --esModuleInterop --outDir .tmp-groq-test && node --test .tmp-groq-test/groq-retry.test.js; RC=$?; rm -rf .tmp-groq-test; exit $RC",
+    "test:gemini-retry": "rm -rf .tmp-gem-test && tsc lib/gemini-retry.ts lib/gemini-retry.test.ts --module commonjs --target es2022 --moduleResolution node --skipLibCheck --esModuleInterop --outDir .tmp-gem-test && node --test .tmp-gem-test/gemini-retry.test.js; RC=$?; rm -rf .tmp-gem-test; exit $RC",
     "db:generate": "drizzle-kit generate",
     "test:wallet-gate": "rm -rf .tmp-wg-test && tsc lib/wallet-gate.ts lib/wallet-gate.test.ts --module commonjs --target es2022 --moduleResolution node --skipLibCheck --esModuleInterop --outDir .tmp-wg-test && node --test .tmp-wg-test/wallet-gate.test.js; RC=$?; rm -rf .tmp-wg-test; exit $RC",
     "test:premium-subscription": "rm -rf .tmp-prem-test && tsc lib/premium-subscription.ts lib/premium-subscription.test.ts --module commonjs --target es2022 --moduleResolution node --skipLibCheck --esModuleInterop --outDir .tmp-prem-test && node --test .tmp-prem-test/premium-subscription.test.js; RC=$?; rm -rf .tmp-prem-test; exit $RC",
     "test:seo-meta": "rm -rf .tmp-seo-test && tsc lib/seo-meta.ts lib/seo-meta.test.ts --module commonjs --target es2022 --moduleResolution node --skipLibCheck --esModuleInterop --outDir .tmp-seo-test && node --test .tmp-seo-test/seo-meta.test.js; RC=$?; rm -rf .tmp-seo-test; exit $RC",
     "test:analytics-events": "rm -rf .tmp-an-test && tsc lib/analytics-events.ts lib/analytics-events.test.ts --module commonjs --target es2022 --moduleResolution node --skipLibCheck --esModuleInterop --outDir .tmp-an-test && node --test .tmp-an-test/analytics-events.test.js; RC=$?; rm -rf .tmp-an-test; exit $RC",
-    "test:locale-path": "rm -rf .tmp-lp-test && tsc lib/locale-path.ts lib/locale-path.test.ts --module commonjs --target es2022 --moduleResolution node --skipLibCheck --esModuleInterop --outDir .tmp-lp-test && node --test .tmp-lp-test/locale-path.test.js; RC=$?; rm -rf .tmp-lp-test; exit $RC"
+    "test:reviews-honesty": "rm -rf .tmp-rv-test && tsc lib/reviews-honesty.test.ts --module commonjs --target es2022 --moduleResolution node --skipLibCheck --esModuleInterop --outDir .tmp-rv-test && node --test .tmp-rv-test/reviews-honesty.test.js; RC=$?; rm -rf .tmp-rv-test; exit $RC",
+    "test:locale-path": "rm -rf .tmp-lp-test && tsc lib/locale-path.ts lib/locale-path.test.ts --module commonjs --target es2022 --moduleResolution node --skipLibCheck --esModuleInterop --outDir .tmp-lp-test && node --test .tmp-lp-test/lib/locale-path.test.js; RC=$?; rm -rf .tmp-lp-test; exit $RC",
+    "test:daily-reading": "rm -rf .tmp-dr-test && tsc lib/daily-reading.ts lib/daily-reading.test.ts --module commonjs --target es2022 --moduleResolution node --skipLibCheck --esModuleInterop --outDir .tmp-dr-test && node --test .tmp-dr-test/daily-reading.test.js; RC=$?; rm -rf .tmp-dr-test; exit $RC",
+    "test:rashifal-periods": "rm -rf .tmp-rp-test && tsc lib/rashifal-periods.ts lib/rashifal-periods.test.ts --module commonjs --target es2022 --moduleResolution node --skipLibCheck --esModuleInterop --outDir .tmp-rp-test && node --test .tmp-rp-test/rashifal-periods.test.js; RC=$?; rm -rf .tmp-rp-test; exit $RC",
+    "test:guest-carry": "rm -rf .tmp-gc-test && tsc lib/guest-carry.ts lib/guest-carry.test.ts --module commonjs --target es2022 --moduleResolution node --skipLibCheck --esModuleInterop --outDir .tmp-gc-test && node --test .tmp-gc-test/guest-carry.test.js; RC=$?; rm -rf .tmp-gc-test; exit $RC"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",
