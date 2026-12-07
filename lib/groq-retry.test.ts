@@ -5,11 +5,13 @@ import assert from "node:assert/strict";
 // resolve the extensionless import "./groq-retry"; the script first
 // compiles to CommonJS with tsc, then runs node --test.)
 import {
+  GROQ_LONG_RETRY_AFTER_SECONDS,
   GROQ_MAX_ATTEMPTS_PER_MODEL,
   backoffDelayMs,
   callWithGroqRetries,
   getGroqFallbackReply,
   GroqTransientUnavailableError,
+  isGroqUnavailableError,
   isModelNotFoundError,
   isRetryableGroqError,
   parseFallbackModels,
@@ -19,6 +21,8 @@ import {
 // SANNI rule (2026-12-06): Gita chat must not show "Server is currently
 // busy" on a transient Groq failure (429 / 503 / network). Retry first,
 // then the fallback model, then a calm reply — never a fear message.
+// FIX-2 (2026-12-07): 401 / 403 / 413, a long Retry-After (daily cap)
+// and a blown deadline must also end in the calm fallback, never "busy".
 
 const noSleep = async (_ms: number) => {};
 const instantDelay = () => 0;
@@ -201,4 +205,121 @@ test("parseFallbackModels: env list wins, empty env keeps defaults", () => {
   assert.deepEqual(parseFallbackModels("", ["x"]), ["x"]);
   assert.deepEqual(parseFallbackModels(undefined, ["x"]), ["x"]);
   assert.deepEqual(parseFallbackModels("  , , ", ["x"]), ["x"]);
+});
+
+// --- FIX-2 tests (2026-12-07) ---
+
+test("isGroqUnavailableError: 401 / 403 / 413 and decommissioned 400; plain 400 is not", () => {
+  assert.equal(isGroqUnavailableError(errWith(401, "invalid api key")), true);
+  assert.equal(isGroqUnavailableError(errWith(403, "forbidden")), true);
+  assert.equal(isGroqUnavailableError(errWith(413, "request too large")), true);
+  assert.equal(
+    isGroqUnavailableError(errWith(400, "model has been decommissioned")),
+    true
+  );
+  assert.equal(isGroqUnavailableError(errWith(400, "bad request")), false);
+  assert.equal(isGroqUnavailableError(errWith(429, "rate limited")), false);
+  assert.equal(isGroqUnavailableError(errWith(503, "overloaded")), false);
+});
+
+test("retry loop: 401 throws GroqTransientUnavailableError at once, no retry, fallback model not tried", async () => {
+  let calls = 0;
+  await assert.rejects(
+    () =>
+      callWithGroqRetries(
+        ["model-a", "model-b"],
+        async () => {
+          calls++;
+          throw errWith(401, "invalid api key");
+        },
+        { sleepFn: noSleep, delayFor: instantDelay }
+      ),
+    (e: unknown) => e instanceof GroqTransientUnavailableError
+  );
+  assert.equal(calls, 1);
+});
+
+test("retry loop: 413 throws GroqTransientUnavailableError at once, no retry", async () => {
+  let calls = 0;
+  await assert.rejects(
+    () =>
+      callWithGroqRetries(
+        ["model-a"],
+        async () => {
+          calls++;
+          throw errWith(413, "request too large");
+        },
+        { sleepFn: noSleep, delayFor: instantDelay }
+      ),
+    (e: unknown) => e instanceof GroqTransientUnavailableError
+  );
+  assert.equal(calls, 1);
+});
+
+test("retry loop: Retry-After over 10s fails fast to GroqTransientUnavailableError, no retry", async () => {
+  assert.ok(GROQ_LONG_RETRY_AFTER_SECONDS >= 10);
+  let calls = 0;
+  const err = errWith(429, "rate limited") as Error & {
+    status: number;
+    headers: Record<string, string>;
+  };
+  err.headers = { "retry-after": "410" }; // daily-cap 429: "try again in 6m50s"
+  await assert.rejects(
+    () =>
+      callWithGroqRetries(
+        ["model-a", "model-b"],
+        async () => {
+          calls++;
+          throw err;
+        },
+        { sleepFn: noSleep, delayFor: instantDelay }
+      ),
+    (e: unknown) => e instanceof GroqTransientUnavailableError
+  );
+  assert.equal(calls, 1);
+});
+
+test("retry loop: small Retry-After (2s) still retries the same model", async () => {
+  let calls = 0;
+  const err = errWith(429, "rate limited") as Error & {
+    status: number;
+    headers: Record<string, string>;
+  };
+  err.headers = { "retry-after": "2" };
+  await assert.rejects(
+    () =>
+      callWithGroqRetries(
+        ["model-a"],
+        async () => {
+          calls++;
+          throw err;
+        },
+        { sleepFn: noSleep, delayFor: instantDelay }
+      ),
+    (e: unknown) => e instanceof GroqTransientUnavailableError
+  );
+  assert.equal(calls, GROQ_MAX_ATTEMPTS_PER_MODEL);
+});
+
+test("retry loop: deadline exceeded throws GroqTransientUnavailableError without more attempts", async () => {
+  // Fake clock: start at 0, still 0 at the first attempt check, then
+  // jumps past the 500ms deadline before the second attempt.
+  const times = [0, 0, 1000, 2000];
+  let ti = 0;
+  const nowFn = () => times[Math.min(ti++, times.length - 1)];
+  let calls = 0;
+  await assert.rejects(
+    () =>
+      callWithGroqRetries(
+        ["model-a"],
+        async () => {
+          calls++;
+          throw errWith(429, "rate limited");
+        },
+        { sleepFn: noSleep, delayFor: instantDelay, deadlineMs: 500, nowFn }
+      ),
+    (e: unknown) => e instanceof GroqTransientUnavailableError
+  );
+  // First attempt ran, then the deadline check stopped the second one.
+  assert.equal(calls, 1);
 });
