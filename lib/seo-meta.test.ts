@@ -28,7 +28,7 @@ const PAGES = [
   "palmistry", "face-reading", "remedies", "help", "contact", "about", "support",
   "refund", "career", "compatibility", "family", "health", "premium",
   "terms", "privacy", "login", "orders", "profile", "profile-edit",
-  "settings", "wallet",
+  "settings", "wallet", "weekly", "monthly", "love", "finance",
 ] as const;
 
 test("har page ke har locale me title + description hai (10/10)", () => {
@@ -48,7 +48,7 @@ test("har page ke har locale me title + description hai (10/10)", () => {
 });
 
 test("kisi bhi locale ka title/description English duplicate nahi — mr/te/ta alag hain", () => {
-  for (const page of ["kundli", "daily", "matching", "chat", "panchang"] as const) {
+  for (const page of ["kundli", "daily", "matching", "chat", "panchang", "weekly", "monthly", "love", "finance"] as const) {
     const en = localizedMeta("en", page);
     const mr = localizedMeta("mr", page);
     const te = localizedMeta("te", page);
