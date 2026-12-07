@@ -1,5 +1,10 @@
 import { MetadataRoute } from 'next';
 import { ZODIAC_SIGNS, ASTROLOGERS } from '@/lib/seo-index-data';
+import { YEARLY_YEARS } from '@/lib/yearly-rashifal';
+import { GEMSTONE_SLUGS } from '@/lib/gemstone-signs';
+import { WEEKS } from '@/lib/weekly-dated';
+import { MONTHS } from '@/lib/monthly-dated';
+import { PAIR_SLUGS } from '@/lib/matching-pairs';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.gitatalk.in';
@@ -1114,6 +1119,231 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
+  // 2c. Yearly Rashifal sign pages — 2 years x 12 signs x 10 locales = 240
+  // URLs + 2 index pages x 10 locales = 20 URLs. Content
+  // lib/yearly-rashifal.ts me hai (en + hi poora; baaki 8 locale me naam +
+  // facts usi bhasha me, guidance English fallback — daily pages wala pattern).
+  YEARLY_YEARS.forEach((year) => {
+    ZODIAC_SIGNS.forEach((sign) => {
+      locales.forEach((locale) => {
+        const languages: Record<string, string> = {};
+
+        hreflangLocales.forEach((l) => {
+          languages[hreflangTag(l)] = `${baseUrl}/${l}/yearly-${year}/${sign.slug}`;
+        });
+        languages['x-default'] = `${baseUrl}/en/yearly-${year}/${sign.slug}`;
+
+        sitemapEntries.push({
+          url: `${baseUrl}/${locale}/yearly-${year}/${sign.slug}`,
+          lastModified: fixedDate,
+          changeFrequency: 'yearly',
+          priority: 0.7,
+          alternates: {
+            languages: languages,
+          },
+        });
+      });
+    });
+    locales.forEach((locale) => {
+      const languages: Record<string, string> = {};
+
+      hreflangLocales.forEach((l) => {
+        languages[hreflangTag(l)] = `${baseUrl}/${l}/yearly-${year}`;
+      });
+      languages['x-default'] = `${baseUrl}/en/yearly-${year}`;
+
+      sitemapEntries.push({
+        url: `${baseUrl}/${locale}/yearly-${year}`,
+        lastModified: fixedDate,
+        changeFrequency: 'yearly',
+        priority: 0.7,
+        alternates: {
+          languages: languages,
+        },
+      });
+    });
+  });
+
+  // 2d. Gemstone per-rashi pages — 12 signs x 10 locales = 120 URLs + index
+  // 10 URLs. Content lib/gemstone-signs.ts me hai (en + hi poora; baaki 8
+  // locale me fallback pattern). Static info pages hain (remedies jaisi),
+  // FREE, no login.
+  GEMSTONE_SLUGS.forEach((slug) => {
+    locales.forEach((locale) => {
+      const languages: Record<string, string> = {};
+
+      hreflangLocales.forEach((l) => {
+        languages[hreflangTag(l)] = `${baseUrl}/${l}/gemstone/${slug}`;
+      });
+      languages['x-default'] = `${baseUrl}/en/gemstone/${slug}`;
+
+      sitemapEntries.push({
+        url: `${baseUrl}/${locale}/gemstone/${slug}`,
+        lastModified: fixedDate,
+        changeFrequency: 'monthly',
+        priority: 0.7,
+        alternates: {
+          languages: languages,
+        },
+      });
+    });
+  });
+  locales.forEach((locale) => {
+    const languages: Record<string, string> = {};
+
+    hreflangLocales.forEach((l) => {
+      languages[hreflangTag(l)] = `${baseUrl}/${l}/gemstone`;
+    });
+    languages['x-default'] = `${baseUrl}/en/gemstone`;
+
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}/gemstone`,
+      lastModified: fixedDate,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+      alternates: {
+        languages: languages,
+      },
+    });
+  });
+
+  // 2e. Dated Weekly Rashifal sign pages — 52 weeks (2026) x 12 signs x 10
+  // locales = 6,240 URLs + index 10 URLs. Content lib/weekly-dated.ts me
+  // hai: Moon phase code se compute hoti hai (synodic month), guidance sign
+  // traits + Moon phase + theme rotation se banta hai — har hafte-sign ka
+  // text alag hai. Existing /{lang}/weekly/{sign} (current week) ko chheda
+  // nahi — ye alag dated route hai.
+  WEEKS.forEach((week) => {
+    ZODIAC_SIGNS.forEach((sign) => {
+      locales.forEach((locale) => {
+        const languages: Record<string, string> = {};
+
+        hreflangLocales.forEach((l) => {
+          languages[hreflangTag(l)] = `${baseUrl}/${l}/weekly/${week.slug}/${sign.slug}`;
+        });
+        languages['x-default'] = `${baseUrl}/en/weekly/${week.slug}/${sign.slug}`;
+
+        sitemapEntries.push({
+          url: `${baseUrl}/${locale}/weekly/${week.slug}/${sign.slug}`,
+          lastModified: fixedDate,
+          changeFrequency: 'weekly',
+          priority: 0.6,
+          alternates: {
+            languages: languages,
+          },
+        });
+      });
+    });
+  });
+  locales.forEach((locale) => {
+    const languages: Record<string, string> = {};
+
+    hreflangLocales.forEach((l) => {
+      languages[hreflangTag(l)] = `${baseUrl}/${l}/weekly-dated`;
+    });
+    languages['x-default'] = `${baseUrl}/en/weekly-dated`;
+
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}/weekly-dated`,
+      lastModified: fixedDate,
+      changeFrequency: 'weekly',
+      priority: 0.6,
+      alternates: {
+        languages: languages,
+      },
+    });
+  });
+
+  // 2f. Dated Monthly Rashifal sign pages — 24 months (Jan 2026–Dec 2027) x
+  // 12 signs x 10 locales = 2,880 URLs + index 10 URLs. Content
+  // lib/monthly-dated.ts me hai: Full Moon cycle + Jupiter/Saturn backdrop
+  // se banta hai — har mahine-sign ka text alag hai. Existing
+  // /{lang}/monthly/{sign} (current month) ko chheda nahi.
+  MONTHS.forEach((month) => {
+    ZODIAC_SIGNS.forEach((sign) => {
+      locales.forEach((locale) => {
+        const languages: Record<string, string> = {};
+
+        hreflangLocales.forEach((l) => {
+          languages[hreflangTag(l)] = `${baseUrl}/${l}/monthly/${month.slug}/${sign.slug}`;
+        });
+        languages['x-default'] = `${baseUrl}/en/monthly/${month.slug}/${sign.slug}`;
+
+        sitemapEntries.push({
+          url: `${baseUrl}/${locale}/monthly/${month.slug}/${sign.slug}`,
+          lastModified: fixedDate,
+          changeFrequency: 'monthly',
+          priority: 0.6,
+          alternates: {
+            languages: languages,
+          },
+        });
+      });
+    });
+  });
+  locales.forEach((locale) => {
+    const languages: Record<string, string> = {};
+
+    hreflangLocales.forEach((l) => {
+      languages[hreflangTag(l)] = `${baseUrl}/${l}/monthly-dated`;
+    });
+    languages['x-default'] = `${baseUrl}/en/monthly-dated`;
+
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}/monthly-dated`,
+      lastModified: fixedDate,
+      changeFrequency: 'monthly',
+      priority: 0.6,
+      alternates: {
+        languages: languages,
+      },
+    });
+  });
+
+  // 2g. Kundli Matching sign-pair pages — 78 pairs (66 cross-sign + 12
+  // same-sign) x 10 locales = 780 URLs + index 10 URLs. Content
+  // lib/matching-pairs.ts me hai (en + hi poora; baaki 8 locale me fallback
+  // pattern). Score element-compatibility se derive hota hai. Existing
+  // /{lang}/matching tool page ko chheda nahi.
+  PAIR_SLUGS.forEach((pair) => {
+    locales.forEach((locale) => {
+      const languages: Record<string, string> = {};
+
+      hreflangLocales.forEach((l) => {
+        languages[hreflangTag(l)] = `${baseUrl}/${l}/matching/${pair}`;
+      });
+      languages['x-default'] = `${baseUrl}/en/matching/${pair}`;
+
+      sitemapEntries.push({
+        url: `${baseUrl}/${locale}/matching/${pair}`,
+        lastModified: fixedDate,
+        changeFrequency: 'monthly',
+        priority: 0.7,
+        alternates: {
+          languages: languages,
+        },
+      });
+    });
+  });
+  locales.forEach((locale) => {
+    const languages: Record<string, string> = {};
+
+    hreflangLocales.forEach((l) => {
+      languages[hreflangTag(l)] = `${baseUrl}/${l}/matching-pairs`;
+    });
+    languages['x-default'] = `${baseUrl}/en/matching-pairs`;
+
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}/matching-pairs`,
+      lastModified: fixedDate,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+      alternates: {
+        languages: languages,
+      },
+    });
+  });
+
   // 3. Astrologer pages (SEO Phase 1, PR-2) — list 1 x 10 + profiles 4 x 10 = 50 URLs.
 // Data lib/seo-index-data.ts (ASTROLOGERS) se aati hai, taaki sitemap aur
 // pages sync rahen. Language rule PR-1 jaisa: en + hi me poora asli content;
@@ -1163,6 +1393,9 @@ ASTROLOGERS.forEach((a) => {
   // 7. /terms अब 10-locale versions में ऊपर infoRoutes में है — bare
   // /en/terms entry हटाई गई (duplicate entry बनती थी)।
 
-  // Total: 199 + 120 + 50 + 10 (blog list) + 2 (Kundli blog post) + 2 (chat blog post) + 2 (how-to-read-your-kundli) + 2 (kundli-matching blog post) + 2 (shani-transit-2026 blog post) + 2 (navagraha-simple-guide blog post) + 2 (grahan-2026 blog post) + 2 (rashifal-2026 blog post) + 2 (ekadashi blog post) + 2 (rishta-tootne-ke-baad blog post) + 2 (santan-yog blog post) + 2 (rajyog blog post) + 2 (budh-vakri-2026 blog post) + 2 (videsh-yog blog post) + 2 (bachche-ki-kundli blog post) + 2 (padhai-me-safalta blog post) + 2 (pitra-dosh blog post) + 2 (business-me-safalta blog post) + 2 (rudraksha blog post) + 2 (dhan-yog blog post) + 2 (ghar-ka-vastu blog post) + 2 (love-compatibility blog post) + 2 (karz-mukti blog post) + 2 (naam-rashi blog post) + 2 (mangal-dosh blog post) + 2 (job-change blog post) + 2 (gemstone blog post)+ 2 (vivah-muhurat-2026 blog post)+ 2 (griha-pravesh-muhurat-2026 blog post)+ 2 (shani-sade-sati blog post)+ 2 (kundli-matching-guide blog post) + 2 (kaal-sarp-dosha blog post) + 2 (government-job-yog-in-kundli blog post) + 2 (shani-transit-2027 blog post) + 2 (shani-mahadasha blog post) + 2 (love-marriage-yog blog post) + 2 (guru-transit-2026 blog post) + 2 (when-will-i-get-married blog post) + 2 (marriage-yog-right-timing blog post) + 2 (daily-panchang blog post) + 2 (rahu-ketu-transit-2026 blog post) + 2 (palmistry-lines-explained blog post) + 2 (face-reading-explained blog post) + 2 (how-gitatalk-calculates-your-kundli blog post) + 2 (when-will-i-get-a-job blog post) + 1 (aaj-ka-panchang blog post) + 2 (what-to-ask-astrologer-first-chat blog post) = 472 URLs + 40 (rashifal period index: 4 x 10) + 480 (rashifal period signs: 4 x 12 x 10) = 992 URLs
+  // Total: 992 URLs (before this change) + 260 (yearly: 240 sign + 20 index)
+  // + 130 (gemstone: 120 sign + 10 index) + 6,250 (weekly-dated: 6,240 sign
+  // + 10 index) + 2,890 (monthly-dated: 2,880 sign + 10 index) + 790
+  // (matching pairs: 780 pair + 10 index) = 11,312 URLs
   return sitemapEntries;
 }
