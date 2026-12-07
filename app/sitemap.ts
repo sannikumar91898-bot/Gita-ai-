@@ -1059,6 +1059,86 @@ function buildSitemapEntries(): MetadataRoute.Sitemap {
     });
   });
 
+  // 52. Blog post: rahu-mahadasha (Article, 2026-12-07)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogRahuMahadashaPath = "/blog/rahu-mahadasha";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogRahuMahadashaPath}`,
+      lastModified: new Date("2026-12-07"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogRahuMahadashaPath}`,
+          hi: `${baseUrl}/hi${blogRahuMahadashaPath}`,
+          "x-default": `${baseUrl}/en${blogRahuMahadashaPath}`,
+        },
+      },
+    });
+  });
+
+  // 53. Blog post: grahan-2027 (Article, 2026-12-07)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogGrahan2027Path = "/blog/grahan-2027";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogGrahan2027Path}`,
+      lastModified: new Date("2026-12-07"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogGrahan2027Path}`,
+          hi: `${baseUrl}/hi${blogGrahan2027Path}`,
+          "x-default": `${baseUrl}/en${blogGrahan2027Path}`,
+        },
+      },
+    });
+  });
+
+  // 54. Blog post: manglik-dosh-upay (Article, 2026-12-07)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogManglikUpayPath = "/blog/manglik-dosh-upay";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogManglikUpayPath}`,
+      lastModified: new Date("2026-12-07"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogManglikUpayPath}`,
+          hi: `${baseUrl}/hi${blogManglikUpayPath}`,
+          "x-default": `${baseUrl}/en${blogManglikUpayPath}`,
+        },
+      },
+    });
+  });
+
+  // 55. Blog post: office-shop-vastu (Article, 2026-12-07)
+  // — sirf en + hi = 2 URLs. hreflang me sirf maujood versions (en, hi) +
+  // x-default — aisi locale kabhi mat likho jiska article page hai hi nahi.
+  const blogOfficeVastuPath = "/blog/office-shop-vastu";
+  ["en", "hi"].forEach((locale) => {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}${blogOfficeVastuPath}`,
+      lastModified: new Date("2026-12-07"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${baseUrl}/en${blogOfficeVastuPath}`,
+          hi: `${baseUrl}/hi${blogOfficeVastuPath}`,
+          "x-default": `${baseUrl}/en${blogOfficeVastuPath}`,
+        },
+      },
+    });
+  });
+
   // 2. Rashi sign pages (SEO Phase 1) — 12 signs x 10 locales = 120 URLs.
   // List lib/seo-index-data.ts se aati hai, taaki sitemap aur pages sync rahen.
   // Language rule: en + hi me poora asli content; baaki 8 locale me naam,
@@ -1448,18 +1528,21 @@ ASTROLOGERS.forEach((a) => {
   // + 130 (gemstone: 120 sign + 10 index) + 6,250 (weekly-dated: 6,240 sign
   // + 10 index) + 2,890 (monthly-dated: 2,880 sign + 10 index) + 790
   // (matching pairs: 780 pair + 10 index) + 3,730 (daily-dated: 3,720 sign
-  // + 10 index) = 15,042 URLs
+  // + 10 index) + 8 (blog: 4 naye articles x en + hi) = 15,050 URLs
   return sitemapEntries;
 }
 
 // Sitemap split (PR #151 fix): 15,042 URLs ek file me 20.61 MB ho jata
 // hai — Vercel ISR page limit 20 MB se zyada, isliye preview deploy
 // FALLBACK_BODY_TOO_LARGE par fail hua tha. Next.js 14.2+ ka
-// generateSitemaps /sitemap.xml ko index banata hai aur entries ko 3 chunk
-// files me baant ta hai (/sitemap/0.xml, /sitemap/1.xml, /sitemap/2.xml) —
+// generateSitemaps /sitemap.xml ko index banata hai aur entries ko 4 chunk
+// files me baant ta hai (/sitemap/0.xml ... /sitemap/3.xml) —
 // har chunk ~5,014 URLs, ~7 MB. Content bilkul wahi hai, sirf file banti hui hai.
+// DHYAAN: chunk count x chunk size total se kam hua to aakhri entries
+// chupchaap drop ho jati hain (slice) — naya cluster jodte time yahan
+// chunk badhana mat bhoolo.
 export function generateSitemaps() {
-  return [{ id: 0 }, { id: 1 }, { id: 2 }];
+  return [{ id: 0 }, { id: 1 }, { id: 2 }, { id: 3 }];
 }
 
 const SITEMAP_CHUNK_SIZE = 5014;
