@@ -5,8 +5,10 @@ import { GEMSTONE_SLUGS } from '@/lib/gemstone-signs';
 import { WEEKS } from '@/lib/weekly-dated';
 import { MONTHS } from '@/lib/monthly-dated';
 import { PAIR_SLUGS } from '@/lib/matching-pairs';
+import { DAYS } from '@/lib/daily-dated';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+/** Saari entries ek jagah banata hai — neeche chunked default export isko slice karta hai. */
+function buildSitemapEntries(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.gitatalk.in';
   const currentDate = new Date();
 
@@ -1344,6 +1346,55 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
+  // 2h. Dated Daily Rashifal sign pages — 31 din (8 Dec 2026 – 7 Jan 2027)
+  // x 12 signs x 10 locales = 3,720 URLs + index 10 URLs. Content
+  // lib/daily-dated.ts me hai: tithi / nakshatra / yoga lib/panchang-calc.ts
+  // se real compute hote hain (astronomy-engine ephemeris, Lahiri ayanamsa)
+  // + Moon phase synodic month se — har din+sign ka text alag hai. Alag
+  // prefix /daily-dated/ isliye hai taaki /daily/[sign] se koi dynamic slug
+  // clash na ho (pichli baar monthly/weekly me monthSlug !== sign error aaya
+  // tha). Existing /{lang}/daily/{sign} (aaj ka rashifal) ko chheda nahi.
+  DAYS.forEach((day) => {
+    ZODIAC_SIGNS.forEach((sign) => {
+      locales.forEach((locale) => {
+        const languages: Record<string, string> = {};
+
+        hreflangLocales.forEach((l) => {
+          languages[hreflangTag(l)] = `${baseUrl}/${l}/daily-dated/${day.slug}/${sign.slug}`;
+        });
+        languages['x-default'] = `${baseUrl}/en/daily-dated/${day.slug}/${sign.slug}`;
+
+        sitemapEntries.push({
+          url: `${baseUrl}/${locale}/daily-dated/${day.slug}/${sign.slug}`,
+          lastModified: fixedDate,
+          changeFrequency: 'daily',
+          priority: 0.6,
+          alternates: {
+            languages: languages,
+          },
+        });
+      });
+    });
+  });
+  locales.forEach((locale) => {
+    const languages: Record<string, string> = {};
+
+    hreflangLocales.forEach((l) => {
+      languages[hreflangTag(l)] = `${baseUrl}/${l}/daily-dated`;
+    });
+    languages['x-default'] = `${baseUrl}/en/daily-dated`;
+
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}/daily-dated`,
+      lastModified: fixedDate,
+      changeFrequency: 'daily',
+      priority: 0.6,
+      alternates: {
+        languages: languages,
+      },
+    });
+  });
+
   // 3. Astrologer pages (SEO Phase 1, PR-2) — list 1 x 10 + profiles 4 x 10 = 50 URLs.
 // Data lib/seo-index-data.ts (ASTROLOGERS) se aati hai, taaki sitemap aur
 // pages sync rahen. Language rule PR-1 jaisa: en + hi me poora asli content;
@@ -1396,6 +1447,25 @@ ASTROLOGERS.forEach((a) => {
   // Total: 992 URLs (before this change) + 260 (yearly: 240 sign + 20 index)
   // + 130 (gemstone: 120 sign + 10 index) + 6,250 (weekly-dated: 6,240 sign
   // + 10 index) + 2,890 (monthly-dated: 2,880 sign + 10 index) + 790
-  // (matching pairs: 780 pair + 10 index) = 11,312 URLs
+  // (matching pairs: 780 pair + 10 index) + 3,730 (daily-dated: 3,720 sign
+  // + 10 index) = 15,042 URLs
   return sitemapEntries;
+}
+
+// Sitemap split (PR #151 fix): 15,042 URLs ek file me 20.61 MB ho jata
+// hai — Vercel ISR page limit 20 MB se zyada, isliye preview deploy
+// FALLBACK_BODY_TOO_LARGE par fail hua tha. Next.js 14.2+ ka
+// generateSitemaps /sitemap.xml ko index banata hai aur entries ko 3 chunk
+// files me baant ta hai (/sitemap/0.xml, /sitemap/1.xml, /sitemap/2.xml) —
+// har chunk ~5,014 URLs, ~7 MB. Content bilkul wahi hai, sirf file banti hui hai.
+export function generateSitemaps() {
+  return [{ id: 0 }, { id: 1 }, { id: 2 }];
+}
+
+const SITEMAP_CHUNK_SIZE = 5014;
+
+export default function sitemap({ id }: { id: number }): MetadataRoute.Sitemap {
+  const all = buildSitemapEntries();
+  const start = id * SITEMAP_CHUNK_SIZE;
+  return all.slice(start, start + SITEMAP_CHUNK_SIZE);
 }
