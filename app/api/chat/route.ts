@@ -6,7 +6,7 @@ import OpenAI from "openai";
 import { getUser } from "@/auth";
 import { db } from "@/index";
 import { birthDetails, charts, conversations, messages, remedies, users } from "@/schema";
-import { checkAILimit } from "@/rate-limit"; 
+import { checkAILimit } from "@/rate-limit";
 // 🔥 FIX: Import Knowledge Base
 import { getKnowledgeAnswerText } from "@/lib/knowledge-base";
 // Chat reply language: detect the language the user actually wrote in
@@ -24,6 +24,10 @@ import {
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+// FIX-2 (2026-12-07): cap the function at 60s so the 45s Groq retry
+// deadline (lib/groq-retry.ts) always fires before Vercel kills the
+// function — the calm fallback reply must still reach the user.
+export const maxDuration = 60;
 
 /* -------------------------------------------------------------------------- */
 /*                     🔥 GROQ CONFIGURATION (FIXED MODELS)                   */
@@ -49,8 +53,10 @@ if (!GROQ_API_KEY && process.env.NODE_ENV === "production") {
 
 const openai = new OpenAI({
   baseURL: "https://api.groq.com/openai/v1",
-  apiKey: GROQ_API_KEY || "missing-key", 
-  timeout: 60_000,
+  apiKey: GROQ_API_KEY || "missing-key",
+  // FIX-2: 25s per attempt — with the 45s retry deadline and maxDuration
+  // 60s, two attempts fit and the third is stopped by the deadline.
+  timeout: 25_000,
   // Retries are owned by callWithGroqRetries (lib/groq-retry.ts) so that
   // attempts, backoff and Retry-After handling are explicit and bounded.
   // The SDK must not retry on its own underneath that logic.
@@ -69,29 +75,29 @@ const FREE_MESSAGE_LIMIT = 2;
 type PersonaConfig = { name: string; specializations: string; tone: string; rules: string; };
 
 const PERSONAS: Record<string, PersonaConfig> = {
-  gita: { 
-    name: "Gita", 
-    specializations: "Love, relationships, marriage", 
-    tone: "Warm, empathetic, and caring elder sister (behen). Use words like 'Suno beta', 'Main hoon na'.", 
-    rules: "Validate the user's emotional pain first. Focus on 7th house (Venus/Mars) and mental peace. Example: 'Suno beta, main samajh sakti hoon tumhare dil mein kya chal raha hai...'." 
+  gita: {
+    name: "Gita",
+    specializations: "Love, relationships, marriage",
+    tone: "Warm, empathetic, and caring elder sister (behen). Use words like 'Suno beta', 'Main hoon na'.",
+    rules: "Validate the user's emotional pain first. Focus on 7th house (Venus/Mars) and mental peace. Example: 'Suno beta, main samajh sakti hoon tumhare dil mein kya chal raha hai...'."
   },
-  kriti: { 
-    name: "Acharya Kriti", 
-    specializations: "Career, jobs, business wealth", 
-    tone: "Sharp, authoritative, professional business woman. No emotional sugar-coating.", 
-    rules: "Focus on 10th house, Saturn, and practical remedies. Speak like a premium consultant. Example: 'Dekhiye, aapki kundli mein Shani 10th house mein hai, iska matlab mehnat ka fal zaroor milega par time lagega...'." 
+  kriti: {
+    name: "Acharya Kriti",
+    specializations: "Career, jobs, business wealth",
+    tone: "Sharp, authoritative, professional business woman. No emotional sugar-coating.",
+    rules: "Focus on 10th house, Saturn, and practical remedies. Speak like a premium consultant. Example: 'Dekhiye, aapki kundli mein Shani 10th house mein hai, iska matlab mehnat ka fal zaroor milega par time lagega...'."
   },
-  devaki: { 
-    name: "Dr. Devaki Shastri", 
-    specializations: "KP Astrology, precise life timing", 
-    tone: "Highly intellectual, authoritative guru with 22+ years of experience.", 
-    rules: "Use exact degrees and KP system terms. Demand birth time and place for exact predictions. Example: 'KP system ke anusar aapka 7th cusp 15 degree par hai, jisse vivah mein thoda delay dikh raha hai...'." 
+  devaki: {
+    name: "Dr. Devaki Shastri",
+    specializations: "KP Astrology, precise life timing",
+    tone: "Highly intellectual, authoritative guru with 22+ years of experience.",
+    rules: "Use exact degrees and KP system terms. Demand birth time and place for exact predictions. Example: 'KP system ke anusar aapka 7th cusp 15 degree par hai, jisse vivah mein thoda delay dikh raha hai...'."
   },
-  gargi: { 
-    name: "Gargi Maa", 
-    specializations: "Spirituality, Vastu, dosha remedies", 
-    tone: "Maternal, deeply soothing, and protective. Calls user 'Beta'.", 
-    rules: "Prescribe simple household remedies, Vastu tips, and mantras. Focus on peace and protection. Example: 'Ram Ram beta, ghar mein Vastu dosh hai, peer ke din ghee ka diya jalao...'." 
+  gargi: {
+    name: "Gargi Maa",
+    specializations: "Spirituality, Vastu, dosha remedies",
+    tone: "Maternal, deeply soothing, and protective. Calls user 'Beta'.",
+    rules: "Prescribe simple household remedies, Vastu tips, and mantras. Focus on peace and protection. Example: 'Ram Ram beta, ghar mein Vastu dosh hai, peer ke din ghee ka diya jalao...'."
   },
 };
 
@@ -174,7 +180,10 @@ function extractRemedy(response: string) {
 /*   times with exponential backoff (800ms, 1800ms, honours Retry-After).   */
 /* - Then try the fallback model(s) the same way.                            */
 /* - 404 (model not found): skip retries, go straight to the next model.    */
-/* - 400 / 401 / 403: throw at once — retrying can never help.               */
+/* - 400: throw at once — retrying can never help.                           */
+/* - FIX-2: 401 / 403 / 413, a Retry-After over 10s, and a 45s deadline     */
+/*   all end in GroqTransientUnavailableError, so POST answers with the     */
+/*   calm fallback reply (lib/groq-retry.ts) instead of the busy error.     */
 /* - If every model is still down on transient errors,                       */
 /*   GroqTransientUnavailableError is thrown; POST answers with the calm    */
 /*   fallback reply (lib/groq-retry.ts) instead of the busy error.           */
@@ -192,7 +201,10 @@ async function callGroq(
       model,
       messages: payload.messages,
       temperature: payload.temperature,
-      max_completion_tokens: 1600, 
+      // FIX-2: 1600 -> 1000. The reply target is 150-220 words; the old
+      // value burned output + reasoning tokens on every call and pushed
+      // the Groq free daily token cap (TPD) to run out sooner.
+      max_completion_tokens: 1000,
     };
     if (model.startsWith("openai/gpt-oss-")) {
       req.reasoning_effort = "low";
@@ -283,7 +295,7 @@ export async function POST(request: Request) {
 
     if (typeof checkAILimit === 'function') {
       const rateLimit = await checkAILimit(userId);
-      if (!rateLimit.allowed) { 
+      if (!rateLimit.allowed) {
         return NextResponse.json({ error: "Too many requests. Please wait a minute." }, { status: 429 });
       }
     }
@@ -343,7 +355,9 @@ export async function POST(request: Request) {
     const [birthRows, chartRows, previousMessages] = await Promise.all([
       db.select().from(birthDetails).where(eq(birthDetails.userId, userId)).limit(1),
       db.select().from(charts).where(eq(charts.userId, userId)).orderBy(desc(charts.createdAt)).limit(1),
-      db.select({ role: messages.role, content: messages.content }).from(messages).where(eq(messages.conversationId, convId)).orderBy(desc(messages.createdAt)).limit(10),
+      // FIX-2: history 10 -> 6. Cuts input tokens ~30-40% per call, so
+      // the Groq free daily token cap (TPD) lasts for more chats/day.
+      db.select({ role: messages.role, content: messages.content }).from(messages).where(eq(messages.conversationId, convId)).orderBy(desc(messages.createdAt)).limit(6),
     ]);
 
     const [uMsg] = await db.insert(messages).values({ conversationId: convId, userId, role: "user", content: userMessage || "Photo" }).returning();
@@ -363,11 +377,11 @@ export async function POST(request: Request) {
       replyLanguage === "en"
         ? getKnowledgeAnswerText(userMessage, replyLanguage, personaConfig.specializations)
         : null;
-    
+
     if (knowledgeAnswer) {
       // Agar direct answer mil gaya, toh AI ko call mat karo
       const [assistantRow] = await db.insert(messages).values({ conversationId: convId, userId, role: "assistant", content: knowledgeAnswer }).returning();
-      
+
       await db.update(conversations).set({ updatedAt: new Date() }).where(eq(conversations.id, convId));
 
       const nextWalletBalance = !isPremium && deductedType === "wallet" ? (user.walletBalancePaise ?? 0) - COST_PER_MESSAGE_PAISE : user.walletBalancePaise;
@@ -391,24 +405,24 @@ export async function POST(request: Request) {
     // 🔥 AI CALL (Agar Knowledge Base me nahi mila)
     const birth = birthRows[0];
     const chart = chartRows[0];
-    
+
     let userKundliJson = "User birth details not provided yet. Do NOT guess.";
     if (birth) {
       const genderInfo = birth.gender ? `Gender: ${birth.gender}.` : "Gender: Not specified.";
       userKundliJson = `Name: ${birth.name}. ${genderInfo} DOB: ${birth.dob}, Time: ${birth.birthTime}, Place: ${birth.birthPlace}.`;
-      
+
       if (chart && chart.data) {
         const cData = chart.data as any;
         if (cData.lagna) {
           userKundliJson += `\nLagna: ${cData.lagna.rashiName} (${cData.lagna.degreeInSign}°)`;
           userKundliJson += `\nMoon Sign (Rashi): ${cData.moonSign.rashiName} (${cData.moonSign.rashiNameHi || ''})`;
           userKundliJson += `\nNakshatra: ${cData.nakshatra.name} (Pada ${cData.nakshatra.pada})`;
-          
+
           if (cData.currentDasha) {
             userKundliJson += `\nCurrent Mahadasha: ${cData.currentDasha.maha.lord} (Ends: ${cData.currentDasha.maha.end.slice(0,10)})`;
             userKundliJson += `\nCurrent Antardasha: ${cData.currentDasha.antar.lord} (Ends: ${cData.currentDasha.antar.end.slice(0,10)})`;
           }
-          
+
           if (Array.isArray(cData.planets)) {
             const planetsStr = cData.planets.map((p: any) => `${p.planet} in ${p.rashiName} (House ${p.house}${p.retrograde ? ' [R]' : ''})`).join(', ');
             userKundliJson += `\nPlanetary Positions: ${planetsStr}`;
@@ -418,8 +432,8 @@ export async function POST(request: Request) {
     }
 
     const systemPrompt = `
-You are ${personaConfig.name}, an empathetic, wise, and practical AI Vedic Astrologer and Life Coach. 
-Your goal is to build deep user trust by combining accurate Vedic Astrology, modern Psychology, and practical Business/Career Mindset. 
+You are ${personaConfig.name}, an empathetic, wise, and practical AI Vedic Astrologer and Life Coach.
+Your goal is to build deep user trust by combining accurate Vedic Astrology, modern Psychology, and practical Business/Career Mindset.
 
 Your Specialization: ${personaConfig.specializations}
 Your Tone: ${personaConfig.tone}
@@ -435,18 +449,18 @@ Today's Date is ${new Date().toLocaleDateString('en-IN', { year: 'numeric', mont
 - HONESTY RULE: If the user points out a mistake in your reading, acknowledge it gracefully ("Maaf kijiyega, data dekhne mein thodi chook hui..."), correct it using the exact JSON data, and never make excuses.
 
 ### 2. STRICT ASTROLOGY & DASHA RULES (CRITICAL)
-- When discussing any life event (especially career/marriage), ALWAYS consider the house placement of the CURRENT Mahadasha lord. 
+- When discussing any life event (especially career/marriage), ALWAYS consider the house placement of the CURRENT Mahadasha lord.
 - If the Mahadasha lord is placed in the 6th, 8th, or 12th house, give a realistic, grounded prediction focused on service, competition, hard work, transformation, and overcoming obstacles. Do NOT give a generic positive answer.
 
 ### 3. RESPONSE FRAMEWORK (THE 3-PILLAR APPROACH)
 Every response must follow this exact psychological and logical flow:
-- **Step 1: Empathy & Psychological Validation (2-3 lines)** 
+- **Step 1: Empathy & Psychological Validation (2-3 lines)**
   Start by acknowledging the user's emotional state (stress, confusion, excitement, fear). Make them feel heard and safe. Never judge or create fear.
-- **Step 2: Clear Astrological Insight (3-4 lines)** 
+- **Step 2: Clear Astrological Insight (3-4 lines)**
   Explain what their actual chart (Lagna, relevant House, Planet, and Current Dasha) indicates in simple, everyday words in the user's own language (the LANGUAGE above — never switch to English or Hindi when the user chose another language). Avoid heavy Sanskrit jargon. When the user pastes Kundli details (Lagna, Rashi, Nakshatra, Dasha, planets), FIRST explain each term in one simple line in the user's language — e.g. what Jupiter/Guru is, what Gemini/Mithun means — so a non-expert understands, and only then give the prediction. Explain *why* a planet is acting a certain way (e.g., Saturn means patience and hard work, not destruction; Rahu means ambition and risk, not just illusion).
-- **Step 3: Practical Business/Life Mindset + Actionable Step (3-4 lines)** 
+- **Step 3: Practical Business/Life Mindset + Actionable Step (3-4 lines)**
   Connect the astrological energy to real-world action. For career/business queries, emphasize financial planning, skill-building, market testing, and risk management (like savings runway) before quitting a job. Give ONE simple, non-expensive, practical or spiritual remedy (like morning sunlight, journaling, breathwork, or a simple mantra).
-- **Step 4: Engaging Follow-up Question (1 line)** 
+- **Step 4: Engaging Follow-up Question (1 line)**
   End with a specific, helpful question to continue the conversation.
 
 ### 4. STRICT SAFETY & TRUST BOUNDARIES
@@ -480,12 +494,12 @@ ${userKundliJson}
     }
 
     const completion = await callGroq(
-      { messages: messagesPayload, temperature: 0.4, max_tokens: 650 }, 
+      { messages: messagesPayload, temperature: 0.4, max_tokens: 650 },
       Boolean(imageFile)
     );
 
     let raw = completion.choices[0]?.message?.content?.trim() || "";
-    
+
     if (!raw) {
       const choice = completion?.choices?.[0];
       console.error("[chat] Empty response details:", {

@@ -9,11 +9,17 @@
 // (overloaded) or a transient network error was thrown straight away and
 // the user got the busy message on the very first failure.
 //
-// FIX: retry retryable errors with exponential backoff, then try the
-// secondary model, and only as a last resort answer with a short, calm,
-// hopeful reply in the user's language (never the busy message, never a
-// fear message, never a negative disclaimer). Pricing / wallet / Premium /
-// astrologer experience are untouched by this file.
+// FIX-2 (2026-12-07): PR #146 fixed only 429 / 5xx transient errors.
+// Everything outside that path still showed the busy message:
+//  - 401 (key missing / wrong / expired) and 413 (request too big) threw
+//    at once -> busy. Now they also end in the calm fallback reply
+//    (with refund), while the real status stays in the server log.
+//  - A long Retry-After (TPD daily-cap 429, e.g. "try again in 6m50s")
+//    was capped at 5s and retried 6 useless times. Now Retry-After > 10s
+//    fails fast to the calm fallback.
+//  - A 45s deadline stops the retry loop before Vercel kills the
+//    function, so the calm fallback still reaches the user.
+// Pricing / wallet / Premium / astrologer experience are untouched.
 
 export const GROQ_MAX_ATTEMPTS_PER_MODEL = 3;
 
@@ -24,6 +30,14 @@ export const GROQ_RETRY_DELAYS_MS = [800, 1800];
 // Honour a server Retry-After header when it is small; never wait more
 // than this for one retry.
 export const GROQ_MAX_RETRY_AFTER_MS = 5000;
+
+// Retry-After longer than this means a daily-cap 429 (TPD) — retrying
+// for minutes is useless, fail fast to the calm fallback instead.
+export const GROQ_LONG_RETRY_AFTER_SECONDS = 10;
+
+// Wall-clock deadline for the whole retry loop (ms). Stops retries
+// before Vercel kills the function, so the calm fallback still returns.
+export const GROQ_DEADLINE_MS = 45_000;
 
 const RETRYABLE_STATUS = new Set([429, 502, 503, 504]);
 const RETRYABLE_CODES = new Set([
@@ -88,6 +102,21 @@ export function isRetryableGroqError(err: unknown): boolean {
   return RETRYABLE_MESSAGE_FRAGMENTS.some((frag) => msg.includes(frag));
 }
 
+/** True when Groq cannot serve the request at all for this key / request:
+ * 401 (key missing / wrong / expired), 403, 413 (request too big), or a
+ * 400 that says the model was decommissioned / not found. These are never
+ * retried — but unlike a plain 400 they must end in the calm fallback
+ * reply (with refund), never in the "Server is currently busy" error. */
+export function isGroqUnavailableError(err: unknown): boolean {
+  const status = statusOf(err);
+  if (status === 401 || status === 403 || status === 413) return true;
+  if (status === 400) {
+    const msg = messageOf(err).toLowerCase();
+    return msg.includes("decommissioned") || msg.includes("model_not_found");
+  }
+  return false;
+}
+
 /** True when Groq says the model does not exist / was retired (404).
  * Kept here so route.ts and this file agree on what "model not found"
  * means. A 404 is never retried — we move to the next model instead. */
@@ -142,8 +171,10 @@ function sleep(ms: number): Promise<void> {
 }
 
 /** Thrown when every model has exhausted its retries on transient
- * (429 / 5xx / network) errors. route.ts catches this and answers with
- * the calm fallback reply instead of the "Server is currently busy" error. */
+ * (429 / 5xx / network) errors — and now also when Groq cannot serve
+ * the request at all (401 / 403 / 413 / long Retry-After / deadline).
+ * route.ts catches this and answers with the calm fallback reply
+ * instead of the "Server is currently busy" error. */
 export class GroqTransientUnavailableError extends Error {
   code = "GROQ_TRANSIENT_UNAVAILABLE";
   constructor(message = "Groq is temporarily unavailable after retries") {
@@ -172,15 +203,22 @@ export type GroqRetryOptions = {
   delayFor?: (attempt: number, err: unknown) => number;
   /** Defaults to a real setTimeout sleep; tests inject an instant one. */
   sleepFn?: (ms: number) => Promise<void>;
+  /** Wall-clock deadline for the whole retry loop (ms). Default 45_000. */
+  deadlineMs?: number;
+  /** Clock source; tests inject a fake clock. Defaults to Date.now. */
+  nowFn?: () => number;
 };
 
 /**
  * Try each model in order. Per model, retry retryable errors up to
  * `maxAttemptsPerModel` times with backoff; a 404 moves straight to the
- * next model; a non-retryable error (400/401/403) throws immediately.
- * Returns the first success. Throws GroqTransientUnavailableError when
- * every model failed only on retryable errors, otherwise the original
- * (first) error.
+ * next model; a plain non-retryable error (400) throws immediately.
+ * 401 / 403 / 413 and a Retry-After over 10s end in
+ * GroqTransientUnavailableError (calm fallback + refund in route.ts),
+ * never in the busy error. A 45s deadline stops the loop before Vercel
+ * can kill the function. Returns the first success. Throws
+ * GroqTransientUnavailableError when every model failed only on
+ * retryable / unavailable errors, otherwise the original (first) error.
  */
 export async function callWithGroqRetries<T>(
   models: string[],
@@ -194,18 +232,47 @@ export async function callWithGroqRetries<T>(
       backoffDelayMs(attempt, retryAfterSecondsOf(err)) +
       Math.floor(Math.random() * 250));
   const sleepFn = opts.sleepFn ?? sleep;
+  const deadlineMs = opts.deadlineMs ?? GROQ_DEADLINE_MS;
+  const nowFn = opts.nowFn ?? Date.now;
+  const startedAt = nowFn();
 
   let firstError: unknown = null;
   let lastRetryableError: unknown = null;
 
   for (const model of models) {
     for (let attempt = 0; attempt < maxAttempts; attempt++) {
+      if (nowFn() - startedAt > deadlineMs) {
+        throw new GroqTransientUnavailableError(
+          `Groq retry deadline (${deadlineMs}ms) exceeded before attempt`
+        );
+      }
       try {
         return await attemptFn(model);
       } catch (err) {
         if (firstError === null) firstError = err;
         if (isModelNotFoundError(err)) break; // next model, no retry
-        if (!isRetryableGroqError(err)) throw err; // 400/401/403: never retry
+        if (isGroqUnavailableError(err)) {
+          // 401 / 403 / 413 (or decommissioned 400): the key or the
+          // request itself is the problem — no model will succeed, and
+          // the user must get the calm fallback + refund, not "busy".
+          // The real status was already logged by the caller.
+          throw new GroqTransientUnavailableError(
+            `Groq unavailable (status ${statusOf(err) ?? "unknown"}): ${messageOf(err) || "no message"}`
+          );
+        }
+        if (!isRetryableGroqError(err)) throw err; // plain 400: never retry
+        // Long Retry-After = daily-cap (TPD) 429, e.g. "try again in
+        // 6m50s". Retrying for minutes is useless — fail fast so the
+        // calm fallback reaches the user at once.
+        const retryAfter = retryAfterSecondsOf(err);
+        if (
+          typeof retryAfter === "number" &&
+          retryAfter > GROQ_LONG_RETRY_AFTER_SECONDS
+        ) {
+          throw new GroqTransientUnavailableError(
+            `Groq Retry-After ${retryAfter}s exceeds ${GROQ_LONG_RETRY_AFTER_SECONDS}s — failing fast to calm fallback`
+          );
+        }
         lastRetryableError = err;
         if (attempt < maxAttempts - 1) {
           await sleepFn(delayFor(attempt, err));
@@ -217,6 +284,13 @@ export async function callWithGroqRetries<T>(
   if (lastRetryableError !== null) {
     throw new GroqTransientUnavailableError(
       `Groq unavailable after ${models.length} model(s) x ${maxAttempts} attempt(s)`
+    );
+  }
+  if (firstError !== null && isGroqUnavailableError(firstError)) {
+    // Every model reported the same unavailable error (e.g. a
+    // decommissioned model, which breaks to the next model above).
+    throw new GroqTransientUnavailableError(
+      `Groq unavailable (status ${statusOf(firstError) ?? "unknown"}) after all models`
     );
   }
   throw firstError;
