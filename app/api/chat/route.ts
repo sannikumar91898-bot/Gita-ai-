@@ -13,6 +13,14 @@ import { getKnowledgeAnswerText } from "@/lib/knowledge-base";
 // (lib/chat-language.ts) — the astrologer replies in that language.
 import { detectChatLanguage } from "@/lib/chat-language";
 import { logFunnelEvent } from "@/lib/analytics-log";
+// Groq 429/503 retry + calm fallback reply (SANNI 2026-12-06:
+// "Server is currently busy" fix — see lib/groq-retry.ts).
+import {
+  callWithGroqRetries,
+  getGroqFallbackReply,
+  GroqTransientUnavailableError,
+  parseFallbackModels,
+} from "@/lib/groq-retry";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -26,8 +34,14 @@ const GROQ_API_KEY = process.env.GROQ_API_KEY;
 const GROQ_TEXT_MODEL = process.env.GROQ_TEXT_MODEL || "openai/gpt-oss-120b";
 const GROQ_VISION_MODEL = process.env.GROQ_VISION_MODEL || "qwen/qwen3.8-27b";
 
-const TEXT_MODEL_FALLBACKS = ["openai/gpt-oss-20b"];
-const VISION_MODEL_FALLBACKS: string[] = []; 
+const TEXT_MODEL_FALLBACKS = parseFallbackModels(
+  process.env.GROQ_TEXT_FALLBACK_MODELS,
+  ["openai/gpt-oss-20b"]
+);
+const VISION_MODEL_FALLBACKS: string[] = parseFallbackModels(
+  process.env.GROQ_VISION_FALLBACK_MODELS,
+  []
+);
 
 if (!GROQ_API_KEY && process.env.NODE_ENV === "production") {
   console.error("[FATAL] GROQ_API_KEY is missing in Render Environment Variables!");
@@ -37,7 +51,10 @@ const openai = new OpenAI({
   baseURL: "https://api.groq.com/openai/v1",
   apiKey: GROQ_API_KEY || "missing-key", 
   timeout: 60_000,
-  maxRetries: 1,
+  // Retries are owned by callWithGroqRetries (lib/groq-retry.ts) so that
+  // attempts, backoff and Retry-After handling are explicit and bounded.
+  // The SDK must not retry on its own underneath that logic.
+  maxRetries: 0,
 });
 
 const COST_PER_MESSAGE_PAISE = 200;
@@ -151,14 +168,17 @@ function extractRemedy(response: string) {
 
 /* -------------------------------------------------------------------------- */
 /*                 🔥 GROQ CALL WITH SMART FALLBACK                           */
+/*                                                                            */
+/* Retry behaviour (SANNI 2026-12-06, "Server is currently busy" fix):      */
+/* - 429 / 5xx / transient network errors: retry the SAME model up to 3     */
+/*   times with exponential backoff (800ms, 1800ms, honours Retry-After).   */
+/* - Then try the fallback model(s) the same way.                            */
+/* - 404 (model not found): skip retries, go straight to the next model.    */
+/* - 400 / 401 / 403: throw at once — retrying can never help.               */
+/* - If every model is still down on transient errors,                       */
+/*   GroqTransientUnavailableError is thrown; POST answers with the calm    */
+/*   fallback reply (lib/groq-retry.ts) instead of the busy error.           */
 /* -------------------------------------------------------------------------- */
-
-function isModelNotFoundError(err: any): boolean {
-  if (!err) return false;
-  if (err.status === 404) return true;
-  const msg = String(err?.message || "").toLowerCase();
-  return msg.includes("404") || msg.includes("not found") || msg.includes("does not exist") || msg.includes("decommissioned") || msg.includes("model_not_found") || msg.includes("no such model");
-}
 
 async function callGroq(
   payload: { messages: any[]; temperature: number; max_tokens: number },
@@ -181,25 +201,17 @@ async function callGroq(
     return req;
   };
 
-  try {
-    return await openai.chat.completions.create(buildRequest(primary));
-  } catch (err: any) {
-    console.error(`[chat] Primary model ${primary} failed:`, err?.status, err?.message);
-
-    if (!isModelNotFoundError(err)) {
-      throw err;
-    }
-
-    for (const fb of fallbacks) {
+  return callWithGroqRetries(
+    [primary, ...fallbacks],
+    async (model: string) => {
       try {
-        console.log(`[chat] Trying fallback model: ${fb}`);
-        return await openai.chat.completions.create(buildRequest(fb));
-      } catch (fbErr: any) {
-        console.error(`[chat] Fallback ${fb} failed:`, fbErr?.status, fbErr?.message);
+        return await openai.chat.completions.create(buildRequest(model));
+      } catch (err: any) {
+        console.error(`[chat] Groq model ${model} failed:`, err?.status, err?.message);
+        throw err;
       }
     }
-    throw err;
-  }
+  );
 }
 
 /* -------------------------------------------------------------------------- */
@@ -246,6 +258,9 @@ export async function POST(request: Request) {
   let userId = "";
   let savedUserMsgId: string | null = null;
   let userLang = "en";
+  // Hoisted so the catch block can still save the calm fallback reply
+  // (Groq down after retries) into the right conversation.
+  let convId: string | null = null;
 
   try {
     // LOGIN-FIRST fix: a getUser() failure must be a 401, never a 500
@@ -318,7 +333,7 @@ export async function POST(request: Request) {
       }
     }
 
-    let convId = requestedConversationId;
+    convId = requestedConversationId;
     if (!convId) {
       const [newConv] = await db.insert(conversations).values({ userId, title: "New Chat", persona }).returning();
       convId = newConv.id;
@@ -479,7 +494,9 @@ ${userKundliJson}
         completion_tokens: completion?.usage?.completion_tokens,
         reasoning_tokens: completion?.usage?.completion_tokens_details?.reasoning_tokens,
       });
-      throw new Error("EMPTY_AI_RESPONSE");
+      // An empty Groq reply is a Groq-side failure, not a user error —
+      // answer with the calm fallback reply instead of "Server is busy".
+      throw new GroqTransientUnavailableError("EMPTY_AI_RESPONSE");
     }
 
     raw = raw.replace(/[\*\#]/g, "");
@@ -527,6 +544,51 @@ ${userKundliJson}
         console.error(`[chat.POST] refunded ${deductedType} for user ${userId} due to failure`);
       } catch (refundError) {
         console.error("[chat.POST] REFUND FAILED — manual intervention needed:", { userId, deductedType, refundError });
+      }
+    }
+
+    // Groq stayed down after all retries + the fallback model (429 / 503 /
+    // network, or an empty reply). Answer with the short, calm fallback
+    // reply in the user's language instead of "Server is currently busy".
+    // The free/wallet deduction was already refunded above, so this reply
+    // costs the user nothing. The user's message is kept (not deleted)
+    // because the fallback reply answers it.
+    if (
+      (error instanceof GroqTransientUnavailableError ||
+        error?.code === "GROQ_TRANSIENT_UNAVAILABLE") &&
+      convId &&
+      userId
+    ) {
+      try {
+        const fallbackText = getGroqFallbackReply(userLang);
+        const [fbRow] = await db
+          .insert(messages)
+          .values({ conversationId: convId, userId, role: "assistant", content: fallbackText })
+          .returning();
+        await db.update(conversations).set({ updatedAt: new Date() }).where(eq(conversations.id, convId));
+        const [freshUser] = await db
+          .select({ walletBalancePaise: users.walletBalancePaise, freeMessagesUsed: users.freeMessagesUsed })
+          .from(users)
+          .where(eq(users.id, userId))
+          .limit(1);
+        await logFunnelEvent("tool_complete", "chat");
+        return NextResponse.json({
+          success: true,
+          conversationId: convId,
+          userMessageId: savedUserMsgId,
+          message: { id: fbRow.id, role: "assistant", content: fallbackText },
+          remedy: null,
+          fallback: true,
+          balance: freshUser
+            ? {
+                walletBalancePaise: freshUser.walletBalancePaise,
+                freeMessagesUsed: freshUser.freeMessagesUsed,
+              }
+            : null,
+        });
+      } catch (fbErr) {
+        console.error("[chat.POST] fallback reply failed, falling back to AI_ERROR:", fbErr);
+        // Fall through to the normal error path below.
       }
     }
 
