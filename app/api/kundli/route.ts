@@ -18,6 +18,7 @@ import { recordWalletCharge } from "@/lib/wallet-ledger";
 import {
   SUPPORTED_LANGUAGES,
   type ChargeKind,
+  type InterpretationStatus,
   type SupportedLanguage,
   calculatedReport,
   chargeForKundli,
@@ -93,7 +94,7 @@ export async function GET(request: Request) {
   )
     ? (langParam as SupportedLanguage)
     : "en";
-  const interpretation =
+  let interpretation =
     stored && stored.lagna && birthRows[0]
       ? await getCachedInterpretation({
           dateOfBirth: birthRows[0].dob,
@@ -102,6 +103,28 @@ export async function GET(request: Request) {
           language,
         })
       : null;
+
+  // And if the cache is empty, the generation-time call must have
+  // failed once (quota / overload): regenerate from the saved chart
+  // instead of showing "not available" forever. No new Kundli, no
+  // charge — writeInterpretation never bills. The client retry button
+  // re-calls this GET for the same recovery without a reload.
+  let interpretationStatus: InterpretationStatus = interpretation
+    ? "ready"
+    : "empty";
+
+  if (!interpretation && stored && stored.lagna && birthRows[0]) {
+    const regenerated = await writeInterpretation({
+      name: birthRows[0].name,
+      dateOfBirth: birthRows[0].dob,
+      timeOfBirth: birthRows[0].birthTime,
+      placeOfBirth: birthRows[0].birthPlace,
+      chart: stored,
+      language,
+    });
+    interpretation = regenerated.text;
+    interpretationStatus = regenerated.status;
+  }
 
   return NextResponse.json(
     {
@@ -112,7 +135,7 @@ export async function GET(request: Request) {
           ? calculatedReport(birth?.name || "", stored, language)
           : null,
       interpretation,
-      interpretationStatus: interpretation ? "ready" : "empty",
+      interpretationStatus,
       freeLeft,
       freeTotal: FREE_GENERATIONS_PER_TOOL,
       pricePaise: TOOL_PRICE_PAISE.kundli,
