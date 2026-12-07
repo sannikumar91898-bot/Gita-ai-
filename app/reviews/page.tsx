@@ -11,7 +11,8 @@
 //     login-gated, one review per user per tool, AUTO-APPROVED on submit —
 //     no moderation wait, SANNI 2026-12-05).
 //   - This page does NOT touch the old persona reviews on astrologer
-//     profiles (/api/reviews) — those stay as they are.
+//     profiles (/api/reviews) — those are ALSO real-DB-rows-only now
+//     (issue #10: generated 1250-review pool deleted, 2026-12-06).
 //   - No pricing, no wallet, no AutoPay, no per-minute talk anywhere.
 "use client";
 

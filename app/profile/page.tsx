@@ -245,7 +245,7 @@ export default function ProfileDashboardPage() {
         <section>
           <h3 className={`text-[10px] font-bold uppercase tracking-widest mb-2 px-1 ${textMutedClass}`}>{t("followUs")}</h3>
           <div className="grid grid-cols-3 gap-3">
-            <a href="https://facebook.com/people/GitaTalk-AI-Astrologer-Free-Kundli/61596515702169/" target="_blank" rel="noopener noreferrer" className={`rounded-2xl p-4 flex flex-col items-center justify-center gap-2 border transition-colors ${cardClass} ${hoverClass}`}>
+            <a href="https://www.facebook.com/people/GitaTalk-AI-Astrologer-Free-Kundli/61596515702169/" target="_blank" rel="noopener noreferrer" className={`rounded-2xl p-4 flex flex-col items-center justify-center gap-2 border transition-colors ${cardClass} ${hoverClass}`}>
               <Facebook size={22} className="text-[#ff6b00]" />
               <span className={`text-[11px] font-semibold text-center ${textHighlightClass}`}>Facebook</span>
             </a>

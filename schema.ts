@@ -370,8 +370,9 @@ export const astrologerReviews = pgTable(
 // logged-in user feedback per tool — Kundli / Chat / Matching /
 // Palmistry / Face Reading / Daily / Panchang / Remedies.
 // This is SEPARATE from `astrologerReviews` above (persona-based
-// reviews shown on astrologer profiles, which include a generated
-// baseline pool) and from `db/seed-reviews.ts`. NOTHING is seeded
+// reviews shown on astrologer profiles, which are REAL approved DB
+// rows only — no generated pool, issue #10) and from the deleted
+// seed files. NOTHING is seeded
 // here: the page starts empty and only shows reviews real users
 // wrote. `isApproved` defaults to TRUE (AUTO-APPROVE, 2026-12-05,
 // SANNI) — a review is public the moment it is submitted. One review
