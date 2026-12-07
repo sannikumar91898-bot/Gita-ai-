@@ -9154,6 +9154,762 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     },
   },
+  {
+    slug: "rahu-mahadasha",
+    datePublished: "2026-12-07",
+    content: {
+      en: {
+      title: "Rahu Mahadasha (18 Years): Effects, Antardashas and Remedies",
+      description: "Rahu Mahadasha lasts 18 years and brings sudden rise, foreign links and restless ambition. Learn when it helps, when it tests you, the 9 antardashas, and simple, calm remedies.",
+      intro: [
+        "Rahu Mahadasha is the 18-year period of Rahu in the Vimshottari Dasha system. It comes after the 7-year Mars Mahadasha and is followed by the 16-year Jupiter Mahadasha. Rahu is not a physical planet — it is the Moon's north node, a shadow point. That is exactly why its period feels so unusual: Rahu borrows the results of the sign it sits in, the lord of that sign, and the planets joined with it.",
+        "People search for Rahu Mahadasha with one question in mind: is it good or bad? The honest answer from classical astrology is that it is neither by itself. The same 18 years that bring one person sudden fame, foreign travel and fast growth can bring another confusion, restlessness and wrong turns. The difference is placement — and the choices made during the period.",
+      ],
+      sections: [
+    {
+      heading: "What is Rahu Mahadasha?",
+      paragraphs: [
+        "Rahu Mahadasha is the 18-year period of Rahu in the Vimshottari Dasha system. It comes after the 7-year Mars Mahadasha and is followed by the 16-year Jupiter Mahadasha. Rahu is not a physical planet — it is the Moon's north node, a shadow point. That is exactly why its period feels so unusual: Rahu borrows the results of the sign it sits in, the lord of that sign, and the planets joined with it.",
+        "People search for Rahu Mahadasha with one question in mind: is it good or bad? The honest answer from classical astrology is that it is neither by itself. The same 18 years that bring one person sudden fame, foreign travel and fast growth can bring another confusion, restlessness and wrong turns. The difference is placement — and the choices made during the period.",
+      ],
+    },
+    {
+      heading: "When Rahu Mahadasha goes well",
+      paragraphs: [
+        "Rahu does well when it sits in the 3rd, 6th, 10th or 11th house from the ascendant, or in friendly signs such as Taurus, Gemini, Virgo or Aquarius, especially with benefic planets near it. In such charts the dasha often brings:",
+        "The key point is that Rahu rewards bold, honest effort. Shortcuts and secrecy are where it turns against the native.",
+      ],
+      bullets: [
+        "Career leaps: sudden promotion, a new field, recognition that arrives faster than expected. Technology, media, politics, research, aviation, import-export and foreign companies are fields Rahu favours.",
+        "Foreign links: travel abroad, work with foreign clients, or settlement far from home.",
+        "Money and fame: income can rise quickly, sometimes through unusual or unconventional sources.",
+        "Courage and ambition: the desire to do something big becomes stronger than the fear of doing it.",
+      ],
+    },
+    {
+      heading: "When it tests you",
+      paragraphs: [
+        "When Rahu is weak — in the 8th or 12th house, in its sign of fall, or joined with harsh planets — the same hunger shows its other face: confusion, anxiety, disturbed sleep, sudden losses from speculation, and trusting the wrong people. Health needs attention too, not with worry but with routine: regular sleep, less screen time, and staying away from intoxicants matter more in this period than in most others.",
+        "If this sounds like your last few years, do not panic. A dasha is a season, not a sentence. Every dasha has its turning points, and Rahu's own sequence contains some of its kindest phases.",
+      ],
+    },
+    {
+      heading: "The 9 antardashas of Rahu Mahadasha",
+      paragraphs: [
+        "The 18 years are not uniform. They move through nine sub-periods:",
+        "Knowing which antardasha you are in changes the reading completely. Rahu–Jupiter, for example, is often the calmest stretch of the whole period.",
+      ],
+      table: {
+        headers: ["Antardasha", "Length", "General tone"],
+        rows: [
+          ["Rahu – Rahu", "2 years 8 months", "New ambitions, unsettled start"],
+          ["Rahu – Jupiter", "2 years 5 months", "Steadier, protective, often a relief phase"],
+          ["Rahu – Saturn", "2 years 10 months", "Hard work and delays, solid results if Saturn is strong"],
+          ["Rahu – Mercury", "2 years 7 months", "Trade, technology, communication gains"],
+          ["Rahu – Ketu", "1 year", "Short, unsettled, keep life simple"],
+          ["Rahu – Venus", "3 years", "Desire, relationships, comfort and wealth"],
+          ["Rahu – Sun", "11 months", "Authority and reputation tested"],
+          ["Rahu – Moon", "1 year 6 months", "Emotional ups and downs, strong imagination"],
+          ["Rahu – Mars", "1 year", "Energy and drive, close the dasha with care"],
+        ],
+      },
+    },
+    {
+      heading: "Simple remedies that actually help",
+      paragraphs: [
+        "Remedies for Rahu work best when they are simple and regular:",
+      ],
+      bullets: [
+        "Worship Goddess Durga and recite the Durga Chalisa; the Rahu beej mantra is Om Bhraam Bhreem Bhraum Sah Rahave Namah.",
+        "Donate on Saturdays — black urad dal, blankets or coconut to those in need.",
+        "Keep your dealings clean. Avoid shortcuts, gambling, speculation on borrowed money, and anything you would not want spoken aloud.",
+        "Build a routine. Fixed sleep, morning light, and time away from screens calm Rahu's restless mind more than any single ritual.",
+        "Hessonite (gomed) strengthens Rahu, so wear it only after a full chart check — it is not right for every chart. An 8 Mukhi Rudraksha, ruled by Lord Ganesha, is the gentler traditional alternative many astrologers suggest for Rahu.",
+      ],
+    },
+    {
+      heading: "Which antardasha are you in? Start there",
+      paragraphs: [
+        "Most articles list all nine antardashas and leave you guessing. The practical step is the opposite: find your running antardasha first, then read only that row of the table. A Rahu–Jupiter year and a Rahu–Ketu year ask for completely different behaviour — one rewards steady growth, the other asks you to simplify and wait. Your Kundli shows the exact dates.",
+      ],
+    },
+    {
+      heading: "Your chart decides the details",
+      paragraphs: [
+        "Two people in Rahu Mahadasha can live completely different years. Your Lagna, Rahu's house and sign, its dispositor, and the planets with it decide whether this period brings a rise, a test, or both in turn. A general article can explain the pattern; only your own Kundli can tell you where you stand in it.",
+      ],
+    },
+      ],
+      faqs: [
+        {
+          q: "How long is Rahu Mahadasha?",
+          a: "18 years. It comes after the 7-year Mars Mahadasha and is followed by the 16-year Jupiter Mahadasha.",
+        },
+        {
+          q: "Is Rahu Mahadasha always bad?",
+          a: "No. Many people get their biggest worldly success in Rahu dasha, especially with Rahu in the 3rd, 6th, 10th or 11th house. Placement decides, not the planet's name.",
+        },
+        {
+          q: "Which antardasha is the hardest?",
+          a: "Rahu–Ketu and Rahu–Saturn are usually the heaviest, but both pass. Rahu–Jupiter, which comes second, is often the calmest stretch of the whole period.",
+        },
+        {
+          q: "Can Rahu Mahadasha be good for career?",
+          a: "Yes — technology, media, research, foreign work and unconventional fields are Rahu's natural ground, provided the chart supports it and the work is honest.",
+        },
+      ],
+      ctaTitle: "First Kundli FREE",
+      ctaText: "see your running Mahadasha and antardasha in your own chart, in your own language.",
+      relatedLinks: [
+        { href: "/blog/shani-mahadasha", label: "Shani Mahadasha — the 7.5-year period, explained calmly" },
+        { href: "/blog/how-to-read-your-kundli", label: "How to Read Your Kundli — a simple guide" },
+        { href: "/blog/free-ai-kundli-online", label: "Free AI Kundli — how to make your Kundli" },
+      ],
+    },
+      hi: {
+      title: "राहु महादशा (18 साल): प्रभाव, अंतर्दशाएँ और उपाय",
+      description: "राहु महादशा 18 साल की होती है — अचानक तरक्की, विदेश से जुड़ाव और बेचैन महत्वाकांक्षा लाती है। जानें कब यह मदद करती है, कब परखती है, 9 अंतर्दशाएँ और सरल, शांत उपाय।",
+      intro: [
+        "राहु महादशा विमशोत्तरी दशा पद्धति में राहु का 18 साल का समय है। यह 7 साल की मंगल महादशा के बाद आती है और इसके बाद 16 साल की गुरु महादशा आती है। राहु कोई ठोस ग्रह नहीं है — यह चंद्रमा का उत्तरी नोड, एक छाया बिंदु है। इसीलिए इसका समय इतना अनोखा लगता है: राहु उस राशि, उस राशि के स्वामी और साथ बैठे ग्रहों का फल देता है जिसमें वह बैठा हो।",
+        "लोग राहु महादशा को एक ही सवाल के साथ खोजते हैं: क्या यह अच्छी है या बुरी? शास्त्रीय ज्योतिष का ईमानदार जवाब है कि यह अपने आप में न अच्छी है, न बुरी। वही 18 साल एक व्यक्ति को अचानक प्रसिद्धि, विदेश यात्रा और तेज़ तरक्की दे सकते हैं, और दूसरे को भ्रम, बेचैनी और गलत मोड़। फर्क स्थान का है — और उस समय में लिए गए फैसलों का है।",
+      ],
+      sections: [
+    {
+      heading: "राहु महादशा क्या है?",
+      paragraphs: [
+        "राहु महादशा विमशोत्तरी दशा पद्धति में राहु का 18 साल का समय है। यह 7 साल की मंगल महादशा के बाद आती है और इसके बाद 16 साल की गुरु महादशा आती है। राहु कोई ठोस ग्रह नहीं है — यह चंद्रमा का उत्तरी नोड, एक छाया बिंदु है। इसीलिए इसका समय इतना अनोखा लगता है: राहु उस राशि, उस राशि के स्वामी और साथ बैठे ग्रहों का फल देता है जिसमें वह बैठा हो।",
+        "लोग राहु महादशा को एक ही सवाल के साथ खोजते हैं: क्या यह अच्छी है या बुरी? शास्त्रीय ज्योतिष का ईमानदार जवाब है कि यह अपने आप में न अच्छी है, न बुरी। वही 18 साल एक व्यक्ति को अचानक प्रसिद्धि, विदेश यात्रा और तेज़ तरक्की दे सकते हैं, और दूसरे को भ्रम, बेचैनी और गलत मोड़। फर्क स्थान का है — और उस समय में लिए गए फैसलों का है।",
+      ],
+    },
+    {
+      heading: "जब राहु महादशा अच्छी जाती है",
+      paragraphs: [
+        "जब राहु लग्न से तीसरे, छठे, दसवें या ग्यारहवें भाव में हो, या वृषभ, मिथुन, कन्या या कुंभ जैसी मित्र राशियों में शुभ ग्रहों के साथ हो, तो दशा अक्सर यह देती है:",
+        "मुख्य बात यह है कि राहु ईमानदार और साहसी मेहनत को फल देता है। शॉर्टकट और छिपाव वहीं है जहाँ वह खिलाफ हो जाता है।",
+      ],
+      bullets: [
+        "करियर में छलांग: अचानक प्रमोशन, नया क्षेत्र, उम्मीद से तेज़ पहचान। तकनीक, मीडिया, राजनीति, शोध, विमानन, आयात-निर्यात और विदेशी कंपनियाँ राहु के प्रिय क्षेत्र हैं।",
+        "विदेश से जुड़ाव: विदेश यात्रा, विदेशी ग्राहकों के साथ काम, या घर से दूर बसना।",
+        "धन और प्रसिद्धि: आय तेज़ी से बढ़ सकती है, कभी-कभी अनोखे या असामान्य स्रोतों से।",
+        "साहस और महत्वाकांक्षा: कुछ बड़ा करने की इच्छा, करने के डर से बड़ी हो जाती है।",
+      ],
+    },
+    {
+      heading: "जब यह परखती है",
+      paragraphs: [
+        "जब राहु कमज़ोर हो — आठवें या बारहवें भाव में, नीच राशि में, या कठोर ग्रहों के साथ — तो वही भूख अपना दूसरा चेहरा दिखाती है: भ्रम, चिंता, नींद में खलल, सट्टे से अचानक नुकसान, और गलत लोगों पर भरोसा। स्वास्थ्य पर भी ध्यान देना चाहिए — चिंता से नहीं, दिनचर्या से: नियमित नींद, कम स्क्रीन समय, और नशे से दूरी इस समय में सबसे ज़्यादा मायने रखती है।",
+        "अगर पिछले कुछ साल ऐसे ही लगे हों, तो घबराएँ नहीं। दशा एक मौसम है, सज़ा नहीं। हर दशा के अपने मोड़ होते हैं, और राहु की अपनी श्रृंखला में ही कुछ सबसे दयालु चरण आते हैं।",
+      ],
+    },
+    {
+      heading: "राहु महादशा की 9 अंतर्दशाएँ",
+      paragraphs: [
+        "18 साल एक जैसे नहीं होते। वे नौ उप-अवधियों से गुज़रते हैं:",
+        "यह जानना कि आप किस अंतर्दशा में हैं, पूरी पढ़ाई बदल देता है। राहु–गुरु, उदाहरण के लिए, अक्सर पूरे समय का सबसे शांत चरण होता है।",
+      ],
+      table: {
+        headers: ["अंतर्दशा", "अवधि", "सामान्य स्वभाव"],
+        rows: [
+          ["राहु – राहु", "2 साल 8 महीने", "नई महत्वाकांक्षाएँ, अस्थिर शुरुआत"],
+          ["राहु – गुरु", "2 साल 5 महीने", "स्थिर, रक्षक, अक्सर राहत का चरण"],
+          ["राहु – शनि", "2 साल 10 महीने", "कड़ी मेहनत और देरी, शनि मज़बूत हो तो ठोस परिणाम"],
+          ["राहु – बुध", "2 साल 7 महीने", "व्यापार, तकनीक, संवाद में लाभ"],
+          ["राहु – केतु", "1 साल", "छोटी, अस्थिर, जीवन सरल रखें"],
+          ["राहु – शुक्र", "3 साल", "इच्छा, रिश्ते, सुख और धन"],
+          ["राहु – सूर्य", "11 महीने", "अधिकार और प्रतिष्ठा की परीक्षा"],
+          ["राहु – चंद्र", "1 साल 6 महीने", "भावनात्मक उतार-चढ़ाव, तेज़ कल्पना"],
+          ["राहु – मंगल", "1 साल", "ऊर्जा और जोश, दशा का समापन सावधानी से"],
+        ],
+      },
+    },
+    {
+      heading: "सरल उपाय जो सच में मदद करते हैं",
+      paragraphs: [
+        "राहु के उपाय सबसे अच्छे तब काम करते हैं जब वे सरल और नियमित हों:",
+      ],
+      bullets: [
+        "देवी दुर्गा की पूजा करें और दुर्गा चालीसा पढ़ें; राहु बीज मंत्र है ॐ भ्रां भ्रीं भ्रौं सः राहवे नमः।",
+        "शनिवार को दान करें — काले उड़द, कंबल या नारियल ज़रूरतमंदों को।",
+        "लेन-देन साफ रखें। शॉर्टकट, जुआ, उधार के पैसे से सट्टा, और वह सब कुछ जिससे बचना चाहिए जिससे आप ज़ोर से नहीं कहना चाहेंगे।",
+        "दिनचर्या बनाएँ। तय नींद, सुबह की रोशनी और स्क्रीन से दूर समय राहु के बेचैन मन को किसी भी एक अनुष्ठान से ज़्यादा शांत करता है।",
+        "गोमेद (हेसोनाइट) राहु को मज़बूत करता है, इसलिए इसे पूरी कुंडली जाँच के बाद ही पहनें — यह हर कुंडली के लिए सही नहीं है। 8 मुखी रुद्राक्ष, जो भगवान गणेश से जुड़ा है, राहु के लिए हल्का और पारंपरिक विकल्प है।",
+      ],
+    },
+    {
+      heading: "आप किस अंतर्दशा में हैं? वहीं से शुरू करें",
+      paragraphs: [
+        "ज़्यादातर लेख नौ अंतर्दशाएँ सूचीबद्ध करके आपको अनुमान लगाने के लिए छोड़ देते हैं। व्यावहारिक तरीका उल्टा है: पहले अपनी चल रही अंतर्दशा जानें, फिर तालिका की सिर्फ वही पंक्ति पढ़ें। राहु–गुरु का साल और राहु–केतु का साल बिल्कुल अलग व्यवहार माँगते हैं — एक स्थिर तरक्की का इनाम देता है, दूसरा सरल रहने और इंतज़ार करने को कहता है। आपकी कुंडली सटीक तारीखें बताती है।",
+      ],
+    },
+    {
+      heading: "आपकी कुंडली ही विवरण तय करती है",
+      paragraphs: [
+        "राहु महादशा में दो लोग बिल्कुल अलग साल जी सकते हैं। आपका लग्न, राहु का भाव और राशि, उसका स्वामी और साथ बैठे ग्रह तय करते हैं कि यह समय तरक्की लाएगा, परीक्षा लाएगा, या बारी-बारी से दोनों। एक सामान्य लेख पैटर्न समझा सकता है; सिर्फ आपकी अपनी कुंडली बता सकती है कि आप उसमें कहाँ खड़े हैं।",
+      ],
+    },
+      ],
+      faqs: [
+        {
+          q: "राहु महादशा कितने साल की होती है?",
+          a: "18 साल। यह 7 साल की मंगल महादशा के बाद आती है और इसके बाद 16 साल की गुरु महादशा आती है।",
+        },
+        {
+          q: "क्या राहु महादशा हमेशा बुरी होती है?",
+          a: "नहीं। बहुत से लोग अपनी सबसे बड़ी सांसारिक सफलता राहु दशा में पाते हैं, खासकर जब राहु तीसरे, छठे, दसवें या ग्यारहवें भाव में हो। स्थान तय करता है, ग्रह का नाम नहीं।",
+        },
+        {
+          q: "सबसे कठिन अंतर्दशा कौन सी है?",
+          a: "राहु–केतु और राहु–शनि आमतौर पर सबसे भारी होती हैं, लेकिन दोनों बीत जाती हैं। दूसरी आने वाली राहु–गुरु अक्सर पूरे समय का सबसे शांत चरण होता है।",
+        },
+        {
+          q: "क्या राहु महादशा करियर के लिए अच्छी हो सकती है?",
+          a: "हाँ — तकनीक, मीडिया, शोध, विदेशी काम और असामान्य क्षेत्र राहु की स्वाभाविक भूमि हैं, बशर्ते कुंडली साथ दे और काम ईमानदार हो।",
+        },
+      ],
+      ctaTitle: "पहली कुंडली FREE",
+      ctaText: "अपनी चल रही महादशा और अंतर्दशा अपनी कुंडली में देखें, अपनी भाषा में।",
+      relatedLinks: [
+        { href: "/blog/shani-mahadasha", label: "शनि महादशा — साढ़े सात साल का समय, शांत तरीके से समझें" },
+        { href: "/blog/how-to-read-your-kundli", label: "कुंडली कैसे पढ़ें — एक सरल गाइड" },
+        { href: "/blog/free-ai-kundli-online", label: "फ्री AI कुंडली — अपनी कुंडली कैसे बनाएं" },
+      ],
+    },
+    },
+  },
+  {
+    slug: "grahan-2027",
+    datePublished: "2026-12-07",
+    content: {
+      en: {
+      title: "Grahan 2027: Eclipse Dates in India, Timings and Sutak Rules",
+      description: "2027 has five eclipses, but only one is clearly seen from India — the total solar eclipse of 2 August 2027. Dates, city timings and sutak rules, explained calmly.",
+      intro: [
+        "2027 has five eclipses — two solar and three lunar. Only one of them is a clear event for India: the total solar eclipse of Monday, 2 August 2027, seen across India as a partial eclipse in the late afternoon. The other four are either not visible from India or so faint that most people will not notice them.",
+      ],
+      sections: [
+    {
+      heading: "The short answer",
+      paragraphs: [
+        "2027 has five eclipses — two solar and three lunar. Only one of them is a clear event for India: the total solar eclipse of Monday, 2 August 2027, seen across India as a partial eclipse in the late afternoon. The other four are either not visible from India or so faint that most people will not notice them.",
+      ],
+    },
+    {
+      heading: "All five eclipses of 2027 at a glance",
+      paragraphs: [
+      ],
+      table: {
+        headers: ["Date", "Eclipse", "Seen from India?", "Sutak in India?"],
+        rows: [
+          ["Sat, 6 Feb 2027", "Annular solar eclipse (Surya Grahan), Mauni Amavasya", "No — night in India", "No"],
+          ["Sun, 21 Feb 2027", "Penumbral lunar eclipse (Chandra Grahan)", "Yes, but very faint (2:42–6:43 am IST)", "No"],
+          ["Sun, 18 Jul 2027", "Penumbral lunar eclipse, Guru Purnima night", "Barely — only 21 minutes, very faint", "No"],
+          ["Mon, 2 Aug 2027", "Total solar eclipse (Surya Grahan), partial in India", "Yes, everywhere in India", "Yes"],
+          ["Tue, 17 Aug 2027", "Penumbral lunar eclipse, Raksha Bandhan", "No — daytime in India", "No"],
+        ],
+      },
+    },
+    {
+      heading: "2 August 2027: the eclipse India will actually see",
+      paragraphs: [
+        "Globally this is a total solar eclipse with one of the longest totalities in decades — over six minutes in Egypt. India sits outside the path of totality, so here it is a partial eclipse: the Moon takes a bite out of the Sun in the late afternoon, and the Sun sets before the eclipse ends everywhere in India.",
+        "City timings (IST, approximate — check your city's Panchang nearer the date):",
+        "The south sees a deeper eclipse than the north, so Kochi and Bengaluru will notice it far more than Delhi.",
+      ],
+      table: {
+        headers: ["City", "Begins", "Maximum", "Ends", "Sun covered"],
+        rows: [
+          ["Delhi", "3:53 pm", "4:29 pm", "5:02 pm", "about 8%"],
+          ["Mumbai", "3:47 pm", "4:41 pm", "5:31 pm", "about 32%"],
+          ["Bengaluru", "3:58 pm", "4:53 pm", "5:43 pm", "about 39%"],
+          ["Chennai", "4:02 pm", "4:54 pm", "5:41 pm", "about 34%"],
+          ["Kochi", "3:58 pm", "4:56 pm", "5:49 pm", "about 50%"],
+        ],
+      },
+    },
+    {
+      heading: "Sutak: the rule most people get wrong",
+      paragraphs: [
+        "Sutak is traditionally observed only where the eclipse is actually visible. That is why, in 2027, sutak applies in India only for 2 August — from about 12 hours before the eclipse begins in your city (roughly 3:45 am) until the eclipse ends locally.",
+        "The three lunar eclipses of 2027 are all penumbral, and the tradition most Panchangs follow does not keep sutak for a penumbral eclipse. The 6 February and 17 August eclipses are not visible from India at all. So if you hear sutak timings quoted for every eclipse of 2027, they are not meant for India.",
+        "During sutak, tradition suggests avoiding starting new work, keeping food covered, and spending the time in prayer, mantra or quiet reflection. Pregnant women are traditionally advised extra care and rest — as a matter of calm and comfort, not fear. There is no medical evidence that an eclipse harms a pregnancy, so follow your doctor's advice on food, rest and medicines. For children, the old and the sick, tradition counts sutak from 3 hours before the eclipse instead of 12.",
+      ],
+    },
+    {
+      heading: "How to watch the 2 August eclipse safely",
+      paragraphs: [
+        "Never look at the Sun directly, even during a partial eclipse. Use certified eclipse glasses, a pinhole projector, or watch a live broadcast. Sunglasses, smoked glass and phone cameras pointed at the Sun are not safe.",
+      ],
+    },
+    {
+      heading: "What does the eclipse mean for your rashi?",
+      paragraphs: [
+        "An eclipse falls in one sign — on 2 August 2027 the Sun is in Cancer (Karka), Pushya nakshatra — and its effect is read from your own chart, not from the eclipse alone. The same eclipse can be a quiet day for one person and a turning point for another. If you want to know what it touches in your chart, check your Kundli rather than guessing from your Sun sign.",
+      ],
+    },
+      ],
+      faqs: [
+        {
+          q: "How many grahan are there in 2027?",
+          a: "Five — two solar and three lunar. Only the total solar eclipse of 2 August is clearly visible from India.",
+        },
+        {
+          q: "Is there sutak for every eclipse in 2027?",
+          a: "No. In India, sutak applies only for 2 August 2027, because it is the only eclipse clearly visible here. The three lunar eclipses are penumbral, and penumbral eclipses traditionally carry no sutak.",
+        },
+        {
+          q: "Can pregnant women go out during the 2 August eclipse?",
+          a: "Tradition advises rest indoors during the eclipse, but there is no medical evidence of harm. Follow your doctor's advice — calm and rest matter more than fear.",
+        },
+        {
+          q: "When is the next eclipse India will see after 2027?",
+          a: "Check the Panchang for the next year — eclipse dates move every year, and this article will be updated as new dates are confirmed.",
+        },
+      ],
+      ctaTitle: "First Kundli FREE",
+      ctaText: "see which house the 2 August eclipse falls in for you.",
+      relatedLinks: [
+        { href: "/blog/grahan-2026", label: "Grahan 2026 — eclipses in simple words" },
+        { href: "/blog/daily-panchang", label: "Daily Panchang — tithi, nakshatra and muhurat" },
+        { href: "/blog/free-ai-kundli-online", label: "Free AI Kundli — how to make your Kundli" },
+      ],
+    },
+      hi: {
+      title: "ग्रहण 2027: भारत में तारीखें, समय और सूतक के नियम",
+      description: "2027 में पाँच ग्रहण हैं, लेकिन भारत से साफ सिर्फ एक दिखेगा — 2 अगस्त 2027 का पूर्ण सूर्य ग्रहण। तारीखें, शहरवार समय और सूतक के नियम, शांति से समझाए गए।",
+      intro: [
+        "2027 में पाँच ग्रहण हैं — दो सूर्य और तीन चंद्र। इनमें से सिर्फ एक भारत के लिए साफ घटना है: सोमवार, 2 अगस्त 2027 का पूर्ण सूर्य ग्रहण, जो भारत भर में दोपहर बाद आंशिक ग्रहण के रूप में दिखेगा। बाकी चार या तो भारत से दिखेंगे ही नहीं, या इतने हल्के होंगे कि ज़्यादातर लोग उन्हें देख ही नहीं पाएँगे।",
+      ],
+      sections: [
+    {
+      heading: "संक्षिप्त उत्तर",
+      paragraphs: [
+        "2027 में पाँच ग्रहण हैं — दो सूर्य और तीन चंद्र। इनमें से सिर्फ एक भारत के लिए साफ घटना है: सोमवार, 2 अगस्त 2027 का पूर्ण सूर्य ग्रहण, जो भारत भर में दोपहर बाद आंशिक ग्रहण के रूप में दिखेगा। बाकी चार या तो भारत से दिखेंगे ही नहीं, या इतने हल्के होंगे कि ज़्यादातर लोग उन्हें देख ही नहीं पाएँगे।",
+      ],
+    },
+    {
+      heading: "2027 के पाँचों ग्रहण एक नज़र में",
+      paragraphs: [
+      ],
+      table: {
+        headers: ["तारीख", "ग्रहण", "भारत से दिखेगा?", "भारत में सूतक?"],
+        rows: [
+          ["शनि, 6 फरवरी 2027", "वलयाकार सूर्य ग्रहण, मौनी अमावस्या", "नहीं — भारत में रात है", "नहीं"],
+          ["रवि, 21 फरवरी 2027", "उपच्छाया चंद्र ग्रहण", "हाँ, लेकिन बहुत हल्का (सुबह 2:42–6:43)", "नहीं"],
+          ["रवि, 18 जुलाई 2027", "उपच्छाया चंद्र ग्रहण, गुरु पूर्णिमा की रात", "मुश्किल से — सिर्फ 21 मिनट, बहुत हल्का", "नहीं"],
+          ["सोम, 2 अगस्त 2027", "पूर्ण सूर्य ग्रहण, भारत में आंशिक", "हाँ, पूरे भारत में", "हाँ"],
+          ["मंगल, 17 अगस्त 2027", "उपच्छाया चंद्र ग्रहण, रक्षाबंधन", "नहीं — भारत में दिन है", "नहीं"],
+        ],
+      },
+    },
+    {
+      heading: "2 अगस्त 2027: वह ग्रहण जो भारत सच में देखेगा",
+      paragraphs: [
+        "दुनिया भर में यह पूर्ण सूर्य ग्रहण है, जिसकी पूर्णता दशकों में सबसे लंबी में से एक है — मिस्र में छह मिनट से ज़्यादा। भारत पूर्णता के रास्ते से बाहर है, इसलिए यहाँ यह आंशिक ग्रहण होगा: दोपहर बाद चंद्रमा सूर्य का एक हिस्सा ढक लेगा, और भारत में हर जगह सूर्यास्त से पहले ग्रहण खत्म हो जाएगा।",
+        "शहरवार समय (भारतीय समय, अनुमानित — तारीख नज़दीक आने पर अपने शहर का पंचांग देखें):",
+        "दक्षिण में ग्रहण उत्तर से ज़्यादा गहरा दिखेगा, इसलिए कोच्चि और बेंगलुरु में यह दिल्ली से कहीं ज़्यादा नज़र आएगा।",
+      ],
+      table: {
+        headers: ["शहर", "शुरू", "सबसे ज़्यादा", "खत्म", "सूर्य कितना ढका"],
+        rows: [
+          ["दिल्ली", "दोपहर 3:53", "शाम 4:29", "शाम 5:02", "लगभग 8%"],
+          ["मुंबई", "दोपहर 3:47", "शाम 4:41", "शाम 5:31", "लगभग 32%"],
+          ["बेंगलुरु", "दोपहर 3:58", "शाम 4:53", "शाम 5:43", "लगभग 39%"],
+          ["चेन्नई", "दोपहर 4:02", "शाम 4:54", "शाम 5:41", "लगभग 34%"],
+          ["कोच्चि", "दोपहर 3:58", "शाम 4:56", "शाम 5:49", "लगभग 50%"],
+        ],
+      },
+    },
+    {
+      heading: "सूतक: वह नियम जो ज़्यादातर लोग गलत समझते हैं",
+      paragraphs: [
+        "सूतक परंपरागत रूप से सिर्फ वहीं माना जाता है जहाँ ग्रहण सच में दिखता है। इसीलिए 2027 में भारत में सूतक सिर्फ 2 अगस्त के लिए लागू होता है — आपके शहर में ग्रहण शुरू होने से लगभग 12 घंटे पहले (लगभग सुबह 3:45) से लेकर ग्रहण खत्म होने तक।",
+        "2027 के तीनों चंद्र ग्रहण उपच्छाया हैं, और ज़्यादातर पंचांगों की परंपरा उपच्छाया ग्रहण के लिए सूतक नहीं मानती। 6 फरवरी और 17 अगस्त के ग्रहण भारत से दिखते ही नहीं। इसलिए अगर आप सुनें कि 2027 के हर ग्रहण का सूतक समय बताया जा रहा है, तो वह भारत के लिए नहीं है।",
+        "सूतक के दौरान परंपरा नए काम शुरू करने से बचने, खाना ढककर रखने और प्रार्थना, मंत्र या शांत चिंतन में समय बिताने का सुझाव देती है। गर्भवती महिलाओं को परंपरागत रूप से अतिरिक्त सावधानी और आराम की सलाह दी जाती है — डर की बात नहीं, शांति और आराम की बात है। इस बात का कोई चिकित्सीय प्रमाण नहीं है कि ग्रहण गर्भावस्था को नुकसान पहुँचाता है, इसलिए खाने, आराम और दवाओं के बारे में अपने डॉक्टर की सलाह मानें। बच्चों, बुज़ुर्गों और बीमार लोगों के लिए परंपरा सूतक ग्रहण से 12 घंटे की बजाय 3 घंटे पहले से मानती है।",
+      ],
+    },
+    {
+      heading: "2 अगस्त का ग्रहण सुरक्षित तरीके से कैसे देखें",
+      paragraphs: [
+        "आंशिक ग्रहण के दौरान भी सूर्य को सीधे कभी न देखें। प्रमाणित ग्रहण चश्मा, पिनहोल प्रोजेक्टर इस्तेमाल करें, या लाइव प्रसारण देखें। धूप का चश्मा, धुएँ वाला काँच और सूर्य की तरफ किया हुआ फोन कैमरा सुरक्षित नहीं हैं।",
+      ],
+    },
+    {
+      heading: "आपकी राशि के लिए इस ग्रहण का क्या मतलब है?",
+      paragraphs: [
+        "ग्रहण एक राशि में पड़ता है — 2 अगस्त 2027 को सूर्य कर्क राशि, पुष्य नक्षत्र में है — और इसका असर आपकी अपनी कुंडली से पढ़ा जाता है, सिर्फ ग्रहण से नहीं। वही ग्रहण एक व्यक्ति के लिए शांत दिन हो सकता है और दूसरे के लिए मोड़ का दिन। अगर जानना है कि यह आपकी कुंडली में किस भाव को छूता है, तो सूर्य राशि से अनुमान लगाने की बजाय अपनी कुंडली देखें।",
+      ],
+    },
+      ],
+      faqs: [
+      ],
+      ctaTitle: "पहली कुंडली FREE",
+      ctaText: "देखें कि 2 अगस्त का ग्रहण आपके लिए किस भाव में पड़ता है।",
+      relatedLinks: [
+        { href: "/blog/grahan-2026", label: "ग्रहण 2026 — सरल शब्दों में" },
+        { href: "/blog/daily-panchang", label: "दैनिक पंचांग — तिथि, नक्षत्र और मुहूर्त" },
+        { href: "/blog/free-ai-kundli-online", label: "फ्री AI कुंडली — अपनी कुंडली कैसे बनाएं" },
+      ],
+    },
+    },
+  },
+  {
+    slug: "manglik-dosh-upay",
+    datePublished: "2026-12-07",
+    content: {
+      en: {
+      title: "Manglik Dosh ke Upay: How to Check It and 10 Simple Remedies",
+      description: "Manglik Dosh is checked from Mars in the 1st, 2nd, 4th, 7th, 8th or 12th house — but it is often cancelled. Learn the real check first, then the simple remedies.",
+      intro: [
+        "Manglik Dosh, also called Mangal Dosha or Kuja Dosha, is said to arise when Mars (Mangal) sits in the 1st, 2nd, 4th, 7th, 8th or 12th house of the birth chart. Because Mars is the planet of fire, energy and drive, the tradition says its placement in these houses can bring friction into married life — delayed proposals, arguments, or a restless temperament.",
+        "It is one of the most feared words in Kundli matching, and also one of the most misunderstood. Before any remedy, the first step is to check whether the dosha is really active in your chart.",
+      ],
+      sections: [
+    {
+      heading: "What is Manglik Dosh?",
+      paragraphs: [
+        "Manglik Dosh, also called Mangal Dosha or Kuja Dosha, is said to arise when Mars (Mangal) sits in the 1st, 2nd, 4th, 7th, 8th or 12th house of the birth chart. Because Mars is the planet of fire, energy and drive, the tradition says its placement in these houses can bring friction into married life — delayed proposals, arguments, or a restless temperament.",
+        "It is one of the most feared words in Kundli matching, and also one of the most misunderstood. Before any remedy, the first step is to check whether the dosha is really active in your chart.",
+      ],
+    },
+    {
+      heading: "First, check whether the dosha is really active",
+      paragraphs: [
+        "Classical texts describe several situations where Mangal Dosh is reduced or cancelled (dosha bhanga). Many people told they are Manglik fall into one of these:",
+        "This is why a proper Kundli check matters more than a single line in a matching report. A dosha that is cancelled needs no remedy at all.",
+      ],
+      bullets: [
+        "Mars in its own sign or exalted: Mars owns Aries (Mesh) and Scorpio (Vrishchik) and is exalted in Capricorn (Makar). Many astrologers consider the dosha weak or cancelled here.",
+        "Both partners are Manglik: When two Manglik people marry, the effects are traditionally believed to balance each other out.",
+        "Benefic support: A strong Jupiter aspecting Mars, or Mars joined with Jupiter or the Moon, is often seen as softening the dosha.",
+        "Checked from three points: The dosha is traditionally checked from the Lagna, the Moon and Venus. A dosha seen from only one point is usually treated as milder.",
+        "Age: The intensity of Mars is traditionally believed to ease after about 28 years of age.",
+      ],
+    },
+    {
+      heading: "10 simple remedies for Manglik Dosh",
+      paragraphs: [
+        "If the dosha is genuinely active, start with the simple remedies. Gemstones and big rituals come only after a full chart check.",
+        "After marriage, the gentle remedies are daily Hanuman Chalisa, keeping a Kesariya (orange) Ganapati in the puja room, and Mahamrityunjaya paath. One thing we deliberately do not recommend: some old lists suggest keeping ivory at home. Ivory trade is illegal and harms elephants — no remedy is worth that, and no good astrologer prescribes it today.",
+      ],
+      bullets: [
+        "Get the dosha analysed first. Have an astrologer study the chart to gauge how strong it is — house, sign, and the partner's chart all matter.",
+        "Tuesday fast (Mangalvar vrat). Fast on Tuesdays, or eat one simple satvik meal, and pray to Hanuman ji. Tuesday is Mars's own day.",
+        "Worship Lord Hanuman. Read the Hanuman Chalisa, offer sindoor, red flowers and a ghee diya on Tuesdays. Hanuman is regarded as the protector from Mars's harsh side.",
+        "Chant the Mangal beej mantra. Om Kraam Kreem Kraum Sah Bhaumaya Namah, usually 108 times on a rudraksha mala.",
+        "Donate red items. Red lentils (masoor dal), jaggery or red cloth to those in need, especially on Tuesdays.",
+        "Marry a Manglik partner. When both partners carry the dosha, their Mars energies are traditionally believed to cancel each other out.",
+        "Kumbh Vivah. A symbolic marriage to a banana or peepal tree, or to an idol of Lord Vishnu, performed before the actual wedding. This is a ritual for a priest to guide, not a do-it-yourself step.",
+        "Wear Red Coral (Moonga) only after a chart check. It strengthens Mars, so it helps only when Mars needs strengthening in your chart. Never wear it on a guess.",
+        "Keep a Mangal Yantra in the puja space, and visit a Hanuman temple regularly, particularly on Tuesdays.",
+        "Seek the blessings of elders. Respecting and consulting senior family members is traditionally believed to calm the fiery energy of Mars.",
+      ],
+    },
+    {
+      heading: "What Manglik Dosh does not mean",
+      paragraphs: [
+        "It does not mean a marriage cannot happen, and it does not mean a marriage cannot be happy. Millions of Manglik people marry and live well — often after the simple step of matching with a Manglik partner or waiting for the right time. The dosha is a factor in matching, not a verdict on a life.",
+        "The calmest approach is also the most traditional one: check properly, remedy simply, and choose the partner with the whole chart in view, not one planet.",
+      ],
+    },
+    {
+      heading: "Your chart decides the details",
+      paragraphs: [
+        "The calmest approach is also the most traditional one: check properly, remedy simply, and choose the partner with the whole chart in view, not one planet.",
+      ],
+    },
+      ],
+      faqs: [
+        {
+          q: "How do I know if I am Manglik?",
+          a: "Only from your birth chart — Mars in the 1st, 2nd, 4th, 7th, 8th or 12th house from Lagna, Moon or Venus. A free Kundli check shows this in seconds.",
+        },
+        {
+          q: "Can a Manglik marry a non-Manglik?",
+          a: "It depends on the strength of the dosha and the partner's chart. If the dosha is cancelled, or the partner's chart balances it, many astrologers see no obstacle.",
+        },
+        {
+          q: "Does Manglik Dosh go away with age?",
+          a: "Its intensity is traditionally believed to ease after about 28 years of age, but the chart reading matters more than the age alone.",
+        },
+        {
+          q: "Is Kumbh Vivah compulsory for Manglik people?",
+          a: "No. It is one traditional remedy among several, and a priest should guide it. Many people manage with the simple daily remedies instead.",
+        },
+      ],
+      ctaTitle: "First Kundli Matching FREE",
+      ctaText: "check Mangal Dosh from Lagna, Moon and Venus in both charts.",
+      relatedLinks: [
+        { href: "/blog/mangal-dosh", label: "Mangal Dosh — what it is and how it is checked" },
+        { href: "/blog/kundli-matching-guide", label: "Kundli Matching Guide — 36 gunas, simply explained" },
+        { href: "/blog/free-ai-kundli-online", label: "Free AI Kundli — how to make your Kundli" },
+      ],
+    },
+      hi: {
+      title: "मांगलिक दोष के उपाय: पहले जाँचें, फिर 10 सरल उपाय अपनाएँ",
+      description: "मांगलिक दोष मंगल के पहले, दूसरे, चौथे, सातवें, आठवें या बारहवें भाव में होने से बनता है — लेकिन अक्सर यह कट भी जाता है। पहले सही जाँच जानें, फिर सरल उपाय।",
+      intro: [
+        "मांगलिक दोष, जिसे मंगल दोष या कुज दोष भी कहते हैं, तब बनता है जब मंगल जन्म कुंडली में पहले, दूसरे, चौथे, सातवें, आठवें या बारहवें भाव में बैठा हो। मंगल अग्नि, ऊर्जा और जोश का ग्रह है, इसलिए परंपरा कहती है कि इन भावों में उसका होना वैवाहिक जीवन में टकराव ला सकता है — प्रस्तावों में देरी, बहस, या बेचैन स्वभाव।",
+        "यह कुंडली मिलान में सबसे ज़्यादा डराया जाने वाला शब्द है, और सबसे ज़्यादा गलत समझा जाने वाला भी। किसी भी उपाय से पहले पहला कदम यह जाँचना है कि दोष आपकी कुंडली में सच में सक्रिय है या नहीं।",
+      ],
+      sections: [
+    {
+      heading: "मांगलिक दोष क्या है?",
+      paragraphs: [
+        "मांगलिक दोष, जिसे मंगल दोष या कुज दोष भी कहते हैं, तब बनता है जब मंगल जन्म कुंडली में पहले, दूसरे, चौथे, सातवें, आठवें या बारहवें भाव में बैठा हो। मंगल अग्नि, ऊर्जा और जोश का ग्रह है, इसलिए परंपरा कहती है कि इन भावों में उसका होना वैवाहिक जीवन में टकराव ला सकता है — प्रस्तावों में देरी, बहस, या बेचैन स्वभाव।",
+        "यह कुंडली मिलान में सबसे ज़्यादा डराया जाने वाला शब्द है, और सबसे ज़्यादा गलत समझा जाने वाला भी। किसी भी उपाय से पहले पहला कदम यह जाँचना है कि दोष आपकी कुंडली में सच में सक्रिय है या नहीं।",
+      ],
+    },
+    {
+      heading: "पहले जाँचें — क्या दोष सच में सक्रिय है?",
+      paragraphs: [
+        "शास्त्रीय ग्रंथ कई स्थितियाँ बताते हैं जिनमें मांगलिक दोष कम हो जाता है या कट जाता है (दोष भंग)। जिन लोगों को मांगलिक बताया जाता है, उनमें से बहुत से इन्हीं में से एक में आते हैं:",
+        "इसीलिए सही कुंडली जाँच मिलान रिपोर्ट की एक लाइन से ज़्यादा मायने रखती है। जो दोष कटा हुआ है, उसे किसी उपाय की ज़रूरत ही नहीं है।",
+      ],
+      bullets: [
+        "मंगल अपनी राशि में या उच्च का: मंगल मेष और वृश्चिक का स्वामी है और मकर में उच्च का होता है। बहुत से ज्योतिषी इन स्थितियों में दोष को कमज़ोर या कटा हुआ मानते हैं।",
+        "दोनों साथी मांगलिक हों: जब दो मांगलिक लोग शादी करते हैं, तो परंपरागत रूप से माना जाता है कि उनके मंगल की ऊर्जा एक-दूसरे को संतुलित कर देती है।",
+        "शुभ ग्रहों का साथ: मज़बूत गुरु की मंगल पर दृष्टि, या मंगल का गुरु या चंद्र के साथ होना, दोष को नरम करता माना जाता है।",
+        "तीन जगहों से जाँच: दोष परंपरागत रूप से लग्न, चंद्र और शुक्र — तीनों से जाँचा जाता है। सिर्फ एक जगह से दिखने वाला दोष आमतौर पर हल्का माना जाता है।",
+        "उम्र: मंगल की तीव्रता परंपरागत रूप से लगभग 28 साल की उम्र के बाद कम होती मानी जाती है।",
+      ],
+    },
+    {
+      heading: "मांगलिक दोष के 10 सरल उपाय",
+      paragraphs: [
+        "अगर दोष सच में सक्रिय है, तो सरल उपायों से शुरू करें। रत्न और बड़े अनुष्ठान सिर्फ पूरी कुंडली जाँच के बाद आते हैं।",
+        "शादी के बाद हल्के उपाय हैं — रोज़ हनुमान चालीसा, पूजा घर में केसरिया गणपति रखना और महामृत्युंजय पाठ। एक बात हम जानबूझकर सुझाते नहीं हैं: कुछ पुरानी सूचियाँ घर में हाथीदाँत रखने का सुझाव देती हैं। हाथीदाँत का व्यापार गैरकानूनी है और हाथियों को नुकसान पहुँचाता है — कोई उपाय इसके लायक नहीं है, और आज कोई अच्छा ज्योतिषी इसे नहीं सुझाता।",
+      ],
+      bullets: [
+        "पहले दोष की जाँच करवाएँ। ज्योतिषी से कुंडली पढ़वाकर जानें कि दोष कितना मज़बूत है — भाव, राशि और साथी की कुंडली, सब मायने रखते हैं।",
+        "मंगलवार का व्रत (मंगलवार व्रत)। मंगलवार को व्रत रखें, या एक साधारण सात्विक भोजन करें, और हनुमान जी की प्रार्थना करें। मंगलवार मंगल का ही दिन है।",
+        "हनुमान जी की पूजा। हनुमान चालीसा पढ़ें, मंगलवार को सिंदूर, लाल फूल और घी का दीया चढ़ाएँ। हनुमान जी को मंगल के कठोर पक्ष से रक्षक माना जाता है।",
+        "मंगल बीज मंत्र जपें। ॐ क्रां क्रीं क्रौं सः भौमाय नमः, आमतौर पर रुद्राक्ष माला पर 108 बार।",
+        "लाल चीज़ों का दान करें। लाल मसूर दाल, गुड़ या लाल कपड़ा ज़रूरतमंदों को, खासकर मंगलवार को।",
+        "मांगलिक साथी से शादी। जब दोनों साथी दोष वाले हों, तो परंपरागत रूप से माना जाता है कि उनकी मंगल ऊर्जा एक-दूसरे को काट देती है।",
+        "कुंभ विवाह। केले या पीपल के पेड़ से, या भगवान विष्णु की मूर्ति से प्रतीकात्मक विवाह, असली शादी से पहले। यह पुजारी के मार्गदर्शन में होने वाला अनुष्ठान है, खुद से करने का कदम नहीं।",
+        "मूंगा (लाल मूंगा) सिर्फ कुंडली जाँच के बाद पहनें। यह मंगल को मज़बूत करता है, इसलिए यह तभी मदद करता है जब आपकी कुंडली में मंगल को मज़बूत करने की ज़रूरत हो। अनुमान पर कभी न पहनें।",
+        "पूजा स्थान में मंगल यंत्र रखें, और मंगलवार को नियमित रूप से हनुमान मंदिर जाएँ।",
+        "बुज़ुर्गों का आशीर्वाद लें। बड़े परिवार के सदस्यों का सम्मान और उनसे सलाह लेना परंपरागत रूप से मंगल की तेज़ ऊर्जा को शांत करता माना जाता है।",
+      ],
+    },
+    {
+      heading: "मांगलिक दोष का क्या मतलब नहीं है",
+      paragraphs: [
+        "इसका मतलब यह नहीं है कि शादी नहीं हो सकती, और इसका मतलब यह भी नहीं है कि शादी सुखी नहीं हो सकती। लाखों मांगलिक लोग शादी करते हैं और अच्छी तरह रहते हैं — अक्सर मांगलिक साथी से मिलान या सही समय का इंतज़ार जैसे सरल कदम के बाद। दोष मिलान का एक कारक है, जीवन का फैसला नहीं।",
+        "सबसे शांत तरीका वही है जो सबसे पारंपरिक भी है: सही जाँच करें, सरल उपाय अपनाएँ, और साथी को एक ग्रह से नहीं, पूरी कुंडली से चुनें।",
+      ],
+    },
+      ],
+      faqs: [
+      ],
+      ctaTitle: "पहली कुंडली मिलान FREE",
+      ctaText: "लग्न, चंद्र और शुक्र तीनों से दोनों कुंडलियों में मांगलिक दोष जाँचें।",
+      relatedLinks: [
+        { href: "/blog/mangal-dosh", label: "मंगल दोष — क्या है और कैसे जाँचा जाता है" },
+        { href: "/blog/kundli-matching-guide", label: "कुंडली मिलान गाइड — 36 गुण, सरल भाषा में" },
+        { href: "/blog/free-ai-kundli-online", label: "फ्री AI कुंडली — अपनी कुंडली कैसे बनाएं" },
+      ],
+    },
+    },
+  },
+  {
+    slug: "office-shop-vastu",
+    datePublished: "2026-12-07",
+    content: {
+      en: {
+      title: "Office and Shop Vastu: Entrance, Cash Counter, Owner Seat and Layout",
+      description: "Shop and office Vastu in plain words — the right entrance, cash counter, owner seat and zone-wise layout for customers, cash flow and a calm team.",
+      intro: [
+        "A shop or office is a place where energy becomes money: customers walk in, decisions are taken, cash changes hands. Vastu Shastra, the ancient Indian science of architecture, gives practical rules for placing each function in its right zone — entrance, reception, leadership, finance, operations and sales — so the space supports the work instead of fighting it. Small shifts in placement often show up as better customer flow, a calmer team and smoother days.",
+      ],
+      sections: [
+    {
+      heading: "Why Vastu matters for a workplace",
+      paragraphs: [
+        "A shop or office is a place where energy becomes money: customers walk in, decisions are taken, cash changes hands. Vastu Shastra, the ancient Indian science of architecture, gives practical rules for placing each function in its right zone — entrance, reception, leadership, finance, operations and sales — so the space supports the work instead of fighting it. Small shifts in placement often show up as better customer flow, a calmer team and smoother days.",
+      ],
+    },
+    {
+      heading: "The entrance: where customers and opportunity come in",
+      paragraphs: [
+        "The main door is the first impression and the main entry of energy. The usual guidance:",
+      ],
+      bullets: [
+        "Best directions: North, north-east or east. North is Kubera's side, the direction of wealth; east brings morning light and fresh energy.",
+        "Position on the wall matters more than facing alone. The entrance should sit in the middle stretch of its wall, away from the corners — for a north-facing shop, the middle parts of the north wall; for east-facing, the middle of the east wall.",
+        "Keep it clear. No clutter, no tree, pole or drain directly in front of the door. A clean, well-lit threshold with a raised step invites people in.",
+        "Shape helps: A shop wider at the front and narrower at the back (Simhamukhi) is traditionally favoured for visibility and customer flow.",
+      ],
+    },
+    {
+      heading: "The cash counter: where the money sits",
+      paragraphs: [
+        "This is the placement Vastu treats with the most care:",
+      ],
+      bullets: [
+        "Counter position: In the south-west or west of the front area, or along the south wall. Keep it out of the north-east corner and never under a staircase.",
+        "The cashier faces north or east while billing.",
+        "The cash drawer or small safe sits in the south-west part of the counter and opens towards the north. East is the second choice.",
+        "Keep some cash in the drawer and keep the counter spotless — a clean counter signals a healthy business.",
+        "A mirror facing the cash counter is traditionally said to double the visible wealth. Hang mirrors only in the north, north-east or west — never in the south or south-east.",
+        "Electronics — card machine, printer, billing computer — sit well on the south-east side of the counter, the fire zone, which suits electrical equipment.",
+      ],
+    },
+    {
+      heading: "Where the owner sits",
+      paragraphs: [
+        "The owner or head of the organisation should sit in the south-west — the steadiest zone of any plan — facing north or east, with a solid wall or a tall cabinet behind the chair. Solid wooden furniture adds grounding; glass tables are traditionally avoided here. In a tiny shop with one counter, the owner sits at the south or west end of that counter.",
+      ],
+    },
+    {
+      heading: "Zone-wise layout for office and shop",
+      paragraphs: [
+        "For a shop: heavy goods and raw material go in the south-west; fast-moving and daily essentials in the north-west; premium or high-margin items in the north. Keep the centre (Brahmasthan) open and uncluttered — no heavy furniture, pillars or storage there.",
+      ],
+      table: {
+        headers: ["Zone", "Best for"],
+        rows: [
+          ["North", "Finance, accounts, cash, clients, communication"],
+          ["North-east", "Vision, strategy, research, training — keep light and open"],
+          ["East", "Reception, administration, planning, interviews"],
+          ["South-east", "Pantry, servers, printers, electrical systems"],
+          ["South", "Discipline, compliance, recognition"],
+          ["South-west", "Owner's cabin, senior leadership, long-term decisions"],
+          ["West", "HR, customer service, records"],
+          ["North-west", "Sales, dispatch, fast-moving goods, new arrivals"],
+        ],
+      },
+    },
+    {
+      heading: "Small changes that make a visible difference",
+      paragraphs: [
+        "You do not need to rebuild. The most effective fixes are usually: move the counter to the other side, turn the owner's chair to face north or east, move one rack, clear a dark corner, and fix the lighting. Bright, even lighting matters — dark corners reduce movement and sales. Mild background music, a clean floor and repaired fixtures complete the feeling customers notice without knowing why.",
+        "A few details top articles mention that are worth adding: place idols of Lakshmi and Ganesh in the north-east corner; keep fresh flowers at the reception; discard broken items, especially stationery; hang a painting of a white horse in the north-west for cash flow; and keep the desk wooden, regular in shape, and clutter-free. Toilets belong in the north-west or west — never in the north-east, south-west or centre.",
+      ],
+    },
+    {
+      heading: "A calm note",
+      paragraphs: [
+        "Vastu arranges the space so that work flows more easily. Good products, honest dealing and a team that feels at ease do the real work — the room simply supports them.",
+      ],
+    },
+      ],
+      faqs: [
+        {
+          q: "Which direction is best for a shop entrance?",
+          a: "North, north-east or east — but the position on the wall matters as much as the direction. The entrance should sit in the middle stretch of its wall, away from the corners.",
+        },
+        {
+          q: "Where should the cash counter be?",
+          a: "In the south-west or west of the front area, with the cashier facing north or east, and the drawer opening towards the north.",
+        },
+        {
+          q: "Does Vastu work for a rented shop or a small office?",
+          a: "Yes. Most Vastu fixes are about placement — counter, chair, racks, lighting — not construction, so they work in rented spaces too.",
+        },
+        {
+          q: "Do I need to rebuild to follow Vastu?",
+          a: "No. Start with the entrance, the cash counter and the owner's seat. Those three placements decide most of the feeling of a workplace.",
+        },
+      ],
+      ctaTitle: "First Vastu guidance FREE",
+      ctaText: "ask our astrologer about your shop or office layout in your own language.",
+      relatedLinks: [
+        { href: "/blog/ghar-ka-vastu", label: "Ghar ka Vastu — simple rules for a calm home" },
+        { href: "/blog/business-me-safalta", label: "Business me safalta — what your chart says" },
+        { href: "/blog/free-ai-kundli-online", label: "Free AI Kundli — how to make your Kundli" },
+      ],
+    },
+      hi: {
+      title: "ऑफिस और दुकान वास्तु: प्रवेश, कैश काउंटर, मालिक की सीट और लेआउट",
+      description: "दुकान और ऑफिस वास्तु सरल शब्दों में — सही प्रवेश, कैश काउंटर, मालिक की सीट और ज़ोन के हिसाब से लेआउट, जिससे ग्राहक, नकद प्रवाह और शांत टीम बने।",
+      intro: [
+        "दुकान या ऑफिस वह जगह है जहाँ ऊर्जा पैसा बनती है: ग्राहक अंदर आते हैं, फैसले लिए जाते हैं, नकद हाथ बदलता है। वास्तु शास्त्र, वास्तुकला का प्राचीन भारतीय विज्ञान, हर काम को उसकी सही ज़ोन में रखने के व्यावहारिक नियम देता है — प्रवेश, स्वागत, नेतृत्व, वित्त, संचालन और बिक्री — ताकि जगह काम के खिलाफ नहीं, काम के साथ हो। जगह में छोटे बदलाव अक्सर बेहतर ग्राहक प्रवाह, शांत टीम और सहज दिनों के रूप में दिखते हैं।",
+      ],
+      sections: [
+    {
+      heading: "कार्यस्थल के लिए वास्तु क्यों मायने रखता है",
+      paragraphs: [
+        "दुकान या ऑफिस वह जगह है जहाँ ऊर्जा पैसा बनती है: ग्राहक अंदर आते हैं, फैसले लिए जाते हैं, नकद हाथ बदलता है। वास्तु शास्त्र, वास्तुकला का प्राचीन भारतीय विज्ञान, हर काम को उसकी सही ज़ोन में रखने के व्यावहारिक नियम देता है — प्रवेश, स्वागत, नेतृत्व, वित्त, संचालन और बिक्री — ताकि जगह काम के खिलाफ नहीं, काम के साथ हो। जगह में छोटे बदलाव अक्सर बेहतर ग्राहक प्रवाह, शांत टीम और सहज दिनों के रूप में दिखते हैं।",
+      ],
+    },
+    {
+      heading: "प्रवेश: जहाँ ग्राहक और अवसर आते हैं",
+      paragraphs: [
+        "मुख्य दरवाज़ा पहली छाप है और ऊर्जा का मुख्य प्रवेश द्वार है। सामान्य मार्गदर्शन:",
+      ],
+      bullets: [
+        "सबसे अच्छी दिशाएँ: उत्तर, उत्तर-पूर्व या पूर्व। उत्तर कुबेर की दिशा है, धन की दिशा; पूर्व सुबह की रोशनी और ताज़ा ऊर्जा लाता है।",
+        "दीवार पर स्थिति दिशा से ज़्यादा मायने रखती है। प्रवेश दीवार के बीच के हिस्से में होना चाहिए, कोनों से दूर — उत्तर-मुखी दुकान के लिए उत्तर दीवार के बीच के हिस्से में; पूर्व-मुखी के लिए पूर्व दीवार के बीच में।",
+        "इसे साफ रखें। दरवाज़े के सामने कोई अवरोध, पेड़, खंभा या नाली नहीं होनी चाहिए। साफ, अच्छी रोशनी वाली दहलीज़ और ऊँची चौखट लोगों को अंदर बुलाती है।",
+        "आकार मदद करता है: आगे से चौड़ी और पीछे से संकरी दुकान (सिंहमुखी) परंपरागत रूप से दृश्यता और ग्राहक प्रवाह के लिए अच्छी मानी जाती है।",
+      ],
+    },
+    {
+      heading: "कैश काउंटर: जहाँ पैसा बैठता है",
+      paragraphs: [
+        "यह वह जगह है जिसे वास्तु सबसे ज़्यादा सावधानी से देखता है:",
+      ],
+      bullets: [
+        "काउंटर की स्थिति: सामने के हिस्से के दक्षिण-पश्चिम या पश्चिम में, या दक्षिण दीवार के साथ। इसे उत्तर-पूर्व कोने में न रखें और कभी सीढ़ी के नीचे न रखें।",
+        "कैशियर उत्तर या पूर्व की ओर मुँह करके बिल बनाए।",
+        "नकद दराज़ या छोटी तिजोरी काउंटर के दक्षिण-पश्चिम हिस्से में हो और उत्तर की ओर खुले। पूर्व दूसरा विकल्प है।",
+        "दराज़ में कुछ नकद रखें और काउंटर बिल्कुल साफ रखें — साफ काउंटर स्वस्थ व्यापार का संकेत है।",
+        "कैश काउंटर के सामने लगा दर्पण परंपरागत रूप से दिखने वाले धन को दोगुना करता कहा जाता है। दर्पण सिर्फ उत्तर, उत्तर-पूर्व या पश्चिम में लगाएँ — दक्षिण या दक्षिण-पूर्व में कभी नहीं।",
+        "इलेक्ट्रॉनिक सामान — कार्ड मशीन, प्रिंटर, बिलिंग कंप्यूटर — काउंटर के दक्षिण-पूर्व हिस्से में अच्छा रहता है, अग्नि ज़ोन में, जो बिजली के उपकरणों के लिए उपयुक्त है।",
+      ],
+    },
+    {
+      heading: "मालिक कहाँ बैठे",
+      paragraphs: [
+        "व्यापार के मालिक या संगठन के प्रमुख को दक्षिण-पश्चिम में बैठना चाहिए — किसी भी योजना का सबसे स्थिर ज़ोन — उत्तर या पूर्व की ओर मुँह करके, कुर्सी के पीछे ठोस दीवार या ऊँची अलमारी के साथ। ठोस लकड़ी का फर्नीचर स्थिरता देता है; यहाँ काँच की मेज़ परंपरागत रूप से टाली जाती है। एक काउंटर वाली छोटी दुकान में मालिक उसी काउंटर के दक्षिण या पश्चिम छोर पर बैठे।",
+      ],
+    },
+    {
+      heading: "ऑफिस और दुकान का ज़ोन के हिसाब से लेआउट",
+      paragraphs: [
+        "दुकान के लिए: भारी सामान और कच्चा माल दक्षिण-पश्चिम में जाए; तेज़ी से बिकने वाला और रोज़मर्रा का सामान उत्तर-पश्चिम में; प्रीमियम या ज़्यादा मार्जिन वाला सामान उत्तर में। बीच का हिस्सा (ब्रह्मस्थान) खुला और साफ रखें — वहाँ भारी फर्नीचर, खंभा या भंडारण नहीं होना चाहिए।",
+      ],
+      table: {
+        headers: ["ज़ोन", "किसके लिए सबसे अच्छा"],
+        rows: [
+          ["उत्तर", "वित्त, लेखा, नकद, ग्राहक, संवाद"],
+          ["उत्तर-पूर्व", "दृष्टि, रणनीति, शोध, प्रशिक्षण — हल्का और खुला रखें"],
+          ["पूर्व", "स्वागत, प्रशासन, योजना, साक्षात्कार"],
+          ["दक्षिण-पूर्व", "पेंट्री, सर्वर, प्रिंटर, बिजली व्यवस्था"],
+          ["दक्षिण", "अनुशासन, अनुपालन, पहचान"],
+          ["दक्षिण-पश्चिम", "मालिक का केबिन, वरिष्ठ नेतृत्व, लंबी अवधि के फैसले"],
+          ["पश्चिम", "एचआर, ग्राहक सेवा, रिकॉर्ड"],
+          ["उत्तर-पश्चिम", "बिक्री, डिस्पैच, तेज़ी से बिकने वाला सामान, नए आगमन"],
+        ],
+      },
+    },
+    {
+      heading: "छोटे बदलाव जो साफ फर्क दिखाते हैं",
+      paragraphs: [
+        "आपको फिर से बनाने की ज़रूरत नहीं है। सबसे असरदार उपाय आमतौर पर ये हैं: काउंटर को दूसरी तरफ ले जाएँ, मालिक की कुर्सी उत्तर या पूर्व की ओर घुमाएँ, एक रैक हटाएँ, अँधेरा कोना साफ करें और रोशनी ठीक करें। चमकदार, समान रोशनी मायने रखती है — अँधेरे कोने आवाजाही और बिक्री घटाते हैं। हल्का बैकग्राउंड संगीत, साफ फर्श और ठीक किए गए फिक्सचर उस एहसास को पूरा करते हैं जिसे ग्राहक बिना जाने महसूस करते हैं।",
+        "कुछ विवरण जो बड़े लेख बताते हैं और जोड़ने लायक हैं: लक्ष्मी और गणेश की मूर्तियाँ उत्तर-पूर्व कोने में रखें; स्वागत पर ताज़े फूल रखें; टूटा सामान, खासकर स्टेशनरी, फेंक दें; नकद प्रवाह के लिए उत्तर-पश्चिम में सफेद घोड़े की पेंटिंग लगाएँ; और मेज़ लकड़ी की, नियमित आकार की और साफ रखें। शौचालय उत्तर-पश्चिम या पश्चिम में हों — उत्तर-पूर्व, दक्षिण-पश्चिम या बीच में कभी नहीं।",
+      ],
+    },
+    {
+      heading: "शांत नोट",
+      paragraphs: [
+        "वास्तु जगह को इस तरह व्यवस्थित करता है कि काम आसानी से बहे। अच्छे उत्पाद, ईमानदार लेन-देन और सहज महसूस करने वाली टीम ही असली काम करती है — कमरा बस उनका साथ देता है।",
+      ],
+    },
+      ],
+      faqs: [
+      ],
+      ctaTitle: "पहला वास्तु मार्गदर्शन FREE",
+      ctaText: "अपनी दुकान या ऑफिस के लेआउट के बारे में हमारे ज्योतिषी से अपनी भाषा में पूछें।",
+      relatedLinks: [
+        { href: "/blog/ghar-ka-vastu", label: "घर का वास्तु — शांत घर के सरल नियम" },
+        { href: "/blog/business-me-safalta", label: "व्यापार में सफलता — आपकी कुंडली क्या कहती है" },
+        { href: "/blog/free-ai-kundli-online", label: "फ्री AI कुंडली — अपनी कुंडली कैसे बनाएं" },
+      ],
+    },
+    },
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
