@@ -1,0 +1,141 @@
+// components/MonthlyDatedIndex.tsx — Dated Monthly Rashifal index page:
+// /{lang}/monthly-dated — 24 mahinon (Jan 2026 – Dec 2027) ki list,
+// har mahine me 12 rashiyon ke chips + transit backdrop line.
+"use client";
+
+import Link from "next/link";
+import { useApp } from "@/app/Providers";
+import SiteHeader from "@/components/SiteHeader";
+import SiteBottomNav from "@/components/SiteBottomNav";
+import {
+  ZODIAC_SIGNS,
+  signNameFor,
+  contentLangFor,
+  PLANET_NAMES,
+} from "@/lib/seo-index-data";
+import {
+  MONTHS,
+  MONTHLY_DATED_FREE_LINE,
+  monthLabelFor,
+} from "@/lib/monthly-dated";
+
+const UI = {
+  en: {
+    chooseMonth: "Choose a month",
+    read: "Read",
+    otherRashifal: "Other rashifal",
+    daily: "Daily Rashifal",
+    weekly: "Weekly Rashifal",
+    monthly: "Monthly Rashifal",
+    love: "Love Rashifal",
+    finance: "Finance Rashifal",
+    disclaimerTitle: "Please note",
+    disclaimer:
+      "This is general guidance based on your sun sign, not a prediction about your life. For a personal reading, your full kundli matters more than your sun sign.",
+  },
+  hi: {
+    chooseMonth: "महीना चुनें",
+    read: "पढ़ें",
+    otherRashifal: "और राशिफल",
+    daily: "दैनिक राशिफल",
+    weekly: "साप्ताहिक राशिफल",
+    monthly: "मासिक राशिफल",
+    love: "प्रेम राशिफल",
+    finance: "आर्थिक राशिफल",
+    disclaimerTitle: "कृपया ध्यान दें",
+    disclaimer:
+      "यह आपकी सूर्य राशि पर आधारित सामान्य मार्गदर्शन है, आपके जीवन की भविष्यवाणी नहीं। व्यक्तिगत जानकारी के लिए आपकी पूरी कुंडली, सूर्य राशि से ज़्यादा मायने रखती है।",
+  },
+} as const;
+
+export default function MonthlyDatedIndex({ lang }: { lang: string }) {
+  const { theme } = useApp();
+  const isDark = theme === "dark";
+  const cl = contentLangFor(lang);
+  const t = UI[cl];
+  const jupiterName = PLANET_NAMES.Jupiter?.[lang] || "Jupiter";
+  const saturnName = PLANET_NAMES.Saturn?.[lang] || "Saturn";
+
+  const card = isDark
+    ? "border-slate-800 bg-[#151d2c]"
+    : "border-orange-100 bg-white";
+  const muted = isDark ? "text-slate-400" : "text-slate-500";
+  const body = isDark ? "text-slate-200" : "text-slate-700";
+
+  return (
+    <div className={`min-h-screen w-full pb-36 font-sans ${isDark ? "bg-[#070b14] text-slate-100" : "bg-[#FEF8EF] text-slate-900"}`}>
+      <SiteHeader />
+      <main className="mx-auto w-full max-w-3xl px-4 pt-6">
+        <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight">
+          {cl === "hi" ? "महीने के अनुसार मासिक राशिफल" : "Monthly Horoscope by Month"}
+        </h1>
+        <p className={`mt-2 text-[16px] leading-relaxed ${body}`}>
+          {MONTHLY_DATED_FREE_LINE[cl]}
+        </p>
+
+        <section aria-label={t.chooseMonth} className="mt-6">
+          <h2 className="text-[20px] font-extrabold">{t.chooseMonth}</h2>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            {MONTHS.map((month) => {
+              const fmName = signNameFor(month.fullMoonSign, lang);
+              const jupName = signNameFor(month.jupiterSign, lang);
+              const satName = signNameFor(month.saturnSign, lang);
+              const backdrop =
+                cl === "hi"
+                  ? `पूर्णिमा ${fmName} में · ${jupiterName} ${jupName} में · ${saturnName} ${satName} में`
+                  : `Full Moon in ${fmName} · ${jupiterName} in ${jupName} · ${saturnName} in ${satName}`;
+              return (
+                <div key={month.slug} className={`rounded-2xl border p-4 ${card}`}>
+                  <Link
+                    href={`/${lang}/monthly/${month.slug}/aries`}
+                    className="block text-[16px] font-extrabold hover:text-[#ff6b00] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00]"
+                  >
+                    {monthLabelFor(month, lang)}
+                  </Link>
+                  <p className={`mt-0.5 text-[13px] ${muted}`}>{backdrop}</p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {ZODIAC_SIGNS.map((sign) => (
+                      <Link
+                        key={sign.slug}
+                        href={`/${lang}/monthly/${month.slug}/${sign.slug}`}
+                        className="rounded-full border border-orange-200 px-3 py-1 text-[13px] font-bold text-[#ff6b00] transition-colors hover:bg-orange-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00]"
+                      >
+                        {signNameFor(sign.slug, lang)}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        <section aria-label={t.otherRashifal} className="mt-8">
+          <h2 className="text-[20px] font-extrabold">{t.otherRashifal}</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Link href={`/${lang}/daily`} className={`rounded-full border px-4 py-2 text-[14px] font-bold transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
+              {t.daily}
+            </Link>
+            <Link href={`/${lang}/weekly`} className={`rounded-full border px-4 py-2 text-[14px] font-bold transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
+              {t.weekly}
+            </Link>
+            <Link href={`/${lang}/monthly`} className={`rounded-full border px-4 py-2 text-[14px] font-bold transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
+              {t.monthly}
+            </Link>
+            <Link href={`/${lang}/love`} className={`rounded-full border px-4 py-2 text-[14px] font-bold transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
+              {t.love}
+            </Link>
+            <Link href={`/${lang}/finance`} className={`rounded-full border px-4 py-2 text-[14px] font-bold transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
+              {t.finance}
+            </Link>
+          </div>
+        </section>
+
+        <p className={`mt-8 rounded-xl px-4 py-3 text-[13px] leading-relaxed ${isDark ? "bg-slate-800/60 text-slate-300" : "bg-slate-100 text-slate-600"}`}>
+          <strong>{t.disclaimerTitle}:</strong> {t.disclaimer}
+        </p>
+      </main>
+      <SiteBottomNav active="daily" />
+    </div>
+  );
+}

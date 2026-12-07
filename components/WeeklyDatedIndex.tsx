@@ -1,0 +1,131 @@
+// components/WeeklyDatedIndex.tsx — Dated Weekly Rashifal 2026 index page:
+// 2026 ke 52 hafton ki list, har hafte me 12 rashiyon ke links.
+// /{lang}/weekly-dated — metadata app/[lang]/weekly-dated/page.tsx se aati hai.
+"use client";
+
+import Link from "next/link";
+import { useApp } from "@/app/Providers";
+import SiteHeader from "@/components/SiteHeader";
+import SiteBottomNav from "@/components/SiteBottomNav";
+import {
+  ZODIAC_SIGNS,
+  signNameFor,
+  contentLangFor,
+} from "@/lib/seo-index-data";
+import {
+  WEEKS,
+  WEEKLY_DATED_FREE_LINE,
+  WEEKLY_DATED_NAME,
+  moonPhaseForWeek,
+} from "@/lib/weekly-dated";
+
+const UI = {
+  en: {
+    chooseWeek: "Choose a week",
+    weekWord: "Week",
+    read: "Read",
+    moonPhase: "Moon",
+    otherRashifal: "Other rashifal",
+    daily: "Daily Rashifal",
+    weekly: "This week's Rashifal",
+    monthly: "Monthly Rashifal",
+    disclaimerTitle: "Please note",
+    disclaimer:
+      "This is general guidance based on your sun sign, not a prediction about your life. For a personal reading, your full kundli matters more than your sun sign.",
+  },
+  hi: {
+    chooseWeek: "हफ्ता चुनें",
+    weekWord: "हफ्ता",
+    read: "पढ़ें",
+    moonPhase: "चंद्रमा",
+    otherRashifal: "और राशिफल",
+    daily: "दैनिक राशिफल",
+    weekly: "इस हफ्ते का राशिफल",
+    monthly: "मासिक राशिफल",
+    disclaimerTitle: "कृपया ध्यान दें",
+    disclaimer:
+      "यह आपकी सूर्य राशि पर आधारित सामान्य मार्गदर्शन है, आपके जीवन की भविष्यवाणी नहीं। व्यक्तिगत जानकारी के लिए आपकी पूरी कुंडली, सूर्य राशि से ज़्यादा मायने रखती है।",
+  },
+} as const;
+
+export default function WeeklyDatedIndex({ lang }: { lang: string }) {
+  const { theme } = useApp();
+  const isDark = theme === "dark";
+  const cl = contentLangFor(lang);
+  const t = UI[cl];
+  const periodName = WEEKLY_DATED_NAME[cl];
+
+  const card = isDark
+    ? "border-slate-800 bg-[#151d2c]"
+    : "border-orange-100 bg-white";
+  const muted = isDark ? "text-slate-400" : "text-slate-500";
+  const body = isDark ? "text-slate-200" : "text-slate-700";
+
+  return (
+    <div className={`min-h-screen w-full pb-36 font-sans ${isDark ? "bg-[#070b14] text-slate-100" : "bg-[#FEF8EF] text-slate-900"}`}>
+      <SiteHeader />
+      <main className="mx-auto w-full max-w-3xl px-4 pt-6">
+        <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight">
+          {periodName}
+        </h1>
+        <p className={`mt-2 text-[16px] leading-relaxed ${body}`}>
+          {WEEKLY_DATED_FREE_LINE[cl]}
+        </p>
+
+        <section aria-label={t.chooseWeek} className="mt-6">
+          <h2 className="text-[20px] font-extrabold">{t.chooseWeek}</h2>
+          <div className="mt-3 grid gap-3">
+            {WEEKS.map((week) => {
+              const moon = moonPhaseForWeek(week);
+              const moonName = cl === "hi" ? moon.hi : moon.en;
+              const label = cl === "hi" ? week.labelHi : week.labelEn;
+              return (
+                <article key={week.slug} className={`rounded-2xl border p-4 ${card}`}>
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="text-[16px] font-extrabold">
+                      {t.weekWord} {week.weekNumber} — {label}
+                    </h3>
+                    <span className={`text-[13px] font-semibold ${muted}`}>
+                      {t.moonPhase}: {moonName}
+                    </span>
+                  </div>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {ZODIAC_SIGNS.map((sign) => (
+                      <Link
+                        key={sign.slug}
+                        href={`/${lang}/weekly/${week.slug}/${sign.slug}`}
+                        className="rounded-full border border-orange-200 px-3 py-1.5 text-[13px] font-bold text-[#ff6b00] transition-colors hover:bg-orange-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00]"
+                      >
+                        {signNameFor(sign.slug, lang)}
+                      </Link>
+                    ))}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        <section aria-label={t.otherRashifal} className="mt-8">
+          <h2 className="text-[20px] font-extrabold">{t.otherRashifal}</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Link href={`/${lang}/daily`} className={`rounded-full border px-4 py-2 text-[14px] font-bold transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
+              {t.daily}
+            </Link>
+            <Link href={`/${lang}/weekly`} className={`rounded-full border px-4 py-2 text-[14px] font-bold transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
+              {t.weekly}
+            </Link>
+            <Link href={`/${lang}/monthly`} className={`rounded-full border px-4 py-2 text-[14px] font-bold transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
+              {t.monthly}
+            </Link>
+          </div>
+        </section>
+
+        <p className={`mt-8 rounded-xl px-4 py-3 text-[13px] leading-relaxed ${isDark ? "bg-slate-800/60 text-slate-300" : "bg-slate-100 text-slate-600"}`}>
+          <strong>{t.disclaimerTitle}:</strong> {t.disclaimer}
+        </p>
+      </main>
+      <SiteBottomNav active="daily" />
+    </div>
+  );
+}
