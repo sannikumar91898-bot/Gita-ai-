@@ -1,4 +1,4 @@
-// app/[lang]/weekly/[weekSlug]/[sign]/page.tsx — ek rashi ka dated Weekly
+// app/[lang]/weekly-dated/[weekSlug]/[sign]/page.tsx — ek rashi ka dated Weekly
 // Rashifal (2026 ka ek khaas hafta), 10 locales x 52 weeks x 12 signs
 // (6,240 pages). Weekly sign page jaisa pattern: static params, per
 // week+sign distinct title/description, canonical + hreflang.
@@ -37,7 +37,7 @@ export async function generateMetadata({
   }
   const title = weeklyDatedMetaTitle(week, sign, params.lang);
   const description = weeklyDatedMetaDescription(week, sign.slug, params.lang);
-  const path = `/weekly/${week.slug}/${sign.slug}`;
+  const path = `/weekly-dated/${week.slug}/${sign.slug}`;
   const url = `${SITE_URL}/${params.lang}${path}`;
   return {
     title,

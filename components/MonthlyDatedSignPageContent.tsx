@@ -1,5 +1,5 @@
 // components/MonthlyDatedSignPageContent.tsx — ek rashi ka Dated Monthly
-// Rashifal page: /{lang}/monthly/2026-01/aries ... /{lang}/monthly/2027-12/pisces.
+// Rashifal page: /{lang}/monthly-dated/2026-01/aries ... /{lang}/monthly/2027-12/pisces.
 // PeriodSignPageContent jaisa pattern: en + hi me poora asli content;
 // baaki 8 locale me naam + facts usi bhasha me, guidance English fallback
 // (saaf label ke saath). Month label + Full Moon/Jupiter/Saturn backdrop
@@ -181,7 +181,7 @@ export default function MonthlyDatedSignPageContent({
         {isFallback && (
           <p className={`mt-6 rounded-xl border px-4 py-3 text-[14px] leading-relaxed ${isDark ? "border-amber-900/50 bg-amber-950/30 text-amber-200" : "border-amber-200 bg-amber-50 text-amber-900"}`}>
             {FALLBACK_NOTE[lang]}{" "}
-            <Link href={`/hi/monthly/${month.slug}/${sign.slug}`} className="font-bold text-[#ff6b00] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00]">
+            <Link href={`/hi/monthly-dated/${month.slug}/${sign.slug}`} className="font-bold text-[#ff6b00] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00]">
               {t.readHindi}
             </Link>
           </p>
@@ -210,7 +210,7 @@ export default function MonthlyDatedSignPageContent({
 
         <section aria-label={t.allMonths} className="mt-8 flex items-center justify-between gap-2">
           {prevMonth ? (
-            <Link href={`/${lang}/monthly/${prevMonth.slug}/${sign.slug}`} className={`flex-1 rounded-2xl border p-4 transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
+            <Link href={`/${lang}/monthly-dated/${prevMonth.slug}/${sign.slug}`} className={`flex-1 rounded-2xl border p-4 transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
               <span className={`block text-[12px] font-semibold ${muted}`}>← {t.prevMonth}</span>
               <span className="mt-0.5 block text-[15px] font-bold">{monthLabelFor(prevMonth, lang)}</span>
             </Link>
@@ -218,7 +218,7 @@ export default function MonthlyDatedSignPageContent({
             <span className="flex-1" />
           )}
           {nextMonth ? (
-            <Link href={`/${lang}/monthly/${nextMonth.slug}/${sign.slug}`} className={`flex-1 rounded-2xl border p-4 text-right transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
+            <Link href={`/${lang}/monthly-dated/${nextMonth.slug}/${sign.slug}`} className={`flex-1 rounded-2xl border p-4 text-right transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
               <span className={`block text-[12px] font-semibold ${muted}`}>{t.nextMonth} →</span>
               <span className="mt-0.5 block text-[15px] font-bold">{monthLabelFor(nextMonth, lang)}</span>
             </Link>
@@ -228,11 +228,11 @@ export default function MonthlyDatedSignPageContent({
         </section>
 
         <section aria-label={t.prevSign} className="mt-3 flex items-center justify-between gap-2">
-          <Link href={`/${lang}/monthly/${month.slug}/${prev.slug}`} className={`flex-1 rounded-2xl border p-4 transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
+          <Link href={`/${lang}/monthly-dated/${month.slug}/${prev.slug}`} className={`flex-1 rounded-2xl border p-4 transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
             <span className={`block text-[12px] font-semibold ${muted}`}>← {t.prevSign}</span>
             <span className="mt-0.5 block text-[15px] font-bold">{signNameFor(prev.slug, lang)}</span>
           </Link>
-          <Link href={`/${lang}/monthly/${month.slug}/${next.slug}`} className={`flex-1 rounded-2xl border p-4 text-right transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
+          <Link href={`/${lang}/monthly-dated/${month.slug}/${next.slug}`} className={`flex-1 rounded-2xl border p-4 text-right transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
             <span className={`block text-[12px] font-semibold ${muted}`}>{t.nextSign} →</span>
             <span className="mt-0.5 block text-[15px] font-bold">{signNameFor(next.slug, lang)}</span>
           </Link>

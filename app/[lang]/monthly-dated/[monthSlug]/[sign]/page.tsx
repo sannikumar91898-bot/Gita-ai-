@@ -1,4 +1,4 @@
-// app/[lang]/monthly/[monthSlug]/[sign]/page.tsx — ek rashi ka Dated
+// app/[lang]/monthly-dated/[monthSlug]/[sign]/page.tsx — ek rashi ka Dated
 // Monthly Rashifal, Jan 2026 – Dec 2027 (24 mahine x 12 signs x 10 locales).
 // /{lang}/monthly/{sign} (current month, static) se alag route hai — usko
 // chheda nahi gaya. Static params, per-month+sign distinct title/description,
@@ -38,7 +38,7 @@ export async function generateMetadata({
   }
   const title = monthlyDatedMetaTitle(month, sign, params.lang);
   const description = monthlyDatedMetaDescription(month, sign.slug, params.lang);
-  const path = `/monthly/${month.slug}/${sign.slug}`;
+  const path = `/monthly-dated/${month.slug}/${sign.slug}`;
   const url = `${SITE_URL}/${params.lang}${path}`;
   return {
     title,

@@ -1,5 +1,5 @@
 // components/WeeklyDatedSignPageContent.tsx — ek rashi ka dated Weekly
-// Rashifal (2026 ka ek khaas hafta). /{lang}/weekly/2026-wNN/<sign>.
+// Rashifal (2026 ka ek khaas hafta). /{lang}/weekly-dated/2026-wNN/<sign>.
 // PeriodSignPageContent jaisa pattern: en + hi me poora asli content;
 // baaki 8 locale me naam + facts usi bhasha me, guidance English fallback
 // (saaf label ke saath). Theme site ke pattern se (useApp, data-theme).
@@ -179,7 +179,7 @@ export default function WeeklyDatedSignPageContent({
         {isFallback && (
           <p className={`mt-6 rounded-xl border px-4 py-3 text-[14px] leading-relaxed ${isDark ? "border-amber-900/50 bg-amber-950/30 text-amber-200" : "border-amber-200 bg-amber-50 text-amber-900"}`}>
             {FALLBACK_NOTE[lang]}{" "}
-            <Link href={`/hi/weekly/${week.slug}/${sign.slug}`} className="font-bold text-[#ff6b00] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00]">
+            <Link href={`/hi/weekly-dated/${week.slug}/${sign.slug}`} className="font-bold text-[#ff6b00] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00]">
               {t.readHindi}
             </Link>
           </p>
@@ -202,7 +202,7 @@ export default function WeeklyDatedSignPageContent({
 
         <section aria-label={t.allWeeks} className="mt-8 grid gap-2 sm:grid-cols-2">
           {prevW ? (
-            <Link href={`/${lang}/weekly/${prevW.slug}/${sign.slug}`} className={`rounded-2xl border p-4 transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
+            <Link href={`/${lang}/weekly-dated/${prevW.slug}/${sign.slug}`} className={`rounded-2xl border p-4 transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
               <span className={`block text-[12px] font-semibold ${muted}`}>← {t.prevWeek}</span>
               <span className="mt-0.5 block text-[15px] font-bold">{cl === "hi" ? prevW.labelHi : prevW.labelEn}</span>
             </Link>
@@ -213,7 +213,7 @@ export default function WeeklyDatedSignPageContent({
             </Link>
           )}
           {nextW ? (
-            <Link href={`/${lang}/weekly/${nextW.slug}/${sign.slug}`} className={`rounded-2xl border p-4 text-right transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
+            <Link href={`/${lang}/weekly-dated/${nextW.slug}/${sign.slug}`} className={`rounded-2xl border p-4 text-right transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
               <span className={`block text-[12px] font-semibold ${muted}`}>{t.nextWeek} →</span>
               <span className="mt-0.5 block text-[15px] font-bold">{cl === "hi" ? nextW.labelHi : nextW.labelEn}</span>
             </Link>
@@ -226,11 +226,11 @@ export default function WeeklyDatedSignPageContent({
         </section>
 
         <section aria-label={t.allWeeks} className="mt-4 flex items-center justify-between gap-2">
-          <Link href={`/${lang}/weekly/${week.slug}/${prev.slug}`} className={`flex-1 rounded-2xl border p-4 transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
+          <Link href={`/${lang}/weekly-dated/${week.slug}/${prev.slug}`} className={`flex-1 rounded-2xl border p-4 transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
             <span className={`block text-[12px] font-semibold ${muted}`}>← {t.prevSign}</span>
             <span className="mt-0.5 block text-[15px] font-bold">{signNameFor(prev.slug, lang)}</span>
           </Link>
-          <Link href={`/${lang}/weekly/${week.slug}/${next.slug}`} className={`flex-1 rounded-2xl border p-4 text-right transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
+          <Link href={`/${lang}/weekly-dated/${week.slug}/${next.slug}`} className={`flex-1 rounded-2xl border p-4 text-right transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
             <span className={`block text-[12px] font-semibold ${muted}`}>{t.nextSign} →</span>
             <span className="mt-0.5 block text-[15px] font-bold">{signNameFor(next.slug, lang)}</span>
           </Link>
