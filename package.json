@@ -23,7 +23,8 @@
     "test:gemstone-signs": "rm -rf .tmp-gs-test && tsc lib/gemstone-signs.ts lib/gemstone-signs.test.ts --module commonjs --target es2022 --moduleResolution node --skipLibCheck --esModuleInterop --outDir .tmp-gs-test && node --test .tmp-gs-test/gemstone-signs.test.js; RC=$?; rm -rf .tmp-gs-test; exit $RC",
     "test:weekly-dated": "rm -rf .tmp-wd-test && tsc lib/weekly-dated.ts lib/weekly-dated.test.ts --module commonjs --target es2022 --moduleResolution node --skipLibCheck --esModuleInterop --outDir .tmp-wd-test && node --test .tmp-wd-test/weekly-dated.test.js; RC=$?; rm -rf .tmp-wd-test; exit $RC",
     "test:monthly-dated": "rm -rf .tmp-md-test && tsc lib/monthly-dated.ts lib/monthly-dated.test.ts --module commonjs --target es2022 --moduleResolution node --skipLibCheck --esModuleInterop --outDir .tmp-md-test && node --test .tmp-md-test/monthly-dated.test.js; RC=$?; rm -rf .tmp-md-test; exit $RC",
-    "test:matching-pairs": "rm -rf .tmp-mp-test && tsc lib/matching-pairs.ts lib/matching-pairs.test.ts --module commonjs --target es2022 --moduleResolution node --skipLibCheck --esModuleInterop --outDir .tmp-mp-test && node --test .tmp-mp-test/matching-pairs.test.js; RC=$?; rm -rf .tmp-mp-test; exit $RC"
+    "test:matching-pairs": "rm -rf .tmp-mp-test && tsc lib/matching-pairs.ts lib/matching-pairs.test.ts --module commonjs --target es2022 --moduleResolution node --skipLibCheck --esModuleInterop --outDir .tmp-mp-test && node --test .tmp-mp-test/matching-pairs.test.js; RC=$?; rm -rf .tmp-mp-test; exit $RC",
+    "test:daily-dated": "rm -rf .tmp-dd-test && tsc lib/daily-dated.ts lib/daily-dated.test.ts --module commonjs --target es2022 --moduleResolution node --skipLibCheck --esModuleInterop --outDir .tmp-dd-test && node --test .tmp-dd-test/daily-dated.test.js; RC=$?; rm -rf .tmp-dd-test; exit $RC"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",
