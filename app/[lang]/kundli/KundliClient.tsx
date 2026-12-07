@@ -63,6 +63,8 @@ const dict: Record<LangKey, Record<string, string>> = {
     interpretation: "AI ज्योतिषी का विश्लेषण",
     interpNote:
       "AI विश्लेषण अभी उपलब्ध नहीं है — आपकी कुंडली सेव हो गई है, थोड़ी देर बाद फिर देखें।",
+    retryReading: "AI विश्लेषण फिर से लाएँ",
+    retryingReading: "AI विश्लेषण लाया जा रहा है...",
     calcTitle: "गणना का सार",
     talkAstro: "ज्योतिषी से बात करें",
     freeChat: "First Chat FREE",
@@ -108,6 +110,8 @@ const dict: Record<LangKey, Record<string, string>> = {
     interpretation: "AI Jyotishi ka Vishleshan",
     interpNote:
       "AI vishleshan abhi available nahi hai — aapki Kundli save ho gayi hai, thodi der baad phir dekhein.",
+    retryReading: "AI reading phir se laayein",
+    retryingReading: "AI reading laayi ja rahi hai...",
     calcTitle: "Calculation summary",
     talkAstro: "Jyotishi se baat karein",
     freeChat: "First Chat FREE",
@@ -153,6 +157,8 @@ const dict: Record<LangKey, Record<string, string>> = {
     interpretation: "AI Astrologer's Reading",
     interpNote:
       "The AI reading is not available right now — your Kundli is saved, please check again in a little while.",
+    retryReading: "Try the AI reading again",
+    retryingReading: "Getting the AI reading...",
     calcTitle: "Calculation summary",
     talkAstro: "Talk to astrologer",
     freeChat: "First Chat FREE",
@@ -391,6 +397,7 @@ export default function KundliClient() {
   const [chart, setChart] = useState<ChartData | null>(null);
   const [interpretation, setInterpretation] = useState<string | null>(null);
   const [interpretationStatus, setInterpretationStatus] = useState<string | null>(null);
+  const [retryingInterpretation, setRetryingInterpretation] = useState(false);
   const [calculatedReport, setCalculatedReport] = useState<string | null>(null);
   const [freeLeft, setFreeLeft] = useState<number | string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -621,6 +628,26 @@ export default function KundliClient() {
     // no header, no bottom nav, no wallet pill, no buttons, no FAQ,
     // no footer — one clean A4 document, never the whole mobile screen.
     window.print();
+  };
+
+  // The AI reading can fail once (quota / overload) and still be saved
+  // as "not available" — this re-asks the server, which regenerates it
+  // from the saved chart. No new Kundli, no new charge.
+  const handleRetryInterpretation = async () => {
+    if (!chart || retryingInterpretation) return;
+    setRetryingInterpretation(true);
+    try {
+      const res = await fetch(`/api/kundli?lang=${lang}`);
+      if (res.ok) {
+        const data = await res.json();
+        if (data.interpretation) setInterpretation(data.interpretation);
+        if (data.interpretationStatus) setInterpretationStatus(data.interpretationStatus);
+      }
+    } catch {
+      // The note stays; the user can try again.
+    } finally {
+      setRetryingInterpretation(false);
+    }
   };
 
   const resetForm = () => {
@@ -928,7 +955,17 @@ export default function KundliClient() {
               {interpretation ? (
                 <p className="text-sm sm:text-base leading-relaxed whitespace-pre-wrap">{interpretation}</p>
               ) : (
-                <p className="text-sm leading-relaxed">{t("interpNote")}</p>
+                <>
+                  <p className="text-sm leading-relaxed">{t("interpNote")}</p>
+                  <button
+                    type="button"
+                    onClick={handleRetryInterpretation}
+                    disabled={retryingInterpretation}
+                    className="mt-3 px-5 py-2.5 rounded-xl bg-[#ff6b00] text-white text-sm font-semibold disabled:opacity-60"
+                  >
+                    {retryingInterpretation ? t("retryingReading") : t("retryReading")}
+                  </button>
+                </>
               )}
             </div>
 

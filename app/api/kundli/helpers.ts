@@ -13,9 +13,19 @@ import {
   type KundliLang,
 } from "@/lib/kundli-i18n";
 import { RASHIS_HI, chartSummary, type KundliChart } from "@/vedic";
+import {
+  GEMINI_MAX_ATTEMPTS,
+  geminiBackoffMs,
+  isRetryableGeminiStatus,
+  parseRetryAfterSeconds,
+} from "@/lib/gemini-retry";
 
 const REQUEST_TIMEOUT_MS = 18_000;
-const DEFAULT_MODEL = "gemini-1.5-flash";
+// Same default as the shared Gemini helper (lib/gemini.ts): the Kundli
+// path used to pin the oldest default while the rest of the app moved
+// on, so its generateContent call could fail outright while chat
+// worked. GEMINI_MODEL still overrides everywhere.
+const DEFAULT_MODEL = "gemini-3.8-flash";
 const FREE_KUNDLI_LIMIT = 2;
 const COST_PER_KUNDLI_PAISE = TOOL_PRICE_PAISE.kundli; // ₹2, unchanged — see lib/tool-pricing.ts
 
@@ -553,109 +563,157 @@ export async function writeInterpretation(params: {
     return { text: null, status: "not_configured" };
   }
 
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  // One failure used to mean "no AI reading, forever": POST returned the
+  // chart with interpretation null, the cache stayed empty, GET never
+  // retried, and the client offered no retry — so the PDF (window.print
+  // of the result) showed only the "not available" note. Retry
+  // transient failures (429 / 5xx / timeout / network) up to 3 attempts
+  // with backoff; a 4xx other than 429 is never retried.
+  let lastStatus: InterpretationStatus = "unavailable";
 
-  try {
-    const response = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/" +
-        encodeURIComponent(model) +
-        ":generateContent",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": apiKey,
-        },
-        cache: "no-store",
-        signal: controller.signal,
+  for (let attempt = 0; attempt < GEMINI_MAX_ATTEMPTS; attempt++) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
-        body: JSON.stringify({
-          systemInstruction: {
-            parts: [
-              {
-                text:
-                  `You are Acharya, a warm, wise, confident Vedic astrologer with 30 years of experience. ` +
-                  `${getLangInstruction(params.language)} ` +
-                  `Speak like a trusted family astrologer: personal, calm, and specific. ` +
-                  `Listen first: open with one gentle line acknowledging what this person may be feeling right now, before any chart talk. ` +
-                  `Use simple everyday words, no heavy Sanskrit jargon. ` +
-                  `Use ONLY the calculated chart facts supplied; never invent placements. ` +
-                  `Open with 2 specific, relatable observations drawn from Lagna, Moon sign and Nakshatra, so the person feels seen. ` +
-                  `Then give short sections: Swabhav (Nature), Career, Rishte (Relationships), and Current Phase (using the running Mahadasha/Antardasha, with a sense of timing). ` +
-                  `Phrase insights with the confidence of a Vedic astrologer: state what the book/rule says for this chart — "aisa hua to aisa hi hoga" — in simple words, using only the calculated chart facts. Give timing from the running Mahadasha/Antardasha. ` +
-                  `Do not use the word "guarantee" at all — neither to promise one nor to deny one; just say what the chart says. ` +
-                  `NEVER create fear, mention death, serious illness, or say a dosha will cause harm. ` +
-                  `Only mention a dosha if it is supported by the calculated chart facts. ` +
-                  `Frame any challenge as "ek cheez par dhyan dein" with one simple, practical upay (habit, mindset, or a light ritual). ` +
-                  `Do not pressure the user to pay or return. ` +
-                  `End with one warm, curious line inviting them to ask about a specific area (career, marriage, upcoming dasha), ` +
-                  `and mention one thing in the chart worth exploring next.`,
-              },
-            ],
+    try {
+      const response = await fetch(
+        "https://generativelanguage.googleapis.com/v1beta/models/" +
+          encodeURIComponent(model) +
+          ":generateContent",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": apiKey,
           },
+          cache: "no-store",
+          signal: controller.signal,
 
-          contents: [
-            {
-              role: "user",
+          body: JSON.stringify({
+            systemInstruction: {
               parts: [
                 {
                   text:
-                    `Write the reflection in the requested language. Keep it under 250 words, easy to read on a phone.\n\n` +
-                    `${chartSummary(params.chart, params.name)}\n` +
-                    `Place: ${params.placeOfBirth}`,
+                    `You are Acharya, a warm, wise, confident Vedic astrologer with 30 years of experience. ` +
+                    `${getLangInstruction(params.language)} ` +
+                    `Speak like a trusted family astrologer: personal, calm, and specific. ` +
+                    `Listen first: open with one gentle line acknowledging what this person may be feeling right now, before any chart talk. ` +
+                    `Use simple everyday words, no heavy Sanskrit jargon. ` +
+                    `Use ONLY the calculated chart facts supplied; never invent placements. ` +
+                    `Open with 2 specific, relatable observations drawn from Lagna, Moon sign and Nakshatra, so the person feels seen. ` +
+                    `Then give short sections: Swabhav (Nature), Career, Rishte (Relationships), and Current Phase (using the running Mahadasha/Antardasha, with a sense of timing). ` +
+                    `Phrase insights with the confidence of a Vedic astrologer: state what the book/rule says for this chart — "aisa hua to aisa hi hoga" — in simple words, using only the calculated chart facts. Give timing from the running Mahadasha/Antardasha. ` +
+                    `Do not use the word "guarantee" at all — neither to promise one nor to deny one; just say what the chart says. ` +
+                    `NEVER create fear, mention death, serious illness, or say a dosha will cause harm. ` +
+                    `Only mention a dosha if it is supported by the calculated chart facts. ` +
+                    `Frame any challenge as "ek cheez par dhyan dein" with one simple, practical upay (habit, mindset, or a light ritual). ` +
+                    `Do not pressure the user to pay or return. ` +
+                    `End with one warm, curious line inviting them to ask about a specific area (career, marriage, upcoming dasha), ` +
+                    `and mention one thing in the chart worth exploring next.`,
                 },
               ],
             },
-          ],
 
-          generationConfig: {
-            maxOutputTokens: 900,
-            temperature: 0.7,
-          },
-        }),
+            contents: [
+              {
+                role: "user",
+                parts: [
+                  {
+                    text:
+                      `Write the reflection in the requested language. Keep it under 250 words, easy to read on a phone.\n\n` +
+                      `${chartSummary(params.chart, params.name)}\n` +
+                      `Place: ${params.placeOfBirth}`,
+                  },
+                ],
+              },
+            ],
+
+            generationConfig: {
+              maxOutputTokens: 900,
+              temperature: 0.7,
+            },
+          }),
+        },
+      );
+
+      if (response.status === 429) {
+        console.error("Kundli interpretation: Gemini quota hit (HTTP 429).");
+        lastStatus = "quota";
+        if (attempt < GEMINI_MAX_ATTEMPTS - 1) {
+          await sleep(
+            geminiBackoffMs(
+              attempt,
+              parseRetryAfterSeconds(response.headers.get("retry-after")),
+            ),
+          );
+          continue;
+        }
+        return { text: null, status: "quota" };
       }
-    );
 
-    if (response.status === 429) {
-      console.error("Kundli interpretation: Gemini quota hit (HTTP 429).");
-      return { text: null, status: "quota" };
-    }
+      if (!response.ok) {
+        // 4xx other than 429 (e.g. model not found) can never succeed
+        // on retry; 5xx is transient.
+        console.error("Kundli interpretation: Gemini unavailable, HTTP", response.status);
+        if (!isRetryableGeminiStatus(response.status)) {
+          return { text: null, status: "unavailable" };
+        }
+        lastStatus = "unavailable";
+        if (attempt < GEMINI_MAX_ATTEMPTS - 1) {
+          await sleep(
+            geminiBackoffMs(
+              attempt,
+              parseRetryAfterSeconds(response.headers.get("retry-after")),
+            ),
+          );
+          continue;
+        }
+        return { text: null, status: "unavailable" };
+      }
 
-    if (!response.ok) {
-      console.error("Kundli interpretation: Gemini unavailable, HTTP", response.status);
+      const text = extractText(await response.json());
+
+      if (!text) {
+        // The model answered but with no usable text — retrying the
+        // same prompt will not help.
+        console.error("Kundli interpretation: Gemini returned empty text.");
+        return { text: null, status: "empty" };
+      }
+
+      try {
+        await db
+          .insert(aiResponseCache)
+          .values({
+            questionKey: cacheKey,
+            originalQuestion: "Kundli interpretation for " + params.name,
+            aiAnswer: text,
+          })
+          .onConflictDoNothing();
+      } catch {
+        // Cache saving is non-fatal
+      }
+
+      return { text, status: "ready" };
+    } catch (error) {
+      // Timeout / network failure: transient, retry unless exhausted.
+      console.error("Gemini interpretation error:", error);
+      lastStatus = "unavailable";
+      if (attempt < GEMINI_MAX_ATTEMPTS - 1) {
+        await sleep(geminiBackoffMs(attempt));
+        continue;
+      }
       return { text: null, status: "unavailable" };
+    } finally {
+      clearTimeout(timeout);
     }
-
-    const text = extractText(await response.json());
-
-    if (!text) {
-      console.error("Kundli interpretation: Gemini returned empty text.");
-      return { text: null, status: "empty" };
-    }
-
-    try {
-      await db
-        .insert(aiResponseCache)
-        .values({
-          questionKey: cacheKey,
-          originalQuestion: "Kundli interpretation for " + params.name,
-          aiAnswer: text,
-        })
-        .onConflictDoNothing();
-    } catch {
-      // Cache saving is non-fatal
-    }
-
-    return { text, status: "ready" };
-  } catch (error) {
-    console.error("Gemini interpretation error:", error);
-    return { text: null, status: "unavailable" };
-  } finally {
-    clearTimeout(timeout);
   }
+
+  return { text: null, status: lastStatus };
 }
 
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
 // ---------- Billing ----------
 export type ChargeKind = "free" | "paid" | "none";
 
