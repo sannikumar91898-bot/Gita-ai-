@@ -18,6 +18,7 @@ import {
   CHAT_GITA_ROUTE,
 } from "@/lib/chat-context";
 import { displayRashi, resolveKundliLang } from "@/lib/kundli-i18n";
+import { dateLocaleFor } from "@/lib/locale-path";
 import {
   KUNDLI_WORRY_IDS,
   kundliWorryLabel,
@@ -97,7 +98,7 @@ export default function DailyPage() {
 
   const t = (key: string) => getUIText(lang, key);
 
-  const today = new Date().toLocaleDateString(lang === "hi" ? "hi-IN" : "en-IN", { day: "numeric", month: "long", year: "numeric" });
+  const today = new Date().toLocaleDateString(dateLocaleFor(lang), { day: "numeric", month: "long", year: "numeric" });
 
   // Worry persists across refreshes (same pattern as Kundli/Matching).
   useEffect(() => {
@@ -142,7 +143,7 @@ export default function DailyPage() {
 
         const data: ApiResponse | null = await response.json().catch(() => null);
 
-        if (!response.ok) throw new Error(data?.error || "Horoscope unavailable.");
+        if (!response.ok) throw new Error(data?.error || t("errorTitle"));
         if (!data || !data.reading || typeof data.reading !== "object") throw new Error("Invalid data.");
 
         const raw = data.reading as Record<string, unknown>;
@@ -167,7 +168,7 @@ export default function DailyPage() {
       } catch (err) {
         if (!active || controller.signal.aborted) return;
         setReading(null);
-        setError(err instanceof Error ? err.message : "Unable to load.");
+        setError(t("errorTitle"));
       } finally {
         if (active) setLoading(false);
       }
@@ -210,7 +211,7 @@ export default function DailyPage() {
     const text = `${t("title")} (${signLabel}):\n\n${reading.focus}\n\n${t("luckyColor")}: ${reading.luckyColour?.name || "—"}\n${t("luckyNum")}: ${reading.luckyNumber || "—"}\n\ngitatalk.in`;
     try {
       if (typeof navigator !== "undefined" && (navigator as any).share) {
-        await (navigator as any).share({ title: "Daily Horoscope", text, url: window.location.href });
+        await (navigator as any).share({ title: t("title"), text, url: window.location.href });
       } else {
         window.open(`https://wa.me/?text=${encodeURIComponent(text + " " + window.location.href)}`, "_blank");
       }
@@ -228,18 +229,18 @@ export default function DailyPage() {
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "How is today's horoscope calculated?",
+        "name": t("f1q"),
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Daily horoscopes are based on the transit of the Moon and other planets through your zodiac sign. They offer general guidance for the day — not a specific prediction."
+          "text": t("f1a")
         }
       },
       {
         "@type": "Question",
-        "name": "Is daily horoscope accurate?",
+        "name": t("f2q"),
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Horoscopes provide general guidance for your Sun sign. For highly specific predictions, it is always recommended to consult a personal astrologer with your birth details."
+          "text": t("f2a")
         }
       }
     ]
@@ -273,7 +274,7 @@ export default function DailyPage() {
               </p>
             </div>
           </div>
-          <button type="button" onClick={() => setRefreshKey((value) => value + 1)} disabled={loading} aria-label="Refresh horoscope" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#ff6b00]/10 text-[#ff6b00] transition hover:bg-[#ff6b00]/20 disabled:opacity-50 border border-[#ff6b00]/20">
+          <button type="button" onClick={() => setRefreshKey((value) => value + 1)} disabled={loading} aria-label={t("tryAgain")} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#ff6b00]/10 text-[#ff6b00] transition hover:bg-[#ff6b00]/20 disabled:opacity-50 border border-[#ff6b00]/20">
             <RefreshCw size={20} className={loading ? "animate-spin" : ""} />
           </button>
         </header>

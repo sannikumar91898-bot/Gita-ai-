@@ -54,7 +54,7 @@ const dict: Record<LangKey, Record<string, string>> = {
     lagna: "लग्न",
     moon: "चंद्र राशि",
     nakshatra: "जन्म नक्षत्र",
-    dasha: "वर्तमान दशा",
+    dasha: "वर्तमान दशा", mahaDasha: "महादशा", antarDasha: "अंतर्दशा",
     planets: "ग्रह स्थिति",
     planet: "ग्रह",
     sign: "राशि",
@@ -101,7 +101,7 @@ const dict: Record<LangKey, Record<string, string>> = {
     lagna: "Lagna",
     moon: "Chandra Rashi",
     nakshatra: "Janm Nakshatra",
-    dasha: "Current Dasha",
+    dasha: "Current Dasha", mahaDasha: "Mahadasha", antarDasha: "Antardasha",
     planets: "Planet Positions",
     planet: "Planet",
     sign: "Rashi",
@@ -148,7 +148,7 @@ const dict: Record<LangKey, Record<string, string>> = {
     lagna: "Lagna",
     moon: "Moon Sign",
     nakshatra: "Birth Nakshatra",
-    dasha: "Current Dasha",
+    dasha: "Current Dasha", mahaDasha: "Mahadasha", antarDasha: "Antardasha",
     planets: "Planet Positions",
     planet: "Planet",
     sign: "Sign",
@@ -185,7 +185,7 @@ const dict: Record<LangKey, Record<string, string>> = {
     consent: "నా జనన వివరాలను సురక్షితంగా నిల్వ చేయడానికి నేను సమ్మతిస్తున్నాను.",
     generate: "కుండలిని రూపొందించండి", generating: "లెక్కిస్తోంది...",
     reset: "మళ్లీ లెక్కించండి", lagna: "లగ్నం", moon: "రాశి",
-    nakshatra: "నక్షత్రం", dasha: "ప్రస్తుత దశ", planets: "గ్రహ స్థానాలు",
+    nakshatra: "నక్షత్రం", dasha: "ప్రస్తుత దశ", mahaDasha: "మహాదశ", antarDasha: "అంతర్దశ", planets: "గ్రహ స్థానాలు",
     planet: "గ్రహం", sign: "రాశి", house: "ఇల్లు",
     interpretation: "జ్యోతిష్య విశ్లేషణ", download: "PDF డౌన్‌లోడ్",
     talkAstro: "జ్యోతిషిని సంప్రదించండి", freeChat: "మొదటి చాట్ ఉచితం",
@@ -206,7 +206,7 @@ const dict: Record<LangKey, Record<string, string>> = {
     consent: "எனது பிறப்பு விவரங்களை பாதுகாப்பாக சேமிக்க நான் ஒப்புக்கொள்கிறேன்.",
     generate: "ஜாதகத்தை உருவாக்கு", generating: "கணக்கிடப்படுகிறது...",
     reset: "மீண்டும் கணக்கிடு", lagna: "லக்னம்", moon: "ராசி",
-    nakshatra: "நட்சத்திரம்", dasha: "தற்போதைய தசை", planets: "கிரக நிலைகள்",
+    nakshatra: "நட்சத்திரம்", dasha: "தற்போதைய தசை", mahaDasha: "மகாதசை", antarDasha: "அந்தர்தசை", planets: "கிரக நிலைகள்",
     planet: "கிரகம்", sign: "ராசி", house: "வீடு",
     interpretation: "ஜோதிட பகுப்பாய்வு", download: "PDF பதிவிறக்கம்",
     talkAstro: "ஜோதிடரிடம் பேசுங்கள்", freeChat: "முதல் அரட்டை இலவசம்",
@@ -227,7 +227,7 @@ const dict: Record<LangKey, Record<string, string>> = {
     consent: "ನನ್ನ ಜನ್ಮ ವಿವರಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಸಂಗ್ರಹಿಸಲು ನಾನು ಒಪ್ಪುತ್ತೇನೆ.",
     generate: "ಕುಂಡಲಿ ರಚಿಸಿ", generating: "ಲೆಕ್ಕಾಚಾರ ಮಾಡುತ್ತಿದೆ...",
     reset: "ಮತ್ತೆ ಲೆಕ್ಕಹಾಕಿ", lagna: "ಲಗ್ನ", moon: "ರಾಶಿ",
-    nakshatra: "ನಕ್ಷತ್ರ", dasha: "ಪ್ರಸ್ತುತ ದಶೆ", planets: "ಗ್ರಹ ಸ್ಥಾನಗಳು",
+    nakshatra: "ನಕ್ಷತ್ರ", dasha: "ಪ್ರಸ್ತುತ ದಶೆ", mahaDasha: "ಮಹಾದಶೆ", antarDasha: "ಅಂತರ್ದಶೆ", planets: "ಗ್ರಹ ಸ್ಥಾನಗಳು",
     planet: "ಗ್ರಹ", sign: "ರಾಶಿ", house: "ಮನೆ",
     interpretation: "ಜ್ಯೋತಿಷ್ಯ ವಿಶ್ಲೇಷಣೆ", download: "PDF ಡೌನ್‌ಲೋಡ್",
     talkAstro: "ಜ್ಯೋತಿಷಿಯೊಂದಿಗೆ ಮಾತನಾಡಿ", freeChat: "ಮೊದಲ ಚಾಟ್ ಉಚಿತ",
@@ -248,7 +248,7 @@ const dict: Record<LangKey, Record<string, string>> = {
     consent: "আমার জন্ম বিবরণ সুরক্ষিতভাবে সংরক্ষণ করতে আমি সম্মত।",
     generate: "কুণ্ডলী তৈরি করুন", generating: "গণনা করা হচ্ছে...",
     reset: "আবার গণনা করুন", lagna: "লগ্ন", moon: "রাশি",
-    nakshatra: "নক্ষত্র", dasha: "বর্তমান দশা", planets: "গ্রহের অবস্থান",
+    nakshatra: "নক্ষত্র", dasha: "বর্তমান দশা", mahaDasha: "মহাদশা", antarDasha: "অন্তর্দশা", planets: "গ্রহের অবস্থান",
     planet: "গ্রহ", sign: "রাশি", house: "ঘর",
     interpretation: "জ্যোতিষ বিশ্লেষণ", download: "PDF ডাউনলোড",
     talkAstro: "জ্যোতিষীর সাথে কথা বলুন", freeChat: "প্রথম চ্যাট ফ্রি",
@@ -269,7 +269,7 @@ const dict: Record<LangKey, Record<string, string>> = {
     consent: "माझे जन्म तपशील सुरक्षितपणे संग्रहित करण्यास मी संमती देतो/देते.",
     generate: "कुंडली तयार करा", generating: "गणना करत आहे...",
     reset: "पुन्हा गणना करा", lagna: "लग्न", moon: "राशी",
-    nakshatra: "नक्षत्र", dasha: "सध्याची दशा", planets: "ग्रहांची स्थिती",
+    nakshatra: "नक्षत्र", dasha: "सध्याची दशा", mahaDasha: "महादशा", antarDasha: "अंतर्दशा", planets: "ग्रहांची स्थिती",
     planet: "ग्रह", sign: "राशी", house: "घर",
     interpretation: "ज्योतिष विश्लेषण", download: "PDF डाउनलोड",
     talkAstro: "ज्योतिषाशी बोला", freeChat: "पहिली चॅट मोफत",
@@ -290,7 +290,7 @@ const dict: Record<LangKey, Record<string, string>> = {
     consent: "હું મારી જન્મ વિગતો સુરક્ષિત રીતે સંગ્રહિત કરવા માટે સંમતિ આપું છું.",
     generate: "કુંડળી બનાવો", generating: "ગણતરી થઈ રહી છે...",
     reset: "ફરી ગણતરી કરો", lagna: "લગ્ન", moon: "રાશિ",
-    nakshatra: "નક્ષત્ર", dasha: "વર્તમાન દશા", planets: "ગ્રહોની સ્થિતિ",
+    nakshatra: "નક્ષત્ર", dasha: "વર્તમાન દશા", mahaDasha: "મહાદશા", antarDasha: "અંતર્દશા", planets: "ગ્રહોની સ્થિતિ",
     planet: "ગ્રહ", sign: "રાશિ", house: "ઘર",
     interpretation: "જ્યોતિષ વિશ્લેષણ", download: "PDF ડાઉનલોડ",
     talkAstro: "જ્યોતિષી સાથે વાત કરો", freeChat: "પ્રથમ ચેટ મફત",
@@ -311,7 +311,7 @@ const dict: Record<LangKey, Record<string, string>> = {
     consent: "എന്റെ ജനന വിവരങ്ങൾ സുരക്ഷിതമായി സൂക്ഷിക്കാൻ ഞാൻ സമ്മതിക്കുന്നു.",
     generate: "കുണ്ഡലി സൃഷ്ടിക്കുക", generating: "കണക്കാക്കുന്നു...",
     reset: "വീണ്ടും കണക്കാക്കുക", lagna: "ലഗ്നം", moon: "രാശി",
-    nakshatra: "നക്ഷത്രം", dasha: "നിലവിലെ ദശ", planets: "ഗ്രഹ സ്ഥാനങ്ങൾ",
+    nakshatra: "നക്ഷത്രം", dasha: "നിലവിലെ ദശ", mahaDasha: "മഹാദശ", antarDasha: "അന്തർദശ", planets: "ഗ്രഹ സ്ഥാനങ്ങൾ",
     planet: "ഗ്രഹം", sign: "രാശി", house: "ഭാവം",
     interpretation: "ജ്യോതിഷ വിശകലനം", download: "PDF ഡൗൺലോഡ്",
     talkAstro: "ജ്യോതിഷിയോട് സംസാരിക്കുക", freeChat: "ആദ്യ ചാറ്റ് സൗജന്യം",
@@ -901,10 +901,10 @@ export default function KundliClient() {
                   {chart.currentDasha ? (
                     <>
                       <p className="font-bold mt-1">
-                        {displayPlanet(chart.currentDasha.maha, lang)} Mahadasha
+                        {displayPlanet(chart.currentDasha.maha, lang)} {t("mahaDasha")}
                       </p>
                       <p className={`${muted} text-xs mt-1`}>
-                        {displayPlanet(chart.currentDasha.antar, lang)} Antardasha · {formatDate(chart.currentDasha.antarUntil)} {t("until")}
+                        {displayPlanet(chart.currentDasha.antar, lang)} {t("antarDasha")} · {formatDate(chart.currentDasha.antarUntil)} {t("until")}
                       </p>
                     </>
                   ) : (

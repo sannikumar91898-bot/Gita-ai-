@@ -461,6 +461,32 @@ export function kundliTermGloss(
 }
 
 /** FAQ + footer — in the Page, never in the API route. */
+const FAQ_TITLES: Record<KundliCopyLang, string> = {
+  hi: "अक्सर पूछे जाने वाले प्रश्न (FAQs)",
+  hinglish: "Frequently Asked Questions (FAQs)",
+  en: "Frequently Asked Questions (FAQs)",
+  te: "తరచుగా అడిగే ప్రశ్నలు",
+  ta: "அடிக்கடி கேட்கப்படும் கேள்விகள்",
+  kn: "ಪದೇ ಪದೇ ಕೇಳುವ ಪ್ರಶ್ನೆಗಳು",
+  bn: "সচরাচর জিজ্ঞাসিত প্রশ্নাবলী",
+  mr: "नेहमी विचारले जाणारे प्रश्न",
+  gu: "વારંવાર પૂછાતા પ્રશ્નો",
+  ml: "പതിവായി ചോദിക്കുന്ന ചോദ്യങ്ങൾ",
+};
+
+const DISCLAIMERS: Record<KundliCopyLang, string> = {
+  hi: "ज्योतिष केवल मार्गदर्शन के लिए है। यह पेशेवर सलाह का विकल्प नहीं है।",
+  hinglish: "Astrology sirf guidance ke liye hai. Ye professional advice ki jagah nahi le sakta.",
+  en: "Astrology is for guidance purposes only. Not a substitute for professional advice.",
+  te: "జ్యోతిష్యం మార్గదర్శకత్వం కోసం మాత్రమే. ఇది వృత్తిపరమైన సలహాకు ప్రత్యామ్నాయం కాదు.",
+  ta: "ஜோதிடம் வழிகாட்டுதலுக்காக மட்டுமே. இது தொழில்முறை ஆலோசனைக்கு மாற்றாகாது.",
+  kn: "ಜ್ಯೋತಿಷ್ಯವು ಮಾರ್ಗದರ್ಶನಕ್ಕಾಗಿ ಮಾತ್ರ. ಇದು ವೃತ್ತಿಪರ ಸಲಹೆಗೆ ಬದಲಿಯಲ್ಲ.",
+  bn: "জ্যোতিষ শুধুমাত্র পথনির্দেশনার জন্য। এটি পেশাদার পরামর্শের বিকল্প নয়।",
+  mr: "ज्योतिष केवळ मार्गदर्शनासाठी आहे. हा व्यावसायिक सल्ल्याचा पर्याय नाही.",
+  gu: "જ્યોતિષ ફક્ત માર્ગદર્શન માટે છે. તે વ્યાવસાયિક સલાહનો વિકલ્પ નથી.",
+  ml: "ജ്യോതിഷം മാർഗനിർദേശത്തിന് മാത്രമാണ്. ഇത് പ്രൊഫഷണൽ ഉപദേശത്തിന് പകരമല്ല.",
+};
+
 export function kundliFaq(lang: string | null | undefined): {
   introTitle: string;
   introBody: string;
@@ -471,8 +497,10 @@ export function kundliFaq(lang: string | null | undefined): {
 } {
   const l = resolveKundliCopyLang(lang);
   const copyright = "© 2026 GitaTalk (gitatalk.in). All rights reserved.";
-  const disclaimer = "Astrology is for guidance purposes only. Not a substitute for professional advice.";
-  const faqTitle = "Frequently Asked Questions (FAQs)";
+  // FAQ heading aur disclaimer bhi user ki bhasha me — pehle ye dono har
+  // locale par English rehte the, jabki baaki FAQ usi bhasha me tha.
+  const faqTitle = FAQ_TITLES[l];
+  const disclaimer = DISCLAIMERS[l];
   if (l === "hi") {
     return {
       introTitle: "Free Online Kundli — अपनी जन्म कुंडली बनाएं",
