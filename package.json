@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "test:groq-retry": "rm -rf .tmp-groq-test && tsc lib/groq-retry.ts lib/groq-retry.test.ts --module commonjs --target es2022 --moduleResolution node --skipLibCheck --esModuleInterop --outDir .tmp-groq-test && node --test .tmp-groq-test/groq-retry.test.js; RC=$?; rm -rf .tmp-groq-test; exit $RC",
     "db:generate": "drizzle-kit generate",
     "test:wallet-gate": "rm -rf .tmp-wg-test && tsc lib/wallet-gate.ts lib/wallet-gate.test.ts --module commonjs --target es2022 --moduleResolution node --skipLibCheck --esModuleInterop --outDir .tmp-wg-test && node --test .tmp-wg-test/wallet-gate.test.js; RC=$?; rm -rf .tmp-wg-test; exit $RC",
     "test:premium-subscription": "rm -rf .tmp-prem-test && tsc lib/premium-subscription.ts lib/premium-subscription.test.ts --module commonjs --target es2022 --moduleResolution node --skipLibCheck --esModuleInterop --outDir .tmp-prem-test && node --test .tmp-prem-test/premium-subscription.test.js; RC=$?; rm -rf .tmp-prem-test; exit $RC",
