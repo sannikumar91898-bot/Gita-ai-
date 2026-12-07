@@ -1219,12 +1219,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
         const languages: Record<string, string> = {};
 
         hreflangLocales.forEach((l) => {
-          languages[hreflangTag(l)] = `${baseUrl}/${l}/weekly/${week.slug}/${sign.slug}`;
+          languages[hreflangTag(l)] = `${baseUrl}/${l}/weekly-dated/${week.slug}/${sign.slug}`;
         });
-        languages['x-default'] = `${baseUrl}/en/weekly/${week.slug}/${sign.slug}`;
+        languages['x-default'] = `${baseUrl}/en/weekly-dated/${week.slug}/${sign.slug}`;
 
         sitemapEntries.push({
-          url: `${baseUrl}/${locale}/weekly/${week.slug}/${sign.slug}`,
+          url: `${baseUrl}/${locale}/weekly-dated/${week.slug}/${sign.slug}`,
           lastModified: fixedDate,
           changeFrequency: 'weekly',
           priority: 0.6,
@@ -1265,12 +1265,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
         const languages: Record<string, string> = {};
 
         hreflangLocales.forEach((l) => {
-          languages[hreflangTag(l)] = `${baseUrl}/${l}/monthly/${month.slug}/${sign.slug}`;
+          languages[hreflangTag(l)] = `${baseUrl}/${l}/monthly-dated/${month.slug}/${sign.slug}`;
         });
-        languages['x-default'] = `${baseUrl}/en/monthly/${month.slug}/${sign.slug}`;
+        languages['x-default'] = `${baseUrl}/en/monthly-dated/${month.slug}/${sign.slug}`;
 
         sitemapEntries.push({
-          url: `${baseUrl}/${locale}/monthly/${month.slug}/${sign.slug}`,
+          url: `${baseUrl}/${locale}/monthly-dated/${month.slug}/${sign.slug}`,
           lastModified: fixedDate,
           changeFrequency: 'monthly',
           priority: 0.6,

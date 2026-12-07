@@ -87,7 +87,7 @@ export default function MonthlyDatedIndex({ lang }: { lang: string }) {
               return (
                 <div key={month.slug} className={`rounded-2xl border p-4 ${card}`}>
                   <Link
-                    href={`/${lang}/monthly/${month.slug}/aries`}
+                    href={`/${lang}/monthly-dated/${month.slug}/aries`}
                     className="block text-[16px] font-extrabold hover:text-[#ff6b00] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00]"
                   >
                     {monthLabelFor(month, lang)}
@@ -97,7 +97,7 @@ export default function MonthlyDatedIndex({ lang }: { lang: string }) {
                     {ZODIAC_SIGNS.map((sign) => (
                       <Link
                         key={sign.slug}
-                        href={`/${lang}/monthly/${month.slug}/${sign.slug}`}
+                        href={`/${lang}/monthly-dated/${month.slug}/${sign.slug}`}
                         className="rounded-full border border-orange-200 px-3 py-1 text-[13px] font-bold text-[#ff6b00] transition-colors hover:bg-orange-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00]"
                       >
                         {signNameFor(sign.slug, lang)}

@@ -93,7 +93,7 @@ export default function WeeklyDatedIndex({ lang }: { lang: string }) {
                     {ZODIAC_SIGNS.map((sign) => (
                       <Link
                         key={sign.slug}
-                        href={`/${lang}/weekly/${week.slug}/${sign.slug}`}
+                        href={`/${lang}/weekly-dated/${week.slug}/${sign.slug}`}
                         className="rounded-full border border-orange-200 px-3 py-1.5 text-[13px] font-bold text-[#ff6b00] transition-colors hover:bg-orange-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00]"
                       >
                         {signNameFor(sign.slug, lang)}
