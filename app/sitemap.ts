@@ -7,7 +7,8 @@ import { MONTHS } from '@/lib/monthly-dated';
 import { PAIR_SLUGS } from '@/lib/matching-pairs';
 import { DAYS } from '@/lib/daily-dated';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+/** Saari entries ek jagah banata hai — neeche chunked default export isko slice karta hai. */
+function buildSitemapEntries(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.gitatalk.in';
   const currentDate = new Date();
 
@@ -1449,4 +1450,22 @@ ASTROLOGERS.forEach((a) => {
   // (matching pairs: 780 pair + 10 index) + 3,730 (daily-dated: 3,720 sign
   // + 10 index) = 15,042 URLs
   return sitemapEntries;
+}
+
+// Sitemap split (PR #151 fix): 15,042 URLs ek file me 20.61 MB ho jata
+// hai — Vercel ISR page limit 20 MB se zyada, isliye preview deploy
+// FALLBACK_BODY_TOO_LARGE par fail hua tha. Next.js 14.2+ ka
+// generateSitemaps /sitemap.xml ko index banata hai aur entries ko 3 chunk
+// files me baant ta hai (/sitemap/0.xml, /sitemap/1.xml, /sitemap/2.xml) —
+// har chunk ~5,014 URLs, ~7 MB. Content bilkul wahi hai, sirf file banti hui hai.
+export function generateSitemaps() {
+  return [{ id: 0 }, { id: 1 }, { id: 2 }];
+}
+
+const SITEMAP_CHUNK_SIZE = 5014;
+
+export default function sitemap({ id }: { id: number }): MetadataRoute.Sitemap {
+  const all = buildSitemapEntries();
+  const start = id * SITEMAP_CHUNK_SIZE;
+  return all.slice(start, start + SITEMAP_CHUNK_SIZE);
 }
