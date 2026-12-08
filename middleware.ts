@@ -24,6 +24,9 @@ const defaultLocale = 'en';
 // nahi — Gemstone tool /remedies par hai, isliye /gemstone, /gemstones aur
 // /<locale>/gemstone(s) sab 404 dete the. Ye entries unhe seedha Remedies
 // par bhejti hain (bare path 1 hop me /en/remedies, locale path apni locale).
+// Muhurat alias (404 fix, 2026-12-08): Muhurat ka koi alag page/tool nahi
+// hai — Panchang page me hi Rahu Kaal + Abhijit Muhurat ki info hai, isliye
+// /muhurat aur /shubh-muhurat (bare aur locale dono) 404 dete the.
 const ALIAS_TO_CANONICAL: Record<string, string> = {
   '/palm': '/palmistry',
   '/horoscope': '/daily',
@@ -32,7 +35,23 @@ const ALIAS_TO_CANONICAL: Record<string, string> = {
   '/privacy': '/privacy-policy',
   '/gemstone': '/remedies',
   '/gemstones': '/remedies',
+  '/muhurat': '/panchang',
+  '/shubh-muhurat': '/panchang',
 };
+
+// Purana dated pattern -> naya canonical pattern (404 fix, 2026-12-08).
+// PR #150 me dated pages /weekly/ aur /monthly/ se /weekly-dated/ aur
+// /monthly-dated/ par gaye the (Next.js slug clash), lekin purane URLs
+// 404 dete the. Ye regex unhe seedha naye pattern par 308 bhejta hai.
+const DATED_PATTERNS: { pattern: RegExp; replacement: string }[] = [
+  { pattern: /^\/weekly\/(\d{4}-w\d{2})\/([a-z-]+)$/, replacement: '/weekly-dated/$1/$2' },
+  { pattern: /^\/monthly\/(\d{4}-\d{2})\/([a-z-]+)$/, replacement: '/monthly-dated/$1/$2' },
+];
+
+// Fake locale link (404 fix, 2026-12-08): DeepSeek ke galat links /en/h,
+// /hi/h, /en/e 404 dete the — locale ke neeche ek akshar ka path locale
+// home par 308 jata hai.
+const FAKE_LOCALE_SUBPATH = /^\/[a-z]$/;
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -49,6 +68,20 @@ export function middleware(request: NextRequest) {
       ? pathname.slice(0, -1)
       : pathname;
 
+  // Uppercase locale fix (404 fix, 2026-12-08): /EN/daily/aries pehle
+  // /en/EN/daily/aries par 308 hokar 404 deta tha — pehla segment
+  // lowercase locale ho to usi ko lowercase karke seedha sahi URL par bhejo.
+  const firstSegment = path.split('/')[1] ?? '';
+  if (
+    firstSegment &&
+    firstSegment !== firstSegment.toLowerCase() &&
+    locales.includes(firstSegment.toLowerCase())
+  ) {
+    const url = request.nextUrl.clone();
+    url.pathname = '/' + firstSegment.toLowerCase() + path.slice(firstSegment.length + 1);
+    return NextResponse.redirect(url, 308);
+  }
+
   // Locale already hai? Alias ho to seedha canonical par 308 bhejo.
   for (const locale of locales) {
     if (path === '/' + locale || path.startsWith('/' + locale + '/')) {
@@ -57,6 +90,20 @@ export function middleware(request: NextRequest) {
       if (target) {
         const url = request.nextUrl.clone();
         url.pathname = '/' + locale + target;
+        return NextResponse.redirect(url, 308);
+      }
+      // Purana dated pattern -> naya canonical pattern (308).
+      for (const { pattern, replacement } of DATED_PATTERNS) {
+        if (pattern.test(rest)) {
+          const url = request.nextUrl.clone();
+          url.pathname = '/' + locale + rest.replace(pattern, replacement);
+          return NextResponse.redirect(url, 308);
+        }
+      }
+      // Fake single-letter subpath -> locale home (308).
+      if (FAKE_LOCALE_SUBPATH.test(rest)) {
+        const url = request.nextUrl.clone();
+        url.pathname = '/' + locale;
         return NextResponse.redirect(url, 308);
       }
       return NextResponse.next();
