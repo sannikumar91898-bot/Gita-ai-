@@ -4,6 +4,9 @@
 // en + hi me poora asli content; baaki 8 locale me naam + facts usi bhasha
 // me, guidance English fallback (saaf label ke saath). Theme site ke
 // pattern se (useApp, data-theme).
+// FAQ: SANNI ke Google People Also Ask research se (2026-12-08) — har
+// rashi/saal ke 4 sawal (lib/yearly-faqs.ts), page ke neeche FAQ section
+// + FAQPage JSON-LD schema.
 "use client";
 
 import Link from "next/link";
@@ -29,6 +32,7 @@ import {
   getYearlyContent,
   type YearlyYear,
 } from "@/lib/yearly-rashifal";
+import { yearlyFaqs } from "@/lib/yearly-faqs";
 
 const UI = {
   en: {
@@ -49,6 +53,7 @@ const UI = {
     prevSign: "Previous sign",
     nextSign: "Next sign",
     readHindi: "Read in Hindi",
+    faqTitle: "Frequently asked questions",
     disclaimerTitle: "Please note",
     disclaimer:
       "This is general guidance based on your sun sign, not a prediction about your life. For a personal reading, your full kundli matters more than your sun sign.",
@@ -71,6 +76,7 @@ const UI = {
     prevSign: "पिछली राशि",
     nextSign: "अगली राशि",
     readHindi: "हिंदी में पढ़ें",
+    faqTitle: "अक्सर पूछे जाने वाले सवाल",
     disclaimerTitle: "कृपया ध्यान दें",
     disclaimer:
       "यह आपकी सूर्य राशि पर आधारित सामान्य मार्गदर्शन है, आपके जीवन की भविष्यवाणी नहीं। व्यक्तिगत जानकारी के लिए आपकी पूरी कुंडली, सूर्य राशि से ज़्यादा मायने रखती है।",
@@ -100,6 +106,16 @@ export default function YearlySignPageContent({
   const elementName = ELEMENT_NAMES[sign.element]?.[lang] || sign.element;
   const planetName = PLANET_NAMES[planetKeyFor(sign)]?.[lang] || sign.rulingPlanet;
   const otherYear = YEARLY_YEARS.find((y) => y !== year)!;
+  const faqs = yearlyFaqs(year, sign, lang);
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
 
   const card = isDark
     ? "border-slate-800 bg-[#151d2c]"
@@ -111,6 +127,7 @@ export default function YearlySignPageContent({
     <div className={`min-h-screen w-full pb-36 font-sans ${isDark ? "bg-[#070b14] text-slate-100" : "bg-[#FEF8EF] text-slate-900"}`}>
       <SiteHeader />
       <main className="mx-auto w-full max-w-3xl px-4 pt-6">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
         <nav aria-label="Breadcrumb" className={`text-[13px] ${muted}`}>
           <Link href={`/${lang}/yearly-${year}`} className="hover:text-[#ff6b00] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00]">
             {t.allSigns}
@@ -206,6 +223,21 @@ export default function YearlySignPageContent({
             <span className="block text-[16px] font-extrabold">{t.chatCta}</span>
             <span className="mt-1 block text-[13px] opacity-90">{t.chatSub}</span>
           </Link>
+        </section>
+
+        <section aria-label={t.faqTitle} className="mt-8">
+          <h2 className="text-[20px] font-extrabold">{t.faqTitle}</h2>
+          {faqs.map((faq) => (
+            <div key={faq.q} className={`mt-4 rounded-2xl border p-5 ${card}`}>
+              <h3 className="text-[16px] font-extrabold">{faq.q}</h3>
+              <p className={`mt-1 text-[15px] leading-relaxed ${body}`}>{faq.a}</p>
+              <p className="mt-2">
+                <Link href={`/${lang}${faq.link.href}`} className="font-bold text-[#ff6b00] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00]">
+                  {faq.link.label}
+                </Link>
+              </p>
+            </div>
+          ))}
         </section>
 
         <p className={`mt-8 rounded-xl px-4 py-3 text-[13px] leading-relaxed ${isDark ? "bg-slate-800/60 text-slate-300" : "bg-slate-100 text-slate-600"}`}>

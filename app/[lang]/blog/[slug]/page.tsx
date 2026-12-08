@@ -4,11 +4,17 @@
 // generateStaticParams en+hi: baaki locale me ye route 404 deta hai
 // (list page baaki locale se English article par link karta hai).
 // Canonical + hreflang sirf maujood versions (en, hi) ke liye.
+// FAQ: manglik-dosh-upay post ke liye SANNI ke Google People Also Ask
+// research wale 4 sawal (lib/manglik-faq.ts) use hote hain — baaki posts
+// apne lib/blog.ts wale faqs use karte hain. FAQPage JSON-LD bhi lagta hai.
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BLOG_LOCALES, BLOG_POSTS, getBlogPost, getBlogContent, SITE_URL } from "@/lib/blog";
-import type { BlogLocale } from "@/lib/blog";
+import type { BlogFaq, BlogLocale } from "@/lib/blog";
+import { MANGLIK_FAQS } from "@/lib/manglik-faq";
+
+type PageFaq = BlogFaq & { link?: { href: string; label: string } };
 
 export const dynamicParams = false;
 
@@ -71,6 +77,12 @@ export default function BlogArticlePage({
   const content = getBlogContent(post, lang);
   const isHi = lang === "hi";
   const url = `${SITE_URL}/${lang}/blog/${post.slug}`;
+  // Manglik Dosh article: SANNI ke People Also Ask wale 4 sawal; baaki
+  // posts apne lib/blog.ts wale faqs use karte hain.
+  const faqs: PageFaq[] =
+    post.slug === "manglik-dosh-upay"
+      ? MANGLIK_FAQS[lang as BlogLocale]
+      : content.faqs;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -82,10 +94,20 @@ export default function BlogArticlePage({
     mainEntityOfPage: url,
     inLanguage: lang,
   };
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <article>
         <h1>{content.title}</h1>
         <p>
@@ -162,10 +184,15 @@ export default function BlogArticlePage({
         )}
         <section>
           <h2>{isHi ? "अक्सर पूछे जाने वाले सवाल" : "Frequently asked questions"}</h2>
-          {content.faqs.map((faq) => (
+          {faqs.map((faq) => (
             <div key={faq.q}>
               <h3>{faq.q}</h3>
               <p>{faq.a}</p>
+              {faq.link && (
+                <p>
+                  <Link href={`/${lang}${faq.link.href}`}>{faq.link.label}</Link>
+                </p>
+              )}
             </div>
           ))}
         </section>
