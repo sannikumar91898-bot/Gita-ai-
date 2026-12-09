@@ -11,6 +11,8 @@
 // spashtata ka saal. 2027 me Shani Mesh me aata hai aur Guru Kark/Singh
 // me — nayi shuruaat, sahas, netritva aur garmajoshi ka saal.
 
+import { yearlyTitleMeta } from "./yearly-title-meta";
+
 export type YearlyYear = "2026" | "2027";
 
 export const YEARLY_YEARS: YearlyYear[] = ["2026", "2027"];
@@ -396,23 +398,17 @@ export function getYearlyContent(year: YearlyYear, slug: string): YearlyContentL
   return YEARLY_CONTENT[year]?.[slug];
 }
 
-/** Sign page ka meta title — en/hi template, rashi ka naam usi bhasha me. */
+/** Sign page ka meta title — 10-locale template (lib/yearly-title-meta.ts).
+ *  Title me "| GitaTalk" suffix NAHI hota — app/layout.tsx ka title template
+ *  "%s | GitaTalk" use ek baar jodta hai (pehle double "| GitaTalk | GitaTalk" banta tha). */
 export function yearlyMetaTitle(year: YearlyYear, sign: YearlySign, lang: string): string {
-  const name = lang === "hi" ? sign.hindiName : sign.slug.charAt(0).toUpperCase() + sign.slug.slice(1);
-  const yearName = lang === "hi" ? YEARLY_NAMES[year].hi : YEARLY_NAMES[year].en;
-  return `${name} ${yearName} | GitaTalk`;
+  return yearlyTitleMeta(sign.slug, year, lang).title;
 }
 
-/** Sign page ka meta description — rashi ka apna focus, isliye har page alag. */
+/** Sign page ka meta description — 10-locale template (lib/yearly-title-meta.ts),
+ *  saal ki theme ke saath (en/hi/hinglish poori; baaki locale me theme-less variant). */
 export function yearlyMetaDescription(year: YearlyYear, slug: string, lang: string): string {
-  const content = getYearlyContent(year, slug);
-  const cl = lang === "hi" ? "hi" : "en";
-  const focus = content?.[cl].focus ?? "";
-  const suffix =
-    cl === "hi"
-      ? " GitaTalk पर मुफ्त राशिफल — शांत, उम्मीद भरा मार्गदर्शन।"
-      : " Free rashifal on GitaTalk — calm, hopeful guidance.";
-  return `${focus}${suffix}`;
+  return yearlyTitleMeta(slug, year, lang).description;
 }
 
 /** Index page ka meta title. */
