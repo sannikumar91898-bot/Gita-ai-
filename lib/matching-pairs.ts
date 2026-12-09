@@ -13,6 +13,8 @@
 //     swabhaav bhi takra sakte hain); Fire–Air aur Earth–Water = 4–5;
 //   Fire–Earth aur Air–Water = 2–3; Fire–Water aur Earth–Air = 2–3.
 //   Shared ruler (jaise dono Mars ya dono Venus) score ko ek upar le jaata hai.
+
+import { matchingPairMeta } from "./pair-title-meta";
 // Har pair ka strengths / watchOut / guidance genuinely distinct hai —
 // sirf naam badal kar copy-paste nahi kiya gaya.
 // Ye file self-contained hai (@/ alias import nahi) taaki standalone
@@ -1671,23 +1673,17 @@ export function neighbourPairs(slug: string): { prev: string; next: string } {
   return { prev, next };
 }
 
-/** Pair page ka meta title — en/hi template, rashiyon ke naam usi bhasha me. */
+/** Pair page ka meta title — 10-locale template (lib/pair-title-meta.ts).
+ *  Title me "| GitaTalk" suffix NAHI hota — app/layout.tsx ka title template
+ *  "%s | GitaTalk" use ek baar jodta hai (pehle double "| GitaTalk | GitaTalk" banta tha). */
 export function pairMetaTitle(pair: { a: PairSign; b: PairSign }, lang: string): string {
-  if (lang === "hi") {
-    return `${pair.a.hindiName} + ${pair.b.hindiName} मिलान | GitaTalk`;
-  }
-  const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-  return `${cap(pair.a.slug)} + ${cap(pair.b.slug)} Compatibility | GitaTalk`;
+  return matchingPairMeta(pair.a.slug, pair.b.slug, lang).title;
 }
 
-/** Pair page ka meta description — pair ki apni strengths, isliye har page alag. */
+/** Pair page ka meta description — 10-locale template (lib/pair-title-meta.ts),
+ *  pair class (natural/complementary/steady/passionate) ke hisaab se. */
 export function pairMetaDescription(slug: string, lang: string): string {
-  const content = getPairContent(slug);
-  const cl = lang === "hi" ? "hi" : "en";
-  const strengths = content?.[cl].strengths ?? "";
-  const suffix =
-    cl === "hi"
-      ? " GitaTalk पर सूर्य-राशि मिलान — सामान्य मार्गदर्शन; असली गुण मिलान के लिए पूरी कुंडली ज़रूरी है।"
-      : " Sun-sign compatibility on GitaTalk — general guidance; for real Guna Milan, your full kundli matters.";
-  return `${strengths}${suffix}`;
+  const pair = pairSignSlugs(slug);
+  if (!pair) return "";
+  return matchingPairMeta(pair[0], pair[1], lang).description;
 }
