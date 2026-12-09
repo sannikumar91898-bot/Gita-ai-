@@ -5,8 +5,45 @@ import KundliClient from './KundliClient';
 
 // 1. Dynamic SEO Metadata — title/description user ki bhasha me (10 locales),
 // canonical + hreflang lib/seo-meta.ts se.
+// Title/meta override (2026-12-09): purana title ("Free Online Kundli -
+// GitaTalk") me koi concrete benefit nahi tha — competitors "PDF Download,
+// No Login" jaisi baatein likhte hain. Naya title/description me janam
+// kundli + free PDF ka faayda hai. "No Login" NAHI likha — kundli banane ke
+// liye login chahiye (guest ko login par bheja jata hai); PDF window.print()
+// se free milta hai, isliye "Free PDF" sach hai. Title me "| GitaTalk"
+// suffix NAHI likhna — root layout ka title template khud ek baar jodta hai.
+const KUNDLI_META_OVERRIDE: Record<string, [title: string, description: string]> = {
+  en: ["Free Online Kundli — Janam Kundli & Free PDF Download",
+    "Make your free janam kundli online — your birth chart with planetary positions, explained simply by your AI astrologer. Download your kundli PDF free."],
+  hi: ["फ्री ऑनलाइन कुंडली — जन्म कुंडली और फ्री PDF डाउनलोड",
+    "अपनी जन्म कुंडली ऑनलाइन फ्री में बनाएं — ग्रह स्थिति के साथ आपका बर्थ चार्ट, AI ज्योतिषी से आसान भाषा में समझें। कुंडली PDF फ्री में डाउनलोड करें।"],
+  hinglish: ["Free Online Kundli — Janam Kundli & Free PDF Download",
+    "Apni janam kundli online free mein banayein — grah sthiti ke saath aapka birth chart, AI jyotishi se aasaan bhasha mein samjhein. Kundli PDF free mein download karein."],
+  te: ["ఉచిత ఆన్‌లైన్ జాతకం — జన్మ జాతకం & ఉచిత PDF డౌన్‌లోడ్",
+    "మీ జన్మ జాతకాన్ని ఆన్‌లైన్‌లో ఉచితంగా రూపొందించండి — గ్రహ స్థితితో మీ బర్త్ చార్ట్, AI జ్యోతిష్యుడి నుండి సులభమైన భాషలో తెలుసుకోండి. జాతక PDF ఉచితంగా డౌన్‌లోడ్ చేసుకోండి."],
+  ta: ["இலவச ஆன்லைன் ஜாதகம் — ஜனன ஜாதகம் & இலவச PDF பதிவிறக்கம்",
+    "உங்கள் ஜனன ஜாதகத்தை ஆன்லைனில் இலவசமாக உருவாக்குங்கள் — கிரக நிலையுடன் உங்கள் பிறப்பு ஜாதகம், AI ஜோதிடரிடமிருந்து எளிய மொழியில் அறியுங்கள். ஜாதக PDF இலவசமாக பதிவிறக்குங்கள்."],
+  kn: ["ಉಚಿತ ಆನ್‌ಲೈನ್ ಕುಂಡಲಿ — ಜನ್ಮ ಕುಂಡಲಿ & ಉಚಿತ PDF ಡೌನ್‌ಲೋಡ್",
+    "ನಿಮ್ಮ ಜನ್ಮ ಕುಂಡಲಿಯನ್ನು ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಉಚಿತವಾಗಿ ರಚಿಸಿ — ಗ್ರಹ ಸ್ಥಿತಿಯೊಂದಿಗೆ ನಿಮ್ಮ ಬರ್ತ್ ಚಾರ್ಟ್, AI ಜ್ಯೋತಿಷಿಯಿಂದ ಸರಳ ಭಾಷೆಯಲ್ಲಿ ತಿಳಿಯಿರಿ. ಕುಂಡಲಿ PDF ಉಚಿತವಾಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ."],
+  bn: ["ফ্রি অনলাইন কুণ্ডলী — জন্ম কুণ্ডলী ও ফ্রি PDF ডাউনলোড",
+    "আপনার জন্ম কুণ্ডলী অনলাইনে ফ্রি তৈরি করুন — গ্রহের অবস্থান সহ আপনার বার্থ চার্ট, AI জ্যোতিষীর কাছ থেকে সহজ ভাষায় জানুন। কুণ্ডলী PDF ফ্রি ডাউনলোড করুন।"],
+  mr: ["मोफत ऑनलाइन कुंडली — जन्म कुंडली व मोफत PDF डाउनलोड",
+    "तुमची जन्म कुंडली ऑनलाइन मोफत तयार करा — ग्रहस्थितीसह तुमचे बर्थ चार्ट, AI ज्योतिषाकडून सोप्या भाषेत जाणून घ्या. कुंडली PDF मोफत डाउनलोड करा."],
+  gu: ["મફત ઓનલાઇન કુંડળી — જન્મ કુંડળી & મફત PDF ડાઉનલોડ",
+    "તમારી જન્મ કુંડળી ઓનલાઇન મફત બનાવો — ગ્રહ સ્થિતિ સાથે તમારું બર્થ ચાર્ટ, AI જ્યોતિષી પાસેથી સરળ ભાષામાં જાણો. કુંડળી PDF મફત ડાઉનલોડ કરો."],
+  ml: ["സൗജന്യ ഓൺലൈൻ ജാതകം — ജന്മ ജാതകം & സൗജന്യ PDF ഡൗൺലോഡ്",
+    "നിങ്ങളുടെ ജന്മ ജാതകം ഓൺലൈനിൽ സൗജന്യമായി ഉണ്ടാക്കൂ — ഗ്രഹസ്ഥിതിയോടെ നിങ്ങളുടെ ബർത്ത് ചാർട്ട്, AI ജ്യോതിഷിയിൽ നിന്ന് ലളിതമായ ഭാഷയിൽ അറിയൂ. ജാതക PDF സൗജന്യമായി ഡൗൺലോഡ് ചെയ്യൂ."],
+};
+
 export async function generateMetadata({ params }: { params: { lang: string } }): Promise<Metadata> {
-  return localizedMeta(params.lang, "kundli");
+  const base = localizedMeta(params.lang, "kundli");
+  const [title, description] = KUNDLI_META_OVERRIDE[params.lang] ?? KUNDLI_META_OVERRIDE.en;
+  return {
+    ...base,
+    title,
+    description,
+    ...(base.openGraph ? { openGraph: { ...base.openGraph, title, description } } : {}),
+  };
 }
 
 // 3. Tool ke liye alag Schema (SEO)
