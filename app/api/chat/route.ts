@@ -21,6 +21,10 @@ import {
   GroqTransientUnavailableError,
   parseFallbackModels,
 } from "@/lib/groq-retry";
+// Chat PDF: the astrologer must never promise a PDF/file (2026-12-07:
+// chat had no PDF feature at all, yet the model offered one). The real
+// button lives in app/chat/page.tsx; see lib/chat-pdf.ts.
+import { CHAT_PDF_BOUNDARY } from "@/lib/chat-pdf";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -466,6 +470,7 @@ Every response must follow this exact psychological and logical flow:
 ### 4. STRICT SAFETY & TRUST BOUNDARIES
 - NEVER use fear-mongering (e.g., "tumhara business doob jayega", "bada dosh hai").
 - NEVER recommend expensive gemstones, pujas, or rituals.
+- ${CHAT_PDF_BOUNDARY}
 - For medical emergencies, severe depression, or legal issues, clearly advise consulting a qualified doctor or professional first.
 - Keep responses concise (150–220 words max), warm, and easy to read on a mobile screen.
 

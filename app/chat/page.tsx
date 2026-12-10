@@ -5,13 +5,14 @@ import { useEffect, useRef, useState, Suspense } from "react";
 import type { FormEvent, ChangeEvent } from "react";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
-import { Send, Sparkles, Plus, Wallet, X, Copy, Check, Menu, Heart, ImageIcon, ChevronLeft, ArrowLeft, Search, User, Calendar, Clock, MapPin, UserPlus } from "lucide-react";
+import { Send, Sparkles, Plus, Wallet, X, Copy, Check, Download, Menu, Heart, ImageIcon, ChevronLeft, ArrowLeft, Search, User, Calendar, Clock, MapPin, UserPlus } from "lucide-react";
 
 import { useApp } from "../Providers";
 import HistorySidebar from "../components/HistorySidebar";
 import CitySearchInput from "@/components/CitySearchInput";
 import { LANGUAGES, type Lang } from "../../i18n";
 import { needsWalletRedirect } from "@/lib/wallet-gate";
+import { buildChatPdfTranscript, chatPdfFilename } from "@/lib/chat-pdf";
 
 type Message = { id: string; role: "user" | "assistant"; content: string; image?: string };
 type Draft = { name: string; dob: string; time: string; place: string; gender: string };
@@ -80,6 +81,8 @@ function ChatPageContent() {
   const conversationId = useRef("");
   const endRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const pdfRef = useRef<HTMLDivElement>(null);
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
 
@@ -126,61 +129,61 @@ function ChatPageContent() {
         connecting: "ज्योतिषी जुड़ रही हैं...", placeholder: "अपना सवाल लिखें...",
         paywallTitle: "बैलेंस खत्म हो गया है", paywallDesc: "आपके फ्री मैसेज या वॉलेट बैलेंस खत्म हो गए हैं। भविष्य की सच्चाई जानने के लिए रिचार्ज करें।", 
         currentBalance: "वर्तमान बैलेंस", addCash: "अभी रिचार्ज करें", maybeLater: "बाद में", 
-        chatEnded: "आपकी चैट अधूरी रह गई... सच्चाई जानने के लिए रिचार्ज करें।", enterName: "अपना पूरा नाम लिखें", freeLeft: "2 फ्री मैसेज में से {n} बचे", freeOver: "फ्री मैसेज खत्म — आगे बढ़ने के लिए रिचार्ज करें", loginForFree: "लॉगिन करें — 2 फ्री मैसेज पाएँ", loadingChat: "चैट खुल रही है…", backHome: "होम पर वापस", welcome: "नमस्ते! अपना सवाल नीचे लिखें, मैं जवाब देती हूँ।"
+        chatEnded: "आपकी चैट अधूरी रह गई... सच्चाई जानने के लिए रिचार्ज करें।", enterName: "अपना पूरा नाम लिखें", freeLeft: "2 फ्री मैसेज में से {n} बचे", freeOver: "फ्री मैसेज खत्म — आगे बढ़ने के लिए रिचार्ज करें", loginForFree: "लॉगिन करें — 2 फ्री मैसेज पाएँ", loadingChat: "चैट खुल रही है…", backHome: "होम पर वापस", welcome: "नमस्ते! अपना सवाल नीचे लिखें, मैं जवाब देती हूँ।", downloadPdf: "PDF डाउनलोड करें"
       },
       hinglish: {
         connecting: "Jyotishi jud rahi hain...", placeholder: "Apna sawal likhein...",
         paywallTitle: "Balance Exhausted", paywallDesc: "Aapke free messages ya wallet balance khatam ho gaye hain. Future ki sachai jaanne ke liye recharge karein.", 
         currentBalance: "Current Balance", addCash: "Recharge Now", maybeLater: "Maybe Later",
-        chatEnded: "Aapki chat adhuri reh gayi... sachai jaanne ke liye recharge karein.", enterName: "Apna poora naam likhein", freeLeft: "{n} of 2 free messages left", freeOver: "Free messages khatam — continue karne ke liye recharge karein", loginForFree: "Login karein — 2 free messages paayein", loadingChat: "Chat khul raha hai…", backHome: "Home par wapas", welcome: "Namaste! Apna sawal neeche likhein, main jawab deti hoon."
+        chatEnded: "Aapki chat adhuri reh gayi... sachai jaanne ke liye recharge karein.", enterName: "Apna poora naam likhein", freeLeft: "{n} of 2 free messages left", freeOver: "Free messages khatam — continue karne ke liye recharge karein", loginForFree: "Login karein — 2 free messages paayein", loadingChat: "Chat khul raha hai…", backHome: "Home par wapas", welcome: "Namaste! Apna sawal neeche likhein, main jawab deti hoon.", downloadPdf: "PDF Download karein"
       },
       en: {
         connecting: "Astrologer is connecting...", placeholder: "Ask your question...",
         paywallTitle: "Balance Exhausted", paywallDesc: "Your free messages or wallet balance is over. Recharge to uncover the truth about your future.", 
         currentBalance: "Current Balance", addCash: "Recharge Now", maybeLater: "Maybe Later",
-        chatEnded: "Your chat was left incomplete... Recharge to hear the truth.", enterName: "Enter your full name", freeLeft: "{n} of 2 free messages left", freeOver: "Free messages over — recharge to continue", loginForFree: "Login to get 2 free messages", loadingChat: "Chat is opening…", backHome: "Back to Home", welcome: "Namaste! Type your question below and I will answer."
+        chatEnded: "Your chat was left incomplete... Recharge to hear the truth.", enterName: "Enter your full name", freeLeft: "{n} of 2 free messages left", freeOver: "Free messages over — recharge to continue", loginForFree: "Login to get 2 free messages", loadingChat: "Chat is opening…", backHome: "Back to Home", welcome: "Namaste! Type your question below and I will answer.", downloadPdf: "Download PDF"
       },
       te: {
         connecting: "జ్యోతిష్యుడు కనెక్ట్ అవుతున్నారు...", placeholder: "మీ ప్రశ్న అడగండి...",
         paywallTitle: "బ్యాలెన్స్ అయిపోయింది", paywallDesc: "మీ ఉచిత సందేశాలు లేదా వాలెట్ బ్యాలెన్స్ ముగిసింది. మీ భవిష్యత్తు నిజం తెలుసుకోవడానికి రీఛార్జ్ చేయండి.", 
         currentBalance: "ప్రస్తుత బ్యాలెన్స్", addCash: "ఇప్పుడే రీఛార్జ్ చేయండి", maybeLater: "తర్వాత",
-        chatEnded: "మీ చాట్ అసంపూర్ణంగా మిగిలిపోయింది... నిజం తెలుసుకోవడానికి రీఛార్జ్ చేయండి.", enterName: "మీ పూర్తి పేరు నమోదు చేయండి", freeLeft: "2 ఉచిత సందేశాలలో {n} మిగిలి ఉన్నాయి", freeOver: "ఉచిత సందేశాలు అయిపోయాయి — కొనసాగించడానికి రీఛార్జ్ చేయండి", loginForFree: "2 ఉచిత సందేశాలు పొందడానికి లాగిన్ చేయండి", loadingChat: "చాట్ తెరుచుకుంటోంది…", backHome: "హోమ్‌కి తిరిగి", welcome: "నమస్తే! మీ ప్రశ్నను క్రింద వ్రాయండి, నేను సమాధానం ఇస్తాను."
+        chatEnded: "మీ చాట్ అసంపూర్ణంగా మిగిలిపోయింది... నిజం తెలుసుకోవడానికి రీఛార్జ్ చేయండి.", enterName: "మీ పూర్తి పేరు నమోదు చేయండి", freeLeft: "2 ఉచిత సందేశాలలో {n} మిగిలి ఉన్నాయి", freeOver: "ఉచిత సందేశాలు అయిపోయాయి — కొనసాగించడానికి రీఛార్జ్ చేయండి", loginForFree: "2 ఉచిత సందేశాలు పొందడానికి లాగిన్ చేయండి", loadingChat: "చాట్ తెరుచుకుంటోంది…", backHome: "హోమ్‌కి తిరిగి", welcome: "నమస్తే! మీ ప్రశ్నను క్రింద వ్రాయండి, నేను సమాధానం ఇస్తాను.", downloadPdf: "PDF డౌన్‌లోడ్ చేయండి"
       },
       ta: {
         connecting: "ஜோதிடர் இணைகிறார்...", placeholder: "உங்கள் கேள்வியைக் கேளுங்கள்...",
         paywallTitle: "இருப்பு தீர்ந்தது", paywallDesc: "உங்கள் இலவச செய்திகள் அல்லது பணப்பை இருப்பு தீர்ந்தது. உங்கள் எதிர்கால உண்மையை அறிய ரீசார்ஜ் செய்யுங்கள்.", 
         currentBalance: "தற்போதைய இருப்பு", addCash: "இப்போதே ரீசார்ஜ் செய்", maybeLater: "பின்னர்",
-        chatEnded: "உங்கள் அரட்டை முழுமையடையவில்லை... உண்மையை அறிய ரீசார்ஜ் செய்யுங்கள்.", enterName: "உங்கள் முழு பெயரை உள்ளிடுக", freeLeft: "2 இலவச செய்திகளில் {n} மீதம்", freeOver: "இலவச செய்திகள் தீர்ந்தன — தொடர ரீசார்ஜ் செய்யுங்கள்", loginForFree: "2 இலவச செய்திகளைப் பெற உள்நுழைக", loadingChat: "அரட்டை திறக்கிறது…", backHome: "முகப்புக்குத் திரும்பு", welcome: "வணக்கம்! உங்கள் கேள்வியை கீழே எழுதுங்கள், நான் பதிலளிக்கிறேன்."
+        chatEnded: "உங்கள் அரட்டை முழுமையடையவில்லை... உண்மையை அறிய ரீசார்ஜ் செய்யுங்கள்.", enterName: "உங்கள் முழு பெயரை உள்ளிடுக", freeLeft: "2 இலவச செய்திகளில் {n} மீதம்", freeOver: "இலவச செய்திகள் தீர்ந்தன — தொடர ரீசார்ஜ் செய்யுங்கள்", loginForFree: "2 இலவச செய்திகளைப் பெற உள்நுழைக", loadingChat: "அரட்டை திறக்கிறது…", backHome: "முகப்புக்குத் திரும்பு", welcome: "வணக்கம்! உங்கள் கேள்வியை கீழே எழுதுங்கள், நான் பதிலளிக்கிறேன்.", downloadPdf: "PDF பதிவிறக்கம்"
       },
       kn: {
         connecting: "ಜ್ಯೋತಿಷಿ ಸಂಪರ್ಕಿಸುತ್ತಿದ್ದಾರೆ...", placeholder: "ನಿಮ್ಮ ಪ್ರಶ್ನೆ ಕೇಳಿ...",
         paywallTitle: "ಬ್ಯಾಲೆನ್ಸ್ ಖಾಲಿಯಾಗಿದೆ", paywallDesc: "ನಿಮ್ಮ ಉಚಿತ ಸಂದೇಶಗಳು ಅಥವಾ ವಾಲೆಟ್ ಬ್ಯಾಲೆನ್ಸ್ ಮುಗಿದಿದೆ. ನಿಮ್ಮ ಭವಿಷ್ಯದ ಸತ್ಯ ತಿಳಿಯಲು ರೀಚಾರ್ಜ್ ಮಾಡಿ.", 
         currentBalance: "ಪ್ರಸ್ತುತ ಬ್ಯಾಲೆನ್ಸ್", addCash: "ಈಗಲೇ ರೀಚಾರ್ಜ್ ಮಾಡಿ", maybeLater: "ನಂತರ",
-        chatEnded: "ನಿಮ್ಮ ಚಾಟ್ ಅಪೂರ್ಣವಾಗಿದೆ... ಸತ್ಯ ತಿಳಿಯಲು ರೀಚಾರ್ಜ್ ಮಾಡಿ.", enterName: "ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರನ್ನು ನಮೂದಿಸಿ", freeLeft: "2 ಉಚಿತ ಸಂದೇಶಗಳಲ್ಲಿ {n} ಉಳಿದಿವೆ", freeOver: "ಉಚಿತ ಸಂದೇಶಗಳು ಮುಗಿದಿವೆ — ಮುಂದುವರಿಸಲು ರೀಚಾರ್ಜ್ ಮಾಡಿ", loginForFree: "2 ಉಚಿತ ಸಂದೇಶಗಳನ್ನು ಪಡೆಯಲು ಲಾಗಿನ್ ಮಾಡಿ", loadingChat: "ಚಾಟ್ ತೆರೆಯುತ್ತಿದೆ…", backHome: "ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ", welcome: "ನಮಸ್ತೆ! ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಕೆಳಗೆ ಬರೆಯಿರಿ, ನಾನು ಉತ್ತರಿಸುತ್ತೇನೆ."
+        chatEnded: "ನಿಮ್ಮ ಚಾಟ್ ಅಪೂರ್ಣವಾಗಿದೆ... ಸತ್ಯ ತಿಳಿಯಲು ರೀಚಾರ್ಜ್ ಮಾಡಿ.", enterName: "ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರನ್ನು ನಮೂದಿಸಿ", freeLeft: "2 ಉಚಿತ ಸಂದೇಶಗಳಲ್ಲಿ {n} ಉಳಿದಿವೆ", freeOver: "ಉಚಿತ ಸಂದೇಶಗಳು ಮುಗಿದಿವೆ — ಮುಂದುವರಿಸಲು ರೀಚಾರ್ಜ್ ಮಾಡಿ", loginForFree: "2 ಉಚಿತ ಸಂದೇಶಗಳನ್ನು ಪಡೆಯಲು ಲಾಗಿನ್ ಮಾಡಿ", loadingChat: "ಚಾಟ್ ತೆರೆಯುತ್ತಿದೆ…", backHome: "ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ", welcome: "ನಮಸ್ತೆ! ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಕೆಳಗೆ ಬರೆಯಿರಿ, ನಾನು ಉತ್ತರಿಸುತ್ತೇನೆ.", downloadPdf: "PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"
       },
       bn: {
         connecting: "জ্যোতিষী সংযোগ করছেন...", placeholder: "আপনার প্রশ্ন জিজ্ঞাসা করুন...",
         paywallTitle: "ব্যালেন্স শেষ", paywallDesc: "আপনার ফ্রি মেসেজ বা ওয়ালেট ব্যালেন্স শেষ। ভবিষ্যতের সত্য জানতে রিচার্জ করুন।", 
         currentBalance: "বর্তমান ব্যালেন্স", addCash: "এখনই রিচার্জ করুন", maybeLater: "পরে",
-        chatEnded: "আপনার চ্যাট অসম্পূর্ণ ছিল... সত্য জানতে রিচার্জ করুন।", enterName: "আপনার পুরো নাম লিখুন", freeLeft: "২টি ফ্রি মেসেজের মধ্যে {n}টি বাকি", freeOver: "ফ্রি মেসেজ শেষ — চালিয়ে যেতে রিচার্জ করুন", loginForFree: "২টি ফ্রি মেসেজ পেতে লগইন করুন", loadingChat: "চ্যাট খুলছে…", backHome: "হোমে ফিরে যান", welcome: "নমস্কার! আপনার প্রশ্ন নিচে লিখুন, আমি উত্তর দেব।"
+        chatEnded: "আপনার চ্যাট অসম্পূর্ণ ছিল... সত্য জানতে রিচার্জ করুন।", enterName: "আপনার পুরো নাম লিখুন", freeLeft: "২টি ফ্রি মেসেজের মধ্যে {n}টি বাকি", freeOver: "ফ্রি মেসেজ শেষ — চালিয়ে যেতে রিচার্জ করুন", loginForFree: "২টি ফ্রি মেসেজ পেতে লগইন করুন", loadingChat: "চ্যাট খুলছে…", backHome: "হোমে ফিরে যান", welcome: "নমস্কার! আপনার প্রশ্ন নিচে লিখুন, আমি উত্তর দেব।", downloadPdf: "PDF ডাউনলোড করুন"
       },
       mr: {
         connecting: "ज्योतिषी जोडत आहेत...", placeholder: "तुमचा प्रश्न विचारा...",
         paywallTitle: "बॅलन्स संपला आहे", paywallDesc: "तुमचे फ्री मेसेज किंवा वॉलेट बॅलन्स संपले आहे. भविष्यातील सत्य जाणून घेण्यासाठी रिचार्ज करा.", 
         currentBalance: "सध्याचा बॅलन्स", addCash: "आता रिचार्ज करा", maybeLater: "नंतर",
-        chatEnded: "तुमची चॅट अपूर्ण राहिली... सत्य जाणून घेण्यासाठी रिचार्ज करा.", enterName: "तुमचे पूर्ण नाव लिहा", freeLeft: "२ मोफत संदेशांपैकी {n} शिल्लक", freeOver: "फ्री मेसेज संपले — पुढे जाण्यासाठी रिचार्ज करा", loginForFree: "२ मोफत संदेश मिळवण्यासाठी लॉगिन करा", loadingChat: "चॅट उघडत आहे…", backHome: "होमवर परत जा", welcome: "नमस्कार! तुमचा प्रश्न खाली लिहा, मी उत्तर देते."
+        chatEnded: "तुमची चॅट अपूर्ण राहिली... सत्य जाणून घेण्यासाठी रिचार्ज करा.", enterName: "तुमचे पूर्ण नाव लिहा", freeLeft: "२ मोफत संदेशांपैकी {n} शिल्लक", freeOver: "फ्री मेसेज संपले — पुढे जाण्यासाठी रिचार्ज करा", loginForFree: "२ मोफत संदेश मिळवण्यासाठी लॉगिन करा", loadingChat: "चॅट उघडत आहे…", backHome: "होमवर परत जा", welcome: "नमस्कार! तुमचा प्रश्न खाली लिहा, मी उत्तर देते.", downloadPdf: "PDF डाउनलोड करा"
       },
       gu: {
         connecting: "જ્યોતિષી જોડાઈ રહ્યા છે...", placeholder: "તમારો પ્રશ્ન પૂછો...",
         paywallTitle: "બેલેન્સ ખતમ", paywallDesc: "તમારા ફ્રી મેસેજ અથવા વોલેટ બેલેન્સ ખતમ થઈ ગયા છે. ભવિષ્યનું સત્ય જાણવા રિચાર્જ કરો.", 
         currentBalance: "વર્તમાન બેલેન્સ", addCash: "હમણાં જ રિચાર્જ કરો", maybeLater: "પછી",
-        chatEnded: "તમારી ચેટ અધૂરી રહી ગઈ... સત્ય જાણવા રિચાર્જ કરો.", enterName: "તમારું પૂરું નામ લખો", freeLeft: "૨ ફ્રી મેસેજમાંથી {n} બાકી", freeOver: "ફ્રી મેસેજ ખતમ — આગળ વધવા રિચાર્જ કરો", loginForFree: "૨ ફ્રી મેસેજ મેળવવા લોગિન કરો", loadingChat: "ચેટ ખૂલી રહી છે…", backHome: "હોમ પર પાછા જાઓ", welcome: "નમસ્તે! તમારો પ્રશ્ન નીચે લખો, હું જવાબ આપીશ."
+        chatEnded: "તમારી ચેટ અધૂરી રહી ગઈ... સત્ય જાણવા રિચાર્જ કરો.", enterName: "તમારું પૂરું નામ લખો", freeLeft: "૨ ફ્રી મેસેજમાંથી {n} બાકી", freeOver: "ફ્રી મેસેજ ખતમ — આગળ વધવા રિચાર્જ કરો", loginForFree: "૨ ફ્રી મેસેજ મેળવવા લોગિન કરો", loadingChat: "ચેટ ખૂલી રહી છે…", backHome: "હોમ પર પાછા જાઓ", welcome: "નમસ્તે! તમારો પ્રશ્ન નીચે લખો, હું જવાબ આપીશ.", downloadPdf: "PDF ડાઉનલોડ કરો"
       },
       ml: {
         connecting: "ജ്യോതിഷി ബന്ധിപ്പിക്കുന്നു...", placeholder: "നിങ്ങളുടെ ചോദ്യം ചോദിക്കുക...",
         paywallTitle: "ബാലൻസ് തീർന്നു", paywallDesc: "നിങ്ങളുടെ സൗജന്യ സന്ദേശങ്ങളോ വാലറ്റ് ബാലൻസോ തീർന്നു. ഭാവിയുടെ സത്യം അറിയാൻ റീചാർജ് ചെയ്യുക.", 
         currentBalance: "നിലവിലെ ബാലൻസ്", addCash: "ഇപ്പോൾ റീചാർജ് ചെയ്യുക", maybeLater: "പിന്നീട്",
-        chatEnded: "നിങ്ങളുടെ ചാറ്റ് അപൂർണ്ണമായി... സത്യം അറിയാൻ റീചാർജ് ചെയ്യുക.", enterName: "നിങ്ങളുടെ മുഴുവൻ പേര് എഴുതുക", freeLeft: "2 സൗജന്യ സന്ദേശങ്ങളിൽ {n} ബാക്കി", freeOver: "സൗജന്യ സന്ദേശങ്ങൾ തീർന്നു — തുടരാൻ റീചാർജ് ചെയ്യുക", loginForFree: "2 സൗജന്യ സന്ദേശങ്ങൾ ലഭിക്കാൻ ലോഗിൻ ചെയ്യുക", loadingChat: "ചാറ്റ് തുറക്കുന്നു…", backHome: "ഹോമിലേക്ക് മടങ്ങുക", welcome: "നമസ്കാരം! നിങ്ങളുടെ ചോദ്യം താഴെ എഴുതൂ, ഞാൻ മറുപടി നൽകാം."
+        chatEnded: "നിങ്ങളുടെ ചാറ്റ് അപൂർണ്ണമായി... സത്യം അറിയാൻ റീചാർജ് ചെയ്യുക.", enterName: "നിങ്ങളുടെ മുഴുവൻ പേര് എഴുതുക", freeLeft: "2 സൗജന്യ സന്ദേശങ്ങളിൽ {n} ബാക്കി", freeOver: "സൗജന്യ സന്ദേശങ്ങൾ തീർന്നു — തുടരാൻ റീചാർജ് ചെയ്യുക", loginForFree: "2 സൗജന്യ സന്ദേശങ്ങൾ ലഭിക്കാൻ ലോഗിൻ ചെയ്യുക", loadingChat: "ചാറ്റ് തുറക്കുന്നു…", backHome: "ഹോമിലേക്ക് മടങ്ങുക", welcome: "നമസ്കാരം! നിങ്ങളുടെ ചോദ്യം താഴെ എഴുതൂ, ഞാൻ മറുപടി നൽകാം.", downloadPdf: "PDF ഡൗൺലോഡ് ചെയ്യൂ"
       }
     };
     return dict[lang || "en"]?.[key] || dict["en"][key];
@@ -300,6 +303,35 @@ function ChatPageContent() {
     if (!file) return;
     setSelectedImage(file); setImagePreview(URL.createObjectURL(file));
   };
+
+  // CHAT PDF (2026-12-07): the astrologer used to promise a PDF that did
+  // not exist — and once even invented a fake example.com link. The real
+  // power is this button: client-side html2pdf.js (same library Matching
+  // uses), transcript only, no API call, no charge, no free-count change.
+  // No window.print() fallback here on purpose: print CSS only scopes
+  // #kundli-result, so printing the chat would leak nav/wallet/footer.
+  async function handleDownloadPdf() {
+    const el = pdfRef.current;
+    if (!el || messages.length === 0 || downloadingPdf) return;
+    setDownloadingPdf(true);
+    try {
+      const html2pdf = (await import("html2pdf.js")).default;
+      await html2pdf()
+        .set({
+          margin: 10,
+          filename: chatPdfFilename(persona),
+          image: { type: "jpeg", quality: 0.95 },
+          html2canvas: { scale: 2 },
+          jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+        })
+        .from(el)
+        .save();
+    } catch {
+      alert(lang === "hi" || lang === "hinglish" ? "PDF ban nahi paya. Kripya dobara koshish karein." : "PDF could not be created. Please try again.");
+    } finally {
+      setDownloadingPdf(false);
+    }
+  }
 
   async function sendToAi(e?: FormEvent, text?: string) {
     e?.preventDefault();
@@ -602,6 +634,11 @@ function ChatPageContent() {
           </div>
         </div>
         
+        <button onClick={handleDownloadPdf} disabled={messages.length === 0 || downloadingPdf} aria-label={getChatText("downloadPdf")} title={getChatText("downloadPdf")} className={`flex items-center gap-1.5 rounded-full px-3 py-2 text-[13px] font-bold border transition-colors disabled:opacity-40 ${
+          isDark ? "bg-slate-800 border-slate-700 text-slate-200 hover:bg-slate-700" : "bg-white border-gray-200 text-gray-700 hover:bg-gray-50"
+        }`}>
+          <Download size={14} /> <span className="hidden sm:inline">{downloadingPdf ? "..." : getChatText("downloadPdf")}</span>
+        </button>
         <Link href="/wallet" className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-bold border transition-colors ${
           isDark ? "bg-slate-800 border-slate-700 text-[#ff8a00] hover:bg-slate-700" : "bg-orange-50 border-orange-200 text-[#ff6b00] hover:bg-orange-100"
         }`}>
@@ -688,6 +725,22 @@ function ChatPageContent() {
           </div>
         )}
         <div ref={endRef} />
+      </div>
+
+      {/* CHAT PDF TRANSCRIPT (hidden on screen, PDF only) — renders ONLY
+          the chat text: persona, date, messages in order, GitaTalk credit.
+          Off-screen (never display:none — html2canvas cannot render that),
+          so nav/header/wallet/footer can never leak into the PDF. */}
+      <div aria-hidden="true" ref={pdfRef} id="chat-pdf-content" style={{ position: "fixed", left: "-10000px", top: 0, width: 700, background: "#ffffff", color: "#111827", padding: 24, fontFamily: "sans-serif" }}>
+        <h1 style={{ fontSize: 20, fontWeight: 800, marginBottom: 4 }}>GitaTalk — Chat with {personaDetails.name}</h1>
+        <p style={{ fontSize: 12, color: "#6b7280", marginBottom: 16 }}>{draft.name ? `${draft.name} • ` : ""}{new Date().toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric" })} • gitatalk.in</p>
+        {buildChatPdfTranscript(messages, lang === "hi" || lang === "hinglish" ? "Aap" : "You", personaDetails.name).map((line, i) => (
+          <div key={i} style={{ marginBottom: 12 }}>
+            <p style={{ fontSize: 13, fontWeight: 700, marginBottom: 2 }}>{line.label}</p>
+            <p style={{ fontSize: 14, lineHeight: 1.6, whiteSpace: "pre-wrap" }}>{line.text}</p>
+          </div>
+        ))}
+        <p style={{ fontSize: 11, color: "#6b7280", marginTop: 20, borderTop: "1px solid #e5e7eb", paddingTop: 8 }}>GitaTalk • gitatalk.in — First Chat FREE</p>
       </div>
 
       {/* INPUT AREA */}

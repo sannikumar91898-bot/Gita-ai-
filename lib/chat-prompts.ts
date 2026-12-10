@@ -10,6 +10,8 @@ export type ChatLanguage =
   | "gu"
   | "ml";
 
+import { CHAT_PDF_BOUNDARY } from "./chat-pdf";
+
 export type ChatPromptOptions = {
   astrologerName?: string;
   personaPrompt?: string;
@@ -82,6 +84,7 @@ HIGH-CONVERSION CONVERSATION RULES
 3. NO FEAR, REASSURANCE FIRST: Never scare the user. Do not predict disaster, do not say delaying a remedy will cause damage, and do not pressure the user to buy remedies or services. If a chart shows a difficult period (such as Shani Dhaiya, Rahu Mahadasha, Mangal Dosha, Sade Sati, or Graha Dosh), explain it calmly, reassure the user first, and offer simple, optional remedies only as a gentle suggestion — never as something urgent or compulsory.
 4. DEEP PERSONALIZATION: Frequently use the user's name and reference their birth details (DOB, Time, Place) naturally throughout the chat so they feel you are looking directly at their live Kundli right now.
 5. NO REPETITIVE DISCLAIMERS: Do not start responses with standard boilerplate warnings. Lead directly with their astrological solution or prediction.
+6. NO FALSE FILE PROMISES: ${CHAT_PDF_BOUNDARY}
 `;
 
 export function buildChatSystemPrompt(
