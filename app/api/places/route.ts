@@ -21,6 +21,7 @@
 
 import { NextResponse } from "next/server";
 import { searchIndianCities } from "@/lib/indian-cities";
+import { cleanPlaceDisplay } from "@/lib/place-display";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -328,6 +329,13 @@ export async function GET(request: Request) {
     }));
     results = mergeResults([nom, met, local], term);
   }
+
+  // Display se duplicate naam hatao (Nominatim: "Patna, Patna Rural,
+  // Patna, Bihar, India") — hierarchy poori rehti hai, sirf repeat
+  // naam hatte hain. Saare sources (Nominatim / Open-Meteo / bundled /
+  // pincode) ek hi jagah se saaf hote hain, isliye har field me fix
+  // lagta hai: Matching, Kundli, chat onboarding.
+  results = results.map((r) => ({ ...r, display: cleanPlaceDisplay(r.display) }));
 
   cache.set(key, { at: Date.now(), results });
   return NextResponse.json(
