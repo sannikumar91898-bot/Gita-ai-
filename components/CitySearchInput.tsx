@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useApp } from "@/app/Providers";
 import { searchIndianCities } from "@/lib/indian-cities";
+import { cleanPlaceDisplay } from "@/lib/place-display";
 
 // Birth-place search, pro-app style:
 //  - Small towns, villages, Delhi localities and pincodes all suggest
@@ -75,7 +76,9 @@ export default function CitySearchInput({ value, onChange, onSelect, placeholder
     // Local fallback TURANT dikhao — slow network par "No city found" flash nahi hoga.
     // Delhi/Mumbai jaise bade sheher bina internet wait ke mil jaate hain.
     const local = searchIndianCities(term, 5).map((c) => ({
-      display: c.display,
+      // Bundled list ke naam pehle se saaf hain; cleaner safety net hai
+      // taaki koi bhi source ka duplicate display yahan na pahunche.
+      display: cleanPlaceDisplay(c.display),
       name: c.display,
       lat: c.lat,
       lon: c.lng,
@@ -91,7 +94,15 @@ export default function CitySearchInput({ value, onChange, onSelect, placeholder
         const res = await fetch("/api/places?q=" + encodeURIComponent(term));
         const data = await res.json();
         if (Array.isArray(data?.results) && data.results.length > 0) {
-          setPlaces(data.results);
+          // Server pehle se saaf karta hai; yahan dobara saaf karna
+          // safety net hai — pickPlace jo display store karta hai woh
+          // bhi hamesha saaf rahe (form value + saved birth-place).
+          setPlaces(
+            data.results.map((p: Place) => ({
+              ...p,
+              display: cleanPlaceDisplay(p.display),
+            }))
+          );
         }
         // /api/places khaali/fail ho to local fallback hi rehne do —
         // list khaali nahi hoti, aur manual row hamesha rehta hai.
