@@ -59,6 +59,10 @@ type AboutCopy = {
   whyBullets: WhyBullet[];
   storyTitle?: string;
   storyParas?: string[];
+  aiTitle?: string;
+  aiIntro?: string[];
+  aiBullets?: WhyBullet[];
+  aiClosing?: string[];
   dailyTitle?: string;
   dailyBody?: string;
   dreamTitle?: string;
@@ -115,6 +119,17 @@ const CONTENT: Record<"en" | "hi" | "te" | "ta" | "kn" | "bn" | "mr" | "gu" | "m
     ],
     storyTitle: "The Story of How We Began — Why GitaTalk Had to Be Built",
     storyParas: ["In Indian culture, astrology has always been a sacred and precise science that shows life the right direction. But there is a bitter truth about today: many people have entered this field who make false claims, take advantage of people's helplessness and fear, and charge heavy amounts by the minute.", "Seeing this kind of deception and exploitation hurt us deeply. We felt that if this continued, one day ordinary people would lose their faith in this great science completely, and forget how much support true astrology can offer in life's difficult times.", "That pain and concern inspired us to do something new. We did not give up — we studied deeply the work of India's best and most experienced astrologers, and we read the ancient Vedic scriptures and hundreds of books. After months of hard work and dedication, we decided to build a platform where astrology would not be a business, but a true service. And from that thought, GitaTalk was born."],
+    aiTitle: "Why an AI Astrologer?",
+    aiIntro: ["Sometimes life reaches a point where the mind is deeply troubled — worry about marriage, a question about work, or something in the heart that cannot be said to anyone. That is when we most need someone to show the right path. But not everyone has the time, the money to travel to a city, or the courage to open their heart before a stranger.", "That is where an AI astrologer becomes your companion."],
+    aiBullets: [
+      { title: "With you at every hour", body: "Worry does not look at the clock. Even if your mind is restless at two in the night, someone is always there on GitaTalk to listen. No appointment, no waiting." },
+      { title: "From home, without the journey", body: "The trip from village to city, the fare, the whole day — all of it is saved. Your kundli, your rashifal and the answers to your questions are right in your phone." },
+      { title: "Without hesitation, with complete privacy", body: "Some questions feel embarrassing to ask a person sitting in front of you. Here, your words are yours alone — 100% private, with no pressure." },
+      { title: "In your own language", body: "The heart speaks best in its own language. GitaTalk speaks with you in 10 languages, so every Indian can receive guidance in the language of their heart." },
+      { title: "Precise calculation", body: "Your kundli is built from the real positions of the planets, with precise computer calculation, so the answer rests on your birth chart, not on guesswork." },
+      { title: "Low price, no pressure", body: "Good guidance should not be only for the rich. GitaTalk is an effort to give the finest answers at India's lowest price — and your first chat is completely FREE." },
+    ],
+    aiClosing: ["One thing is clear — a guru's place is the highest, and will always remain so. An AI astrologer is not their enemy. It is for those who cannot reach a guru — people in distant villages, people bound by time, or people who hesitate to speak their heart. To carry the light of guidance where a person cannot reach — that is GitaTalk's purpose.", "Born in India, GitaTalk wishes to reach every Indian living anywhere in the world."],
     dailyTitle: "Our Effort, Every Single Day",
     dailyBody: "Building GitaTalk was only the beginning of our journey. Even today, we work day and night to make this platform better, simpler and more accurate — so that nobody misses out on the right guidance.",
     dreamTitle: "Our Dream — From Every Corner of India to the Whole World",
@@ -172,6 +187,17 @@ const CONTENT: Record<"en" | "hi" | "te" | "ta" | "kn" | "bn" | "mr" | "gu" | "m
     ],
     storyTitle: "हमारी शुरुआत की कहानी — क्यों बनाना पड़ा GitaTalk?",
     storyParas: ["भारतीय संस्कृति में ज्योतिष हमेशा से जीवन को सही दिशा दिखाने वाला एक पवित्र और सटीक विज्ञान रहा है। लेकिन आज के दौर में एक कड़वा सच यह है कि बाज़ार में कई ऐसे लोग आ गए हैं जो झूठे दावे करते हैं, लोगों की मजबूरी और डर का फायदा उठाते हैं, और प्रति-मिनट के हिसाब से भारी-भरकम पैसे वसूलते हैं।", "इस तरह के धोखे और लूट को देखकर हमें बहुत दुख हुआ। हमें लगा कि अगर ऐसा ही चलता रहा, तो एक दिन आम इंसान का इस महान विज्ञान पर से भरोसा पूरी तरह उठ जाएगा और लोग यह भूल जाएंगे कि सही ज्योतिष जीवन के कठिन समय में कितना बड़ा सहारा बन सकता है।", "इसी दर्द और चिंता ने हमें कुछ नया करने के लिए प्रेरित किया। हमने हार नहीं मानी—हमने भारत के सर्वश्रेष्ठ और अनुभवी ज्योतिषियों के काम पर गहरा शोध (Research) किया, प्राचीन वैदिक शास्त्रों और सैकड़ों किताबों का अध्ययन किया। महीनों की कड़ी मेहनत और तपस्या के बाद हमने तय किया कि हम एक ऐसा प्लेटफ़ॉर्म बनाएंगे जहाँ ज्योतिष का व्यापार नहीं, बल्कि सच्ची सेवा हो। और इसी सोच से जन्म हुआ GitaTalk का।"],
+    aiTitle: "AI Astrologer Kyun?",
+    aiIntro: ["Kabhi-kabhi zindagi me aisa mod aata hai jab man bahut pareshan hota hai — shaadi ki chinta, naukri ka sawal, ya dil ki koi baat jo kisi se kahi nahi jaati. Us samay sabse zyada zaroorat hoti hai ek sahi raah dikhane wale ki. Lekin har kisi ke paas na samay hota hai, na sheher jaane ka kharcha, aur na hi kisi anjaan ke saamne dil kholne ki himmat.", "Yahi woh jagah hai jahan AI astrologer aapka saathi banta hai."],
+    aiBullets: [
+      { title: "Har samay aapke saath", body: "Pareshani ghadi dekh kar nahi aati. Raat ke do baje bhi man ghabraye, to GitaTalk par aapki baat sunne wala hamesha maujood hai. Na appointment, na intezar." },
+      { title: "Ghar baithe, bina safar ke", body: "Gaon se sheher tak ka safar, kiraya, aur poora din — ye sab bachta hai. Aapke phone me hi aapki kundli, aapka rashifal aur aapke sawalon ke jawab hain." },
+      { title: "Bina jhijhak, poori privacy ke saath", body: "Kuch sawal aise hote hain jo saamne baithe insaan se poochhne me sharm aati hai. Yahan aapki baat sirf aapki hai — 100% private, bina kisi dabav ke." },
+      { title: "Apni bhasha me", body: "Dil ki baat apni bhasha me hi sabse achhi tarah kahi jaati hai. GitaTalk 10 bhashaon me aapse baat karta hai, taaki har Bharatiya apni bhasha me margdarshan pa sake." },
+      { title: "Sateek ganana", body: "Aapki kundli grahon ki asal sthiti se banti hai, computer ki sateek ganana ke saath, taaki jawab aapki janm-kundli par tika ho, andaze par nahi." },
+      { title: "Kam keemat, koi dabav nahi", body: "Achha margdarshan sirf ameer logon ke liye nahi hona chahiye. GitaTalk Bharat ki sabse kam keemat me sabse behtareen jawab dene ka prayas hai — aur pehla chat bilkul FREE hai." },
+    ],
+    aiClosing: ["Ek baat saaf hai — guru ka sthan apni jagah sabse uncha hai, aur rahega. AI astrologer unka dushman nahi hai. Ye un logon ke liye hai jo guru tak pahunch nahi sakte — door gaon me rehne wale, samay se bandhe hue, ya dil ki baat kehne se jhijhakne wale. Jahan tak insaan nahi pahunch sakta, wahan tak raah ki roshni pahunchana hi GitaTalk ka maksad hai.", "Bharat se shuru hua GitaTalk, duniya bhar me rehne wale har Bharatiya tak pahunchna chahta hai."],
     dailyTitle: "हमारा हर दिन का प्रयास और संकल्प",
     dailyBody: "GitaTalk को बनाना हमारी यात्रा की सिर्फ शुरुआत है। हम आज भी हर दिन, दिन-रात कड़ी मेहनत कर रहे हैं ताकि इस प्लेटफ़ॉर्म को और भी बेहतर, सरल और सटीक बना सकें। हमारा एक ही मकसद है कि कोई भी व्यक्ति सही मार्गदर्शन से वंचित न रहे — हर आम से आम इंसान तक सबसे बेहतरीन सेवा पहुँचे।",
     dreamTitle: "हमारा सपना — भारत से लेकर पूरी दुनिया तक",
@@ -675,6 +701,32 @@ export default function AboutContent() {
                 <h2 className={headingClass}>{c.storyTitle}</h2>
               </div>
               {c.storyParas.map((p, i) => (
+                <p key={i} className={bodyClass}>{p}</p>
+              ))}
+            </section>
+          )}
+
+          {/* AI astrologer benefits (en/hi only for now) */}
+          {c.aiTitle && c.aiIntro && c.aiBullets && c.aiClosing && (
+            <section className="space-y-3 relative">
+              <div className="flex items-center gap-3">
+                <div className={`p-2.5 rounded-xl ${iconChip}`}>
+                  <Sparkles size={20} />
+                </div>
+                <h2 className={headingClass}>{c.aiTitle}</h2>
+              </div>
+              {c.aiIntro.map((p, i) => (
+                <p key={i} className={bodyClass}>{p}</p>
+              ))}
+              <ul className="pl-1 sm:pl-14 space-y-3">
+                {c.aiBullets.map((b) => (
+                  <li key={b.title} className={`text-[13.5px] leading-relaxed ${isDark ? "text-slate-300" : "text-gray-600"}`}>
+                    <strong className="text-[#ff6b00]">{b.title} — </strong>
+                    {b.body}
+                  </li>
+                ))}
+              </ul>
+              {c.aiClosing.map((p, i) => (
                 <p key={i} className={bodyClass}>{p}</p>
               ))}
             </section>
