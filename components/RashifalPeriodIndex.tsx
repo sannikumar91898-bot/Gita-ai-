@@ -25,6 +25,10 @@ const UI = {
     read: "Read",
     otherRashifal: "Other rashifal",
     daily: "Daily Rashifal",
+    kundliCta: "Make your free kundli",
+    kundliSub: "Lagna, planet positions and Vimshottari Dasha — free.",
+    chatCta: "Chat with an astrologer",
+    chatSub: "First chat FREE — no per-minute meter, 100% private.",
     disclaimerTitle: "Please note",
     disclaimer:
       "This is general guidance based on your sun sign, not a prediction about your life. For a personal reading, your full kundli matters more than your sun sign.",
@@ -34,6 +38,10 @@ const UI = {
     read: "पढ़ें",
     otherRashifal: "और राशिफल",
     daily: "दैनिक राशिफल",
+    kundliCta: "अपनी मुफ्त कुंडली बनाएँ",
+    kundliSub: "लग्न, ग्रहों की स्थिति और विंशोत्तरी दशा — मुफ्त।",
+    chatCta: "ज्योतिषी से चैट करें",
+    chatSub: "पहली चैट FREE — कोई प्रति-मिनट चार्ज नहीं, 100% प्राइवेट।",
     disclaimerTitle: "कृपया ध्यान दें",
     disclaimer:
       "यह आपकी सूर्य राशि पर आधारित सामान्य मार्गदर्शन है, आपके जीवन की भविष्यवाणी नहीं। व्यक्तिगत जानकारी के लिए आपकी पूरी कुंडली, सूर्य राशि से ज़्यादा मायने रखती है।",
@@ -110,6 +118,20 @@ export default function RashifalPeriodIndex({
               </Link>
             ))}
           </div>
+        </section>
+
+        {/* Internal link (daily improve 2026-12-19): period index se seedha
+            core Kundli + Chat tak — sign page par ye CTA pehle se tha,
+            index page (weekly/monthly/love/finance) par nahi tha. */}
+        <section className="mt-8 grid gap-3 sm:grid-cols-2">
+          <Link href={`/${lang}/kundli`} className="rounded-2xl bg-gradient-to-r from-[#ff6b00] to-[#ff8a00] p-5 text-white shadow-md transition-transform active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6b00]">
+            <span className="block text-[16px] font-extrabold">{t.kundliCta}</span>
+            <span className="mt-1 block text-[13px] opacity-90">{t.kundliSub}</span>
+          </Link>
+          <Link href={`/${lang}/chat`} className={`rounded-2xl border-2 border-[#ff6b00] p-5 text-[#ff6b00] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6b00] ${isDark ? "bg-[#151d2c] hover:bg-[#1f2937]" : "bg-white hover:bg-orange-50"}`}>
+            <span className="block text-[16px] font-extrabold">{t.chatCta}</span>
+            <span className="mt-1 block text-[13px] opacity-90">{t.chatSub}</span>
+          </Link>
         </section>
 
         <p className={`mt-8 rounded-xl px-4 py-3 text-[13px] leading-relaxed ${isDark ? "bg-slate-800/60 text-slate-300" : "bg-slate-100 text-slate-600"}`}>
