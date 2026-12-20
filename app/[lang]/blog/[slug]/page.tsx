@@ -1,9 +1,9 @@
-// app/[lang]/blog/[slug]/page.tsx — ek blog article, sirf en + hi.
+// app/[lang]/blog/[slug]/page.tsx — ek blog article, apni maujood locales me.
 // Dono posts (Kundli + Free Astrologer Chat) isi page se render hote hain.
 // Section-level generic `table` bhi render hota hai (chat article).
 // generateStaticParams en+hi: baaki locale me ye route 404 deta hai
 // (list page baaki locale se English article par link karta hai).
-// Canonical + hreflang sirf maujood versions (en, hi) ke liye.
+// Canonical + hreflang sirf maujood versions ke liye (en/hi/hinglish).
 // FAQ: manglik-dosh-upay post ke liye SANNI ke Google People Also Ask
 // research wale 4 sawal (lib/manglik-faq.ts) use hote hain — baaki posts
 // apne lib/blog.ts wale faqs use karte hain. FAQPage JSON-LD bhi lagta hai.
@@ -48,14 +48,18 @@ export async function generateMetadata({
     description: content.description,
     alternates: {
       canonical: url,
+      // Sirf maujood locales ke hreflang — hinglish-only article ka
+      // x-default bhi wahi page hai, /en wala 404 nahi.
       languages: {
-        ...(availableLocales.includes("en")
-          ? { en: `${SITE_URL}/en/blog/${post.slug}` }
-          : {}),
-        ...(availableLocales.includes("hi")
-          ? { hi: `${SITE_URL}/hi/blog/${post.slug}` }
-          : {}),
-        "x-default": `${SITE_URL}/en/blog/${post.slug}`,
+        ...Object.fromEntries(
+          availableLocales.map((l) => [
+            l === "hinglish" ? "hi-Latn" : l,
+            `${SITE_URL}/${l}/blog/${post.slug}`,
+          ])
+        ),
+        "x-default": `${SITE_URL}/${
+          availableLocales.includes("en") ? "en" : availableLocales[0]
+        }/blog/${post.slug}`,
       },
     },
     openGraph: {
