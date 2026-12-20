@@ -444,6 +444,25 @@ const PLANET_REMEDY: Record<string, { en: string; hi: string }> = {
   },
 };
 
+// ---- Din ke swami grah (vaar lord) — panchang ka sachcha tathya ----
+// Ravivar Surya, Somvar Chandra, Mangalvar Mangal, Budhvar Budh,
+// Guruvar Guru, Shukravar Shukra, Shanivar Shani. Guidance me rashi ke
+// swami ke saath jodkar har rashi ka alag, tathya-based vakya banta hai.
+const WEEKDAY_LORDS: { en: string; hi: string; planetKey: string }[] = [
+  { en: "the Sun", hi: "सूर्य", planetKey: "Sun" },
+  { en: "the Moon", hi: "चंद्रमा", planetKey: "Moon" },
+  { en: "Mars", hi: "मंगल", planetKey: "Mars" },
+  { en: "Mercury", hi: "बुध", planetKey: "Mercury" },
+  { en: "Jupiter", hi: "गुरु", planetKey: "Jupiter" },
+  { en: "Venus", hi: "शुक्र", planetKey: "Venus" },
+  { en: "Saturn", hi: "शनि", planetKey: "Saturn" },
+];
+
+const SIGN_ORDER = [
+  "aries", "taurus", "gemini", "cancer", "leo", "virgo",
+  "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces",
+];
+
 /** Is din + rashi ka content (en/hi) — din ya rashi nahi mili to undefined. */
 export function getDailyDatedContent(
   dateSlug: string,
@@ -452,21 +471,36 @@ export function getDailyDatedContent(
   const day = getDay(dateSlug);
   const traits = getSignTraits(signSlug);
   if (!day || !traits) return undefined;
-  const theme = THEMES[day.dayIndex % THEMES.length];
-  const intention = INTENTIONS[day.dayIndex % INTENTIONS.length];
+  // Issue #143 follow-up: theme/intention pehle sirf dayIndex se chunte
+  // the — us din 12 rashiyon ki guidance lagbhag ek jaisi thi, sirf ek
+  // trait phrase badalta tha. Ab dono me signIndex judta hai, isliye usi
+  // din har rashi ka theme+intention combination alag hota hai
+  // (theme % 5, intention % 7 step 3 — 12 rashiyon ke 12 alag jode).
+  const signIndex = Math.max(SIGN_ORDER.indexOf(signSlug), 0);
+  const theme = THEMES[(day.dayIndex + signIndex) % THEMES.length];
+  const intention =
+    INTENTIONS[(day.dayIndex + signIndex * 3) % INTENTIONS.length];
   const moon = moonPhaseForDate(day.dateStr);
   const moonGuide = MOON_GUIDANCE[moon.key];
   const facts = panchangFactsFor(day.dateStr);
   const planet = PLANET_REMEDY[traits.planetKey] ?? PLANET_REMEDY.Moon;
+  const vaarLord = WEEKDAY_LORDS[day.weekday];
+  const sameLord = vaarLord.planetKey === traits.planetKey;
+  const lordLineEn = sameLord
+    ? `Today is ruled by ${vaarLord.en}, who is also the lord of ${traits.slug.charAt(0).toUpperCase() + traits.slug.slice(1)} — a day that sits naturally with ${traits.traitEn}.`
+    : `Today is ruled by ${vaarLord.en}, while ${traits.slug.charAt(0).toUpperCase() + traits.slug.slice(1)} is a ${traits.element} sign ruled by ${traits.planetKey === "Moon" ? "the Moon" : traits.planetKey === "Sun" ? "the Sun" : traits.planetKey} — let ${traits.traitEn} set the pace.`;
+  const lordLineHi = sameLord
+    ? `आज के दिन के स्वामी ${vaarLord.hi} हैं, जो ${traits.hindiName} राशि के भी स्वामी हैं — यह दिन ${traits.traitHi} के साथ स्वाभाविक रूप से जुड़ता है।`
+    : `आज के दिन के स्वामी ${vaarLord.hi} हैं, जबकि ${traits.hindiName} ${traits.elementHi} तत्व की राशि है जिसके स्वामी ${traits.planetHi} हैं — ${traits.traitHi} को दिन की गति तय करने दें।`;
   return {
     en: {
       focus: `${theme.focusEn} — ${traits.traitEn}, with ${intention.focusEn}, on ${day.labelEn} (${facts.tithi}, ${facts.paksha} Paksha, ${facts.nakshatra} nakshatra).`,
-      guidance: `${theme.guideEn} ${intention.actionEn} ${moonGuide.en} Today the Moon is in ${facts.nakshatra} nakshatra and the tithi is ${facts.tithi} (${facts.paksha} Paksha) — a calm day to trust ${traits.traitEn}.`,
+      guidance: `${theme.guideEn} ${intention.actionEn} ${moonGuide.en} ${lordLineEn} Today the Moon is in ${facts.nakshatra} nakshatra and the tithi is ${facts.tithi} (${facts.paksha} Paksha) — a calm day to trust ${traits.traitEn}.`,
       remedy: `${planet.en} — ${theme.remedyEn} — and ${intention.remedyEn}.`,
     },
     hi: {
       focus: `${theme.focusHi} — ${traits.traitHi}, ${intention.focusHi} के साथ, ${day.labelHi} (${facts.tithiHi}, ${facts.pakshaHi}, ${facts.nakshatraHi} नक्षत्र)।`,
-      guidance: `${theme.guideHi} ${intention.actionHi} ${moonGuide.hi} आज चंद्रमा ${facts.nakshatraHi} नक्षत्र में है और तिथि ${facts.tithiHi} है (${facts.pakshaHi}) — ${traits.traitHi} पर भरोसा करने का शांत दिन है।`,
+      guidance: `${theme.guideHi} ${intention.actionHi} ${moonGuide.hi} ${lordLineHi} आज चंद्रमा ${facts.nakshatraHi} नक्षत्र में है और तिथि ${facts.tithiHi} है (${facts.pakshaHi}) — ${traits.traitHi} पर भरोसा करने का शांत दिन है।`,
       remedy: `${planet.hi} — ${theme.remedyHi} — और ${intention.remedyHi}।`,
     },
   };
