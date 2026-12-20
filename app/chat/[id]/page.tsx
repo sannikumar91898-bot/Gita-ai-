@@ -8,8 +8,10 @@ import { getAstrologerById } from "@/lib/astrologers";
 import {
   readChatContext,
   clearChatContext,
+  saveChatContext,
   chatContextChipLabel,
   type ChatContext,
+  type ChatContextTool,
 } from "@/lib/chat-context";
 import { useApp } from "../../Providers";
 import { needsWalletRedirect } from "@/lib/wallet-gate";
@@ -21,6 +23,7 @@ type Message = {
   role: "user" | "assistant";
   content: string;
   image?: string;
+  handoff?: { toPersona: string; toName: string };
 };
 
 const INTENT_CHIPS = [
@@ -74,6 +77,7 @@ export default function AstrologerChatPage() {
   // Tool → Chat handoff context (lib/chat-context.ts): the tool result
   // (Kundli / Matching / …) the user came from, shown as a small chip.
   const [prefillContext, setPrefillContext] = useState<ChatContext | null>(null);
+  const sentToolRef = useRef<ChatContextTool | null>(null);
   const prefillAppliedRef = useRef(false);
   
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -301,6 +305,7 @@ export default function AstrologerChatPage() {
     // The handoff context has now been sent — drop it so it is not
     // prefilled again on the next visit.
     if (prefillContext) {
+      sentToolRef.current = prefillContext.tool;
       setPrefillContext(null);
       clearChatContext();
     }
@@ -359,7 +364,7 @@ export default function AstrologerChatPage() {
       if (data.message && typeof data.message.content === "string" && data.message.content.trim()) {
         setMessages((previous) => [
           ...previous,
-          { id: createMessageId(), role: "assistant", content: data.message.content },
+          { id: createMessageId(), role: "assistant", content: data.message.content, handoff: data.handoff ? { toPersona: data.handoff.toPersona, toName: data.handoff.toPersonaName } : undefined },
         ]);
         void refresh(); // Header ka balance (AppProvider `me`) bhi taza karo — message se wallet kata ho to. 
       } else {
@@ -566,6 +571,18 @@ export default function AstrologerChatPage() {
                       </div>
                     )}
                     {message.role === "assistant" ? <ChatMarkdown content={message.content} /> : <div className="whitespace-pre-wrap break-words">{message.content}</div>}
+                    {message.handoff && (
+                      <button
+                        onClick={() => {
+                          const lastUser = [...messages].reverse().find((m) => m.role === "user");
+                          if (lastUser) saveChatContext(sentToolRef.current ?? "other", lastUser.content, lang);
+                          router.push(`/chat/${message.handoff!.toPersona}`);
+                        }}
+                        className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#ff6b00] to-[#ff8a00] px-4 py-2 text-[13px] font-bold text-white shadow-md active:scale-95"
+                      >
+                        {message.handoff.toName} se baat karein →
+                      </button>
+                    )}
                   </div>
                 </div>
               ))}

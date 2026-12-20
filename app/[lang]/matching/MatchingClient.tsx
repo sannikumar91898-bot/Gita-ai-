@@ -17,7 +17,7 @@ import { needsWalletRedirect, walletAllowsPaidUse } from "@/lib/wallet-gate";
 import {
   buildChatSummary,
   saveChatContext,
-  CHAT_GITA_ROUTE,
+  chatRouteForTool,
 } from "@/lib/chat-context";
 import {
   displayRashi,
@@ -423,7 +423,7 @@ export default function MatchingClient() {
       lang,
     );
     if (summaryText) saveChatContext("matching", summaryText, lang);
-    router.push(CHAT_GITA_ROUTE);
+    router.push(chatRouteForTool("matching"));
   };
 
   // Result helpers — order: reassurance → score → GOOD → CARE → dosha → 1 step → chat

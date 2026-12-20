@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   CHAT_CONTEXT_KEY,
   buildChatSummary,
+  chatRouteForTool,
   chatContextChipLabel,
   clearChatContext,
   readChatContext,
@@ -394,4 +395,13 @@ test("storage: save → read → clear round-trip, and malformed data is ignored
     JSON.stringify({ version: 1, tool: "kundli", lang: "en", text: "  ", savedAt: 0 }),
   );
   assert.equal(readChatContext(), null);
+});
+
+test("tool -> persona routing: har tool apne sahi astrologer ko jata hai", () => {
+  assert.equal(chatRouteForTool("kundli"), "/chat/kriti");
+  assert.equal(chatRouteForTool("matching"), "/chat/devaki");
+  assert.equal(chatRouteForTool("horoscope"), "/chat/gita");
+  assert.equal(chatRouteForTool("panchang"), "/chat/kriti");
+  assert.equal(chatRouteForTool("palmistry"), "/chat/devaki");
+  assert.equal(chatRouteForTool("face-reading"), "/chat/gargi");
 });

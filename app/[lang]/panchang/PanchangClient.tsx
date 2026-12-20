@@ -9,7 +9,7 @@ import { useApp } from "../../Providers";
 import {
   buildChatSummary,
   saveChatContext,
-  CHAT_GITA_ROUTE,
+  chatRouteForTool,
 } from "@/lib/chat-context";
 
 interface PanchangData {
@@ -269,7 +269,7 @@ export default function PanchangClient() {
       lang || "hi",
     );
     if (summaryText) saveChatContext("panchang", summaryText, lang || "hi");
-    router.push(CHAT_GITA_ROUTE);
+    router.push(chatRouteForTool("panchang"));
   };
 
   const faqSchema = {

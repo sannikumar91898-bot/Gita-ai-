@@ -16,7 +16,7 @@ import LanguageChooser from "../../components/LanguageChooser";
 import {
   buildChatSummary,
   saveChatContext,
-  CHAT_GITA_ROUTE,
+  chatRouteForTool,
 } from "@/lib/chat-context";
 import {
   KUNDLI_WORRY_IDS,
@@ -426,7 +426,7 @@ export default function PalmistryPage() {
       lang,
     );
     if (summaryText) saveChatContext("palmistry", summaryText, lang);
-    router.push(CHAT_GITA_ROUTE);
+    router.push(chatRouteForTool("palmistry"));
   };
 
   return (

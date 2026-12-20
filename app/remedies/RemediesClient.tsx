@@ -151,7 +151,8 @@ export default function RemediesPage() {
   
   const dividerClass = isDark ? "border-slate-800/50" : "border-gray-100";
 
-  const chatLink = `/chat/gita?prefill=${encodeURIComponent(t("prefill"))}`;
+  // Remedies = Gargi Maa (Mahadosha Remedies), Gita nahi.
+  const chatLink = `/chat/gargi?prefill=${encodeURIComponent(t("prefill"))}`;
 
   // 🔥 FAQ SCHEMA (Google Rich Snippets के लिए)
   const faqSchema = {

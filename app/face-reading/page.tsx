@@ -16,7 +16,7 @@ import LanguageChooser from "../../components/LanguageChooser";
 import {
   buildChatSummary,
   saveChatContext,
-  CHAT_GITA_ROUTE,
+  chatRouteForTool,
 } from "@/lib/chat-context";
 import { walletAllowsPaidUse } from "@/lib/wallet-gate";
 import {
@@ -329,7 +329,7 @@ export default function FaceReadingPage() {
       lang,
     );
     if (summaryText) saveChatContext("face-reading", summaryText, lang);
-    router.push(CHAT_GITA_ROUTE);
+    router.push(chatRouteForTool("face-reading"));
   };
 
   const reset = () => {

@@ -15,7 +15,7 @@ import SiteBottomNav from "../../components/SiteBottomNav";
 import {
   buildChatSummary,
   saveChatContext,
-  CHAT_GITA_ROUTE,
+  chatRouteForTool,
 } from "@/lib/chat-context";
 import { displayRashi, resolveKundliLang } from "@/lib/kundli-i18n";
 import { dateLocaleFor } from "@/lib/locale-path";
@@ -203,7 +203,7 @@ export default function DailyPage() {
       lang,
     );
     if (summaryText) saveChatContext("horoscope", summaryText, lang);
-    router.push(CHAT_GITA_ROUTE);
+    router.push(chatRouteForTool("horoscope"));
   };
 
   const handleShare = async () => {
