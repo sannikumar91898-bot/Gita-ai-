@@ -6,6 +6,7 @@ import {
   TOOL_LABELS,
   type AnalyticsTool,
 } from "./analytics-events";
+import { ensureFunnelEventsTable } from "./analytics-log";
 
 // Private funnel summary — dashboard page aur /api/analytics GET dono
 // yahi ek function use karte hain, taaki dono jagah number ek jaise rahen.
@@ -106,8 +107,9 @@ export async function getFunnelSummary(days: number): Promise<FunnelSummary> {
     },
   };
 
-  // ---- Naya funnel data (migration 0008 lagi ho tabhi) ----
+  // ---- Naya funnel data (table na ho to yahin ban jati hai) ----
   try {
+    await ensureFunnelEventsTable();
     const rows = await queryRows(sql`
       SELECT tool, event, COUNT(*)::int AS n FROM funnel_events
       WHERE created_at >= NOW() - (${safeDays} * INTERVAL '1 day')
