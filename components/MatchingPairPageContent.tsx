@@ -1,4 +1,3 @@
-successfully downloaded text file (SHA: 905a09c0907ca263247c01d762e8eea357032a24)
 // components/MatchingPairPageContent.tsx — ek sign-pair ka Kundli Matching
 // page (sitemap 15,000 target). /{lang}/matching/<pair>.
 // PeriodSignPageContent jaisa pattern: en + hi me poora asli content;

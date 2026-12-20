@@ -1,4 +1,3 @@
-successfully downloaded text file (SHA: 0ca0bbb94fe9709553f388525a5a7aa5dba87891)
 // components/MatchingPairIndex.tsx — Kundli Matching sign-pair index page:
 // 78 pairs ki list (sign naam + score), FREE line, disclaimer.
 // /{lang}/matching-pairs — 10 locales me.

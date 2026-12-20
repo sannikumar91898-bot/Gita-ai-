@@ -1,4 +1,3 @@
-successfully downloaded text file (SHA: 4c8ad54c47f222d92cd806c70b74f9c8b6c9e3f8)
 // app/[lang]/blog/[slug]/page.tsx — ek blog article, sirf en + hi.
 // Dono posts (Kundli + Free Astrologer Chat) isi page se render hote hain.
 // Section-level generic `table` bhi render hota hai (chat article).

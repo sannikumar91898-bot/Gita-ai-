@@ -1,4 +1,3 @@
-successfully downloaded text file (SHA: fedb96c161613dd798a0d6f584808f3a1f4446fc)
 // components/YearlySignPageContent.tsx — ek rashi ka Yearly Rashifal
 // 2026 / 2027 page. /{lang}/yearly-2026/<sign> aur /{lang}/yearly-2027/<sign>.
 // Period sign page (components/PeriodSignPageContent.tsx) jaisa hi pattern:
