@@ -205,11 +205,20 @@ export default function MatchingPairPageContent({
             <span className="block text-[16px] font-extrabold">{t.kundliCta}</span>
             <span className="mt-1 block text-[13px] opacity-90">{t.kundliSub}</span>
           </Link>
-          <Link href={`/${lang}/chat`} className={`rounded-2xl border-2 border-[#ff6b00] p-5 text-[#ff6b00] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6b00] ${isDark ? "bg-[#151d2c] hover:bg-[#1f2937]" : "bg-white hover:bg-orange-50"}`}>
+          <Link href={`/${lang}/chat/kriti`} className={`rounded-2xl border-2 border-[#ff6b00] p-5 text-[#ff6b00] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6b00] ${isDark ? "bg-[#151d2c] hover:bg-[#1f2937]" : "bg-white hover:bg-orange-50"}`}>
             <span className="block text-[16px] font-extrabold">{t.chatCta}</span>
             <span className="mt-1 block text-[13px] opacity-90">{t.chatSub}</span>
           </Link>
         </section>
+
+        {lang === "hinglish" && (
+          <p className={`mt-6 text-[15px] leading-relaxed ${body}`}>
+            Guna milan ka number samajhna hai?{" "}
+            <Link href="/hinglish/blog/28-guna-milan-shadi-kar-sakte-hain" className="font-bold text-[#ff6b00] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00]">
+              28 Guna Milan Hai Kya Shadi Kar Sakte Hain? — poora sach padhein
+            </Link>
+          </p>
+        )}
 
         <p className={`mt-8 rounded-xl px-4 py-3 text-[13px] leading-relaxed ${isDark ? "bg-slate-800/60 text-slate-300" : "bg-slate-100 text-slate-600"}`}>
           <strong>{t.disclaimerTitle}:</strong> {PAIR_DISCLAIMER[cl]}

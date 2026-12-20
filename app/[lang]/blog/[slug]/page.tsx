@@ -238,6 +238,16 @@ export default function BlogArticlePage({
                 {isHi ? "आज का राशिफल देखें" : "See today's horoscope"}
               </Link>
             </li>
+            {(lang === "hi" || lang === "hinglish") &&
+              post.slug !== "28-guna-milan-shadi-kar-sakte-hain" && (
+                <li>
+                  <Link href="/hinglish/blog/28-guna-milan-shadi-kar-sakte-hain">
+                    {isHi
+                      ? "28 गुण मिलान है क्या शादी कर सकते हैं?"
+                      : "28 Guna Milan Hai Kya Shadi Kar Sakte Hain?"}
+                  </Link>
+                </li>
+              )}
             {content.relatedLinks?.map((link) => (
               <li key={link.href}>
                 <Link href={`/${lang}${link.href}`}>{link.label}</Link>
