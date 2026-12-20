@@ -2,6 +2,7 @@
 import { Metadata } from 'next';
 import { localizedMeta } from "@/lib/seo-meta";
 import KundliClient from './KundliClient';
+import ToolGuideSection from "@/components/ToolGuideSection";
 
 // 1. Dynamic SEO Metadata — title/description user ki bhasha me (10 locales),
 // canonical + hreflang lib/seo-meta.ts se.
@@ -68,6 +69,7 @@ export default function KundliPage({ params }: { params: { lang: string } }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
       <KundliClient />
+      <ToolGuideSection tool="kundli" lang={params.lang} />
     </>
   );
 }
