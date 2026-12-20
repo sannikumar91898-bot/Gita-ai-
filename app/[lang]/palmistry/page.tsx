@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { localizedMeta } from "@/lib/seo-meta";
 import PalmistryPage from "../../palmistry/page";
 import ToolGuideSection from "@/components/ToolGuideSection";
+import ToolSchema from "@/components/ToolSchema";
 
 export async function generateMetadata({
   params,
@@ -18,6 +19,7 @@ export default function PalmistryLangPage({
 }) {
   return (
     <>
+      <ToolSchema tool="palmistry" lang={params.lang} />
       <PalmistryPage />
       <ToolGuideSection tool="palmistry" lang={params.lang} />
     </>
