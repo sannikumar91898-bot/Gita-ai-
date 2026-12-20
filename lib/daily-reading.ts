@@ -287,12 +287,65 @@ export const DAILY_FOCUS_VARIANTS: Record<string, string[]> = {
     "പതുക്കെ നടക്കുക, ആഴത്തിൽ ശ്വാസം എടുക്കുക, തുടർച്ചയായ പ്രയത്നം സമയത്ത് നല്ല ഫലം നൽകുമെന്ന് വിശ്വസിക്കുക.",
   ],
 };
+// Rashi ke swami grah aur tatva — sachche Vedic tathya, har rashi ke apne.
+// Base focus har din static tha, sirf tail ghumta tha; ye vakya din ke
+// swami grah (vaar lord) ko rashi ke swami/tatva se jodta hai, isliye
+// focus har rashi ka alag bhi hai aur roz sach me badalta bhi hai.
+// Abhi hi/en/hinglish me hai; baaki 7 bhashaon me ye vakya nahi judta
+// (unka base+tail pehle jaisa hi rehta hai) — anuvaad alag kadam hai.
+const SIGN_LORD_ELEMENT: Record<string, { lord: Record<string, string>; element: Record<string, string> }> = {
+  Mesh: { lord: { hi: "मंगल", hinglish: "Mangal", en: "Mars" }, element: { hi: "अग्नि", hinglish: "Agni (fire)", en: "fire" } },
+  Vrishabh: { lord: { hi: "शुक्र", hinglish: "Shukra", en: "Venus" }, element: { hi: "पृथ्वी", hinglish: "Prithvi (earth)", en: "earth" } },
+  Mithun: { lord: { hi: "बुध", hinglish: "Budh", en: "Mercury" }, element: { hi: "वायु", hinglish: "Vayu (air)", en: "air" } },
+  Karka: { lord: { hi: "चंद्रमा", hinglish: "Chandra", en: "the Moon" }, element: { hi: "जल", hinglish: "Jal (water)", en: "water" } },
+  Simha: { lord: { hi: "सूर्य", hinglish: "Surya", en: "the Sun" }, element: { hi: "अग्नि", hinglish: "Agni (fire)", en: "fire" } },
+  Kanya: { lord: { hi: "बुध", hinglish: "Budh", en: "Mercury" }, element: { hi: "पृथ्वी", hinglish: "Prithvi (earth)", en: "earth" } },
+  Tula: { lord: { hi: "शुक्र", hinglish: "Shukra", en: "Venus" }, element: { hi: "वायु", hinglish: "Vayu (air)", en: "air" } },
+  Vrishchik: { lord: { hi: "मंगल", hinglish: "Mangal", en: "Mars" }, element: { hi: "जल", hinglish: "Jal (water)", en: "water" } },
+  Dhanu: { lord: { hi: "गुरु", hinglish: "Guru", en: "Jupiter" }, element: { hi: "अग्नि", hinglish: "Agni (fire)", en: "fire" } },
+  Makar: { lord: { hi: "शनि", hinglish: "Shani", en: "Saturn" }, element: { hi: "पृथ्वी", hinglish: "Prithvi (earth)", en: "earth" } },
+  Kumbh: { lord: { hi: "शनि", hinglish: "Shani", en: "Saturn" }, element: { hi: "वायु", hinglish: "Vayu (air)", en: "air" } },
+  Meen: { lord: { hi: "गुरु", hinglish: "Guru", en: "Jupiter" }, element: { hi: "जल", hinglish: "Jal (water)", en: "water" } },
+};
+
+// Vaar ke swami grah (Ravivar=Surya ... Shanivar=Shani) — panchang tathya.
+const WEEKDAY_LORDS: Record<string, string>[] = [
+  { hi: "सूर्य", hinglish: "Surya", en: "the Sun" },
+  { hi: "चंद्रमा", hinglish: "Chandra", en: "the Moon" },
+  { hi: "मंगल", hinglish: "Mangal", en: "Mars" },
+  { hi: "बुध", hinglish: "Budh", en: "Mercury" },
+  { hi: "गुरु", hinglish: "Guru", en: "Jupiter" },
+  { hi: "शुक्र", hinglish: "Shukra", en: "Venus" },
+  { hi: "शनि", hinglish: "Shani", en: "Saturn" },
+];
+
+function signDaySentence(sign: string, lang: string, weekday: number): string {
+  const info = SIGN_LORD_ELEMENT[sign];
+  if (!info || !info.lord[lang]) return "";
+  const dayLord = WEEKDAY_LORDS[weekday][lang];
+  const signLord = info.lord[lang];
+  const element = info.element[lang];
+  if (lang === "hi") {
+    return dayLord === signLord
+      ? `आज के दिन के स्वामी ${dayLord} हैं, जो आपकी राशि के भी स्वामी हैं — यह दिन आपकी ${element} तत्व वाली प्रकृति के साथ स्वाभाविक रूप से जुड़ता है।`
+      : `आज के दिन के स्वामी ${dayLord} हैं, जबकि आपकी राशि ${element} तत्व की है जिसके स्वामी ${signLord} हैं — दोनों की ऊर्जा को संतुलन में रखकर दिन सहज बीतेगा।`;
+  }
+  if (lang === "hinglish") {
+    return dayLord === signLord
+      ? `Aaj ke din ke swami ${dayLord} hain, jo aapki rashi ke bhi swami hain — ye din aapki ${element} tatva wali prakriti ke saath naturally judta hai.`
+      : `Aaj ke din ke swami ${dayLord} hain, jabki aapki rashi ${element} tatva ki hai jiske swami ${signLord} hain — dono ki energy ko balance me rakhkar din sahaj beetega.`;
+  }
+  return dayLord === signLord
+    ? `Today is ruled by ${dayLord}, who also rules your sign — the day naturally supports your ${element}-sign nature.`
+    : `Today is ruled by ${dayLord}, while your ${element} sign is ruled by ${signLord} — keeping both energies in balance will make the day flow smoothly.`;
+}
+
 export function normalizeSignName(signParam: string): string {
   // Bracket aur case ko normalize kiya (Mesh (Aries) -> Mesh)
   return signParam.split("(")[0].trim().toLowerCase().replace(/^./, (char) => char.toUpperCase());
 }
 
-function dayOfYearIST(date: Date): { todayStr: string; dayOfYear: number } {
+function dayOfYearIST(date: Date): { todayStr: string; dayOfYear: number; weekday: number } {
   const todayStr = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Kolkata",
     year: "numeric",
@@ -303,7 +356,8 @@ function dayOfYearIST(date: Date): { todayStr: string; dayOfYear: number } {
   const dayOfYear = Math.floor(
     (Date.UTC(yearNum, monthNum - 1, dayNum) - Date.UTC(yearNum, 0, 0)) / 86400000,
   );
-  return { todayStr, dayOfYear };
+  const weekday = new Date(Date.UTC(yearNum, monthNum - 1, dayNum)).getUTCDay();
+  return { todayStr, dayOfYear, weekday };
 }
 
 /**
@@ -325,7 +379,7 @@ export function buildDailyReading(opts: {
   // Agar us language me data hai to wahi, warna English fallback
   const base = signBucket[safeLang] || signBucket.en || signBucket.hinglish;
 
-  const { todayStr, dayOfYear } = dayOfYearIST(opts.date ?? new Date());
+  const { todayStr, dayOfYear, weekday } = dayOfYearIST(opts.date ?? new Date());
   const signIndex = DAILY_SIGN_ORDER.indexOf(formattedSign as (typeof DAILY_SIGN_ORDER)[number]);
 
   // Tail roz badle AUR har rashi ka alag ho: index me signIndex joda gaya.
@@ -343,7 +397,9 @@ export function buildDailyReading(opts: {
     // 12 rashiyon ke shared pool se aata tha — isliye alag rashiyon ki
     // reading ek jaisi dikhti thi.)
     ...base,
-    focus: `${base.focus} ${dailyFocus}`,
+    focus: [base.focus, signDaySentence(formattedSign, safeLang, weekday), dailyFocus]
+      .filter(Boolean)
+      .join(" "),
     luckyColour: base.luckyColour,
     affirmation: base.affirmation,
     luckyNumber: (seed % 9) + 1,
