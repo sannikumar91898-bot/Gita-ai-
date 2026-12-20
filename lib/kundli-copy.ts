@@ -173,9 +173,9 @@ const HOOK: Record<KundliCopyLang, { title: string; sub: string; trust: string }
     trust: "Kundli একটি পথনির্দেশক, রায় নয়। পুরো রিপোর্টে কী ভালো, কিসে যত্ন দরকার, আর এরপর কী করতে হবে — সবই সহজ কথায় থাকবে।",
   },
   mr: {
-    title: "पहिले तुमची चिंता काय आहे ते सांगा — मग तुमच्या Kundli वरून पुढे काय करायचं ते समजून घेऊ.",
-    sub: "Lagna, Moon Sign, Nakshatra आणि Dasha — सगळं मोजून काढलेलं, सोप्या शब्दांत. भीती नाही, फक्त स्पष्ट उत्तर.",
-    trust: "Kundli ही मार्गदर्शक आहे, निकाल नाही. संपूर्ण अहवालात काय चांगलं आहे, कशाची काळजी घ्यायची आहे, आणि पुढे काय करायचं आहे — हे सगळं सोप्या शब्दांत असेल.",
+    title: "आधी तुमच्या मनातली चिंता सांगा — मग तुमच्या कुंडलीवरून पुढे काय करायचं, ते शांतपणे समजून घेऊ.",
+    sub: "लग्न, चंद्र राशी, नक्षत्र आणि दशा — सगळं मोजून काढलेलं, सोप्या शब्दांत. भीती नाही, फक्त स्पष्ट उत्तर.",
+    trust: "कुंडली ही मार्गदर्शक आहे, निकाल नाही. संपूर्ण अहवालात काय चांगलं आहे, कशाची काळजी घ्यायची आहे, आणि पुढे काय करायचं आहे — हे सगळं सोप्या शब्दांत असेल.",
   },
   gu: {
     title: "પહેલા તમારી ચિંતા શું છે તે કહો — પછી તમારી Kundli પરથી આગળ શું કરવું તે સમજીએ.",
@@ -223,7 +223,7 @@ const REASSURANCE: Record<KundliCopyLang, string> = {
   ta: "GitaTalk — உங்கள் சொந்த Vedic ஜோதிடர், உங்களை ஒரு மனிதரைப் போல புரிந்துகொள்கிறார். உங்கள் Kundli வானியல் கணக்கீடு (astronomy-engine), Lahiri ayanamsha மற்றும் Vimshottari Dasha மூலம் உருவாக்கப்பட்டது — Lagna, Moon Sign, Nakshatra மற்றும் Dasha, அனைத்தும் எளிய வார்த்தைகளில். இதன் மூலம் உங்கள் கிரகங்கள், தசா மற்றும் உங்கள் கேள்விகளைத் தெளிவாகப் புரிந்துகொண்டு, முன்னோக்கிய பாதையைத் தேர்வு செய்யலாம்.",
   kn: "GitaTalk — ನಿಮ್ಮ ಸ್ವಂತ Vedic ಜ್ಯೋತಿಷಿ, ನಿಮ್ಮನ್ನು ಮನುಷ್ಯನಂತೆ ಅರ್ಥಮಾಡಿಕೊಳ್ಳುತ್ತಾರೆ. ನಿಮ್ಮ Kundli ಖಗೋಳ ಗಣನೆ (astronomy-engine), Lahiri ayanamsha ಮತ್ತು Vimshottari Dasha ದಿಂದ ತಯಾರಾಗಿದೆ — Lagna, Moon Sign, Nakshatra ಮತ್ತು Dasha, ಎಲ್ಲವೂ ಸರಳ ಪದಗಳಲ್ಲಿ. ಇದರಿಂದ ನಿಮ್ಮ ಗ್ರಹಗಳು, ದಶೆ ಮತ್ತು ನಿಮ್ಮ ಪ್ರಶ್ನೆಗಳನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ಅರ್ಥಮಾಡಿಕೊಂಡು, ಮುಂದಿನ ದಾರಿಯನ್ನು ಆಯ್ಕೆ ಮಾಡಬಹುದು.",
   bn: "GitaTalk — আপনার নিজের Vedic জ্যোতিষী, যিনি আপনাকে মানুষের মতো বোঝেন। আপনার Kundli জ্যোতির্বিজ্ঞান গণনা (astronomy-engine), Lahiri ayanamsha এবং Vimshottari Dasha দিয়ে তৈরি — Lagna, Moon Sign, Nakshatra এবং Dasha, সব সহজ কথায়। এর মাধ্যমে আপনি আপনার গ্রহ, দশা এবং প্রশ্নগুলো স্পষ্টভাবে বুঝতে পারবেন — আর সামনের পথ বেছে নিতে পারবেন।",
-  mr: "GitaTalk — तुमचा स्वतःचा Vedic ज्योतिषी, जो तुम्हाला माणसासारखा समजून घेतो। तुमची Kundli खगोलशास्त्रीय गणना (astronomy-engine), Lahiri ayanamsha आणि Vimshottari Dasha ने बनली आहे — Lagna, Chandra Rashi, Nakshatra आणि Dasha, सगळं सोप्या शब्दांत। यातून तुमचे ग्रह, दशा आणि तुमचे प्रश्न स्पष्ट समजतील — आणि पुढचा रस्ता निवडता येईल।",
+  mr: "GitaTalk — तुमचा स्वतःचा वैदिक ज्योतिषी, जो तुम्हाला माणसासारखा समजून घेतो. तुमची कुंडली खगोलशास्त्रीय गणना, लाहिरी अयनांश आणि विंशोत्तरी दशा यांनी बनली आहे — लग्न, चंद्र राशी, नक्षत्र आणि दशा, सगळं सोप्या शब्दांत. यातून तुमचे ग्रह, दशा आणि तुमचे प्रश्न स्पष्ट समजतील — आणि पुढचा रस्ता निवडता येईल.",
   gu: "GitaTalk — તમારા પોતાના Vedic જ્યોતિષી, જે તમને માણસની જેમ સમજે છે. તમારી Kundli ખગોળશાસ્ત્રીય ગણતરી (astronomy-engine), Lahiri ayanamsha અને Vimshottari Dasha થી બની છે — Lagna, Moon Sign, Nakshatra અને Dasha, બધું સરળ શબ્દોમાં. આનાથી તમારા ગ્રહો, દશા અને તમારા પ્રશ્નો સ્પષ્ટ સમજાશે — અને આગળનો રસ્તો પસંદ કરી શકશો.",
   ml: "GitaTalk — നിങ്ങളുടെ സ്വന്തം Vedic ജ്യോതിഷി, നിങ്ങളെ ഒരു മനുഷ്യനെപ്പോലെ മനസ്സിലാക്കുന്നു. നിങ്ങളുടെ Kundli ജ്യോതിശാസ്ത്ര ഗണന (astronomy-engine), Lahiri ayanamsha, Vimshottari Dasha എന്നിവയാൽ തയ്യാറാക്കിയതാണ് — Lagna, Moon Sign, Nakshatra, Dasha, എല്ലാം ലളിതമായ വാക്കുകളിൽ. ഇതിലൂടെ നിങ്ങളുടെ ഗ്രഹങ്ങൾ, ദശ, ചോദ്യങ്ങൾ എന്നിവ വ്യക്തമായി മനസ്സിലാക്കാം — മുന്നോട്ടുള്ള വഴി തിരഞ്ഞെടുക്കാം.",
 };
@@ -242,7 +242,7 @@ const PDF_CREDIT: Record<KundliCopyLang, string> = {
   ta: "இந்த Kundli GitaTalk-ஆல் தயாரிக்கப்பட்டது — gitatalk.in",
   kn: "ಈ Kundli ಯನ್ನು GitaTalk ತಯಾರಿಸಿದೆ — gitatalk.in",
   bn: "এই Kundli GitaTalk দ্বারা তৈরি — gitatalk.in",
-  mr: "ही Kundli GitaTalk ने तयार केली आहे — gitatalk.in",
+  mr: "ही कुंडली GitaTalk ने तयार केली आहे — gitatalk.in",
   gu: "આ Kundli GitaTalk દ્વારા તૈયાર કરવામાં આવી છે — gitatalk.in",
   ml: "ഈ Kundli GitaTalk തയ്യാറാക്കിയതാണ് — gitatalk.in",
 };
@@ -303,11 +303,11 @@ const NEXT_STEP: Record<KundliCopyLang, Record<KundliWorryId | "default", string
     default: "আজকের জন্য একটি ধাপ: আপনার প্রশ্নটি সহজ কথায় Gita ji-কে করুন — the first chat is FREE.",
   },
   mr: {
-    marriage: "आजचं एक पाऊल: तुमच्या 7th house (marriage) आणि dasha बद्दल Gita ji यांना एक स्पष्ट प्रश्न विचारा — the first chat is FREE.",
-    career: "आजचं एक पाऊल: तुमच्या 10th house (career) आणि dasha बद्दल Gita ji यांना एक स्पष्ट प्रश्न विचारा — the first chat is FREE.",
-    money: "आजचं एक पाऊल: तुमच्या 2nd/11th house (money) आणि dasha बद्दल Gita ji यांना एक स्पष्ट प्रश्न विचारा — the first chat is FREE.",
-    health: "आजचं एक पाऊल: तुमच्या 6th house (health) आणि dasha बद्दल Gita ji यांना एक स्पष्ट प्रश्न विचारा — the first chat is FREE.",
-    default: "आजचं एक पाऊल: तुमचा प्रश्न सोप्या शब्दांत Gita ji यांना विचारा — the first chat is FREE.",
+    marriage: "आजचं एक पाऊल: तुमच्या सातव्या घराबद्दल (लग्न) आणि दशेबद्दल गीता जींना एक स्पष्ट प्रश्न विचारा — पहिली चॅट मोफत आहे.",
+    career: "आजचं एक पाऊल: तुमच्या दहाव्या घराबद्दल (करिअर) आणि दशेबद्दल गीता जींना एक स्पष्ट प्रश्न विचारा — पहिली चॅट मोफत आहे.",
+    money: "आजचं एक पाऊल: तुमच्या दुसऱ्या आणि अकराव्या घराबद्दल (पैसा) आणि दशेबद्दल गीता जींना एक स्पष्ट प्रश्न विचारा — पहिली चॅट मोफत आहे.",
+    health: "आजचं एक पाऊल: तुमच्या सहाव्या घराबद्दल (आरोग्य) आणि दशेबद्दल गीता जींना एक स्पष्ट प्रश्न विचारा — पहिली चॅट मोफत आहे.",
+    default: "आजचं एक पाऊल: तुमचा प्रश्न सोप्या शब्दांत गीता जींना विचारा — पहिली चॅट मोफत आहे.",
   },
   gu: {
     marriage: "આજ માટે એક પગલું: તમારા 7th house (marriage) અને dasha વિશે Gita ji ને એક સ્પષ્ટ પ્રશ્ન પૂછો — the first chat is FREE.",
@@ -346,7 +346,7 @@ const LOGIN_WARNING: Record<KundliCopyLang, string> = {
   ta: "உங்கள் Kundli-யைச் சேமிக்கவும் astrologer-உடன் பேசவும் login தேவை. Google sign-in 1 click-இல் முடியும். Kundli-க்கு உங்களுக்கு 2 free generations கிடைக்கும்.",
   kn: "ನಿಮ್ಮ Kundli ಉಳಿಸಲು ಮತ್ತು astrologer ಜೊತೆ ಮಾತನಾಡಲು login ಬೇಕು. Google sign-in 1 click ನಲ್ಲಿ ಆಗುತ್ತದೆ. Kundli ಗಾಗಿ ನಿಮಗೆ 2 free generations ಸಿಗುತ್ತವೆ.",
   bn: "আপনার Kundli সংরক্ষণ করতে এবং astrologer-এর সঙ্গে কথা বলতে login দরকার। Google sign-in 1 click-এ হয়। Kundli-র জন্য আপনি 2টি free generation পাবেন।",
-  mr: "तुमची Kundli जतन करण्यासाठी आणि astrologer शी बोलण्यासाठी login आवश्यक आहे. Google sign-in 1 click मध्ये होतं. Kundli साठी तुम्हाला 2 free generations मिळतात.",
+  mr: "तुमची कुंडली जतन करण्यासाठी आणि ज्योतिषाशी बोलण्यासाठी लॉगिन आवश्यक आहे. Google ने एका क्लिकमध्ये होतं. कुंडली पहिल्या दोन वेळा मोफत बनवता येते.",
   gu: "તમારી Kundli સાચવવા અને astrologer સાથે વાત કરવા માટે login જરૂરી છે. Google sign-in 1 click માં થાય છે. Kundli માટે તમને 2 free generations મળે છે.",
   ml: "നിങ്ങളുടെ Kundli സേവ് ചെയ്യാനും astrologer യോട് സംസാരിക്കാനും login ആവശ്യമാണ്. Google sign-in 1 click ൽ ആകും. Kundli ക്ക് നിങ്ങൾക്ക് 2 free generations ലഭിക്കും.",
 };
@@ -363,7 +363,7 @@ const EMPTY_FORM_ERROR: Record<KundliCopyLang, string> = {
   ta: "தயவுசெய்து உங்கள் பெயர், birth date, birth time மற்றும் birth place ஆகியவற்றைச் சரியாக நிரப்புங்கள் — பிறகு உங்கள் Kundli-யை generate செய்யுங்கள்.",
   kn: "ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರು, birth date, birth time ಮತ್ತು birth place ಅನ್ನು ಸರಿಯಾಗಿ ಭರ್ತಿ ಮಾಡಿ — ಆಮೇಲೆ ನಿಮ್ಮ Kundli generate ಮಾಡಿ.",
   bn: "অনুগ্রহ করে আপনার নাম, birth date, birth time এবং birth place ঠিকভাবে লিখুন — তারপর আপনার Kundli generate করুন।",
-  mr: "कृपया तुमचं नाव, birth date, birth time आणि birth place बरोबर भरा — मग तुमची Kundli generate करा.",
+  mr: "कृपया तुमचं नाव, जन्मतारीख, जन्मवेळ आणि जन्मस्थान बरोबर भरा — मग तुमची कुंडली तयार करा.",
   gu: "કૃપા કરીને તમારું નામ, birth date, birth time અને birth place બરાબર ભરો — પછી તમારી Kundli generate કરો.",
   ml: "ദയവായി നിങ്ങളുടെ പേര്, birth date, birth time, birth place എന്നിവ ശരിയായി പൂരിപ്പിക്കൂ — പിന്നെ നിങ്ങളുടെ Kundli generate ചെയ്യൂ.",
 };
@@ -380,7 +380,7 @@ const CONSENT_ERROR: Record<KundliCopyLang, string> = {
   ta: "தொடர, தயவுசெய்து consent box-ஐ tick செய்யுங்கள்.",
   kn: "ಮುಂದುವರಿಯಲು ದಯವಿಟ್ಟು consent box ಅನ್ನು tick ಮಾಡಿ.",
   bn: "এগিয়ে যেতে অনুগ্রহ করে consent box-এ tick দিন।",
-  mr: "पुढे जाण्यासाठी कृपया consent box वर tick करा.",
+  mr: "पुढे जाण्यासाठी कृपया संमतीच्या चौकटीवर खूण करा.",
   gu: "આગળ વધવા માટે કૃપા કરીને consent box પર tick કરો.",
   ml: "തുടരാൻ ദയവായി consent box tick ചെയ്യൂ.",
 };
@@ -434,10 +434,10 @@ const TERM_GLOSS: Record<KundliCopyLang, Record<string, string>> = {
     dasha: "Dasha — এখন কোন planet-এর period চলছে",
   },
   mr: {
-    lagna: "Lagna — तुमच्या जन्माच्या वेळी पूर्वेला उगवत असलेला sign",
-    rashi: "Moon Sign — तुमच्या जन्माच्या वेळी Moon ज्या sign मध्ये होता",
-    nakshatra: "Nakshatra — तुमच्या जन्माच्या वेळी Moon ज्या star group मध्ये होता",
-    dasha: "Dasha — आता कोणत्या planet चा period चालू आहे",
+    lagna: "लग्न — तुमच्या जन्माच्या वेळी पूर्वेला उगवत असलेली राशी",
+    rashi: "चंद्र राशी — तुमच्या जन्माच्या वेळी चंद्र ज्या राशीत होता",
+    nakshatra: "नक्षत्र — तुमच्या जन्माच्या वेळी चंद्र ज्या तारकासमूहात होता",
+    dasha: "दशा — आता कोणत्या ग्रहाचा काळ चालू आहे",
   },
   gu: {
     lagna: "Lagna — તમારા જન્મ સમયે પૂર્વમાં ઉગતો sign",
@@ -647,22 +647,22 @@ export function kundliFaq(lang: string | null | undefined): {
   }
   if (l === "mr") {
     return {
-      introTitle: "Free Online Kundli — तुमचा Birth Chart तयार करा",
+      introTitle: "मोफत ऑनलाइन कुंडली — तुमची जन्म कुंडली तयार करा",
       introBody:
-        "Birth chart म्हणजे तुमच्या जन्माच्या क्षणी planets च्या स्थानांचा नकाशा — Lagna, Moon Sign, Nakshatra आणि Dasha. GitaTalk ची Kundli खगोलशास्त्रीय गणना (astronomy-engine), Lahiri ayanamsha आणि Vimshottari Dasha ने तयार होते. तुमची Kundli generate करा आणि तुमचे planets काय सांगत आहेत ते समजून घ्या.",
+        "जन्म कुंडली म्हणजे तुमच्या जन्माच्या क्षणी ग्रह कुठे होते, याचा नकाशा — लग्न, चंद्र राशी, नक्षत्र आणि दशा. GitaTalk ची कुंडली खगोलशास्त्रीय गणना, लाहिरी अयनांश आणि विंशोत्तरी दशा यांनी तयार होते. तुमची कुंडली तयार करा आणि तुमचे ग्रह तुम्हाला काय सांगत आहेत, ते शांतपणे समजून घ्या.",
       faqTitle,
       faqs: [
         {
-          q: "Kundli तयार करण्यासाठी मला काय लागेल?",
-          a: "फक्त तीन गोष्टी — birth date, birth time आणि birth place. बरोबर birth time असेल तर Lagna आणि Dasha अचूक असतात; वेळ माहीत नसेल तर 12:00 PM गृहीत धरली जाते आणि Kundli वर स्पष्टपणे लिहिली जाते.",
+          q: "कुंडली तयार करण्यासाठी मला काय लागेल?",
+          a: "फक्त तीन गोष्टी — जन्मतारीख, जन्मवेळ आणि जन्मस्थान. जन्मवेळ बरोबर असेल तर लग्न आणि दशा अचूक असतात; वेळ माहीत नसेल तर दुपारी १२ वाजताची वेळ गृहीत धरली जाते आणि कुंडलीवर ते स्पष्टपणे लिहिलं जातं.",
         },
         {
-          q: "Kundli मधील गोष्टी किती विश्वासार्ह आहेत?",
-          a: "Astrology नुसार, होय — तुमच्या Kundli मधील yog जे सांगतं तेच घडतं. Planets वेळ आणि दिशा स्पष्टपणे दाखवतात, आणि dasha ती वेळ कधी येते ते दाखवते.",
+          q: "कुंडलीतील गोष्टी किती विश्वासार्ह आहेत?",
+          a: "ज्योतिषानुसार होय — तुमच्या कुंडलीतील योग जे सांगतो, तेच घडतं. ग्रह वेळ आणि दिशा स्पष्टपणे दाखवतात, आणि दशा ती वेळ कधी येते ते दाखवते.",
         },
         {
-          q: "पहिली Kundli मोफत आहे का?",
-          a: "होय — login नंतर, प्रत्येक tool प्रमाणेच, पहिल्या 2 Kundli generations मोफत आहेत.",
+          q: "पहिली कुंडली मोफत आहे का?",
+          a: "होय — लॉगिननंतर कुंडली पहिल्या दोन वेळा मोफत बनवता येते.",
         },
       ],
       copyright,

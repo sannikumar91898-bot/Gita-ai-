@@ -85,7 +85,28 @@ const te: Dict = { appName: "గీత AI", tagline: "మీ వ్యక్త�
 const ta: Dict = { appName: "கீதா AI", tagline: "உங்கள் தனிப்பட்ட AI ஜோதிடர்", navHome: "முகப்பு", navChat: "அரட்டை", next: "அடுத்து", login: "உள்நுழைக", createAccount: "கணக்கை உருவாக்கு" };
 const kn: Dict = { appName: "ಗೀತಾ AI", tagline: "ನಿಮ್ಮ ವೈಯಕ್ತಿಕ AI ಜ್ಯೋತಿಷಿ", navHome: "ಮುಖಪುಟ", navChat: "ಚಾಟ್", next: "ಮುಂದೆ", login: "ಲಾಗಿನ್", createAccount: "ಖಾತೆ ರಚಿಸಿ" };
 const bn: Dict = { appName: "গীতা AI", tagline: "আপনার ব্যক্তিগত AI জ্যোতিষী", navHome: "হোম", navChat: "চ্যাট", next: "পরবর্তী", login: "লগইন", createAccount: "অ্যাকাউন্ট তৈরি করুন" };
-const mr: Dict = { appName: "गीता AI", tagline: "तुमचा वैयक्तिक AI ज्योतिषी", navHome: "होम", navChat: "चॅट", next: "पुढे", login: "लॉगिन", createAccount: "खाते तयार करा" };
+const mr: Dict = {
+  appName: "गीता AI",
+  tagline: "तुमचा वैयक्तिक AI ज्योतिषी",
+  navHome: "होम",
+  navChat: "चॅट",
+  enterDetails: "तुमची माहिती भरा",
+  chooseLanguage: "तुमची भाषा निवडा",
+  heyThere: "नमस्कार!",
+  yourName: "तुमचं नाव काय आहे?",
+  yourGender: "तुमचं लिंग काय आहे?",
+  birthDate: "तुमची जन्मतारीख भरा",
+  birthTime: "तुमची जन्मवेळ भरा",
+  unknownTime: "मला माझी नेमकी जन्मवेळ माहित नाही",
+  birthPlace: "तुमचा जन्म कुठे झाला?",
+  searchPlace: "शहर शोधा...",
+  consent: "माझी कुंडली तयार करण्यासाठी माझी माहिती सुरक्षितपणे जतन करण्यास मी संमती देतो/देते.",
+  startChat: "ज्योतिषाशी चॅट सुरू करा",
+  next: "पुढे",
+  chatPlaceholder: "तुमचा प्रश्न विचारा...",
+  login: "लॉगिन",
+  createAccount: "खाते तयार करा",
+};
 const gu: Dict = { appName: "ગીતા AI", tagline: "તમારા અંગત AI જ્યોતિષી", navHome: "હોમ", navChat: "ચેટ", next: "આગળ", login: "લોગિન", createAccount: "એકાઉન્ટ બનાવો" };
 const ml: Dict = { appName: "ഗീത AI", tagline: "നിങ്ങളുടെ വ്യക്തിഗത AI ജ്യോതിഷി", navHome: "ഹോം", navChat: "ചാറ്റ്", next: "അടുത്തത്", login: "ലോഗിൻ", createAccount: "അക്കൗണ്ട് ഉണ്ടാക്കൂ" };
 
