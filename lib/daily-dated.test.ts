@@ -141,6 +141,19 @@ test("har sign ke 31 focus, guidance aur remedy alag hain — en + hi", () => {
   }
 });
 
+test("usi din 12 rashiyon ka focus, guidance aur remedy alag hain — en + hi", () => {
+  // Issue #143 follow-up: theme/intention sirf dayIndex se chunte the,
+  // isliye us din sab rashiyon ki guidance lagbhag ek jaisi thi.
+  for (const d of DAYS) {
+    for (const lang of ["en", "hi"] as const) {
+      const rows = ZODIAC_SLUGS.map((slug) => getDailyDatedContent(d.slug, slug)![lang]);
+      assert.equal(new Set(rows.map((r) => r.focus)).size, 12, `${d.slug}/${lang}: focus duplicate`);
+      assert.equal(new Set(rows.map((r) => r.guidance)).size, 12, `${d.slug}/${lang}: guidance duplicate`);
+      assert.equal(new Set(rows.map((r) => r.remedy)).size, 12, `${d.slug}/${lang}: remedy duplicate`);
+    }
+  }
+});
+
 test("koi darr/dosh/guarantee/price bhasha nahi — 31 din x 12 signs x en/hi", () => {
   for (const d of DAYS) {
     for (const slug of ZODIAC_SLUGS) {
