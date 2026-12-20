@@ -13,7 +13,8 @@ import {
 } from "@/lib/chat-context";
 import { useApp } from "../../Providers";
 import { needsWalletRedirect } from "@/lib/wallet-gate";
-import { Wallet, ArrowLeft, Send, Sparkles, X, Plus, Heart, ImageIcon, Loader2 } from "lucide-react"; 
+import { Wallet, ArrowLeft, Send, Sparkles, X, Plus, Heart, ImageIcon, Loader2 } from "lucide-react";
+import ChatMarkdown from "@/components/ChatMarkdown"; 
 
 type Message = {
   id: string;
@@ -564,7 +565,7 @@ export default function AstrologerChatPage() {
                         <img src={message.image} alt="User upload" className="max-w-[250px] max-h-[300px] object-cover w-full" />
                       </div>
                     )}
-                    <div className="whitespace-pre-wrap break-words">{message.content}</div>
+                    {message.role === "assistant" ? <ChatMarkdown content={message.content} /> : <div className="whitespace-pre-wrap break-words">{message.content}</div>}
                   </div>
                 </div>
               ))}

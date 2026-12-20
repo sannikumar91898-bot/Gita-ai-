@@ -13,6 +13,7 @@ import CitySearchInput from "@/components/CitySearchInput";
 import { LANGUAGES, type Lang } from "../../i18n";
 import { needsWalletRedirect } from "@/lib/wallet-gate";
 import { buildChatPdfTranscript, chatPdfFilename } from "@/lib/chat-pdf";
+import ChatMarkdown from "@/components/ChatMarkdown";
 
 type Message = { id: string; role: "user" | "assistant"; content: string; image?: string };
 type Draft = { name: string; dob: string; time: string; place: string; gender: string };
@@ -706,7 +707,7 @@ function ChatPageContent() {
                       <img src={message.image} alt="User upload" className="max-w-[250px] max-h-[300px] object-cover w-full" />
                     </div>
                   )}
-                  <div className="whitespace-pre-wrap">{message.content}</div>
+                  {message.role === "assistant" ? <ChatMarkdown content={message.content} /> : <div className="whitespace-pre-wrap">{message.content}</div>}
                 </div>
               </div>
             ))}
