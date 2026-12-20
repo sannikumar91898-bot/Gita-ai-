@@ -8,6 +8,7 @@ import {
   isAnalyticsTool,
 } from "@/lib/analytics-events";
 import { getFunnelSummary } from "@/lib/analytics-summary";
+import { ensureFunnelEventsTable } from "@/lib/analytics-log";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -35,6 +36,7 @@ export async function POST(request: Request) {
     }
     const path =
       typeof pathRaw === "string" ? pathRaw.split("?")[0].slice(0, 200) : null;
+    await ensureFunnelEventsTable();
     await db.execute(
       sql`INSERT INTO funnel_events (event, tool, path) VALUES (${event}, ${toolRaw}, ${path})`
     );
