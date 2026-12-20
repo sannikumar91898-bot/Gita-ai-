@@ -96,6 +96,8 @@ export function priorityPageUrls(): string[] {
 
   // Hinglish long-tail article #1
   urls.add(`${PRIORITY_BASE_URL}/hinglish/blog/28-guna-milan-shadi-kar-sakte-hain`);
+  // Hinglish long-tail article #2
+  urls.add(`${PRIORITY_BASE_URL}/hinglish/blog/manglik-dosh-kitne-saal-baad-khatam-hota-hai`);
 
   return [...urls];
 }

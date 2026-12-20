@@ -9977,6 +9977,78 @@ export const BLOG_POSTS: BlogPost[] = [
     },
   },
 
+  {
+    slug: "manglik-dosh-kitne-saal-baad-khatam-hota-hai",
+    datePublished: "2026-12-21",
+    locales: ["hinglish"],
+    content: {
+      hinglish: {
+        title: "Manglik Dosh Kitne Saal Baad Khatam Hota Hai? (Asli Sach & Parihar) | GitaTalk",
+        description:
+          "Kya Manglik Dosh 28 saal ke baad khatam ho jata hai? Jaaniye umar ke saath Mangal ka asar kyun halka hota hai, dosh kab cancel hota hai aur shaadi ke liye asli sach kya hai.",
+        intro: [
+          "Ghar mein rishta aaya, kundli milayi gayi, aur ek shabd ne sabke chehre ka rang uda diya — Manglik. Phir wahi sawal jo har parivaar poochta hai: ye dosh kitne saal baad khatam hota hai? Kya 28 saal tak rukna padega? Kya isse pehle shaadi karna galat hoga?",
+          "Dil se sach ye hai — Manglik Dosh koi sazaa nahi hai, aur na hi ye kisi ek umar par achanak band hone wala switch hai. Umar ke saath iska asar dheere-dheere halka hota hai, aur kai kundliyon mein ye dosh pehle se hi cancel hota hai. Aaiye, bina dare, shaant man se poori baat samjhte hain.",
+        ],
+        sections: [
+          {
+            heading: "Manglik Dosh Hota Kya Hai?",
+            paragraphs: [
+              "Jab kundli ke 1, 4, 7, 8 ya 12ve ghar mein Mangal baitha ho, to use Manglik Dosh ya Kuja Dosh kaha jata hai. Mangal urja, sahas aur josh ka grah hai — yehi urja jab shaadi wale gharon mein zyada tez ho jaye, to rishte mein takraav, jaldbazi ya tanav ki sambhavna ki baat kahi jati hai.",
+              "Lekin ek baat hamesha yaad rakhein — sirf Mangal ka ghar dekh kar faisla nahi hota. Mangal kis rashi mein hai, uspar kin grahon ki drishti hai, aur saath mein kaun se grah baithe hain — ye sab milkar asli tasveer banate hain. Aadhi jaankari hi sabse zyada darati hai.",
+            ],
+          },
+          {
+            heading: "Kya 28 Saal Ke Baad Dosh Khatam Ho Jata Hai?",
+            paragraphs: [
+              "Vedic jyotish mein aam maanyata hai ki Mangal ka asar umar ke saath kam hota hai, aur 28 saal ke aas-paas ye kaafi halka pad jata hai. Iske peeche ek saral si baat hai — umar badhne ke saath insaan ka josh samajh mein badal jata hai, gussa sabr mein dhal jata hai. Jo urja 22 saal mein takraav ban sakti thi, wahi 30 saal mein parivaar ki taakat ban jati hai.",
+              "Iska matlab ye bilkul nahi ki 28 se pehle shaadi karna galat hai, ya 28 ke baad sab apne aap theek ho jayega. Ye ek aam maanyata hai, koi pakki taareekh nahi. Asli baat aapki apni kundli ki hai — Mangal kitna mazboot hai, dosh cancel ho raha hai ya nahi, aur saathi ki kundli kaisi hai.",
+            ],
+          },
+          {
+            heading: "Manglik Dosh Kab Cancel Ho Jata Hai? (Parihar)",
+            paragraphs: [
+              "Kai sthitiyon mein Manglik Dosh ka asar apne aap kat jata hai, jise Dosh Parihar kehte hain. Sabse mashhoor sthiti ye hai — agar dono ki kundli mein Mangal ho, to dono ka dosh ek dusre ko kaat deta hai. Isiliye Manglik ke liye Manglik saathi ko aksar upyukt maana jata hai.",
+              "Iske alawa, agar Mangal apni khud ki rashi (Mesh ya Vrishchik) mein ho, ya uchcha rashi (Makar) mein ho, ya uspar Guru ki shubh drishti pad rahi ho, to dosh ka asar bahut kam ho jata hai. Kuch gharon aur rashiyon ke khaas sanyog mein bhi parihar banta hai — yehi kaaran hai ki bina poori kundli dekhe 'Manglik hai, rishta tod do' kehna sabse badi galti hai.",
+            ],
+          },
+          {
+            heading: "Toh Kya Shaadi Ke Liye Rukna Chahiye?",
+            paragraphs: [
+              "Bilkul nahi — sirf ek shabd sunkar apni zindagi ka sabse bada faisla mat rokiye. Pehle ye jaaniye ki aapki kundli mein dosh asal mein hai bhi ya nahi, hai to kitna hai, aur cancel ho raha hai ya nahi. Kai baar jis dosh ke naam par parivaar saalo ruk jata hai, wo kundli mein pehle se kata hua hota hai.",
+              "Shaadi do dilon ka bandhan hai. Kundli us bandhan ko samajhne aur mazboot karne mein madad karti hai, use todne ka kaaran nahi banti. Sahi jaankari, thoda sabr aur ek dusre ke prati samajh — yehi kisi bhi dosh se bade hain.",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "Manglik Dosh kitne saal baad khatam hota hai?",
+            a: "Aam maanyata hai ki umar ke saath Mangal ka asar halka hota hai aur 28 saal ke aas-paas kaafi kam ho jata hai. Ye koi pakki taareekh nahi hai — asli asar aapki kundli mein Mangal ki sthiti par nirbhar karta hai.",
+          },
+          {
+            q: "Kya 28 saal se pehle Manglik ki shaadi ho sakti hai?",
+            a: "Haan, bilkul ho sakti hai. Agar dosh cancel ho raha ho ya saathi ki kundli mein bhi Mangal ho, to umar rukawat nahi hai. Pehle poori kundli check karein, phir faisla lein.",
+          },
+          {
+            q: "Dono Manglik hon to kya hota hai?",
+            a: "Ye achhi sthiti maani jati hai — dono ki kundli mein Mangal hone se dosh ek dusre ko kaat deta hai. Isiliye Manglik ke liye Manglik saathi upyukt kaha jata hai.",
+          },
+          {
+            q: "Manglik Dosh hai to kya rishta tod dena chahiye?",
+            a: "Bilkul nahi. Dosh ka matlab samadhan ki zaroorat hai, rishte ka ant nahi. Parihar aur sahi samajh se asar kam ho jata hai — pehle samjhein, phir shaant man se faisla lein.",
+          },
+        ],
+        ctaTitle: "Apna Manglik Dosh FREE Check Karein",
+        ctaText:
+          "GitaTalk par Kundli Matching ke pehle 2 use FREE hain — dono ki kundli mein Mangal ki sthiti aur dosh cancel ho raha hai ya nahi, khud dekh lein. Aur man mein koi sawal bache to Acharya Kriti se pehla chat FREE mein pooch lein.",
+        ctaLabel: "Free Kundli Matching Karein",
+        relatedLinks: [
+          { href: "/matching", label: "Free 36 Guna Kundli Matching" },
+          { href: "/chat/kriti", label: "Acharya Kriti se baat karein — pehla chat FREE" },
+        ],
+      },
+    },
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

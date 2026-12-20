@@ -1542,6 +1542,19 @@ ASTROLOGERS.forEach((a) => {
       },
     },
   });
+  // Hinglish long-tail article #2 — sirf hinglish locale = 1 URL.
+  sitemapEntries.push({
+    url: `${baseUrl}/hinglish/blog/manglik-dosh-kitne-saal-baad-khatam-hota-hai`,
+    lastModified: new Date("2026-12-21"),
+    changeFrequency: "weekly",
+    priority: 0.9,
+    alternates: {
+      languages: {
+        "hi-Latn": `${baseUrl}/hinglish/blog/manglik-dosh-kitne-saal-baad-khatam-hota-hai`,
+        "x-default": `${baseUrl}/hinglish/blog/manglik-dosh-kitne-saal-baad-khatam-hota-hai`,
+      },
+    },
+  });
 
   return sitemapEntries;
 }
