@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: fedb96c161613dd798a0d6f584808f3a1f4446fc)
 // components/YearlySignPageContent.tsx — ek rashi ka Yearly Rashifal
 // 2026 / 2027 page. /{lang}/yearly-2026/<sign> aur /{lang}/yearly-2027/<sign>.
 // Period sign page (components/PeriodSignPageContent.tsx) jaisa hi pattern:
@@ -219,7 +220,7 @@ export default function YearlySignPageContent({
             <span className="block text-[16px] font-extrabold">{t.kundliCta}</span>
             <span className="mt-1 block text-[13px] opacity-90">{t.kundliSub}</span>
           </Link>
-          <Link href={`/${lang}/chat`} className={`rounded-2xl border-2 border-[#ff6b00] p-5 text-[#ff6b00] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6b00] ${isDark ? "bg-[#151d2c] hover:bg-[#1f2937]" : "bg-white hover:bg-orange-50"}`}>
+          <Link href={`/${lang}/chat/gita`} className={`rounded-2xl border-2 border-[#ff6b00] p-5 text-[#ff6b00] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6b00] ${isDark ? "bg-[#151d2c] hover:bg-[#1f2937]" : "bg-white hover:bg-orange-50"}`}>
             <span className="block text-[16px] font-extrabold">{t.chatCta}</span>
             <span className="mt-1 block text-[13px] opacity-90">{t.chatSub}</span>
           </Link>

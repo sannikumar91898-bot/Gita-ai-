@@ -1,3 +1,4 @@
+successfully downloaded text file (SHA: 0ca0bbb94fe9709553f388525a5a7aa5dba87891)
 // components/MatchingPairIndex.tsx — Kundli Matching sign-pair index page:
 // 78 pairs ki list (sign naam + score), FREE line, disclaimer.
 // /{lang}/matching-pairs — 10 locales me.
@@ -108,9 +109,14 @@ export default function MatchingPairIndex({
             <Link href={`/${lang}/kundli`} className={`rounded-full border px-4 py-2 text-[14px] font-bold transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
               {t.kundliTool}
             </Link>
-            <Link href={`/${lang}/chat`} className={`rounded-full border px-4 py-2 text-[14px] font-bold transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
+            <Link href={`/${lang}/chat/kriti`} className={`rounded-full border px-4 py-2 text-[14px] font-bold transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
               {t.chatTool}
             </Link>
+            {lang === "hinglish" && (
+              <Link href="/hinglish/blog/28-guna-milan-shadi-kar-sakte-hain" className={`rounded-full border px-4 py-2 text-[14px] font-bold transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
+                28 Guna Milan — Shadi Kar Sakte Hain?
+              </Link>
+            )}
           </div>
         </section>
 
