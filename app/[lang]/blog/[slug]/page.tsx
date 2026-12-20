@@ -37,8 +37,14 @@ export async function generateMetadata({
   }
   const content = getBlogContent(post, params.lang);
   const url = `${SITE_URL}/${params.lang}/blog/${post.slug}`;
+  // Article titles lib/blog.ts me pehle se "| GitaTalk" par khatm hote hain
+  // aur root layout ka template "%s | GitaTalk" hai — isliye absolute title,
+  // warna "GitaTalk | GitaTalk" do baar aa jata hai.
+  const metaTitle = content.title.endsWith("| GitaTalk")
+    ? { absolute: content.title }
+    : content.title;
   return {
-    title: content.title,
+    title: metaTitle,
     description: content.description,
     alternates: {
       canonical: url,
