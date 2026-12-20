@@ -9,7 +9,7 @@
 
 export const SITE_URL = "https://www.gitatalk.in";
 
-export type BlogLocale = "en" | "hi";
+export type BlogLocale = "en" | "hi" | "hinglish";
 export const BLOG_LOCALES: BlogLocale[] = ["en", "hi"];
 
 export type BlogSection = {
@@ -9910,6 +9910,73 @@ export const BLOG_POSTS: BlogPost[] = [
     },
     },
   },
+  {
+    slug: "28-guna-milan-shadi-kar-sakte-hain",
+    datePublished: "2026-12-20",
+    locales: ["hinglish"],
+    content: {
+      hinglish: {
+        title: "28 Guna Milan Hai Kya Shadi Kar Sakte Hain? (Asli Sach & Upay) | GitaTalk",
+        description:
+          "Kya 28 guna milan shadi ke liye shubh hai? Jaaniye 28 guna milne par Nadi Dosh, Bhakoot Dosh aur Grah Maitri check karna kyun zaroori hai. Free 36 Guna Matching check karein.",
+        intro: [
+          "Haan, 28 guna milan shadi ke liye bahut achha aur shubh maana jaata hai, lekin sirf 28 number dekh kar shaadi pakki karna sahi nahi hai. Vedic Jyotish mein kul 36 guna hote hain, aur 28 guna ka matlab hai 75% se zyada natural compatibility — par aakhiri faisle se pehle Nadi Dosh, Bhakoot Dosh aur Manglik Dosh check karna zaroori hai.",
+          "Bahut se parivaar sirf number dekh kar khush ho jaate hain, aur kuch number kam dekh kar dar jaate hain. Sach dono ke beech hai — number ek ishara hai, poora faisla nahi. Is article mein hum dil se samjhayenge ki 28 guna ka asli matlab kya hai, aur kin 3 cheezon ko dekhe bina aage badhna theek nahi.",
+        ],
+        sections: [
+          {
+            heading: "28 Guna Milan Ka Asli Matlab",
+            paragraphs: [
+              "Kundli milan Ashtakoot paddhati se hota hai — 8 pehlu, kul 36 guna: Varna (1), Vashya (2), Tara (3), Yoni (4), Grah Maitri (5), Gana (6), Bhakoot (7) aur Nadi (8). Har pehlu jeevan ke ek hisse ko dikhata hai — swabhav, aakarshan, sehat, mansik mel, parivaar aur santan sukh.",
+              "Aam taur par 18 se kam guna par shadi ki salah nahi di jaati. 18 se 24 guna madhyam maana jaata hai. 25 se 32 guna bahut uttam hota hai — 28 guna isi shreni mein aata hai. Aur 32 se 36 guna durlabh sarvashreshtha maana jaata hai. Is hisaab se 28 guna ek mazboot, shubh sanket hai.",
+            ],
+          },
+          {
+            heading: "28 Guna Milne Par Bhi Ye 3 Cheezein Zaroor Check Karein",
+            paragraphs: [
+              "1) Nadi Dosh (8 guna) — ye sabse bada pehlu hai aur santan sukh aur swasthya se juda hai. Agar dono ki Nadi ek hi ho to 8 guna kat jaate hain. Lekin ghabrane ki baat nahi — kai sthitiyon mein Nadi Dosh apne aap cancel bhi ho jata hai, jaise jab dono ke Nakshatra alag hon ya Rashi swami ek ho.",
+              "2) Bhakoot Dosh (7 guna) — ye dono ki Rashiyon ke sambandh ko dikhata hai. Bhakoot kharab ho to vichar matbhed aur arthik utar-chadhav ki sambhavna badh sakti hai. Yahan bhi Grah Maitri mazboot ho to dosh ka asar bahut kam ho jata hai.",
+              "3) Manglik Dosh — dhyaan dein, guna milan mein Mangal judta hi nahi hai. Manglik Dosh alag se check hota hai: agar Mangal kundli ke 1, 4, 7, 8 ya 12ve ghar mein ho to use Manglik maana jaata hai. Isliye 28 guna milne par bhi dono ki kundli mein Mangal ki sthiti alag se dekhna zaroori hai.",
+            ],
+          },
+          {
+            heading: "Agar Dosh Nikle Toh Kya Shaadi Tod Deni Chahiye?",
+            paragraphs: [
+              "Bilkul nahi. Vedic astrology darane ke liye nahi hai — samajh aur samadhan ke liye hai. Har dosh ke saath uska parihar bhi hota hai, aur kai dosh kundli ki dusri sthitiyon se kat bhi jaate hain. 28 guna milna khud ek achha sanket hai; dosh nikalne par sahi raasta hai use samajhna, uska upay jaanna, aur phir shaant man se faisla lena.",
+              "Shaadi do dilon aur do parivaaron ka bandhan hai. Kundli us bandhan ko samajhne mein madad karti hai, use todne ka kaaran nahi banti. Agar man mein koi sawal hai, to pehle poori jaankari lein — phir jo faisla dil se sahi lage, wahi lein.",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "28 guna milan shadi ke liye achha hai kya?",
+            a: "Haan, 28 guna bahut uttam maana jaata hai — 25 se 32 guna wali shreni mein aata hai. Bas aakhiri faisle se pehle Nadi Dosh, Bhakoot Dosh aur Manglik Dosh alag se check kar lein.",
+          },
+          {
+            q: "28 guna milne par Nadi Dosh ho sakta hai kya?",
+            a: "Ho sakta hai, kyunki Nadi ke 8 guna alag se katte hain. Lekin kai sthitiyon mein Nadi Dosh cancel bhi ho jata hai — isliye sirf number nahi, poori kundli dekhna zaroori hai.",
+          },
+          {
+            q: "Guna milan mein Manglik Dosh kyun nahi dikhta?",
+            a: "Kyunki Ashtakoot guna milan mein Mangal shamil nahi hota. Manglik Dosh dono ki kundli mein Mangal ke ghar (1, 4, 7, 8, 12) dekh kar alag se check hota hai.",
+          },
+          {
+            q: "Dosh nikalne par kya shadi tod deni chahiye?",
+            a: "Bilkul nahi. Dosh ka matlab samadhan ki zaroorat hai, rishte ka ant nahi. Dosh Parihar aur sahi upay se asar kam ho jata hai — pehle samjhein, phir shaant man se faisla lein.",
+          },
+        ],
+        ctaTitle: "Apna 36 Guna Milan FREE Check Karein",
+        ctaText:
+          "GitaTalk par Kundli Matching ke pehle 2 use FREE hain — apna guna milan, Nadi aur Bhakoot ki sthiti khud dekh lein. Aur man mein koi sawal bache to Acharya Kriti se pehla chat FREE mein pooch lein.",
+        ctaLabel: "Free Kundli Matching Karein",
+        relatedLinks: [
+          { href: "/matching", label: "Free 36 Guna Kundli Matching" },
+          { href: "/chat/kriti", label: "Acharya Kriti se baat karein — pehla chat FREE" },
+        ],
+      },
+    },
+  },
+
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
@@ -9919,5 +9986,5 @@ export function getBlogPost(slug: string): BlogPost | undefined {
 export function getBlogContent(post: BlogPost, lang: string): BlogPostContent {
   // EN-only post ka Hindi version nahi hai — uske liye English content
   // dikhao (list page / sitemap sirf maujood locale par link karte hain).
-  return post.content[lang === "hi" ? "hi" : "en"] ?? post.content.en!;
+  return post.content[lang as BlogLocale] ?? post.content.en ?? post.content.hinglish!;
 }

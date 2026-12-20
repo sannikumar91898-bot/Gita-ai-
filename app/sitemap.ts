@@ -1529,6 +1529,20 @@ ASTROLOGERS.forEach((a) => {
   // + 10 index) + 2,890 (monthly-dated: 2,880 sign + 10 index) + 790
   // (matching pairs: 780 pair + 10 index) + 3,730 (daily-dated: 3,720 sign
   // + 10 index) + 8 (blog: 4 naye articles x en + hi) = 15,050 URLs
+  // Hinglish long-tail article #1 — sirf hinglish locale = 1 URL.
+  sitemapEntries.push({
+    url: `${baseUrl}/hinglish/blog/28-guna-milan-shadi-kar-sakte-hain`,
+    lastModified: new Date("2026-12-20"),
+    changeFrequency: "weekly",
+    priority: 0.9,
+    alternates: {
+      languages: {
+        "hi-Latn": `${baseUrl}/hinglish/blog/28-guna-milan-shadi-kar-sakte-hain`,
+        "x-default": `${baseUrl}/hinglish/blog/28-guna-milan-shadi-kar-sakte-hain`,
+      },
+    },
+  });
+
   return sitemapEntries;
 }
 
