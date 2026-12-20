@@ -88,3 +88,19 @@ test("unknown sign -> null; unknown lang -> hinglish reading", () => {
   assert.ok(r.focus.length > 10, "unknown lang par bhi reading");
   assert.equal(r.affirmation, FALLBACK_DATA.Mesh.hinglish.affirmation);
 });
+
+test("focus me din-swami + rashi-swami/tatva vakya hai (hi/en/hinglish), roz badalta hai", () => {
+  const MONDAY = new Date("2026-12-21T06:30:00+05:30"); // Somvar, swami Chandra
+  const meshHi = buildDailyReading({ sign: "Mesh", lang: "hi", date: MONDAY })!;
+  assert.ok(meshHi.focus.includes("चंद्रमा"), "Mesh hi: din swami Chandra nahi");
+  assert.ok(meshHi.focus.includes("मंगल"), "Mesh hi: rashi swami Mangal nahi");
+  assert.ok(meshHi.focus.includes("अग्नि"), "Mesh hi: tatva Agni nahi");
+  const karkaHi = buildDailyReading({ sign: "Karka", lang: "hi", date: MONDAY })!;
+  assert.ok(karkaHi.focus.includes("राशि के भी स्वामी"), "Karka hi: Somvar uska apna din hai");
+  const meshEn = buildDailyReading({ sign: "Mesh", lang: "en", date: MONDAY })!;
+  assert.ok(meshEn.focus.includes("the Moon") && meshEn.focus.includes("Mars"), "Mesh en lord sentence");
+  // Agle din (Mangalvar) din-swami badal jata hai — vakya bhi.
+  const meshTue = buildDailyReading({ sign: "Mesh", lang: "hi", date: new Date("2026-12-22T06:30:00+05:30") })!;
+  assert.ok(meshTue.focus.includes("राशि के भी स्वामी"), "Mesh Mangalvar: apna din");
+  assert.notEqual(meshHi.focus, meshTue.focus);
+});
