@@ -129,19 +129,19 @@ function ChatPageContent() {
         connecting: "ज्योतिषी जुड़ रही हैं...", placeholder: "अपना सवाल लिखें...",
         paywallTitle: "बैलेंस खत्म हो गया है", paywallDesc: "आपके फ्री मैसेज या वॉलेट बैलेंस खत्म हो गए हैं। भविष्य की सच्चाई जानने के लिए रिचार्ज करें।", 
         currentBalance: "वर्तमान बैलेंस", addCash: "अभी रिचार्ज करें", maybeLater: "बाद में", 
-        chatEnded: "आपकी चैट अधूरी रह गई... सच्चाई जानने के लिए रिचार्ज करें।", enterName: "अपना पूरा नाम लिखें", freeLeft: "2 फ्री मैसेज में से {n} बचे", freeOver: "फ्री मैसेज खत्म — आगे बढ़ने के लिए रिचार्ज करें", loginForFree: "लॉगिन करें — 2 फ्री मैसेज पाएँ", loadingChat: "चैट खुल रही है…", backHome: "होम पर वापस", welcome: "नमस्ते! अपना सवाल नीचे लिखें, मैं जवाब देती हूँ।", downloadPdf: "PDF डाउनलोड करें"
+        chatEnded: "आपकी चैट अधूरी रह गई... सच्चाई जानने के लिए रिचार्ज करें।", enterName: "अपना पूरा नाम लिखें", freeLeft: "2 फ्री मैसेज में से {n} बचे", freeOver: "फ्री मैसेज खत्म — ₹2/मैसेज या ₹499/महीना Unlimited (AutoPay) के लिए रिचार्ज करें", loginForFree: "लॉगिन करें — 2 फ्री मैसेज पाएँ", loadingChat: "चैट खुल रही है…", backHome: "होम पर वापस", welcome: "नमस्ते! अपना सवाल नीचे लिखें, मैं जवाब देती हूँ।", downloadPdf: "PDF डाउनलोड करें"
       },
       hinglish: {
         connecting: "Jyotishi jud rahi hain...", placeholder: "Apna sawal likhein...",
         paywallTitle: "Balance Exhausted", paywallDesc: "Aapke free messages ya wallet balance khatam ho gaye hain. Future ki sachai jaanne ke liye recharge karein.", 
         currentBalance: "Current Balance", addCash: "Recharge Now", maybeLater: "Maybe Later",
-        chatEnded: "Aapki chat adhuri reh gayi... sachai jaanne ke liye recharge karein.", enterName: "Apna poora naam likhein", freeLeft: "{n} of 2 free messages left", freeOver: "Free messages khatam — continue karne ke liye recharge karein", loginForFree: "Login karein — 2 free messages paayein", loadingChat: "Chat khul raha hai…", backHome: "Home par wapas", welcome: "Namaste! Apna sawal neeche likhein, main jawab deti hoon.", downloadPdf: "PDF Download karein"
+        chatEnded: "Aapki chat adhuri reh gayi... sachai jaanne ke liye recharge karein.", enterName: "Apna poora naam likhein", freeLeft: "{n} of 2 free messages left", freeOver: "Free messages khatam — ₹2/message ya ₹499/month Unlimited (AutoPay) ke liye recharge karein", loginForFree: "Login karein — 2 free messages paayein", loadingChat: "Chat khul raha hai…", backHome: "Home par wapas", welcome: "Namaste! Apna sawal neeche likhein, main jawab deti hoon.", downloadPdf: "PDF Download karein"
       },
       en: {
         connecting: "Astrologer is connecting...", placeholder: "Ask your question...",
         paywallTitle: "Balance Exhausted", paywallDesc: "Your free messages or wallet balance is over. Recharge to uncover the truth about your future.", 
         currentBalance: "Current Balance", addCash: "Recharge Now", maybeLater: "Maybe Later",
-        chatEnded: "Your chat was left incomplete... Recharge to hear the truth.", enterName: "Enter your full name", freeLeft: "{n} of 2 free messages left", freeOver: "Free messages over — recharge to continue", loginForFree: "Login to get 2 free messages", loadingChat: "Chat is opening…", backHome: "Back to Home", welcome: "Namaste! Type your question below and I will answer.", downloadPdf: "Download PDF"
+        chatEnded: "Your chat was left incomplete... Recharge to hear the truth.", enterName: "Enter your full name", freeLeft: "{n} of 2 free messages left", freeOver: "Free messages over — recharge for ₹2/message or ₹499/month Unlimited (AutoPay)", loginForFree: "Login to get 2 free messages", loadingChat: "Chat is opening…", backHome: "Back to Home", welcome: "Namaste! Type your question below and I will answer.", downloadPdf: "Download PDF"
       },
       te: {
         connecting: "జ్యోతిష్యుడు కనెక్ట్ అవుతున్నారు...", placeholder: "మీ ప్రశ్న అడగండి...",

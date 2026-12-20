@@ -9,6 +9,8 @@ import {
   Youtube, Instagram, Facebook
 } from "lucide-react";
 import Link from "next/link";
+import PopularGuides from "@/components/PopularGuides";
+import WhatsAppChannelCta from "@/components/WhatsAppChannelCta";
 
 // 🔥 10 Languages Translation Helper
 const getUIText = (lang: string, key: string) => {
@@ -360,6 +362,11 @@ export default function HomePage({ lang: langProp }: { lang?: string } = {}) {
             })}
           </div>
         </section>
+
+        {/* Popular Guides & Tools — internal linking (indexing priority).
+            WhatsApp CTA sirf tab dikhega jab channel link env me hoga. */}
+        <PopularGuides lang={lang} isDark={isDark} />
+        <WhatsAppChannelCta lang={lang} isDark={isDark} />
 
         {/* FOOTER — legal links + verified social links (issue #10).
             URLs verified live 2026-12-06: YouTube @gitatalkai,
