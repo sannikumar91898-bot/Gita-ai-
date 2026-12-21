@@ -59,6 +59,26 @@ export type ChatToolId =
 
 export type ChatContextTool = ChatToolId | "other";
 
+export type ChatPersonaId = "gita" | "kriti" | "devaki" | "gargi";
+
+/** Har tool apne sahi astrologer ko jayega — sab Gita ko nahi (SANNI 2026-12-07).
+ *  Mapping persona definitions se: kundli/panchang = Kriti (Vedic),
+ *  matching/palmistry = Devaki (KP / deep analysis), face-reading/remedies = Gargi
+ *  (spiritual / remedies), daily horoscope = Gita (same as before). */
+export const TOOL_PERSONA: Record<ChatToolId, ChatPersonaId> = {
+  kundli: "kriti",
+  matching: "devaki",
+  horoscope: "gita",
+  panchang: "kriti",
+  palmistry: "devaki",
+  "face-reading": "gargi",
+};
+
+/** Tool ka chat route, e.g. chatRouteForTool("kundli") === "/chat/kriti". */
+export function chatRouteForTool(tool: ChatToolId): string {
+  return `/chat/${TOOL_PERSONA[tool]}`;
+}
+
 export interface ChatContext {
   version: number;
   tool: ChatContextTool;

@@ -8,7 +8,7 @@ import { useApp } from "@/app/Providers";
 import SiteHeader from "../../../components/SiteHeader";
 import SiteBottomNav from "../../../components/SiteBottomNav";
 import CitySearchInput from "@/components/CitySearchInput";
-import { buildChatSummary, saveChatContext } from "@/lib/chat-context";
+import { buildChatSummary, saveChatContext, chatRouteForTool } from "@/lib/chat-context";
 import { needsWalletRedirect, walletAllowsPaidUse } from "@/lib/wallet-gate";
 import {
   KUNDLI_WORRY_IDS,
@@ -619,7 +619,7 @@ export default function KundliClient() {
       lang,
     );
     saveChatContext("kundli", summary, lang);
-    router.push("/chat/gita");
+    router.push(chatRouteForTool("kundli"));
   };
 
   // ---------- PDF ----------

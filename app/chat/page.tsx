@@ -14,8 +14,9 @@ import { LANGUAGES, type Lang } from "../../i18n";
 import { needsWalletRedirect } from "@/lib/wallet-gate";
 import { buildChatPdfTranscript, chatPdfFilename } from "@/lib/chat-pdf";
 import ChatMarkdown from "@/components/ChatMarkdown";
+import { saveChatContext } from "@/lib/chat-context";
 
-type Message = { id: string; role: "user" | "assistant"; content: string; image?: string };
+type Message = { id: string; role: "user" | "assistant"; content: string; image?: string; handoff?: { toPersona: string; toName: string } };
 type Draft = { name: string; dob: string; time: string; place: string; gender: string };
 
 const EMPTY_DRAFT: Draft = { name: "", dob: "", time: "", place: "", gender: "" };
@@ -398,7 +399,7 @@ function ChatPageContent() {
       }
       
       if (data.message) {
-        setMessages(prev => [...prev, { id: crypto.randomUUID(), role: "assistant", content: data.message.content }]);
+        setMessages(prev => [...prev, { id: crypto.randomUUID(), role: "assistant", content: data.message.content, handoff: data.handoff ? { toPersona: data.handoff.toPersona, toName: data.handoff.toPersonaName } : undefined }]);
       }
     } catch (error) {
       const errMsg = error instanceof Error ? error.message : "Network error. Please try again.";
@@ -708,6 +709,18 @@ function ChatPageContent() {
                     </div>
                   )}
                   {message.role === "assistant" ? <ChatMarkdown content={message.content} /> : <div className="whitespace-pre-wrap">{message.content}</div>}
+                  {message.handoff && (
+                    <button
+                      onClick={() => {
+                        const lastUser = [...messages].reverse().find((m) => m.role === "user");
+                        if (lastUser) saveChatContext("other", lastUser.content, lang);
+                        router.push(`/chat/${message.handoff!.toPersona}`);
+                      }}
+                      className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#ff6b00] to-[#ff8a00] px-4 py-2 text-[13px] font-bold text-white shadow-md active:scale-95"
+                    >
+                      {message.handoff.toName} se baat karein →
+                    </button>
+                  )}
                 </div>
               </div>
             ))}

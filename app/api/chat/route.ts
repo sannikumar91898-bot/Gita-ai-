@@ -25,6 +25,9 @@ import {
 // chat had no PDF feature at all, yet the model offered one). The real
 // button lives in app/chat/page.tsx; see lib/chat-pdf.ts.
 import { CHAT_PDF_BOUNDARY } from "@/lib/chat-pdf";
+// Persona handoff: ek astrologer busy ho to chupchaap switch nahi —
+// health-check karke naam lekar batate hain kaun available hai.
+import { getPersonaHandoffMessage, PERSONA_HANDOFF_ORDER } from "@/lib/persona-handoff";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -103,6 +106,19 @@ const PERSONAS: Record<string, PersonaConfig> = {
     tone: "Maternal, deeply soothing, and protective. Calls user 'Beta'.",
     rules: "Prescribe simple household remedies, Vastu tips, and mantras. Focus on peace and protection. Example: 'Ram Ram beta, ghar mein Vastu dosh hai, peer ke din ghee ka diya jalao...'."
   },
+};
+
+type PersonaId = keyof typeof PERSONAS;
+
+/** Har persona ka primary Groq model. Gita + Devaki = 120b (gehri reading),
+ *  Kriti + Gargi = 20b (apna alag bucket — 120b ka load aadha hota hai).
+ *  Env se kisi bhi persona ka model badla ja sakta hai, bina code badle:
+ *  GROQ_MODEL_GITA / GROQ_MODEL_KRITI / GROQ_MODEL_DEVAKI / GROQ_MODEL_GARGI. */
+const PERSONA_TEXT_MODEL: Record<PersonaId, string> = {
+  gita: process.env.GROQ_MODEL_GITA || GROQ_TEXT_MODEL,
+  kriti: process.env.GROQ_MODEL_KRITI || "openai/gpt-oss-20b",
+  devaki: process.env.GROQ_MODEL_DEVAKI || GROQ_TEXT_MODEL,
+  gargi: process.env.GROQ_MODEL_GARGI || "openai/gpt-oss-20b",
 };
 
 /* -------------------------------------------------------------------------- */
@@ -195,10 +211,17 @@ function extractRemedy(response: string) {
 
 async function callGroq(
   payload: { messages: any[]; temperature: number; max_tokens: number },
-  useVision: boolean
+  useVision: boolean,
+  persona: PersonaId = "gita"
 ): Promise<any> {
-  const primary = useVision ? GROQ_VISION_MODEL : GROQ_TEXT_MODEL;
-  const fallbacks = useVision ? VISION_MODEL_FALLBACKS : TEXT_MODEL_FALLBACKS;
+  const primary = useVision ? GROQ_VISION_MODEL : PERSONA_TEXT_MODEL[persona];
+  // Fallback hamesha DUSRA model bucket: 120b wale 20b par, 20b wale 120b par.
+  const fallbacks = useVision
+    ? VISION_MODEL_FALLBACKS
+    : [...new Set([
+        primary === GROQ_TEXT_MODEL ? "openai/gpt-oss-20b" : GROQ_TEXT_MODEL,
+        ...TEXT_MODEL_FALLBACKS,
+      ])].filter((m) => m !== primary);
 
   const buildRequest = (model: string) => {
     const req: any = {
@@ -228,6 +251,26 @@ async function callGroq(
       }
     }
   );
+}
+
+/** Chhota health-check: kya is model ka bucket abhi jawab de raha hai?
+ *  Sirf 1 token, 5 second timeout, koi retry nahi. Sirf failure path par
+ *  chalti hai — normal chat par ek bhi extra call nahi. */
+async function probeModelHealth(model: string): Promise<boolean> {
+  try {
+    await openai.chat.completions.create(
+      {
+        model,
+        messages: [{ role: "user", content: "ok" }],
+        max_completion_tokens: 1,
+        temperature: 0,
+      },
+      { timeout: 5000 },
+    );
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 /* -------------------------------------------------------------------------- */
@@ -277,6 +320,10 @@ export async function POST(request: Request) {
   // Hoisted so the catch block can still save the calm fallback reply
   // (Groq down after retries) into the right conversation.
   let convId: string | null = null;
+  // Hoisted for the catch-block persona handoff probe.
+  let persona: PersonaId = "gita";
+  let imageFile: File | null = null;
+  const chatStartedAt = Date.now();
 
   try {
     // LOGIN-FIRST fix: a getUser() failure must be a 401, never a 500
@@ -307,11 +354,11 @@ export async function POST(request: Request) {
     const formData = await request.formData();
     const userMessage = cleanText(formData.get("message"));
     const rawPersona = formData.get("persona");
-    const persona = isPersona(rawPersona) ? rawPersona : "gita";
+    persona = isPersona(rawPersona) ? rawPersona : "gita";
     // Site / Settings language. Primary default is English (SANNI).
     const language = cleanText(formData.get("language")) || "en";
     const requestedConversationId = cleanText(formData.get("conversationId"));
-    const imageFile = formData.get("image") as File | null;
+    imageFile = formData.get("image") as File | null;
 
     // Reply language: the language the USER WROTE IN wins over the site
     // language. A user on the English site who writes in Hindi gets a
@@ -500,7 +547,8 @@ ${userKundliJson}
 
     const completion = await callGroq(
       { messages: messagesPayload, temperature: 0.4, max_tokens: 650 },
-      Boolean(imageFile)
+      Boolean(imageFile),
+      persona
     );
 
     let raw = completion.choices[0]?.message?.content?.trim() || "";
@@ -578,6 +626,47 @@ ${userKundliJson}
       convId &&
       userId
     ) {
+      // HANDOFF (SANNI 2026-12-07): chupchaap dusre persona par switch NAHI.
+      // Pehle chhota health-check: dusre bucket wale personas me se kaun up hai?
+      // Sirf text chat par, aur sirf jab shuru se 30s se kam hue hon.
+      // Refund upar ho chuka hai — handoff message bina charge ka hai.
+      if (!imageFile && Date.now() - chatStartedAt < 30_000) {
+        try {
+          for (const toPersona of PERSONA_HANDOFF_ORDER[persona]) {
+            const probeOk = await probeModelHealth(PERSONA_TEXT_MODEL[toPersona]);
+            if (!probeOk) continue;
+            const handoffMessage = getPersonaHandoffMessage(
+              PERSONAS[persona].name,
+              PERSONAS[toPersona].name,
+              userLang,
+            );
+            const [handoffRow] = await db.insert(messages).values({
+              conversationId: convId, userId, role: "assistant", content: handoffMessage,
+            }).returning();
+            await db.update(conversations).set({ updatedAt: new Date() }).where(eq(conversations.id, convId));
+            const [freshUser] = await db.select({ walletBalancePaise: users.walletBalancePaise, freeMessagesUsed: users.freeMessagesUsed }).from(users).where(eq(users.id, userId)).limit(1);
+            await logFunnelEvent("tool_complete", "chat");
+            return NextResponse.json({
+              success: true,
+              conversationId: convId,
+              userMessageId: savedUserMsgId,
+              message: { id: handoffRow.id, role: "assistant", content: handoffMessage },
+              remedy: null,
+              handoff: {
+                fromPersona: persona,
+                toPersona,
+                toPersonaName: PERSONAS[toPersona].name,
+                chatUrl: `/chat/${toPersona}`,
+              },
+              balance: freshUser
+                ? { walletBalancePaise: freshUser.walletBalancePaise, freeMessagesUsed: freshUser.freeMessagesUsed }
+                : null,
+            });
+          }
+        } catch (handoffErr) {
+          console.error("[chat.POST] persona handoff probe failed, calm fallback:", handoffErr);
+        }
+      }
       try {
         const fallbackText = getGroqFallbackReply(userLang);
         const [fbRow] = await db
