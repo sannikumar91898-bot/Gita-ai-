@@ -53,10 +53,17 @@ export default function KundliPage({ params }: { params: { lang: string } }) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Free Online Kundli",
+    "name": "Free Online Kundli — GitaTalk AI Astrologer",
     "url": `https://www.gitatalk.in/${params.lang}/kundli`,
     "applicationCategory": "AstrologyApplication",
     "operatingSystem": "Web",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR",
+      "description": "First 2 uses free",
+    },
     "description": meta.description,
     // Sirf PUBLIC jaankari — kisi user ki janm/kundli detail schema me kabhi nahi.
     "inLanguage": ["en", "hi", "hi-Latn", "te", "ta", "kn", "bn", "mr", "gu", "ml"],

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { localizedMeta } from "@/lib/seo-meta";
 import FaceReadingPage from "../../face-reading/page";
 import ToolGuideSection from "@/components/ToolGuideSection";
+import ToolSchema from "@/components/ToolSchema";
 
 export async function generateMetadata({
   params,
@@ -18,6 +19,7 @@ export default function FaceReadingLangPage({
 }) {
   return (
     <>
+      <ToolSchema tool="face-reading" lang={params.lang} />
       <FaceReadingPage />
       <ToolGuideSection tool="face-reading" lang={params.lang} />
     </>

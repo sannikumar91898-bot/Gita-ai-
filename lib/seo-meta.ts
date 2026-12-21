@@ -944,7 +944,15 @@ export function localizedMeta(
   opts?: { noindex?: boolean; nofollow?: boolean; canonicalPath?: string },
 ): Metadata {
   const safe = safeSeoLang(lang);
-  const [title, description] = PAGE_META[page][safe] ?? PAGE_META[page].en;
+  const [rawTitle, description] = PAGE_META[page][safe] ?? PAGE_META[page].en;
+  // Brand ek hi baar: kuch titles me pehle se "- GitaTalk" / "| GitaTalk"
+  // hai aur root layout ka template "%s | GitaTalk" bhi jodta hai — isse
+  // "Free Kundli Milan - GitaTalk | GitaTalk" jaisa dohra naam banta tha.
+  // Suffix hatao, template ek baar jodega. Jo title "GitaTalk – ..." se
+  // shuru hota hai (home), use absolute rakho taaki aakhir me dobara na jude.
+  const cleanTitle = rawTitle.replace(/\s*[-|—–]\s*GitaTalk\s*$/i, "").trim();
+  const title = /^GitaTalk\b/.test(cleanTitle) ? { absolute: cleanTitle } : cleanTitle;
+  const ogTitle = /^GitaTalk\b/.test(cleanTitle) ? cleanTitle : `${cleanTitle} | GitaTalk`;
   const path = opts?.canonicalPath ?? PAGE_PATH[page];
   const url = `https://www.gitatalk.in/${safe}${path}`;
   const keywords = PAGE_KEYWORDS[page]?.[safe];
@@ -953,7 +961,7 @@ export function localizedMeta(
     description,
     ...(keywords ? { keywords } : {}),
     alternates: { canonical: url, languages: hreflangForPath(path, PAGE_HREFLANG_EXCLUDE[page] ?? []) },
-    openGraph: { title, description, url, siteName: "GitaTalk", type: "website" },
+    openGraph: { title: ogTitle, description, url, siteName: "GitaTalk", type: "website" },
     ...(opts?.noindex || opts?.nofollow
       ? { robots: { index: !opts.noindex, follow: !opts.nofollow } }
       : {}),

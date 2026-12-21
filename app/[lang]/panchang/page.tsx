@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import { localizedMeta } from "@/lib/seo-meta";
 import PanchangClient from './PanchangClient';
 import ToolGuideSection from "@/components/ToolGuideSection";
+import ToolSchema from "@/components/ToolSchema";
 
 export async function generateMetadata({ 
   params 
@@ -21,6 +22,7 @@ export default async function PanchangPage({
   const { lang } = await params;
   return (
     <>
+      <ToolSchema tool="panchang" lang={lang} />
       <PanchangClient />
       <ToolGuideSection tool="panchang" lang={lang} />
     </>
