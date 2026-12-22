@@ -90,6 +90,7 @@ const COPY: Record<string, {
   cancelFail: string;
   startFail: string;
   bankCancelNote: string;
+  cancelSmallLine: string;
 }> = {
   hi: {
     title: "GitaTalk Premium",
@@ -162,15 +163,15 @@ const COPY: Record<string, {
     freeLine: "Pehli Chat FREE — aur har tool ke pehle 2 uses FREE.",
     mathLine:
       "Ek chhota hisaab (example, wada nahi): Bina Premium, har paid use ₹2 hai. ₹499 / ₹2 = lagbhag 249 paid uses. Jo user 1 month me 250 se zyada paid uses karta hai, uske liye Premium sasta padta hai; kam use karne wale ko wallet packs (₹11 se shuru) saste padenge.",
-    cta: "Premium AutoPay shuru karein",
+    cta: "Premium Shuru Karo — ₹499/mahina (UPI AutoPay)",
     ctaStarting: "Shuru ho raha hai...",
     loginToStart: "Premium shuru karne ke liye login karein.",
     login: "Login karein",
     comingSoon: "Premium jald aa raha hai — plan abhi set ho raha hai.",
-    activeTitle: "Premium active hai",
+    activeTitle: "Premium chalu hai",
     activeTill: "Premium {date} tak chalega.",
     cancelWillEnd: "Cancel ho gaya hai — Premium {date} tak chalega, uske baad band ho jayega.",
-    cancelBtn: "1 tap me cancel karein",
+    cancelBtn: "Premium band karo",
     cancelConfirmTitle: "Premium cancel karein?",
     cancelConfirmYes: "Haan, cancel karein",
     cancelKeep: "Rehne dein",
@@ -178,7 +179,8 @@ const COPY: Record<string, {
     cancelDone: "Cancel ho gaya — Premium paid period ke end tak chalega.",
     cancelFail: "Cancel nahi ho paya — thodi der baad try karein.",
     startFail: "Shuru nahi ho paya — thodi der baad try karein.",
-    bankCancelNote: "Aap apne bank/UPI app se bhi mandate band kar sakte hain.",
+    bankCancelNote: "Band karna ho to yahi se, ya jis UPI app se payment kiya tha wahan se bhi band kar sakte ho.",
+    cancelSmallLine: "Kabhi bhi band kar sakte ho — yahi se ya apne UPI app se, ek tap me.",
   },
   en: {
     title: "GitaTalk Premium",
@@ -251,15 +253,15 @@ const COPY: Record<string, {
     freeLine: "First Chat FREE — and the first 2 uses of every tool FREE.",
     mathLine:
       "A small calculation (example, not a promise): Without Premium, every paid use is ₹2. ₹499 ÷ ₹2 = about 249 paid uses. If you use more than 250 paid uses in a month, Premium works out cheaper for you; if you use less, wallet packs (starting at ₹11) work out cheaper.",
-    cta: "Start Premium AutoPay",
+    cta: "Start Premium — ₹499/month (UPI AutoPay)",
     ctaStarting: "Starting...",
     loginToStart: "Login to start Premium.",
     login: "Login",
     comingSoon: "Premium is coming soon — the plan is being set up.",
-    activeTitle: "Premium is active",
+    activeTitle: "Premium is on",
     activeTill: "Premium works till {date}.",
     cancelWillEnd: "Cancelled — Premium works till {date}, then stops.",
-    cancelBtn: "Cancel in 1 tap",
+    cancelBtn: "Stop Premium",
     cancelConfirmTitle: "Cancel Premium?",
     cancelConfirmYes: "Yes, cancel it",
     cancelKeep: "Keep Premium",
@@ -267,7 +269,8 @@ const COPY: Record<string, {
     cancelDone: "Cancelled — Premium works till the end of the paid period.",
     cancelFail: "Could not cancel — please try again later.",
     startFail: "Could not start — please try again later.",
-    bankCancelNote: "You can also stop the mandate from your bank/UPI app.",
+    bankCancelNote: "To stop, use this page or the UPI app you paid with.",
+    cancelSmallLine: "Stop anytime — from here or your UPI app, in one tap.",
   },
 };
 
@@ -295,7 +298,7 @@ export default function PremiumAutoPayCard({
 }) {
   // Hindi + English draft taiyaar hai; baaki locales me English
   // fallback (wallet page wala pattern).
-  const t = COPY[lang] || COPY.en;
+  const t = COPY[lang] || (lang === "hinglish" ? COPY.hi : COPY.en);
 
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState<PremiumStatus | null>(null);
@@ -444,6 +447,174 @@ export default function PremiumAutoPayCard({
         {t.intro}
       </p>
 
+      {/* CTA / status — payment option sabse pehle, bada aur saaf. */}
+      {!isLoggedIn ? (
+        <div className="space-y-2 pt-1">
+          <p
+            className={`text-xs font-semibold ${
+              isDark ? "text-slate-400" : "text-gray-500"
+            }`}
+          >
+            {t.loginToStart}
+          </p>
+          <Link
+            href={`/${lang}/login`}
+            className="block w-full rounded-xl bg-gradient-to-r from-[#ff6b00] to-[#ff8a00] px-4 py-3.5 text-center text-sm font-black text-white shadow-md transition-all active:scale-95"
+          >
+            {t.login}
+          </Link>
+        </div>
+      ) : statusLoading ? (
+        <p
+          className={`flex items-center justify-center gap-2 py-2 text-sm ${
+            isDark ? "text-slate-400" : "text-gray-500"
+          }`}
+        >
+          <Loader2 size={16} className="animate-spin" /> Loading...
+        </p>
+      ) : hasActiveSub && status ? (
+        <div className="space-y-2 pt-1">
+          <p
+            className={`rounded-xl border px-3 py-2.5 text-[13px] font-bold leading-relaxed ${
+              isDark
+                ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
+                : "border-emerald-300 bg-emerald-50 text-emerald-700"
+            }`}
+          >
+            {t.activeTitle}
+            {periodEnd ? ` — ${t.activeTill.replace("{date}", formatDate(periodEnd))}` : ""}
+          </p>
+          {status.cancelAtCycleEnd ? (
+            <p
+              className={`text-xs font-semibold leading-relaxed ${
+                isDark ? "text-slate-400" : "text-gray-500"
+              }`}
+            >
+              {periodEnd
+                ? t.cancelWillEnd.replace("{date}", formatDate(periodEnd))
+                : t.cancelDone}
+            </p>
+          ) : showCancelConfirm ? (
+            <div
+              className={`rounded-xl border-2 p-3.5 space-y-2.5 ${
+                isDark ? "border-rose-500/50 bg-rose-500/10" : "border-rose-300 bg-rose-50"
+              }`}
+            >
+              <p
+                className={`text-sm font-black ${
+                  isDark ? "text-rose-200" : "text-rose-700"
+                }`}
+              >
+                {t.cancelConfirmTitle}
+              </p>
+              <p
+                className={`text-xs leading-relaxed ${
+                  isDark ? "text-slate-300" : "text-gray-600"
+                }`}
+              >
+                {t.bankCancelNote}
+              </p>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={cancelPremium}
+                  disabled={cancelling}
+                  className="flex-1 rounded-xl bg-rose-500 px-4 py-2.5 text-sm font-black text-white transition-all active:scale-95 disabled:opacity-60"
+                >
+                  {cancelling ? t.cancelling : t.cancelConfirmYes}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowCancelConfirm(false)}
+                  disabled={cancelling}
+                  className={`rounded-xl border-2 px-4 py-2.5 text-sm font-black transition-all disabled:opacity-60 ${
+                    isDark
+                      ? "border-slate-600 text-slate-200"
+                      : "border-gray-300 text-gray-700"
+                  }`}
+                >
+                  {t.cancelKeep}
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-1.5 text-center">
+              <button
+                type="button"
+                onClick={() => setShowCancelConfirm(true)}
+                className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all ${
+                  isDark
+                    ? "border-slate-600 text-slate-300 hover:border-slate-500"
+                    : "border-gray-300 text-gray-500 hover:border-gray-400"
+                }`}
+              >
+                {t.cancelBtn}
+              </button>
+              <p
+                className={`text-[11px] leading-relaxed ${
+                  isDark ? "text-slate-400" : "text-gray-500"
+                }`}
+              >
+                {t.bankCancelNote}
+              </p>
+            </div>
+          )}
+          {msg && (
+            <p
+              className={`text-xs font-semibold ${
+                isDark ? "text-slate-300" : "text-gray-600"
+              }`}
+            >
+              {msg}
+            </p>
+          )}
+        </div>
+      ) : (
+        <div className="space-y-2 pt-1">
+          {status && !status.planConfigured && (
+            <p
+              className={`rounded-xl border px-3 py-2 text-[12px] font-bold leading-relaxed ${
+                isDark
+                  ? "border-amber-500/40 bg-amber-500/10 text-amber-300"
+                  : "border-amber-200 bg-amber-50 text-amber-700"
+              }`}
+            >
+              {t.comingSoon}
+            </p>
+          )}
+          <button
+            type="button"
+            onClick={startPremium}
+            disabled={starting || (status !== null && !status.planConfigured)}
+            className="w-full rounded-xl bg-gradient-to-r from-[#ff6b00] to-[#ff8a00] px-4 py-4 text-base font-black text-white shadow-md transition-all active:scale-95 disabled:opacity-60"
+          >
+            {starting ? (
+              <span className="inline-flex items-center justify-center gap-2">
+                <Loader2 size={18} className="animate-spin" />
+                {t.ctaStarting}
+              </span>
+            ) : (
+              t.cta
+            )}
+          </button>
+          <p
+            className={`text-center text-[11px] leading-relaxed ${
+              isDark ? "text-slate-400" : "text-gray-500"
+            }`}
+          >
+            {t.cancelSmallLine}
+          </p>
+          {msg && (
+            <p
+              className={`text-xs font-semibold ${
+                isDark ? "text-slate-300" : "text-gray-600"
+              }`}
+            >
+              {msg}
+            </p>
+          )}
+        </div>
+      )}
       {/* Collapsible — closed by default (jagah bachegi). */}
       <button
         type="button"
@@ -674,154 +845,6 @@ export default function PremiumAutoPayCard({
         </div>
       )}
 
-      {/* CTA / status — collapsible ke bahar, hamesha dikhta hai. */}
-      {!isLoggedIn ? (
-        <div className="space-y-2 pt-1">
-          <p
-            className={`text-xs font-semibold ${
-              isDark ? "text-slate-400" : "text-gray-500"
-            }`}
-          >
-            {t.loginToStart}
-          </p>
-          <Link
-            href={`/${lang}/login`}
-            className="block w-full rounded-xl bg-gradient-to-r from-[#ff6b00] to-[#ff8a00] px-4 py-3.5 text-center text-sm font-black text-white shadow-md transition-all active:scale-95"
-          >
-            {t.login}
-          </Link>
-        </div>
-      ) : statusLoading ? (
-        <p
-          className={`flex items-center justify-center gap-2 py-2 text-sm ${
-            isDark ? "text-slate-400" : "text-gray-500"
-          }`}
-        >
-          <Loader2 size={16} className="animate-spin" /> Loading...
-        </p>
-      ) : hasActiveSub && status ? (
-        <div className="space-y-2 pt-1">
-          <p
-            className={`rounded-xl border px-3 py-2.5 text-[13px] font-bold leading-relaxed ${
-              isDark
-                ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
-                : "border-emerald-300 bg-emerald-50 text-emerald-700"
-            }`}
-          >
-            {t.activeTitle}
-            {periodEnd ? ` — ${t.activeTill.replace("{date}", formatDate(periodEnd))}` : ""}
-          </p>
-          {status.cancelAtCycleEnd ? (
-            <p
-              className={`text-xs font-semibold leading-relaxed ${
-                isDark ? "text-slate-400" : "text-gray-500"
-              }`}
-            >
-              {periodEnd
-                ? t.cancelWillEnd.replace("{date}", formatDate(periodEnd))
-                : t.cancelDone}
-            </p>
-          ) : showCancelConfirm ? (
-            <div
-              className={`rounded-xl border-2 p-3.5 space-y-2.5 ${
-                isDark ? "border-rose-500/50 bg-rose-500/10" : "border-rose-300 bg-rose-50"
-              }`}
-            >
-              <p
-                className={`text-sm font-black ${
-                  isDark ? "text-rose-200" : "text-rose-700"
-                }`}
-              >
-                {t.cancelConfirmTitle}
-              </p>
-              <p
-                className={`text-xs leading-relaxed ${
-                  isDark ? "text-slate-300" : "text-gray-600"
-                }`}
-              >
-                {t.bankCancelNote}
-              </p>
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={cancelPremium}
-                  disabled={cancelling}
-                  className="flex-1 rounded-xl bg-rose-500 px-4 py-2.5 text-sm font-black text-white transition-all active:scale-95 disabled:opacity-60"
-                >
-                  {cancelling ? t.cancelling : t.cancelConfirmYes}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setShowCancelConfirm(false)}
-                  disabled={cancelling}
-                  className={`rounded-xl border-2 px-4 py-2.5 text-sm font-black transition-all disabled:opacity-60 ${
-                    isDark
-                      ? "border-slate-600 text-slate-200"
-                      : "border-gray-300 text-gray-700"
-                  }`}
-                >
-                  {t.cancelKeep}
-                </button>
-              </div>
-            </div>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setShowCancelConfirm(true)}
-              className="w-full rounded-xl border-2 border-rose-500/40 py-2.5 text-sm font-black text-rose-500 transition-all hover:bg-rose-500/10"
-            >
-              {t.cancelBtn}
-            </button>
-          )}
-          {msg && (
-            <p
-              className={`text-xs font-semibold ${
-                isDark ? "text-slate-300" : "text-gray-600"
-              }`}
-            >
-              {msg}
-            </p>
-          )}
-        </div>
-      ) : (
-        <div className="space-y-2 pt-1">
-          {status && !status.planConfigured && (
-            <p
-              className={`rounded-xl border px-3 py-2 text-[12px] font-bold leading-relaxed ${
-                isDark
-                  ? "border-amber-500/40 bg-amber-500/10 text-amber-300"
-                  : "border-amber-200 bg-amber-50 text-amber-700"
-              }`}
-            >
-              {t.comingSoon}
-            </p>
-          )}
-          <button
-            type="button"
-            onClick={startPremium}
-            disabled={starting || (status !== null && !status.planConfigured)}
-            className="w-full rounded-xl bg-gradient-to-r from-[#ff6b00] to-[#ff8a00] px-4 py-3.5 text-sm font-black text-white shadow-md transition-all active:scale-95 disabled:opacity-60"
-          >
-            {starting ? (
-              <span className="inline-flex items-center justify-center gap-2">
-                <Loader2 size={18} className="animate-spin" />
-                {t.ctaStarting}
-              </span>
-            ) : (
-              `${t.cta} — ₹499/month`
-            )}
-          </button>
-          {msg && (
-            <p
-              className={`text-xs font-semibold ${
-                isDark ? "text-slate-300" : "text-gray-600"
-              }`}
-            >
-              {msg}
-            </p>
-          )}
-        </div>
-      )}
     </section>
   );
 }
