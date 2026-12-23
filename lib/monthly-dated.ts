@@ -560,9 +560,9 @@ export function getMonthlyDatedContent(
 /** Dated sign page ka meta title — mahina + rashi, har page alag. */
 export function monthlyDatedMetaTitle(month: DatedMonth, sign: MonthlyDatedSign, lang: string): string {
   if (lang === "hi") {
-    return `${sign.hindiName} मासिक राशिफल ${month.labelHi} | GitaTalk`;
+    return `${sign.hindiName} मासिक राशिफल ${month.labelHi}`;
   }
-  return `${signDisplayName(sign.slug, "en")} Monthly Horoscope ${month.labelEn} | GitaTalk`;
+  return `${signDisplayName(sign.slug, "en")} Monthly Horoscope ${month.labelEn}`;
 }
 
 /** Dated sign page ka meta description — rashi ka us mahine ka focus. */
