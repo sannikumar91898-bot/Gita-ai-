@@ -414,7 +414,7 @@ export function yearlyMetaDescription(year: YearlyYear, slug: string, lang: stri
 /** Index page ka meta title. */
 export function yearlyIndexMetaTitle(year: YearlyYear, lang: string): string {
   const yearName = lang === "hi" ? YEARLY_NAMES[year].hi : YEARLY_NAMES[year].en;
-  return `${yearName} — All 12 Zodiac Signs | GitaTalk`;
+  return `${yearName} — All 12 Zodiac Signs`;
 }
 
 /** Index page ka meta description. */

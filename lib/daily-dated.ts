@@ -524,10 +524,10 @@ export function dailyDatedMetaTitle(
   lang: string,
 ): string {
   if (lang === "hi") {
-    return `${sign.hindiName} दैनिक राशिफल ${day.labelHi} | GitaTalk`;
+    return `${sign.hindiName} दैनिक राशिफल ${day.labelHi}`;
   }
   const name = sign.slug.charAt(0).toUpperCase() + sign.slug.slice(1);
-  return `${name} Daily Horoscope ${day.labelEn} | GitaTalk`;
+  return `${name} Daily Horoscope ${day.labelEn}`;
 }
 
 /** Sign page ka meta description — rashi ka us din ka focus, isliye har page alag. */
@@ -549,8 +549,8 @@ export function dailyDatedMetaDescription(
 /** Index page (/daily-dated) ka meta title. */
 export function dailyDatedIndexMetaTitle(lang: string): string {
   return lang === "hi"
-    ? "दैनिक राशिफल — 8 दिसंबर 2026 से 7 जनवरी 2027 | GitaTalk"
-    : "Daily Horoscope — 8 December 2026 to 7 January 2027 | GitaTalk";
+    ? "दैनिक राशिफल — 8 दिसंबर 2026 से 7 जनवरी 2027"
+    : "Daily Horoscope — 8 December 2026 to 7 January 2027";
 }
 
 /** Index page (/daily-dated) ka meta description. */

@@ -16,8 +16,8 @@ export async function generateMetadata({
   const lang = params.lang;
   const isHi = lang === "hi";
   const title = isHi
-    ? "महीने के अनुसार मासिक राशिफल — जनवरी 2026 से दिसंबर 2027 | GitaTalk"
-    : "Monthly Horoscope by Month — January 2026 to December 2027 | GitaTalk";
+    ? "महीने के अनुसार मासिक राशिफल — जनवरी 2026 से दिसंबर 2027"
+    : "Monthly Horoscope by Month — January 2026 to December 2027";
   const description = isHi
     ? "जनवरी 2026 से दिसंबर 2027 तक हर महीने का मुफ्त मासिक राशिफल — महीना और अपनी राशि चुनें, शांत व उम्मीद भरा मार्गदर्शन पढ़ें।"
     : "Free monthly rashifal for every month from January 2026 to December 2027 — pick a month and your sign for calm, hopeful guidance.";

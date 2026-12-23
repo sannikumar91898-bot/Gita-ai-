@@ -156,7 +156,7 @@ test("meta title/description har mahina+sign ke liye alag hain (en + hi)", () =>
     assert.equal(new Set(titles).size, 288, `${lang}: title duplicate`);
     assert.equal(new Set(descs).size, 288, `${lang}: description duplicate`);
     for (const d of descs) assert.ok(!d.includes("₹"), `${lang}: description me ₹`);
-    for (const t of titles) assert.ok(t.includes("GitaTalk"), `${lang}: title me GitaTalk nahi`);
+    for (const t of titles) assert.ok(!t.includes("| GitaTalk"), `${lang}: title me dohra GitaTalk suffix (layout template jodta hai)`);
   }
 });
 

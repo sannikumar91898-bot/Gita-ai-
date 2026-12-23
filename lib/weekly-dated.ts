@@ -485,10 +485,10 @@ export function weeklyDatedMetaTitle(
   lang: string,
 ): string {
   if (lang === "hi") {
-    return `${sign.hindiName} साप्ताहिक राशिफल ${week.labelHi} | GitaTalk`;
+    return `${sign.hindiName} साप्ताहिक राशिफल ${week.labelHi}`;
   }
   const name = sign.slug.charAt(0).toUpperCase() + sign.slug.slice(1);
-  return `${name} Weekly Horoscope ${week.labelEn} | GitaTalk`;
+  return `${name} Weekly Horoscope ${week.labelEn}`;
 }
 
 /** Sign page ka meta description — rashi ka us hafte ka focus, isliye har page alag. */
@@ -510,8 +510,8 @@ export function weeklyDatedMetaDescription(
 /** Index page (/weekly-dated) ka meta title. */
 export function weeklyDatedIndexMetaTitle(lang: string): string {
   return lang === "hi"
-    ? "साप्ताहिक राशिफल 2026 — सभी 52 हफ्ते | GitaTalk"
-    : "Weekly Horoscope 2026 — All 52 Weeks | GitaTalk";
+    ? "साप्ताहिक राशिफल 2026 — सभी 52 हफ्ते"
+    : "Weekly Horoscope 2026 — All 52 Weeks";
 }
 
 /** Index page (/weekly-dated) ka meta description. */
