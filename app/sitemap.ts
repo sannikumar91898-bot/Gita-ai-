@@ -1570,6 +1570,20 @@ ASTROLOGERS.forEach((a) => {
     },
   });
 
+  // Hinglish long-tail article #4 — sirf hinglish locale = 1 URL.
+  sitemapEntries.push({
+    url: `${baseUrl}/hinglish/blog/love-marriage-yog-by-dob`,
+    lastModified: new Date("2026-12-24"),
+    changeFrequency: "weekly",
+    priority: 0.9,
+    alternates: {
+      languages: {
+        "hi-Latn": `${baseUrl}/hinglish/blog/love-marriage-yog-by-dob`,
+        "x-default": `${baseUrl}/hinglish/blog/love-marriage-yog-by-dob`,
+      },
+    },
+  });
+
   return sitemapEntries;
 }
 

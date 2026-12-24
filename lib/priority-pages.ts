@@ -101,5 +101,8 @@ export function priorityPageUrls(): string[] {
   // Hinglish long-tail article #2
   urls.add(`${PRIORITY_BASE_URL}/hinglish/blog/manglik-dosh-kitne-saal-baad-khatam-hota-hai`);
 
+  // Hinglish long-tail article #4
+  urls.add(`${PRIORITY_BASE_URL}/hinglish/blog/love-marriage-yog-by-dob`);
+
   return [...urls];
 }

@@ -10153,6 +10153,102 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     },
   },
+  {
+    slug: "love-marriage-yog-by-dob",
+    datePublished: "2026-12-24",
+    locales: ["hinglish"],
+    content: {
+      hinglish: {
+        title: "Love Marriage Yog by DOB: Kundli Se Dekhein | GitaTalk",
+        description:
+          "Love marriage yog by DOB kaise dekhein? 5th-7th house, Shukra aur dasha se jaanein apna prem vivaah yog. First Chat Free.",
+        intro: [
+          "Haan, aapki janm tithi (DOB) se bani kundli mein love marriage ka yog saaf dekha ja sakta hai. Paanchva ghar, saatva ghar, Shukra aur chal rahi dasha milkar batate hain ki prem vivaah ki sambhavna kitni mazboot hai. Ghabraiye mat — yog ho ya na ho, kundli raasta dikhati hai, faisla hamesha aapke dil aur samajh ka hota hai.",
+          "Dil mein koi hai, par ghar walo ko kaise manayein — ye sawal lakhon yuvaon ko raat bhar jagata hai. Koi apne pyaar ko khona nahi chahta, aur koi maa-baap ka dil bhi nahi dukhana chahta. Aaiye, bina dare aur bina jhoothi ummeed ke, shaant man se samjhte hain ki jyotish is baare mein asal mein kya kehta hai.",
+        ],
+        sections: [
+          {
+            heading: "Love Marriage Yog Matlab Kya Hota Hai?",
+            paragraphs: [
+              "Love marriage yog ka matlab hai kundli mein aisi grah-sthiti jo prem ko vivaah tak le jaane ki sambhavna ko mazboot kare. Ye koi jaadu nahi hai aur na hi koi pakka vaada. Ye bas ek ishara hai ki aapke jeevan mein prem, apni pasand aur dil ke rishte ki bhoomika kitni gehri ho sakti hai.",
+              "Kai log sochte hain ki yog hai to shaadi pakki, aur yog nahi hai to pyaar adhura reh jayega. Sach isse zyada naram hai. Yog sambhavna badhata hai, lekin rishta nibhata hai aapka vyavhaar, aapki imaandari aur parivaar ke saath aapka dhairya.",
+            ],
+          },
+          {
+            heading: "Paanchva Aur Saatva Ghar — Prem Se Vivaah Tak",
+            paragraphs: [
+              "Kundli ka paanchva ghar prem, aakarshan aur dil ki khushi ka ghar hai. Saatva ghar vivaah aur jeevan-saathi ka ghar hai. Jab in dono gharon ke swami aapas mein sambandh banate hain — ek dusre ke ghar mein baithe hon, saath hon, ya ek dusre ko dekhte hon — to love marriage ka yog banta hai. Saral shabdon mein: dil ka ghar aur shaadi ka ghar jab haath mila lein, to pyaar aksar bandhan mein badal jata hai.",
+              "Iske saath gyarahvaan ghar bhi dekha jata hai, jo ichha-poorti ka ghar hai. Paanchve, saatve aur gyarahve ghar ka mel yog ko aur gehra kar deta hai. Isiliye sirf ek grah dekhkar kabhi faisla nahi karna chahiye — poori kundli ek saath padhni hoti hai.",
+            ],
+            bullets: [
+              "Paanchve ghar ka swami saatve ghar mein ho — prem ke vivaah mein badalne ka mazboot ishara",
+              "Saatve ghar ka swami paanchve ghar mein ho — jeevan-saathi se pehle prem ka sambandh",
+              "Dono swami ek saath baithe hon ya ek dusre ko dekhte hon — yog aur gehra",
+              "Gyarahve ghar ka sambandh jude to ichha poori hone ki sambhavna badhti hai",
+            ],
+          },
+          {
+            heading: "Shukra, Chandra Aur Mangal Ki Bhoomika",
+            paragraphs: [
+              "Shukra prem, sundarta aur aakarshan ka karak hai. Kundli mein Shukra mazboot aur shubh sthiti mein ho to dil ke rishte gehre hote hain aur saathi ke saath mel-jol aasan rehta hai. Chandra man ka karak hai — Chandra mazboot ho to bhavnayein sthir rehti hain, aur parivaar ko samjhane mein bhi man shaant rehta hai.",
+              "Mangal urja aur sahas deta hai. Shukra aur Mangal ka sambandh aakarshan ko tez karta hai, lekin saath mein jaldbaazi bhi la sakta hai. Isiliye yog ke saath dhairya bhi utna hi zaroori hai. Guru ki drishti kundli par ho to parivaar ki swikriti milne ki sambhavna aur badh jati hai, kyunki Guru samajh aur aashirwad ka grah hai.",
+            ],
+          },
+          {
+            heading: "Dasha Batati Hai Samay — Kab Anukool Hoga?",
+            paragraphs: [
+              "Yog hona ek baat hai, aur uska samay aana dusri baat. Vimshottari dasha batati hai ki kaunsa grah is samay aapke jeevan mein aage hai. Jab paanchve ya saatve ghar ke swami, Shukra ya Chandra ki dasha-antardasha chalti hai, tab prem aur vivaah se jude mauke zyada saaf dikhte hain.",
+              "Lekin ek baat dil se samajh lein — koi bhi imaandar jyotishi pakki taareekh ka vaada nahi kar sakta. Dasha anukool samay ka andaza deti hai, taaki aap sahi samay par sahi kadam utha saken. Samay ka intezaar karte hue apne rishte ko imaandari se nibhayein aur apne pairon par khade hone ki taiyaari bhi jaari rakhein — parivaar aksar sthirta dekhkar hi naram padta hai.",
+            ],
+          },
+          {
+            heading: "Agar Yog Kamzor Dikhe Toh Kya Karein?",
+            paragraphs: [
+              "Agar kundli mein love marriage ka yog saaf na dikhe, to man chhota mat kijiye. Yog kamzor hone ka matlab pyaar ka ant bilkul nahi hai. Kai prem vivaah bina khaas yog ke bhi sukhi rehte hain, kyunki wahan samajh, samman aur dhairya hota hai. Aur kai baar yog hote hue bhi jaldbaazi aur zidd rishta bigaad deti hai.",
+              "Parivaar ko manane ka sabse bada upay koi mehenga anushthan nahi hai. Samay dein, badon ki baat shaanti se sunein, apne saathi ko parivaar se dheere-dheere milwayein, aur apni aarthik sthirta par kaam karein. Maa-baap ka virodh aksar pyaar ke khilaf nahi hota, woh aapki suraksha ki chinta hoti hai. Jab woh chinta kam hoti hai, dil apne aap naram ho jata hai.",
+            ],
+            bullets: [
+              "Roz subah Surya ko jal arpit karein — man sthir aur nirnay saaf rehta hai",
+              "Shukravar ko safed vastra ya sugandh ka prayog man ko prasann rakhta hai",
+              "Parivaar se baat jaldbaazi mein nahi, shaant samay par karein",
+              "Apne kaam aur aamdani ko sthir banayein — ye sabse bada vishwas hai",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "Kya sirf DOB se love marriage yog pata chal sakta hai?",
+            a: "Janm tithi ke saath janm samay aur sthan bhi chahiye, tabhi sahi kundli banti hai. Samay sahi ho to paanchva-saatva ghar aur dasha saaf dikhte hain. Samay andaaza ho tab bhi Chandra rashi se kaafi margdarshan mil jata hai.",
+          },
+          {
+            q: "Love marriage yog hone par kya shaadi pakki ho jati hai?",
+            a: "Nahi, yog sambhavna ko mazboot karta hai, pakka vaada nahi karta. Rishta aakhir mein dono ke vyavhaar, dhairya aur parivaar ke saath samajhdaari se hi vivaah tak pahunchta hai.",
+          },
+          {
+            q: "Kundli mein yog na ho to kya pyaar chhod dena chahiye?",
+            a: "Bilkul nahi. Yog kamzor hona pyaar ke ant ka sanket nahi hai. Kai sukhi prem vivaah bina khaas yog ke hue hain. Kundli margdarshan hai, aapke dil ka faisla nahi.",
+          },
+          {
+            q: "Parivaar nahi maan raha, kundli kya madad kar sakti hai?",
+            a: "Kundli anukool samay aur aapki dasha samajhne mein madad karti hai, taaki baat sahi samay par rakhi jaye. Saath mein dhairya, sthir aamdani aur badon ka samman hi parivaar ko manane ka asal raasta hai.",
+          },
+          {
+            q: "Love marriage ke liye kaunsi dasha achhi maani jati hai?",
+            a: "Paanchve ya saatve ghar ke swami, Shukra ya Chandra ki dasha-antardasha mein prem-vivaah ke mauke zyada saaf dikhte hain. Lekin taiyaari aur imaandari har samay jaari rakhni chahiye.",
+          },
+        ],
+        ctaTitle: "Apni Kundli Mein Love Marriage Yog FREE Dekhein",
+        ctaText:
+          "GitaTalk par apni Kundli pehli 2 baar FREE bana sakte hain — paanchva ghar, saatva ghar, Shukra aur apni dasha khud dekh lein. Man mein koi sawal bache to Acharya Kriti se pehla chat FREE mein pooch lein.",
+        ctaLabel: "Free Kundli Banayein",
+        relatedLinks: [
+          { href: "/kundli", label: "Free Kundli banayein — pehli 2 baar FREE" },
+          { href: "/matching", label: "Free 36 Guna Kundli Matching" },
+          { href: "/chat/kriti", label: "Acharya Kriti se baat karein — pehla chat FREE" },
+        ],
+      },
+    },
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
