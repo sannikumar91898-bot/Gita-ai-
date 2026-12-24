@@ -16,7 +16,8 @@ import {
 import { useApp } from "../../Providers";
 import { needsWalletRedirect } from "@/lib/wallet-gate";
 import { Wallet, ArrowLeft, Send, Sparkles, X, Plus, Heart, ImageIcon, Loader2 } from "lucide-react";
-import ChatMarkdown from "@/components/ChatMarkdown"; 
+import ChatMarkdown from "@/components/ChatMarkdown";
+import FreeLimitCard from "@/components/FreeLimitCard"; 
 
 type Message = {
   id: string;
@@ -69,6 +70,7 @@ export default function AstrologerChatPage() {
 
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
+  const [showFreeLimitCard, setShowFreeLimitCard] = useState(false);
   const [loadingChat, setLoadingChat] = useState(false);
   const [historyLoading, setHistoryLoading] = useState(true);
   const [conversationId, setConversationId] = useState<string | null>(null);
@@ -341,13 +343,12 @@ export default function AstrologerChatPage() {
       }
 
       if (response.status === 402) {
-        // Limit over: the message was never answered, so take it back out
-        // of the list and keep the text as a draft — then go straight to
-        // the Wallet (Kundli-style). After recharge the Wallet sends the
-        // user back here and the draft is restored into the input.
+        // Limit over: message jawab bina gaya, use list se hatao, text
+        // input me wapas rakho, aur wahin chat screen par continuation
+        // card dikhao — wallet page par mat bhejo.
         setMessages((previous) => previous.filter((m) => m.id !== userMessage.id));
-        try { localStorage.setItem("gitalk_chat_draft", content); } catch {}
-        router.push("/wallet?reason=chat_limit");
+        setInput(content);
+        setShowFreeLimitCard(true);
         return;
       }
 
@@ -492,9 +493,9 @@ export default function AstrologerChatPage() {
             {getChatText("loginForFree")}
           </Link>
         ) : needsWalletRedirect(freeLeft, walletBalance, "chat", me?.user?.premiumUntil) ? (
-          <Link href="/wallet?reason=chat_limit" className={`shrink-0 px-4 py-2 text-center text-[12px] font-bold border-b ${isDark ? "bg-[#151E2E] text-orange-300 border-slate-800" : "bg-orange-50 text-[#ff6b00] border-orange-100"}`}>
+          <button type="button" onClick={() => setShowFreeLimitCard(true)} className={`shrink-0 px-4 py-2 text-center text-[12px] font-bold border-b ${isDark ? "bg-[#151E2E] text-orange-300 border-slate-800" : "bg-orange-50 text-[#ff6b00] border-orange-100"}`}>
             {getChatText("freeOver")}
-          </Link>
+          </button>
         ) : freeLeft > 0 ? (
           <div className={`shrink-0 px-4 py-1.5 text-center text-[11.5px] font-bold border-b ${isDark ? "bg-[#0B0F19] text-slate-400 border-slate-800/60" : "bg-[#FEF8EF] text-slate-500 border-orange-100"}`}>
             {getChatText("freeLeft").replace("{n}", String(freeLeft))}
@@ -507,13 +508,17 @@ export default function AstrologerChatPage() {
           AUR balance bhi charge se kam ho — free bache hon ya balance
           ho to nahi. Text user ki bhasha me (pehle hardcoded Hinglish tha). */}
       {needsWalletRedirect(freeLeft, walletBalance, "chat", me?.user?.premiumUntil) && (
-         <Link href="/wallet" className={`flex items-center justify-between gap-2 px-4 py-2.5 text-[12px] font-bold border-b animate-in slide-in-from-top-2 ${isDark ? "bg-orange-950/40 border-orange-900/50 text-orange-300" : "bg-orange-50 border-orange-200 text-orange-800"}`}>
+         <button type="button" onClick={() => setShowFreeLimitCard(true)} className={`flex w-full items-center justify-between gap-2 px-4 py-2.5 text-[12px] font-bold border-b animate-in slide-in-from-top-2 ${isDark ? "bg-orange-950/40 border-orange-900/50 text-orange-300" : "bg-orange-50 border-orange-200 text-orange-800"}`}>
           <div className="flex items-center gap-2">
             <Heart size={16} className="text-rose-500 animate-pulse" />
             <span>{getChatText("paywallDesc")}</span>
           </div>
           <span className="underline shrink-0">{getChatText("addCash")}</span>
-        </Link>
+        </button>
+      )}
+
+      {showFreeLimitCard && (
+        <FreeLimitCard lang={lang} isDark={isDark} onSuccess={() => { setShowFreeLimitCard(false); void refresh(); }} onDismiss={() => setShowFreeLimitCard(false)} />
       )}
 
       {/* CHAT MESSAGES */}
