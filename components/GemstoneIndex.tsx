@@ -26,6 +26,10 @@ const UI = {
     daily: "Daily Rashifal",
     weekly: "Weekly Rashifal",
     remedies: "Remedies",
+    kundliCta: "Make your free kundli",
+    kundliSub: "Lagna, planet positions and Vimshottari Dasha — free.",
+    chatCta: "Chat with Gargi Maa",
+    chatSub: "First chat FREE — no per-minute meter, 100% private.",
     disclaimerTitle: "Please note",
     disclaimer:
       "This is general traditional guidance about gemstones, not a prediction and not medical advice. Whether a stone suits you depends on your full kundli — please check with a good astrologer first.",
@@ -38,6 +42,10 @@ const UI = {
     daily: "दैनिक राशिफल",
     weekly: "साप्ताहिक राशिफल",
     remedies: "उपाय",
+    kundliCta: "अपनी मुफ्त कुंडली बनाएँ",
+    kundliSub: "लग्न, ग्रहों की स्थिति और विंशोत्तरी दशा — मुफ्त।",
+    chatCta: "गर्गी माँ से चैट करें",
+    chatSub: "पहली चैट FREE — कोई प्रति-मिनट चार्ज नहीं, 100% प्राइवेट।",
     disclaimerTitle: "कृपया ध्यान दें",
     disclaimer:
       "यह रत्नों के बारे में सामान्य पारंपरिक मार्गदर्शन है, भविष्यवाणी नहीं और चिकित्सा सलाह भी नहीं। कोई रत्न आपको सूट करता है या नहीं, यह आपकी पूरी कुंडली पर निर्भर करता है — कृपया पहले किसी अच्छे ज्योतिषी से जाँचवाएँ।",
@@ -108,6 +116,20 @@ export default function GemstoneIndex({ lang }: { lang: string }) {
               {t.remedies}
             </Link>
           </div>
+        </section>
+
+        {/* Kundli + Chat CTA — gemstone index (10 locale pages) par pehle
+            nahi tha; baaki sab index pages par hai (PR #166/#183/#184 pattern).
+            Ratna kundli se hi pakka hota hai, isliye yahi funnel sahi hai. */}
+        <section className="mt-8 grid gap-3 sm:grid-cols-2">
+          <Link href={`/${lang}/kundli`} className="rounded-2xl bg-gradient-to-r from-[#ff6b00] to-[#ff8a00] p-5 text-white shadow-md transition-transform active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6b00]">
+            <span className="block text-[16px] font-extrabold">{t.kundliCta}</span>
+            <span className="mt-1 block text-[13px] opacity-90">{t.kundliSub}</span>
+          </Link>
+          <Link href={`/${lang}/chat/gargi`} className={`rounded-2xl border-2 border-[#ff6b00] p-5 text-[#ff6b00] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6b00] ${isDark ? "bg-[#151d2c] hover:bg-[#1f2937]" : "bg-white hover:bg-orange-50"}`}>
+            <span className="block text-[16px] font-extrabold">{t.chatCta}</span>
+            <span className="mt-1 block text-[13px] opacity-90">{t.chatSub}</span>
+          </Link>
         </section>
 
         <p className={`mt-8 rounded-xl px-4 py-3 text-[13px] leading-relaxed ${isDark ? "bg-slate-800/60 text-slate-300" : "bg-slate-100 text-slate-600"}`}>
