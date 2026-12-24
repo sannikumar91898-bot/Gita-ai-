@@ -14,6 +14,7 @@ import { LANGUAGES, type Lang } from "../../i18n";
 import { needsWalletRedirect } from "@/lib/wallet-gate";
 import { buildChatPdfTranscript, chatPdfFilename } from "@/lib/chat-pdf";
 import ChatMarkdown from "@/components/ChatMarkdown";
+import FreeLimitCard from "@/components/FreeLimitCard";
 import { saveChatContext } from "@/lib/chat-context";
 
 type Message = { id: string; role: "user" | "assistant"; content: string; image?: string; handoff?: { toPersona: string; toName: string } };
@@ -68,6 +69,7 @@ function ChatPageContent() {
   const [persona, setPersona] = useState(searchParams.get("persona") || "gita");
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
+  const [showFreeLimitCard, setShowFreeLimitCard] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [historyLoading, setHistoryLoading] = useState(true);
   
@@ -383,13 +385,13 @@ function ChatPageContent() {
       }
 
       if (response.status === 402) {
-        // Limit over: the message was never answered, so take it back out
-        // of the list and keep the text as a draft — then go straight to
-        // the Wallet (Kundli-style). After recharge the Wallet sends the
-        // user back here and the draft is restored into the input.
+        // Limit over: message jawab bina gaya, use list se hatao, text
+        // input me wapas rakho, aur wahin chat screen par continuation
+        // card dikhao — wallet page par mat bhejo. Payment ke baad
+        // wahi sawal yahin se jaari hoga.
         setMessages(prev => prev.filter(m => m.id !== optimisticId));
-        try { localStorage.setItem("gitalk_chat_draft", msg); } catch {}
-        router.push("/wallet?reason=chat_limit");
+        setInput(msg);
+        setShowFreeLimitCard(true);
         return;
       }
 
@@ -660,14 +662,18 @@ function ChatPageContent() {
             {getChatText("loginForFree")}
           </Link>
         ) : needsWalletRedirect(freeLeft, me?.user?.walletBalancePaise, "chat", me?.user?.premiumUntil) ? (
-          <Link href="/wallet?reason=chat_limit" className={`shrink-0 px-4 py-2 text-center text-[12px] font-bold border-b ${isDark ? "bg-[#151E2E] text-orange-300 border-slate-800" : "bg-orange-50 text-[#ff6b00] border-orange-100"}`}>
+          <button type="button" onClick={() => setShowFreeLimitCard(true)} className={`shrink-0 px-4 py-2 text-center text-[12px] font-bold border-b ${isDark ? "bg-[#151E2E] text-orange-300 border-slate-800" : "bg-orange-50 text-[#ff6b00] border-orange-100"}`}>
             {getChatText("freeOver")}
-          </Link>
+          </button>
         ) : freeLeft > 0 ? (
           <div className={`shrink-0 px-4 py-1.5 text-center text-[11.5px] font-bold border-b ${isDark ? "bg-[#0B0F19] text-slate-400 border-slate-800/60" : "bg-[#FEF8EF] text-slate-500 border-orange-100"}`}>
             {getChatText("freeLeft").replace("{n}", String(freeLeft))}
           </div>
         ) : null
+      )}
+
+      {showFreeLimitCard && (
+        <FreeLimitCard lang={lang} isDark={isDark} onSuccess={() => { setShowFreeLimitCard(false); void refresh(); }} onDismiss={() => setShowFreeLimitCard(false)} />
       )}
 
       {/* CHAT MESSAGES */}
