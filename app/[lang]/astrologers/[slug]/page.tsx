@@ -1,7 +1,8 @@
 // app/[lang]/astrologers/[slug]/page.tsx — ek AI astrologer persona ka profile.
 // 4 slugs x 10 locales = 40 URLs (sitemap section 3).
-// Language rule (PR-1 jaisa): en + hi me poora asli content; baaki 8 locale
-// me naam + specialty + rating + experience (facts) aur English guidance,
+// Language rule (PR-1 jaisa): en + hi me poora asli content; kn me Gita
+// page poora Kannada (baaki persona queue me); baaki locale me naam +
+// specialty + rating + experience (facts) aur English guidance,
 // FALLBACK_NOTE (lib/seo-index-data.ts, pehle se localized) ke saath.
 // Chat link: /{lang}/chat/{chatId} — guests ko chat page khud login-first
 // flow par bhejta hai (PR #4), isliye yahan alag login link nahi chahiye.
@@ -52,6 +53,18 @@ const UI = {
     rating: "रेटिंग",
     experience: "अनुभव",
   },
+  kn: {
+    aiNote:
+      "ಇವರು GitaTalk ನ AI ಜ್ಯೋತಿಷಿ ವ್ಯಕ್ತಿತ್ವ, ನಿಜವಾದ ವ್ಯಕ್ತಿ ಅಲ್ಲ. ಅವರು ಮಾರ್ಗದರ್ಶನ ನೀಡುತ್ತಾರೆ, ಖಚಿತ ಭವಿಷ್ಯವಾಣಿ ಅಲ್ಲ. ಮೊದಲ ಚಾಟ್ FREE — ನಿಮಿಷಕ್ಕೆ ಶುಲ್ಕವಿಲ್ಲ, ಮತ್ತು ನಿಮ್ಮ ಮಾಹಿತಿ 100% ಖಾಸಗಿಯಾಗಿರುತ್ತದೆ.",
+    expertise: "ಪರಿಣತಿ",
+    bestFor: "ಈ ಪ್ರಶ್ನೆಗಳಿಗಾಗಿ ಕೇಳಿ",
+    faq: "ಪದೇ ಪದೇ ಕೇಳುವ ಪ್ರಶ್ನೆಗಳು",
+    chatCta: "ಉಚಿತ ಚಾಟ್ ಪ್ರಾರಂಭಿಸಿ",
+    other: "ಇತರ ಜ್ಯೋತಿಷಿಗಳು",
+    back: "ಎಲ್ಲಾ ಜ್ಯೋತಿಷಿಗಳನ್ನು ನೋಡಿ",
+    rating: "ರೇಟಿಂಗ್",
+    experience: "ಅನುಭವ",
+  },
 } as const;
 
 export async function generateMetadata({
@@ -64,8 +77,9 @@ export async function generateMetadata({
     return {};
   }
   const cl = contentLangFor(params.lang);
-  const title = cl === "hi" ? a.metaTitleHi : a.metaTitleEn;
-  const description = cl === "hi" ? a.metaDescHi : a.metaDescEn;
+  const useKn = params.lang === "kn" && Boolean(a.metaTitleKn && a.metaDescKn);
+  const title = useKn ? a.metaTitleKn! : cl === "hi" ? a.metaTitleHi : a.metaTitleEn;
+  const description = useKn ? a.metaDescKn! : cl === "hi" ? a.metaDescHi : a.metaDescEn;
   const path = `/astrologers/${a.slug}`;
   const url = `${SITE_URL}/${params.lang}${path}`;
   return {
@@ -87,12 +101,13 @@ export default function AstrologerProfilePage({
     notFound();
   }
   const cl = contentLangFor(lang);
-  const t = UI[cl];
-  const showFallback = !isFullContentLocale(lang);
-  const intro = cl === "hi" ? a.introHi : a.introEn;
-  const expertise = cl === "hi" ? a.expertiseHi : a.expertiseEn;
-  const bestFor = cl === "hi" ? a.bestForHi : a.bestForEn;
-  const faq = cl === "hi" ? a.faqHi : a.faqEn;
+  const useKn = lang === "kn" && Boolean(a.introKn && a.expertiseKn && a.bestForKn && a.faqKn);
+  const t = useKn ? UI.kn : UI[cl];
+  const showFallback = !isFullContentLocale(lang) && !useKn;
+  const intro = useKn ? a.introKn! : cl === "hi" ? a.introHi : a.introEn;
+  const expertise = useKn ? a.expertiseKn! : cl === "hi" ? a.expertiseHi : a.expertiseEn;
+  const bestFor = useKn ? a.bestForKn! : cl === "hi" ? a.bestForHi : a.bestForEn;
+  const faq = useKn ? a.faqKn! : cl === "hi" ? a.faqHi : a.faqEn;
   const others = ASTROLOGERS.filter((o) => o.slug !== a.slug);
 
   const faqJsonLd = {
@@ -122,7 +137,7 @@ export default function AstrologerProfilePage({
         <div>
           <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">{a.name}</h1>
           <p className="mt-1 text-[15px] font-medium text-slate-500">
-            {cl === "hi" ? a.specialtyHi : a.specialty}
+            {useKn && a.specialtyKn ? a.specialtyKn : cl === "hi" ? a.specialtyHi : a.specialty}
           </p>
         </div>
         {a.isCelebrity && (
@@ -135,7 +150,7 @@ export default function AstrologerProfilePage({
       <p className="mt-3 text-[14px] font-medium text-slate-600">
         <span aria-label={t.rating}>★ {a.rating}</span>
         <span className="mx-2 text-slate-300">•</span>
-        {t.experience}: {cl === "hi" ? a.experienceHi : a.experience}
+        {t.experience}: {useKn && a.experienceKn ? a.experienceKn : cl === "hi" ? a.experienceHi : a.experience}
       </p>
 
       <p className="mt-4 rounded-xl border border-orange-100 bg-orange-50 p-4 text-[14px] leading-relaxed text-slate-600">
@@ -206,7 +221,7 @@ export default function AstrologerProfilePage({
                 href={`/${lang}/astrologers/${o.slug}`}
                 className="text-[15px] font-semibold text-[#ff6b00] underline"
               >
-                {o.name} — {cl === "hi" ? o.specialtyHi : o.specialty}
+                {o.name} — {useKn && o.specialtyKn ? o.specialtyKn : cl === "hi" ? o.specialtyHi : o.specialty}
               </Link>
             </li>
           ))}
