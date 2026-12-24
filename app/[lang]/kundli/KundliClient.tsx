@@ -72,7 +72,7 @@ const dict: Record<LangKey, Record<string, string>> = {
     needLogin: "कुंडली बनाने के लिए लॉगिन करें",
     errorTitle: "कृपया जाँचें",
     freeLeft: "मुफ्त बची",
-    freeBadge: "पहली 2 कुंडली FREE",
+    firstFree: "पहली कुंडली FREE",
     oneNextStep: "अगला एक कदम",
     worryChip: "आपकी चिंता",
     limitOver: "आपकी 2 फ्री कुंडली पूरी हो गईं — आगे बढ़ने के लिए वॉलेट में रिचार्ज करें।",
@@ -119,7 +119,7 @@ const dict: Record<LangKey, Record<string, string>> = {
     needLogin: "Kundli banane ke liye login karein",
     errorTitle: "Kripya check karein",
     freeLeft: "Free bachi",
-    freeBadge: "Pehli 2 Kundli FREE",
+    firstFree: "Pehli Kundli FREE",
     oneNextStep: "Ek agla kadam",
     worryChip: "Aapki chinta",
     limitOver: "Aapki 2 free Kundli poori ho gayi — aage badhne ke liye wallet mein recharge karein.",
@@ -166,7 +166,7 @@ const dict: Record<LangKey, Record<string, string>> = {
     needLogin: "Login to generate Kundli",
     errorTitle: "Please check",
     freeLeft: "Free left",
-    freeBadge: "First 2 Kundlis FREE",
+    firstFree: "First Kundli FREE",
     oneNextStep: "One next step",
     worryChip: "Your worry",
     limitOver: "Your 2 free Kundlis are done — recharge your wallet to continue.",
@@ -193,7 +193,7 @@ const dict: Record<LangKey, Record<string, string>> = {
     your: "మీ Kundli", bornOn: "పుట్టిన", degree: "డిగ్రీ",
     interpNote: "AI reading ఇప్పుడు అందుబాటులో లేదు — మీ Kundli సేవ్ అయింది, దయచేసి కొద్దిసేపట్లో మళ్ళీ చూడండి.",
     calcTitle: "లెక్కల సారాంశం", needLogin: "Kundli generate చేయడానికి Login చేయండి",
-    errorTitle: "దయచేసి చూడండి", freeLeft: "Free మిగిలింది", freeBadge: "మొదటి 2 కుండలిలు FREE",
+    errorTitle: "దయచేసి చూడండి", freeLeft: "Free మిగిలింది", firstFree: "మొదటి కుండలి FREE",
     oneNextStep: "తదుపరి ఒక అడుగు", worryChip: "మీ చింత",
     limitOver: "మీ 2 free Kundlis పూర్తయ్యాయి — కొనసాగడానికి మీ wallet ని recharge చేయండి.",
     goWallet: "Wallet లో Recharge చేయండి", loginMethods: "Google • Email • Phone OTP",
@@ -214,7 +214,7 @@ const dict: Record<LangKey, Record<string, string>> = {
     your: "உங்கள் Kundli", bornOn: "பிறந்த", degree: "டிகிரி",
     interpNote: "AI reading இப்போது கிடைக்கவில்லை — உங்கள் Kundli சேமிக்கப்பட்டுள்ளது, தயவுசெய்து சிறிது நேரத்தில் மீண்டும் பாருங்கள்.",
     calcTitle: "கணக்கீட்டுச் சுருக்கம்", needLogin: "Kundli generate செய்ய Login செய்யுங்கள்",
-    errorTitle: "தயவுசெய்து சரிபாருங்கள்", freeLeft: "Free மீதம்", freeBadge: "முதல் 2 ஜாதகங்கள் FREE",
+    errorTitle: "தயவுசெய்து சரிபாருங்கள்", freeLeft: "Free மீதம்", firstFree: "முதல் ஜாதகம் FREE",
     oneNextStep: "அடுத்த ஒரு படி", worryChip: "உங்கள் கவலை",
     limitOver: "உங்கள் 2 free Kundli-கள் முடிந்துவிட்டன — தொடர உங்கள் wallet-ஐ recharge செய்யுங்கள்.",
     goWallet: "Wallet-இல் Recharge செய்யுங்கள்", loginMethods: "Google • Email • Phone OTP",
@@ -235,7 +235,7 @@ const dict: Record<LangKey, Record<string, string>> = {
     your: "ನಿಮ್ಮ Kundli", bornOn: "ಜನನ", degree: "ಡಿಗ್ರಿ",
     interpNote: "AI reading ಈಗ ಲಭ್ಯವಿಲ್ಲ — ನಿಮ್ಮ Kundli ಉಳಿಸಲಾಗಿದೆ, ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪರಿಶೀಲಿಸಿ.",
     calcTitle: "ಲೆಕ್ಕದ ಸಾರಾಂಶ", needLogin: "Kundli generate ಮಾಡಲು Login ಮಾಡಿ",
-    errorTitle: "ದಯವಿಟ್ಟು ಪರಿಶೀಲಿಸಿ", freeLeft: "Free ಉಳಿದಿದೆ", freeBadge: "ಮೊದಲ 2 ಕುಂಡಲಿಗಳು FREE",
+    errorTitle: "ದಯವಿಟ್ಟು ಪರಿಶೀಲಿಸಿ", freeLeft: "Free ಉಳಿದಿದೆ", firstFree: "ಮೊದಲ ಕುಂಡಲಿ FREE",
     oneNextStep: "ಮುಂದಿನ ಒಂದು ಹೆಜ್ಜೆ", worryChip: "ನಿಮ್ಮ ಚಿಂತೆ",
     limitOver: "ನಿಮ್ಮ 2 free Kundli ಗಳು ಮುಗಿದಿವೆ — ಮುಂದುವರಿಯಲು ನಿಮ್ಮ wallet recharge ಮಾಡಿ.",
     goWallet: "Wallet ನಲ್ಲಿ Recharge ಮಾಡಿ", loginMethods: "Google • Email • Phone OTP",
@@ -256,7 +256,7 @@ const dict: Record<LangKey, Record<string, string>> = {
     your: "আপনার Kundli", bornOn: "জন্ম", degree: "ডিগ্রি",
     interpNote: "AI reading এখন পাওয়া যাচ্ছে না — আপনার Kundli সংরক্ষিত হয়েছে, অনুগ্রহ করে কিছুক্ষণ পরে আবার দেখুন।",
     calcTitle: "হিসাবের সারাংশ", needLogin: "Kundli generate করতে Login করুন",
-    errorTitle: "অনুগ্রহ করে দেখুন", freeLeft: "Free বাকি", freeBadge: "প্রথম 2টি কুণ্ডলী FREE",
+    errorTitle: "অনুগ্রহ করে দেখুন", freeLeft: "Free বাকি", firstFree: "প্রথম কুণ্ডলী FREE",
     oneNextStep: "পরের একটি ধাপ", worryChip: "আপনার চিন্তা",
     limitOver: "আপনার 2টি free Kundli শেষ হয়ে গেছে — চালিয়ে যেতে আপনার wallet recharge করুন।",
     goWallet: "Wallet-এ Recharge করুন", loginMethods: "Google • Email • Phone OTP",
@@ -277,7 +277,7 @@ const dict: Record<LangKey, Record<string, string>> = {
     your: "तुमची कुंडली", bornOn: "जन्म", degree: "डिग्री",
     interpNote: "AI वाचन सध्या उपलब्ध नाही — तुमची कुंडली जतन झाली आहे, कृपया थोड्या वेळाने पुन्हा तपासा.",
     calcTitle: "मोजणीचा सारांश", needLogin: "कुंडली तयार करण्यासाठी लॉगिन करा",
-    errorTitle: "कृपया तपासा", freeLeft: "मोफत शिल्लक", freeBadge: "पहिल्या 2 कुंडल्या FREE",
+    errorTitle: "कृपया तपासा", freeLeft: "मोफत शिल्लक", firstFree: "पहिली कुंडली FREE",
     oneNextStep: "पुढचं एक पाऊल", worryChip: "तुमची चिंता",
     limitOver: "तुमची मोफत कुंडलीची मर्यादा संपली आहे — पुढे जाण्यासाठी तुमचं वॉलेट रिचार्ज करा.",
     goWallet: "वॉलेटमध्ये रिचार्ज करा", loginMethods: "Google • Email • Phone OTP",
@@ -298,7 +298,7 @@ const dict: Record<LangKey, Record<string, string>> = {
     your: "તમારી Kundli", bornOn: "જન્મ", degree: "ડિગ્રી",
     interpNote: "AI reading અત્યારે ઉપલબ્ધ નથી — તમારી Kundli સાચવાઈ ગઈ છે, કૃપા કરીને થોડી વારમાં ફરી તપાસો.",
     calcTitle: "ગણતરીનો સારાંશ", needLogin: "Kundli generate કરવા Login કરો",
-    errorTitle: "કૃપા કરીને તપાસો", freeLeft: "Free બાકી", freeBadge: "પહેલી 2 કુંડળી FREE",
+    errorTitle: "કૃપા કરીને તપાસો", freeLeft: "Free બાકી", firstFree: "પહેલી કુંડળી FREE",
     oneNextStep: "આગળનું એક પગલું", worryChip: "તમારી ચિંતા",
     limitOver: "તમારી 2 free Kundli પૂરી થઈ ગઈ છે — આગળ વધવા માટે તમારું wallet recharge કરો.",
     goWallet: "Wallet માં Recharge કરો", loginMethods: "Google • Email • Phone OTP",
@@ -319,7 +319,7 @@ const dict: Record<LangKey, Record<string, string>> = {
     your: "നിങ്ങളുടെ Kundli", bornOn: "ജനനം", degree: "ഡിഗ്രി",
     interpNote: "AI reading ഇപ്പോൾ ലഭ്യമല്ല — നിങ്ങളുടെ Kundli സേവ് ചെയ്തിട്ടുണ്ട്, ദയവായി കുറച്ച് കഴിഞ്ഞ് വീണ്ടും നോക്കൂ.",
     calcTitle: "കണക്കുകൂട്ടലിന്റെ സംഗ്രഹം", needLogin: "Kundli generate ചെയ്യാൻ Login ചെയ്യൂ",
-    errorTitle: "ദയവായി പരിശോധിക്കൂ", freeLeft: "Free ബാക്കി", freeBadge: "ആദ്യത്തെ 2 ജാതകങ്ങൾ FREE",
+    errorTitle: "ദയവായി പരിശോധിക്കൂ", freeLeft: "Free ബാക്കി", firstFree: "ആദ്യ ജാതകം FREE",
     oneNextStep: "അടുത്ത ഒരു ഘട്ടം", worryChip: "നിങ്ങളുടെ വിഷമം",
     limitOver: "നിങ്ങളുടെ 2 free Kundli കഴിഞ്ഞു — തുടരാൻ നിങ്ങളുടെ wallet recharge ചെയ്യൂ.",
     goWallet: "Wallet ൽ Recharge ചെയ്യൂ", loginMethods: "Google • Email • Phone OTP",
@@ -686,11 +686,9 @@ export default function KundliClient() {
                 {t("freeLeft")}: {freeLeft}/2
               </span>
             )}
-            {freeLeft === null && (
-              <span className="text-xs px-3 py-1.5 rounded-full bg-emerald-500/10 text-emerald-600 font-semibold">
-                {t("freeBadge")}
-              </span>
-            )}
+            <span className="text-xs px-3 py-1.5 rounded-full bg-[#ff6b00]/10 text-[#ff6b00] font-semibold">
+              {t("firstFree")}
+            </span>
           </div>
         </div>
 
