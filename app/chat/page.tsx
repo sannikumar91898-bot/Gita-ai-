@@ -36,23 +36,31 @@ const getPersonaDetails = (p: string) => {
 function ChatLoadingScreen() {
   const { lang, theme } = useApp();
   const isDark = theme === "dark";
-  const text: Record<string, { loading: string; back: string }> = {
-    hi: { loading: "चैट खुल रही है…", back: "होम पर वापस" },
-    hinglish: { loading: "Chat khul raha hai…", back: "Home par wapas" },
-    en: { loading: "Chat is opening…", back: "Back to Home" },
-    te: { loading: "చాట్ తెరుచుకుంటోంది…", back: "హోమ్‌కి తిరిగి" },
-    ta: { loading: "அரட்டை திறக்கிறது…", back: "முகப்புக்குத் திரும்பு" },
-    kn: { loading: "ಚಾಟ್ ತೆರೆಯುತ್ತಿದೆ…", back: "ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ" },
-    bn: { loading: "চ্যাট খুলছে…", back: "হোমে ফিরে যান" },
-    mr: { loading: "चॅट उघडत आहे…", back: "होमवर परत जा" },
-    gu: { loading: "ચેટ ખૂલી રહી છે…", back: "હોમ પર પાછા જાઓ" },
-    ml: { loading: "ചാറ്റ് തുറക്കുന്നു…", back: "ഹോമിലേക്ക് മടങ്ങുക" },
+  const text: Record<string, { loading: string; back: string; trust: string }> = {
+    hi: { loading: "चैट खुल रही है…", back: "होम पर वापस", trust: "24x7 उपलब्ध • आपकी जानकारी निजी रहेगी" },
+    hinglish: { loading: "Chat khul raha hai…", back: "Home par wapas", trust: "24x7 uplabdh • aapki jaankari private rahegi" },
+    en: { loading: "Chat is opening…", back: "Back to Home", trust: "Available 24x7 • your details stay private" },
+    te: { loading: "చాట్ తెరుచుకుంటోంది…", back: "హోమ్‌కి తిరిగి", trust: "24x7 అందుబాటులో • మీ వివరాలు ప్రైవేట్‌గా ఉంటాయి" },
+    ta: { loading: "அரட்டை திறக்கிறது…", back: "முகப்புக்குத் திரும்பு", trust: "24x7 கிடைக்கும் • உங்கள் விவரங்கள் தனிப்பட்டதாக இருக்கும்" },
+    kn: { loading: "ಚಾಟ್ ತೆರೆಯುತ್ತಿದೆ…", back: "ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ", trust: "24x7 ಲಭ್ಯವಿದೆ • ನಿಮ್ಮ ವಿವರಗಳು ಖಾಸಗಿಯಾಗಿರುತ್ತವೆ" },
+    bn: { loading: "চ্যাট খুলছে…", back: "হোমে ফিরে যান", trust: "24x7 উপলব্ধ • আপনার তথ্য ব্যক্তিগত থাকবে" },
+    mr: { loading: "चॅट उघडत आहे…", back: "होमवर परत जा", trust: "24x7 उपलब्ध • तुमची माहिती खाजगी राहील" },
+    gu: { loading: "ચેટ ખૂલી રહી છે…", back: "હોમ પર પાછા જાઓ", trust: "24x7 ઉપલબ્ધ • તમારી માહિતી ખાનગી રહેશે" },
+    ml: { loading: "ചാറ്റ് തുറക്കുന്നു…", back: "ഹോമിലേക്ക് മടങ്ങുക", trust: "24x7 ലഭ്യമാണ് • നിങ്ങളുടെ വിവരങ്ങൾ സ്വകാര്യമായിരിക്കും" },
   };
   const s = text[lang] || text.en;
   return (
     <div className={`flex h-[100dvh] flex-col items-center justify-center gap-4 px-6 text-center ${isDark ? "bg-[#0B0F19] text-slate-200" : "bg-[#FEF8EF] text-slate-700"}`}>
-      <Sparkles className="animate-spin text-[#ff6b00]" size={40} />
+      <div className="flex -space-x-3">
+        {[{ name: "Gita", img: "/astrologers/riya.jpg" }, { name: "Acharya Kriti", img: "/astrologers/kriti.jpg" }, { name: "Dr. Devaki Shastri", img: "/astrologers/devaki.jpg" }, { name: "Gargi Maa", img: "/astrologers/gargi.jpg" }].map((a) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img key={a.name} src={a.img} alt={a.name} width={64} height={64} className="h-16 w-16 rounded-full border-[3px] border-[#ff6b00] object-cover shadow-lg" />
+        ))}
+      </div>
       <p className="text-[15px] font-semibold">{s.loading}</p>
+      <p className={`flex items-center gap-1.5 text-[12.5px] font-bold ${isDark ? "text-slate-400" : "text-slate-500"}`}>
+        <Sparkles className="animate-spin text-[#ff6b00]" size={14} /> {s.trust}
+      </p>
       <Link href={`/${lang}`} className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#ff6b00] px-5 py-2.5 text-[13.5px] font-extrabold text-[#ff6b00] transition-transform active:scale-95">
         <ArrowLeft size={16} strokeWidth={3} /> {s.back}
       </Link>
