@@ -514,10 +514,10 @@ function WalletContent() {
     <>
       <SiteHeader />
       <main className={`min-h-screen w-full px-4 pb-32 pt-5 ${pageClass}`}>
-      <div className="mx-auto max-w-xl space-y-5">
+      <div className="mx-auto flex max-w-xl flex-col gap-5">
         
         {/* HEADER */}
-        <header className={`flex items-center justify-between rounded-2xl border p-4 ${isDark ? "border-slate-800 bg-[#151E2E]" : "border-orange-100 bg-white shadow-sm"}`}>
+        <header className={`order-1 flex items-center justify-between rounded-2xl border p-4 ${isDark ? "border-slate-800 bg-[#151E2E]" : "border-orange-100 bg-white shadow-sm"}`}>
           <div className="flex items-center gap-3">
             <Link href={`/${lang}`} className={`rounded-xl p-2 ${isDark ? "bg-slate-800 text-[#ff8a00]" : "bg-orange-50 text-[#ff6b00]"}`}>
               <ArrowLeft size={18} />
@@ -531,7 +531,7 @@ function WalletContent() {
             their 2 free generations were over (?reason=<tool>_limit).
             Before this, the user landed here with no explanation at all. */}
         {reasonTool && returnPath && (
-          <section role="alert" className={`rounded-2xl border p-4 ${isDark ? "border-[#ff6b00]/50 bg-[#ff6b00]/10" : "border-orange-300 bg-orange-50"}`}>
+          <section role="alert" className={`order-2 rounded-2xl border p-4 ${isDark ? "border-[#ff6b00]/50 bg-[#ff6b00]/10" : "border-orange-300 bg-orange-50"}`}>
             <p className="text-sm font-black text-[#ff6b00]">{t("limitTitle").replace("{tool}", t(reasonTool.key))}</p>
             <p className={`mt-1 text-[13px] font-medium leading-relaxed ${isDark ? "text-slate-200" : "text-gray-700"}`}>{t("limitSub")}</p>
             <Link href={returnPath} className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#FF6B00] to-[#FF8A00] px-4 py-2.5 text-[13px] font-black text-white shadow-md transition-transform active:scale-95">
@@ -542,7 +542,7 @@ function WalletContent() {
         )}
 
         {/* BALANCE CARD */}
-        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#ff6b00] to-[#ff8a00] p-6 text-white shadow-2xl shadow-[#ff6b00]/20">
+        <section className="order-3 relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#ff6b00] to-[#ff8a00] p-6 text-white shadow-2xl shadow-[#ff6b00]/20">
           <div className="absolute top-0 right-0 p-4 opacity-20"><WalletIcon size={140} /></div>
           <div className="relative z-10">
             <p className="text-xs font-black uppercase tracking-widest text-orange-100">{t("total")}</p>
@@ -561,7 +561,7 @@ function WalletContent() {
         {/* FREE GENERATIONS LEFT — from /api/me (server is the source of truth:
             2 free per paid tool). Guests see nothing here until they log in. */}
         {isLoggedIn && freeLeft && (
-          <section className={`rounded-2xl border p-4 ${isDark ? "border-slate-800 bg-[#151E2E]" : "border-orange-100 bg-white shadow-sm"}`}>
+          <section className={`order-9 rounded-2xl border p-4 ${isDark ? "border-slate-800 bg-[#151E2E]" : "border-orange-100 bg-white shadow-sm"}`}>
             <h2 className={`text-sm font-bold ${isDark ? "text-slate-200" : "text-gray-700"}`}>{t("freeLeftTitle")}</h2>
             <div className="mt-3 grid grid-cols-2 gap-2">
               {(["kundli", "matching", "palmistry", "faceReading"] as const).map((tool) => (
@@ -575,7 +575,7 @@ function WalletContent() {
         )}
 
         {/* TRANSACTION HISTORY */}
-        <section className="space-y-3">
+        <section className="order-10 space-y-3">
           <button
             onClick={toggleHistory}
             className={`flex w-full items-center justify-between rounded-2xl border p-4 text-left transition-all ${isDark ? "border-slate-800 bg-[#151E2E] hover:border-slate-600" : "border-orange-100 bg-white shadow-sm hover:border-orange-300"}`}
@@ -632,7 +632,7 @@ function WalletContent() {
         </section>
 
         {/* RECHARGE PLANS GRID */}
-        <section className="space-y-3">
+        <section className="order-4 space-y-3">
           <div className="flex items-center justify-between px-1">
             <h2 className={`text-sm font-bold flex items-center gap-1.5 ${isDark ? "text-slate-300" : "text-gray-700"}`}>
               <Zap size={16} className="text-[#ff6b00]" /> {t("choose")}
@@ -690,14 +690,14 @@ function WalletContent() {
             ALAG section, recharge packs se neeche. Recharge packs /
             Dakshina / Auto Recharge ko chheda nahi gaya — ye card
             apna state, apni API, apna copy khud sambhalta hai. */}
-        <PremiumAutoPayCard lang={lang} isDark={isDark} isLoggedIn={isLoggedIn} />
+        <div className="order-6"><PremiumAutoPayCard lang={lang} isDark={isDark} isLoggedIn={isLoggedIn} /></div>
 
         {/* GURU DAKSHINA — REAL DONATION (SANNI 2026-12-05). Shuddh daan:
             paisa seedha GitaTalk ko jata hai, user ko wallet balance ya
             bonus KUCH nahi milta. Recharge se alag dikhta hai (amber/gold,
             orange recharge se alag), alag state, payment se pehle confirm
             step, payment ke baad receipt. Refund automatic nahi hai. */}
-        <section className={`rounded-2xl border-2 p-5 space-y-3 ${isDark ? "border-amber-500/60 bg-[#1C1507]" : "border-amber-300 bg-amber-50 shadow-lg"}`}>
+        <section className={`order-7 rounded-2xl border-2 p-5 space-y-3 ${isDark ? "border-amber-500/60 bg-[#1C1507]" : "border-amber-300 bg-amber-50 shadow-lg"}`}>
           <div>
             <h2 className={`text-sm font-bold ${isDark ? "text-amber-200" : "text-amber-900"}`}>{t("dakshinaTitle")}</h2>
             <p className={`mt-1 text-xs leading-relaxed ${isDark ? "text-amber-200/70" : "text-amber-800/80"}`}>{t("dakshinaSub")}</p>
@@ -813,7 +813,7 @@ function WalletContent() {
             RBI: OTP permission, 24h pre-debit notice, 1-tap cancel,
             ₹500/month cap. Turning ON only saves the preference
             (mandate pending) — no debit happens without OTP permission. */}
-        <section id="auto-recharge" className={`rounded-2xl border p-5 space-y-3 ${isDark ? "border-slate-800 bg-[#151E2E]" : "border-orange-100 bg-white shadow-lg"}`}>
+        <section id="auto-recharge" className={`order-8 rounded-2xl border p-5 space-y-3 ${isDark ? "border-slate-800 bg-[#151E2E]" : "border-orange-100 bg-white shadow-lg"}`}>
           <div className="flex items-start justify-between gap-3">
             <div>
               <h2 className={`text-sm font-bold ${isDark ? "text-slate-100" : "text-gray-800"}`}>{t("autoTitle")}</h2>
@@ -885,7 +885,7 @@ function WalletContent() {
         </section>
 
         {/* PAYMENT BUTTON SECTION */}
-        <section className={`rounded-2xl border p-5 ${isDark ? "border-slate-800 bg-[#151E2E]" : "border-orange-100 bg-white shadow-lg"}`}>
+        <section className={`order-5 rounded-2xl border p-5 ${isDark ? "border-slate-800 bg-[#151E2E]" : "border-orange-100 bg-white shadow-lg"}`}>
           <div className="flex items-center justify-between mb-4">
             <span className={`text-sm font-semibold ${isDark ? "text-slate-300" : "text-gray-600"}`}>{t("totalDakshina")}</span>
             <span className="text-2xl font-black text-[#ff6b00]">₹{amount}</span>
