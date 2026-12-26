@@ -510,6 +510,48 @@ function WalletContent() {
     { price: 151, tag: "Best" },
   ];
 
+  // Ek pack card — chhote pack pay button se upar, bade pack neeche,
+  // dono grid yahi card use karte hain (pricing bilkul nahi badla).
+  const renderOffer = (offer: { price: number; tag: string }) => {
+    const isSelected = amount === offer.price;
+    return (
+      <button
+        key={offer.price}
+        onClick={() => { setAmount(offer.price); }}
+        disabled={verifying || loading}
+        className={`relative flex flex-col items-center justify-center rounded-2xl border-2 p-4 transition-all duration-200 disabled:opacity-60 ${
+          isSelected
+            ? `border-[#ff6b00] shadow-lg shadow-[#ff6b00]/10 scale-[1.02] ${isDark ? "bg-[#1e293b]" : "bg-orange-50"}`
+            : isDark ? "border-slate-700/50 bg-[#151E2E] hover:border-slate-600" : "border-gray-200 bg-white hover:border-orange-300 hover:shadow-md"
+        }`}
+      >
+        {offer.tag && (
+          <span className={`absolute -top-2.5 rounded-full px-2.5 py-0.5 text-[9px] font-black uppercase tracking-widest text-white shadow-sm ${
+            offer.tag === "Popular" || offer.tag === "Best" ? "bg-gradient-to-r from-[#FF6B00] to-[#FF8A00]" : 
+            offer.tag === "Premium" ? "bg-gradient-to-r from-[#ff8a00] to-[#ff6b00]" : 
+            "bg-slate-700"
+          }`}>
+            {offer.tag}
+          </span>
+        )}
+
+        <span className={`text-2xl font-black ${isSelected ? (isDark ? "text-[#ff8a00]" : "text-[#ff6b00]") : isDark ? "text-white" : "text-gray-800"}`}>
+          ₹{offer.price}
+        </span>
+
+        <div className={`mt-1.5 w-full flex items-center justify-center rounded-md py-1 ${offer.price >= 51 ? "bg-emerald-500/10" : isDark ? "bg-slate-700/50" : "bg-slate-100"}`}>
+          <span className={`text-[10px] font-black ${offer.price >= 51 ? "text-emerald-500" : isDark ? "text-slate-400" : "text-gray-500"}`}>
+            {offer.price >= 51 ? `+₹${Math.floor(offer.price * 0.1)} Bonus` : t("noBonus")}
+          </span>
+        </div>
+
+        <span className={`text-[10px] font-bold mt-2 ${isDark ? "text-slate-400" : "text-gray-500"}`}>
+          {getOfferDesc(lang, offer.price)}
+        </span>
+      </button>
+    );
+  };
+
   return (
     <>
       <SiteHeader />
@@ -642,47 +684,77 @@ function WalletContent() {
             </span>
           </div>
 
+          {/* Chhote pack pehle — pay button inke turant neeche hai. */}
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-            {offers.map((offer) => {
-              const isSelected = amount === offer.price;
-              
-              return (
-                <button
-                  key={offer.price}
-                  onClick={() => { setAmount(offer.price); }}
-                  disabled={verifying || loading}
-                  className={`relative flex flex-col items-center justify-center rounded-2xl border-2 p-4 transition-all duration-200 disabled:opacity-60 ${
-                    isSelected
-                      ? `border-[#ff6b00] shadow-lg shadow-[#ff6b00]/10 scale-[1.02] ${isDark ? "bg-[#1e293b]" : "bg-orange-50"}`
-                      : isDark ? "border-slate-700/50 bg-[#151E2E] hover:border-slate-600" : "border-gray-200 bg-white hover:border-orange-300 hover:shadow-md"
-                  }`}
-                >
-                  {offer.tag && (
-                    <span className={`absolute -top-2.5 rounded-full px-2.5 py-0.5 text-[9px] font-black uppercase tracking-widest text-white shadow-sm ${
-                      offer.tag === "Popular" || offer.tag === "Best" ? "bg-gradient-to-r from-[#FF6B00] to-[#FF8A00]" : 
-                      offer.tag === "Premium" ? "bg-gradient-to-r from-[#ff8a00] to-[#ff6b00]" : 
-                      "bg-slate-700"
-                    }`}>
-                      {offer.tag}
-                    </span>
-                  )}
-                  
-                  <span className={`text-2xl font-black ${isSelected ? (isDark ? "text-[#ff8a00]" : "text-[#ff6b00]") : isDark ? "text-white" : "text-gray-800"}`}>
-                    ₹{offer.price}
-                  </span>
-                  
-                  <div className={`mt-1.5 w-full flex items-center justify-center rounded-md py-1 ${offer.price >= 51 ? "bg-emerald-500/10" : isDark ? "bg-slate-700/50" : "bg-slate-100"}`}>
-                    <span className={`text-[10px] font-black ${offer.price >= 51 ? "text-emerald-500" : isDark ? "text-slate-400" : "text-gray-500"}`}>
-                      {offer.price >= 51 ? `+₹${Math.floor(offer.price * 0.1)} Bonus` : t("noBonus")}
-                    </span>
-                  </div>
-                  
-                  <span className={`text-[10px] font-bold mt-2 ${isDark ? "text-slate-400" : "text-gray-500"}`}>
-                    {getOfferDesc(lang, offer.price)}
-                  </span>
-                </button>
-              );
-            })}
+            {offers.slice(0, 2).map(renderOffer)}
+          </div>
+
+          {/* PAYMENT BUTTON — chhote pack (pehli row) ke turant neeche,
+              taaki phone par scroll kiye bina pay dikhe. Bade pack iske
+              neeche hain; pack badalne par amount yahi update hota hai.
+              Pricing/logic bilkul nahi badla. */}
+          <div className={`rounded-2xl border p-5 ${isDark ? "border-slate-800 bg-[#151E2E]" : "border-orange-100 bg-white shadow-lg"}`}>
+            <div className="flex items-center justify-between mb-4">
+              <span className={`text-sm font-semibold ${isDark ? "text-slate-300" : "text-gray-600"}`}>{t("totalDakshina")}</span>
+              <span className="text-2xl font-black text-[#ff6b00]">₹{amount}</span>
+            </div>
+
+            <button
+              onClick={handlePayment}
+              disabled={loading || verifying}
+              className="group relative w-full overflow-hidden rounded-xl bg-gradient-to-r from-[#ff6b00] to-[#ff8a00] px-4 py-4 text-sm font-black text-white shadow-[0_0_20px_rgba(255,107,0,0.4)] transition-all hover:shadow-[0_0_30px_rgba(255,107,0,0.6)] active:scale-95 disabled:opacity-70"
+            >
+              <span className="relative z-10 flex items-center justify-center gap-2">
+                {loading ? (
+                  <>
+                    <Loader2 size={18} className="animate-spin" />
+                    {t("processing")}
+                  </>
+                ) : verifying ? (
+                  <>
+                    <Clock size={18} className="animate-pulse" />
+                    {t("verifying")}
+                  </>
+                ) : (
+                  <>
+                    {t("pay").replace("₹X", `₹${amount}`)}
+                    <ChevronRight size={18} className="transition-transform group-hover:translate-x-1" />
+                  </>
+                )}
+              </span>
+            </button>
+
+            {success && (
+              <div className="mt-4 flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm font-bold text-emerald-500 animate-in fade-in slide-in-from-bottom-2">
+                <CheckCircle2 size={18} />
+                {t("success")}
+              </div>
+            )}
+
+            {/* RETURN TO TOOL — after a successful recharge, take the user
+                back to the tool they came from (3s countdown + a tap-now
+                button). Before this, the user was left on the wallet page
+                with no way back to their half-finished generation. */}
+            {success && returnPath && reasonTool && (
+              <div className="mt-4 rounded-xl border border-[#ff6b00]/40 bg-[#ff6b00]/10 p-4 text-center">
+                <p className="text-sm font-black text-[#ff6b00]">{t("returnTitle").replace("{tool}", t(reasonTool.key))}</p>
+                <p className={`mt-1 text-xs font-medium ${isDark ? "text-slate-300" : "text-gray-600"}`}>{t("returningIn").replace("{s}", String(returnIn ?? 3))}</p>
+                <Link href={returnPath} className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#FF6B00] to-[#FF8A00] px-5 py-2.5 text-[13px] font-black text-white shadow-md transition-transform active:scale-95">
+                  {t("returnNow").replace("{tool}", t(reasonTool.key))}
+                  <ChevronRight size={16} />
+                </Link>
+              </div>
+            )}
+
+            <p className={`mt-4 text-center text-[10px] font-medium ${isDark ? "text-slate-500" : "text-gray-400"}`}>
+              {t("securePay")}
+            </p>
+          </div>
+
+          {/* Bade pack pay button ke neeche — chunne par upar wala
+              total/pay amount update ho jata hai. */}
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+            {offers.slice(2).map(renderOffer)}
           </div>
         </section>
 
@@ -882,65 +954,6 @@ function WalletContent() {
               )}
             </>
           )}
-        </section>
-
-        {/* PAYMENT BUTTON SECTION */}
-        <section className={`order-5 rounded-2xl border p-5 ${isDark ? "border-slate-800 bg-[#151E2E]" : "border-orange-100 bg-white shadow-lg"}`}>
-          <div className="flex items-center justify-between mb-4">
-            <span className={`text-sm font-semibold ${isDark ? "text-slate-300" : "text-gray-600"}`}>{t("totalDakshina")}</span>
-            <span className="text-2xl font-black text-[#ff6b00]">₹{amount}</span>
-          </div>
-
-          <button
-            onClick={handlePayment}
-            disabled={loading || verifying}
-            className="group relative w-full overflow-hidden rounded-xl bg-gradient-to-r from-[#ff6b00] to-[#ff8a00] px-4 py-4 text-sm font-black text-white shadow-[0_0_20px_rgba(255,107,0,0.4)] transition-all hover:shadow-[0_0_30px_rgba(255,107,0,0.6)] active:scale-95 disabled:opacity-70"
-          >
-            <span className="relative z-10 flex items-center justify-center gap-2">
-              {loading ? (
-                <>
-                  <Loader2 size={18} className="animate-spin" />
-                  {t("processing")}
-                </>
-              ) : verifying ? (
-                <>
-                  <Clock size={18} className="animate-pulse" />
-                  {t("verifying")}
-                </>
-              ) : (
-                <>
-                  {t("pay").replace("₹X", `₹${amount}`)}
-                  <ChevronRight size={18} className="transition-transform group-hover:translate-x-1" />
-                </>
-              )}
-            </span>
-          </button>
-
-          {success && (
-            <div className="mt-4 flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm font-bold text-emerald-500 animate-in fade-in slide-in-from-bottom-2">
-              <CheckCircle2 size={18} />
-              {t("success")}
-            </div>
-          )}
-
-          {/* RETURN TO TOOL — after a successful recharge, take the user
-              back to the tool they came from (3s countdown + a tap-now
-              button). Before this, the user was left on the wallet page
-              with no way back to their half-finished generation. */}
-          {success && returnPath && reasonTool && (
-            <div className="mt-4 rounded-xl border border-[#ff6b00]/40 bg-[#ff6b00]/10 p-4 text-center">
-              <p className="text-sm font-black text-[#ff6b00]">{t("returnTitle").replace("{tool}", t(reasonTool.key))}</p>
-              <p className={`mt-1 text-xs font-medium ${isDark ? "text-slate-300" : "text-gray-600"}`}>{t("returningIn").replace("{s}", String(returnIn ?? 3))}</p>
-              <Link href={returnPath} className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#FF6B00] to-[#FF8A00] px-5 py-2.5 text-[13px] font-black text-white shadow-md transition-transform active:scale-95">
-                {t("returnNow").replace("{tool}", t(reasonTool.key))}
-                <ChevronRight size={16} />
-              </Link>
-            </div>
-          )}
-
-          <p className={`mt-4 text-center text-[10px] font-medium ${isDark ? "text-slate-500" : "text-gray-400"}`}>
-            {t("securePay")}
-          </p>
         </section>
       </div>
 
