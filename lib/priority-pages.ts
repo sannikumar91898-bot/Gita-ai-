@@ -104,5 +104,8 @@ export function priorityPageUrls(): string[] {
   // Hinglish long-tail article #4
   urls.add(`${PRIORITY_BASE_URL}/hinglish/blog/love-marriage-yog-by-dob`);
 
+  // Hinglish long-tail article #5
+  urls.add(`${PRIORITY_BASE_URL}/hinglish/blog/18-guna-se-kam-nadi-dosh-shaadi`);
+
   return [...urls];
 }
