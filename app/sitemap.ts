@@ -1584,6 +1584,20 @@ ASTROLOGERS.forEach((a) => {
     },
   });
 
+  // Hinglish long-tail article #5 — sirf hinglish locale = 1 URL.
+  sitemapEntries.push({
+    url: `${baseUrl}/hinglish/blog/18-guna-se-kam-nadi-dosh-shaadi`,
+    lastModified: new Date("2026-12-26"),
+    changeFrequency: "weekly",
+    priority: 0.9,
+    alternates: {
+      languages: {
+        "hi-Latn": `${baseUrl}/hinglish/blog/18-guna-se-kam-nadi-dosh-shaadi`,
+        "x-default": `${baseUrl}/hinglish/blog/18-guna-se-kam-nadi-dosh-shaadi`,
+      },
+    },
+  });
+
   return sitemapEntries;
 }
 

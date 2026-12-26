@@ -10249,6 +10249,110 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     },
   },
+  {
+    slug: "18-guna-se-kam-nadi-dosh-shaadi",
+    datePublished: "2026-12-26",
+    locales: ["hinglish"],
+    content: {
+      hinglish: {
+        title: "18 Guna Se Kam Mile To Shaadi Karein Ya Nahi? Nadi Dosh Ki Asli Baat | GitaTalk",
+        description:
+          "18 guna se kam aur Nadi dosh ka matlab rishta khatm nahi. Asli wajah samjhein, First Chat Free me Acharya Kriti se apni kundli par baat karein.",
+        intro: [
+          "Report screen par aati hai — 16/36, 17/36, ya sirf 14 guna. Dil baith jata hai. Ladka-ladki ek dusre ko pasand kar chuke hote hain, baat aage badh chuki hoti hai, aur ek number sabko chup kara deta hai. Maa kehti hain, 'Phir pooch lo.' Papa kehte hain, 'Risk kyun lein?'",
+          "Sach ye hai ki 18 guna se kam milna final faisla nahi hota. Ye sirf ishara hai ki matching ko gehrai se dekhna chahiye. Asli sawal ye nahi ki total kitna aaya. Asli sawal hai — guna kate kahan se, aur kya woh kami cancel bhi hoti hai ya nahi?",
+        ],
+        sections: [
+          {
+            heading: "18 Guna Ka Matlab Kya Hota Hai?",
+            paragraphs: [
+              "Kundli matching me Ashtakoot system se kul 36 guna dekhe jate hain. Parampara me 18 ya usse zyada ko theek mana jata hai, kyunki 18, 36 ka aadha hai. 18 se 24 ko chalane layak aur usse upar ko achha mana jata hai.",
+              "Lekin sirf total dekh kar haan ya na kehna galti hai. Do jodiyon ke 17-17 guna hote hue bhi kahani alag ho sakti hai — ek ke chhote koot me number kate honge, dusri ke Nadi ya Bhakoot me zero aaya hoga.",
+              "Pehle report dobara dekhein. Sahi janam tithi, samay aur sthan se matching na hui ho to GitaTalk ki Kundli Matching par details bharkar dekhein. Samay ki chhoti galti bhi nakshatra aur guna badal sakti hai.",
+            ],
+          },
+          {
+            heading: "Guna Kate Kahan Se — Yahi Asli Kahani Hai",
+            paragraphs: [
+              "Aath koot hote hain: Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot aur Nadi. Sabke number barabar nahi. Varna ke 1 aur Vashya ke 2 guna hain, jabki Bhakoot ke 7 aur Nadi ke 8 — sirf ye do milkar 36 me se 15 number rakhte hain.",
+            ],
+            bullets: [
+              "Chhote koot me kami ho to ghabrayein nahi — Varna ya Vashya me number kam hon to akele is wajah se rishta rokna aam taur par sahi nahi mana jata. Ye swabhav ki chhoti baatein hain, jo samajhdari aur baatcheet se sambhal jati hain.",
+              "Nadi ya Bhakoot me zero aaye to dhyaan dein — Nadi me 0/8 ya Bhakoot me 0/7 aaye to report halke me bhi na lein, kyunki yahi total ko 18 se neeche girata hai. Dhyaan dene ka matlab darna nahi — matlab hai, cancellation hai ya nahi, ye jaanchna.",
+            ],
+          },
+          {
+            heading: "Nadi Dosh Kab Cancel Mana Jata Hai?",
+            paragraphs: [
+              "Jab dono ka nakshatra ek hi Nadi — Aadi, Madhya ya Antya — me aata hai, to Nadi me zero milta hai. Ise hi Nadi Dosh kehte hain. Parampara me Nadi ko sehat aur santan se jodkar dekha gaya hai, isiliye ghar wale is naam se sabse zyada ghabrate hain.",
+              "Lekin kuch haalaton me Nadi Dosh cancel, yani kata hua, mana jata hai:",
+            ],
+            bullets: [
+              "Dono ki Chandra rashi ek ho, lekin nakshatra alag hon.",
+              "Dono ka nakshatra ek ho, lekin Chandra rashi alag ho.",
+              "Nakshatra aur rashi dono ek hon, lekin charan, yani pada, alag ho.",
+            ],
+          },
+          {
+            heading: "Sirf Guna Nahi, Poori Kundli Bhi Dekhi Jati Hai",
+            paragraphs: [
+              "Inme se koi haalat banti ho to report par likha 'Nadi Dosh' dekh kar rishta todna jaldbaazi hogi. Cancellation na bane, tab bhi faisla ek koot se nahi, dono ki poori kundli dekh kar lena chahiye.",
+              "Achha jyotishi sirf 36 guna gin kar baat khatm nahi karta. Woh dekhta hai ki dono ki kundli me shaadi ka ghar, yani saatva bhaav, kaisa hai, uska swami kahan hai, Shukra-Guru ki haalat kya hai, Manglik dosh dono taraf hai ya ek taraf, aur dasha shaadi ka saath de rahi hai ya nahi.",
+              "Kai baar guna 17 hote hain, lekin saatva bhaav mazboot, Nadi cancel aur dasha achhi hoti hai — tasveer number se behtar hoti hai. Number ko guide samjhein, judge nahi. Apni Kundli se saatva bhaav pehle dekh lein.",
+            ],
+          },
+          {
+            heading: "Ghar Walo Ko Kaise Samjhayein?",
+            paragraphs: [
+              "Sabse mushkil hissa aksar ghar walo ko samjhana hota hai. Unki chinta ko izzat dein. Sirf ye na kahiye ki 'guna kam hain phir bhi shaadi karni hai' — dikhaiye ki guna kahan kate, Nadi cancel hai ya nahi, aur shaadi ka yog kaisa hai.",
+              "Kam guna sunte hi mehngi puja ya ratna ke peeche na bhaagein. Bina jaanch ke aisa kuch na karein. Upay lagega bhi to saral hoga, jaise Shiv-Parvati ki puja ya zarooratmand ki seva.",
+            ],
+          },
+          {
+            heading: "Aapka Agla Kadam Kya Ho?",
+            paragraphs: [
+              "Teen kaam shaanti se karein: dono ke janam samay ki sahi jaankari pakki karein, Nadi-Bhakoot me zero ho to cancellation jaanchein, aur poori kundli ke saath dusri raay lein.",
+              "GitaTalk par Acharya Kriti se chat me report ki ek-ek baat samjhein — guna kyun kate, Nadi cancel hai ya nahi. First Chat Free hai, baat aapki bhasha me, bina daraye, dil se hogi. Bharat ki sabse kam keemat mein sabse behtareen jawab hi hamari koshish hai.",
+              "Ek number aapke rishte ki keemat nahi hai. Sahi jaankari, shaant man aur parivaar ka saath hi sahi faisla banata hai.",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "Kya 18 guna se kam par shaadi ho sakti hai?",
+            a: "Haan. 18 paramparik rekha hai, final faisla nahi. Kami chhote koot me ho ya Nadi-Bhakoot cancel ho aur saatva bhaav theek ho, to kai parivaar aage badhte hain.",
+          },
+          {
+            q: "Nadi Dosh hai to kya rishta tod dena chahiye?",
+            a: "Nahi. Pehle jaanchein ki rashi, nakshatra aur charan se Nadi Dosh cancel hota hai ya nahi. Phir poori kundli dekh kar faisla lein.",
+          },
+          {
+            q: "17 guna aur 14 guna me kya farak hai?",
+            a: "Farak wajah ka hai. 17 me Nadi-Bhakoot theek hon to tasveer achhi ho sakti hai. 14 me aam taur par bada koot zero hota hai, isiliye gehri jaanch zaroori hai.",
+          },
+          {
+            q: "Janam samay galat ho to guna badal sakte hain?",
+            a: "Haan. Chandra kuch hi ghanto me nakshatra ka charan badal deta hai. Samay andaze se likha ho to sahi samay pakka karke matching dobara karein.",
+          },
+          {
+            q: "Love marriage me bhi kundli milani chahiye?",
+            a: "Kanoonan zaroori nahi, lekin ghar wale chahte hon to matching se parivaar ko samjhana aasan ho jata hai.",
+          },
+        ],
+        ctaTitle: "Apna Guna Milan FREE Check Karein",
+        ctaText:
+          "GitaTalk par Kundli Matching ke pehle 2 use FREE hain — apna guna milan, Nadi aur Bhakoot ki sthiti khud dekh lein. Aur man mein koi sawal bache to Acharya Kriti se pehla chat FREE mein pooch lein.",
+        ctaLabel: "Free Kundli Matching Karein",
+        relatedLinks: [
+          { href: "/matching", label: "Free 36 Guna Kundli Matching" },
+          { href: "/kundli", label: "Free Kundli banayein — pehli 2 baar FREE" },
+          { href: "/chat/kriti", label: "Acharya Kriti se baat karein — pehla chat FREE" },
+          { href: "/blog/28-guna-milan-shadi-kar-sakte-hain", label: "28 Guna Milan Hai Kya Shadi Kar Sakte Hain?" },
+          { href: "/blog/love-marriage-yog-by-dob", label: "Love Marriage Yog by DOB: Kundli Se Dekhein" },
+        ],
+      },
+    },
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
