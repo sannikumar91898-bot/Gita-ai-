@@ -160,6 +160,18 @@ test("meta title/description har mahina+sign ke liye alag hain (en + hi)", () =>
   }
 });
 
+test("hinglish meta title me Roman rashi naam hai (Makar/Kumbh search match)", () => {
+  const jan27 = getDatedMonth("2027-01")!;
+  assert.equal(
+    monthlyDatedMetaTitle(jan27, { slug: "capricorn", hindiName: "मकर" }, "hinglish"),
+    "Makar Rashi January 2027 Rashifal — Monthly Horoscope Free",
+  );
+  assert.ok(
+    monthlyDatedMetaTitle(jan27, { slug: "aquarius", hindiName: "कुंभ" }, "hinglish").startsWith("Kumbh Rashi January 2027"),
+    "hinglish title me Kumbh",
+  );
+});
+
 test("neighbourMonths: range ke kinaron par null, beech me dono taraf", () => {
   assert.deepEqual(neighbourMonths("2026-01"), { prev: null, next: getDatedMonth("2026-02") });
   assert.deepEqual(neighbourMonths("2027-12"), { prev: getDatedMonth("2027-11"), next: null });

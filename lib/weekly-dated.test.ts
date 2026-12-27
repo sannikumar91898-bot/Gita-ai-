@@ -169,4 +169,7 @@ test("meta title me week label + sign naam hai", () => {
   const th = weeklyDatedMetaTitle(w, { slug: "aries", hindiName: "मेष" }, "hi");
   assert.ok(th.includes("मेष"), "hi title me मेष");
   assert.ok(th.includes("29 दिसंबर 2025"), "hi title me week label");
+  const tg = weeklyDatedMetaTitle(w, { slug: "capricorn", hindiName: "मकर" }, "hinglish");
+  assert.ok(tg.startsWith("Makar Rashi Weekly Rashifal"), "hinglish title me Makar Rashi");
+  assert.ok(tg.includes("29 December 2025"), "hinglish title me week label");
 });
