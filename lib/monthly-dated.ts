@@ -54,6 +54,14 @@ export const SIGN_HINDI_NAMES: Record<string, string> = {
   sagittarius: "धनु", capricorn: "मकर", aquarius: "कुंभ", pisces: "मीन",
 };
 
+/** Rashi ke Roman (Hinglish) naam — yearly-title-meta.ts wali hi spelling,
+ *  taaki "makar rashi january 2027" jaisi search se title match kare. */
+export const SIGN_ROMAN_NAMES: Record<string, string> = {
+  aries: "Mesh", taurus: "Vrishabh", gemini: "Mithun", cancer: "Kark",
+  leo: "Singh", virgo: "Kanya", libra: "Tula", scorpio: "Vrishchik",
+  sagittarius: "Dhanu", capricorn: "Makar", aquarius: "Kumbh", pisces: "Meen",
+};
+
 export function signDisplayName(slug: string, lang: string): string {
   if (lang === "hi") return SIGN_HINDI_NAMES[slug] || slug;
   return slug.charAt(0).toUpperCase() + slug.slice(1);
@@ -561,6 +569,9 @@ export function getMonthlyDatedContent(
 export function monthlyDatedMetaTitle(month: DatedMonth, sign: MonthlyDatedSign, lang: string): string {
   if (lang === "hi") {
     return `${sign.hindiName} मासिक राशिफल ${month.labelHi}`;
+  }
+  if (lang === "hinglish") {
+    return `${SIGN_ROMAN_NAMES[sign.slug] || sign.slug} Rashi ${month.labelEn} Rashifal — Monthly Horoscope Free`;
   }
   return `${signDisplayName(sign.slug, "en")} Monthly Horoscope ${month.labelEn}`;
 }

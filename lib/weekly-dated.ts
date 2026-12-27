@@ -23,6 +23,15 @@
 // structural type yahan define hai (poora ZodiacSign bhi chalta hai).
 export type WeeklyDatedSign = { slug: string; hindiName: string };
 
+/** Rashi ke Roman (Hinglish) naam — yearly-title-meta.ts wali hi spelling,
+ *  taaki "makar rashi january 2027" jaisi search se title match kare. */
+export const SIGN_ROMAN_NAMES: Record<string, string> = {
+  aries: "Mesh", taurus: "Vrishabh", gemini: "Mithun", cancer: "Kark",
+  leo: "Singh", virgo: "Kanya", libra: "Tula", scorpio: "Vrishchik",
+  sagittarius: "Dhanu", capricorn: "Makar", aquarius: "Kumbh", pisces: "Meen",
+};
+
+
 export type WeeklyDatedContent = {
   /** Ek line — is hafte ka khaas focus, is rashi ke liye. */
   focus: string;
@@ -486,6 +495,9 @@ export function weeklyDatedMetaTitle(
 ): string {
   if (lang === "hi") {
     return `${sign.hindiName} साप्ताहिक राशिफल ${week.labelHi}`;
+  }
+  if (lang === "hinglish") {
+    return `${SIGN_ROMAN_NAMES[sign.slug] || sign.slug} Rashi Weekly Rashifal ${week.labelEn}`;
   }
   const name = sign.slug.charAt(0).toUpperCase() + sign.slug.slice(1);
   return `${name} Weekly Horoscope ${week.labelEn}`;
