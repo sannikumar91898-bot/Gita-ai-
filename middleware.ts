@@ -20,10 +20,10 @@ const defaultLocale = 'en';
 // Ye redirect pehle page-level `redirect()` (307, temporary) se hota tha —
 // ab middleware se ek hi hop me 308 (permanent) milta hai, isliye Google ko
 // redirect chain nahi dikhti aur alias page crawl nahi hota.
-// Gemstone alias (404 fix, 2026-12-06, PR #140): koi /gemstone route hai hi
-// nahi — Gemstone tool /remedies par hai, isliye /gemstone, /gemstones aur
-// /<locale>/gemstone(s) sab 404 dete the. Ye entries unhe seedha Remedies
-// par bhejti hain (bare path 1 hop me /en/remedies, locale path apni locale).
+// Gemstone (2026-12-27 fix): ab /<locale>/gemstone index page bana hai
+// (sitemap me bhi hai), isliye uska alias hata diya — page seedha khulega,
+// bare /gemstone -> /en/gemstone. /gemstones purana alias hai, wo bhi
+// ab gemstone index par jata hai.
 // Muhurat alias (404 fix, 2026-12-08): Muhurat ka koi alag page/tool nahi
 // hai — Panchang page me hi Rahu Kaal + Abhijit Muhurat ki info hai, isliye
 // /muhurat aur /shubh-muhurat (bare aur locale dono) 404 dete the.
@@ -33,8 +33,7 @@ const ALIAS_TO_CANONICAL: Record<string, string> = {
   '/palm-reading': '/palmistry',
   '/premium': '/wallet',
   '/privacy': '/privacy-policy',
-  '/gemstone': '/remedies',
-  '/gemstones': '/remedies',
+  '/gemstones': '/gemstone',
   '/muhurat': '/panchang',
   '/shubh-muhurat': '/panchang',
 };
