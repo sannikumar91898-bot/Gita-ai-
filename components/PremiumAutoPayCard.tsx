@@ -389,12 +389,11 @@ export default function PremiumAutoPayCard({
     }
   };
 
-  const hasActiveSub =
-    !!status?.hasSubscription &&
-    status.status !== null &&
-    ["created", "authenticated", "active", "pending", "halted"].includes(
-      status.status
-    );
+  // Asal Premium switch users.premiumUntil hai (API isPremiumActive).
+  // Sirf subscription row ban jana (created/pending/halted, bina
+  // payment) Premium ON nahi hai — pehle UI wahi galti se
+  // "Premium is on" dikha raha tha jabki paisa kata hi nahi tha.
+  const hasActiveSub = status?.isPremiumActive === true;
   const periodEnd = status?.currentPeriodEnd ?? status?.premiumUntil;
 
   return (
@@ -542,7 +541,7 @@ export default function PremiumAutoPayCard({
               <button
                 type="button"
                 onClick={() => setShowCancelConfirm(true)}
-                className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all ${
+                className={`text-[11px] underline underline-offset-2 transition-all ${
                   isDark
                     ? "border-slate-600 text-slate-300 hover:border-slate-500"
                     : "border-gray-300 text-gray-500 hover:border-gray-400"
