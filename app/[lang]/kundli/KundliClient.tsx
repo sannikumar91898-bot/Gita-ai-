@@ -1040,12 +1040,6 @@ export default function KundliClient() {
           </div>
         </section>
 
-        <footer className={`no-print mt-10 pt-5 border-t ${border} text-sm ${muted} flex flex-wrap gap-x-6 gap-y-2`}>
-          <Link href={`/${lang}/privacy-policy`} className="hover:underline">Privacy Policy</Link>
-          <Link href={`/${lang}/terms`} className="hover:underline">Terms</Link>
-          <Link href={`/${lang}/contact`} className="hover:underline">Contact</Link>
-          <span className="ml-auto">© 2026 GitaTalk</span>
-        </footer>
       </div>
       <SiteBottomNav active={null} />
     </div>
