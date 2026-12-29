@@ -10353,6 +10353,120 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     },
   },
+  {
+    slug: "shadi-mein-deri-kyun-hoti-hai",
+    datePublished: "2026-12-29",
+    locales: ["hinglish"],
+    content: {
+      hinglish: {
+        title: "Shadi Mein Deri Kyun Hoti Hai? Kundli Ke Karan | GitaTalk",
+        description:
+          "Shadi mein deri ka matlab inkaar nahi. 7th house, Shani aur dasha samjhein, First Chat Free me apni kundli par baat karein.",
+        intro: [
+          "Shadi mein deri aksar kundli ke saatve ghar, uske swami, Shukra ya Guru ki haalat aur chal rahi dasha se judi hoti hai. Deri ka matlab ye bilkul nahi ki shadi hogi hi nahi. Kai baar yog hota hai, bas samay pak raha hota hai.",
+          "Ghar me rishton ki baat aati hai, do-chaar rishte aate hain, baat bante-bante ruk jati hai. Phir wahi sawal ghumta hai — sabki shadi ho gayi, sirf meri kyun atki hai? Dil par bojh padta hai, aur log bina jaane dosh ka naam le dete hain.",
+          "Sach ye hai ki deri ke peeche ek hi karan nahi hota. Poori kundli dekhne par hi tasveer saaf hoti hai. Aaiye, bina dare, ek-ek baat samajhte hain.",
+        ],
+        sections: [
+          {
+            heading: "Saatva Ghar — Shadi Ka Asli Ghar",
+            paragraphs: [
+              "Kundli me saatva ghar, yani 7th house, shadi aur jeevan saathi ka ghar mana jata hai. Is ghar me kaun sa grah baitha hai, iska swami kahan gaya hai, aur is par kin grahon ki nazar hai — ye teen baatein shadi ki kahani kaafi had tak bata deti hain.",
+              "Agar saatve ghar ka swami kamzor jagah par ho, ya us par Shani ki sakht nazar ho, to rishte aane me ya baat pakki hone me samay lag sakta hai. Iska matlab band darwaza nahi hai. Matlab sirf itna hai ki sahi rishta thoda intezaar karwata hai.",
+              "Apni kundli me saatva ghar khud dekhna sabse pehla kadam hai. GitaTalk par Kundli banakar aap apna saatva ghar aur uska swami saaf dekh sakte hain.",
+            ],
+          },
+          {
+            heading: "Shani Ki Bhoomika — Deri, Inkaar Nahi",
+            paragraphs: [
+              "Shani ko deri ka grah kaha jata hai. Jab Shani saatve ghar se juda ho — wahan baitha ho, uska swami ho, ya us par nazar dal raha ho — to shadi aksar thodi umar ke baad hoti hai. Log ise dosh samajh kar dar jate hain, lekin jyotish me ek purani baat hai: Shani deri karta hai, inkaar nahi karta.",
+              "Aisi shadi aksar zyada pakki aur samajhdari bhari hoti hai, kyunki dono taraf umar aur tajurba hota hai. Isiliye Shani ka naam sunte hi ghabrana nahi chahiye. Dekhna ye hai ki Shani ke saath Guru ya Shukra ka saath bhi hai ya nahi.",
+            ],
+          },
+          {
+            heading: "Shukra Aur Guru — Ladke Aur Ladki Ke Liye",
+            paragraphs: [
+              "Parampara me ladke ki kundli me Shukra ko patni ka karak aur ladki ki kundli me Guru ko pati ka karak mana gaya hai. Agar ye grah kamzor hon, ulte chalein ya sakht grahon ke saath hon, to rishte bante-bante ruk sakte hain.",
+              "Lekin akela ek grah poori kahani nahi hai. Shukra kamzor ho par saatva ghar mazboot ho, to yog phir bhi banta hai. Isiliye ek grah dekh kar faisla sunana galat hai. Poori kundli ek saath padhi jati hai.",
+            ],
+            bullets: [
+              "Saatva ghar aur uska swami — shadi ka ghar kitna mazboot hai.",
+              "Shukra ya Guru ki haalat — jeevan saathi ka karak kaisa hai.",
+              "Chal rahi dasha — samay shadi ka saath de raha hai ya nahi.",
+              "Manglik sthiti — dono taraf hai ya ek taraf, aur cancel hoti hai ya nahi.",
+            ],
+          },
+          {
+            heading: "Dasha — Sahi Samay Kab Aata Hai",
+            paragraphs: [
+              "Kundli me yog hona ek baat hai, aur us yog ka samay aana dusri baat. Vimshottari dasha batati hai ki kaun sa grah kab apna phal dega. Jab saatve ghar, uske swami, Shukra ya Guru ki dasha ya antardasha chalti hai, tab rishte aane aur baat pakki hone ke chance badh jate hain.",
+              "Kai baar isiliye saalon tak kuch nahi hota aur phir achanak ek sahi rishta aa jata hai. Woh achanak nahi hota — samay pak gaya hota hai. Apni dasha jaanna isiliye kaam ka hai, taaki intezaar ummeed ke saath ho, andhere me nahi.",
+            ],
+          },
+          {
+            heading: "Manglik Dosh Aur Deri Ka Rishta",
+            paragraphs: [
+              "Rishta rukne ki sabse aam wajah Manglik dosh ka naam hota hai. Mangal agar pehle, chauthe, saatve, aathve ya barahve ghar me ho to kundli Manglik kahlati hai. Lekin har Manglik kundli me deri ho, ye zaroori nahi.",
+              "Kai haalaton me Manglik dosh cancel mana jata hai, aur dono taraf Manglik ho to baat aaram se ban jati hai. Bina cancellation jaanche sirf naam sun kar rishta todna ya khud ko doshi manna, dono galat hain. Pehle jaanch, phir faisla.",
+            ],
+          },
+          {
+            heading: "Bina Kharch Ke Saral Upay",
+            paragraphs: [
+              "Deri sunte hi mehngi puja ya ratna ke peeche bhaagna zaroori nahi. Upay ka kaam man ko shaant aur disha ko saaf karna hai. Ye saral baatein bina kharch ke ki ja sakti hain:",
+            ],
+            bullets: [
+              "Shukravar ko safed phool ya mishri se Maa Lakshmi ko yaad karein, man me saaf sankalp rakhein.",
+              "Shanivar ko zarooratmand ki seva karein — khana, kapda ya samay, jo ban pade.",
+              "Ghar ke bado ka aashirwad lein aur rishte ki baat me jhooth ya chhupav na rakhein.",
+              "Apni sehat, kaam aur padhai par dhyaan dein — sahi rishta aksar tab aata hai jab jeevan apni jagah par hota hai.",
+            ],
+          },
+          {
+            heading: "Aapka Agla Kadam",
+            paragraphs: [
+              "Deri ka matlab haar nahi hai. Pehle apni kundli me saatva ghar, Shukra ya Guru aur chal rahi dasha dekhein. Phir kisi se shaanti se baat karke samjhein ki yog kab pak raha hai.",
+              "GitaTalk par Acharya Kriti se First Chat Free me apni kundli ki ek-ek baat samajh sakte hain — bina daraye, aapki bhasha me, dil se. Bharat ki sabse kam keemat mein sabse behtareen jawab hi hamari koshish hai.",
+              "Samay sabka aata hai. Sahi jaankari aur shaant man ke saath intezaar bhi aasan ho jata hai, aur faisla bhi sahi hota hai.",
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: "Shadi mein deri kyun hoti hai?",
+            a: "Aksar saatve ghar, uske swami, Shukra ya Guru ki haalat aur chal rahi dasha ki wajah se. Shani juda ho to deri aam hai, lekin deri ka matlab inkaar nahi hota.",
+          },
+          {
+            q: "Kya Shani ki wajah se shadi ruk jati hai?",
+            a: "Shani deri kar sakta hai, rokna uska kaam nahi mana jata. Aisi shadi aksar thodi umar ke baad aur zyada pakki hoti hai.",
+          },
+          {
+            q: "Manglik dosh se shadi mein deri hoti hai kya?",
+            a: "Kabhi-kabhi naam ki wajah se rishte rukte hain, lekin kai haalaton me Manglik dosh cancel hota hai. Pehle cancellation jaanchna chahiye.",
+          },
+          {
+            q: "Shadi ka sahi samay kundli se kaise pata karein?",
+            a: "Saatve ghar, uske swami, Shukra ya Guru ki dasha-antardasha dekh kar andaza lagta hai ki yog kab pak raha hai.",
+          },
+          {
+            q: "Deri ke liye mehnga upay zaroori hai kya?",
+            a: "Nahi. Seva, bado ka aashirwad aur shaant man jaise saral upay bina kharch ke kiye ja sakte hain.",
+          },
+        ],
+        ctaTitle: "Apni Kundli Mein Shadi Ka Yog FREE Dekhein",
+        ctaText:
+          "GitaTalk par apni Kundli pehli 2 baar FREE bana sakte hain — saatva ghar, Shukra-Guru aur dasha khud dekh lein. Man mein koi sawal bache to Acharya Kriti se pehla chat FREE mein pooch lein.",
+        ctaLabel: "Free Kundli Banayein",
+        relatedLinks: [
+          { href: "/kundli", label: "Free Kundli banayein — pehli 2 baar FREE" },
+          { href: "/matching", label: "Free 36 Guna Kundli Matching" },
+          { href: "/chat/kriti", label: "Acharya Kriti se baat karein — pehla chat FREE" },
+          { href: "/blog/love-marriage-yog-by-dob", label: "Love Marriage Yog by DOB: Kundli Se Dekhein" },
+          { href: "/blog/18-guna-se-kam-nadi-dosh-shaadi", label: "18 Guna Se Kam Mile To Shaadi Karein Ya Nahi?" },
+        ],
+      },
+    },
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

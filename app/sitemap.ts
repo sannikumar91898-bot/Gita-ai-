@@ -1598,6 +1598,20 @@ ASTROLOGERS.forEach((a) => {
     },
   });
 
+  // Hinglish long-tail article #6 — sirf hinglish locale = 1 URL.
+  sitemapEntries.push({
+    url: `${baseUrl}/hinglish/blog/shadi-mein-deri-kyun-hoti-hai`,
+    lastModified: new Date("2026-12-29"),
+    changeFrequency: "weekly",
+    priority: 0.9,
+    alternates: {
+      languages: {
+        "hi-Latn": `${baseUrl}/hinglish/blog/shadi-mein-deri-kyun-hoti-hai`,
+        "x-default": `${baseUrl}/hinglish/blog/shadi-mein-deri-kyun-hoti-hai`,
+      },
+    },
+  });
+
   return sitemapEntries;
 }
 
