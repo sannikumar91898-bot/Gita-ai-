@@ -18,6 +18,7 @@ import {
   weeklyDatedMetaTitle,
   weeklyDatedIndexMetaTitle,
   weeklyDatedIndexMetaDescription,
+  currentWeek,
 } from "./weekly-dated";
 // ZODIAC_SIGNS (lib/seo-index-data.ts) — test me slug list local hai, taaki
 // standalone tsc compile (@/ alias ke bina) chale.
@@ -37,8 +38,8 @@ const BANNED = [
   "will die", "मर जाओ", "मौत",
 ];
 
-test("52/52 hafte hain — slug 2026-w01..w52, Somvaar-start, lagatar", () => {
-  assert.equal(WEEKS.length, 52, "52 weeks nahi");
+test("104 hafte hain (2026+2027) — slug 2026-w01..w52, Somvaar-start, lagatar", () => {
+  assert.equal(WEEKS.length, 104, "104 weeks nahi");
   for (let n = 1; n <= 52; n++) {
     const w = getWeek(`2026-w${String(n).padStart(2, "0")}`);
     assert.ok(w, `week ${n} nahi`);
@@ -67,7 +68,12 @@ test("52/52 hafte hain — slug 2026-w01..w52, Somvaar-start, lagatar", () => {
   assert.equal(WEEKS[51].endDate, "2026-12-27", "W52 end");
   assert.equal(WEEKS[51].labelEn, "21 – 27 December 2026", "W52 labelEn");
   assert.equal(prevWeek(WEEKS[0]), undefined, "W01 ka prev nahi");
-  assert.equal(nextWeek(WEEKS[51]), undefined, "W52 ka next nahi");
+  assert.equal(nextWeek(WEEKS[51])!.slug, "2027-w01", "2026 W52 ke baad 2027 W01");
+  assert.equal(WEEKS[52].startDate, "2026-12-28", "2027 W01 start");
+  assert.equal(WEEKS[52].endDate, "2027-01-03", "2027 W01 end");
+  assert.equal(WEEKS[52].labelEn, "28 December 2026 – 3 January 2027", "2027 W01 label");
+  assert.equal(currentWeek(new Date("2026-12-29T12:00:00Z"))!.slug, "2027-w01", "29 Dec current week");
+  assert.equal(nextWeek(WEEKS[103]), undefined, "aakhri hafte ka next nahi");
   assert.equal(nextWeek(WEEKS[0])!.slug, "2026-w02", "W01 next");
   assert.equal(prevWeek(WEEKS[51])!.slug, "2026-w51", "W52 prev");
   assert.equal(getWeek("2026-w53"), undefined, "w53 nahi hona chahiye");
@@ -97,7 +103,7 @@ test("har sign ke 52 hafte ka content hai (en + hi, khaali nahi)", () => {
     for (const w of WEEKS) {
       const c = getWeeklyDatedContent(w.slug, slug);
       assert.ok(c, `${w.slug}/${slug}: content nahi`);
-      for (const lang of ["en", "hi"] as const) {
+      for (const lang of ["en", "hi", "hinglish"] as const) {
         assert.ok(c![lang].focus.length > 10, `${w.slug}/${slug}/${lang}: focus`);
         assert.ok(c![lang].guidance.length > 40, `${w.slug}/${slug}/${lang}: guidance`);
         assert.ok(c![lang].remedy.length > 10, `${w.slug}/${slug}/${lang}: remedy`);
@@ -110,11 +116,13 @@ test("har sign ke 52 hafte ka content hai (en + hi, khaali nahi)", () => {
 
 test("har sign ke 52 focus, guidance aur remedy alag hain — en + hi", () => {
   for (const slug of ZODIAC_SLUGS) {
-    for (const lang of ["en", "hi"] as const) {
-      const rows = WEEKS.map((w) => getWeeklyDatedContent(w.slug, slug)![lang]);
-      assert.equal(new Set(rows.map((r) => r.focus)).size, 52, `${slug}/${lang}: focus duplicate`);
-      assert.equal(new Set(rows.map((r) => r.guidance)).size, 52, `${slug}/${lang}: guidance duplicate`);
-      assert.equal(new Set(rows.map((r) => r.remedy)).size, 52, `${slug}/${lang}: remedy duplicate`);
+    for (const lang of ["en", "hi", "hinglish"] as const) {
+      for (const yearWeeks of [WEEKS.slice(0, 52), WEEKS.slice(52)]) {
+        const rows = yearWeeks.map((w) => getWeeklyDatedContent(w.slug, slug)![lang]);
+        assert.equal(new Set(rows.map((r) => r.focus)).size, 52, `${slug}/${lang}: focus duplicate`);
+        assert.equal(new Set(rows.map((r) => r.guidance)).size, 52, `${slug}/${lang}: guidance duplicate`);
+        assert.equal(new Set(rows.map((r) => r.remedy)).size, 52, `${slug}/${lang}: remedy duplicate`);
+      }
     }
   }
 });
@@ -123,7 +131,7 @@ test("koi darr/dosh/guarantee/price bhasha nahi — 52 weeks x 12 signs x en/hi"
   for (const w of WEEKS) {
     for (const slug of ZODIAC_SLUGS) {
       const c = getWeeklyDatedContent(w.slug, slug)!;
-      for (const lang of ["en", "hi"] as const) {
+      for (const lang of ["en", "hi", "hinglish"] as const) {
         const text = `${c[lang].focus} ${c[lang].guidance} ${c[lang].remedy}`.toLowerCase();
         for (const bad of BANNED) {
           assert.ok(!text.includes(bad.toLowerCase()), `${w.slug}/${slug}/${lang}: banned "${bad}"`);
@@ -131,7 +139,7 @@ test("koi darr/dosh/guarantee/price bhasha nahi — 52 weeks x 12 signs x en/hi"
       }
     }
   }
-  for (const lang of ["en", "hi"] as const) {
+  for (const lang of ["en", "hi", "hinglish"] as const) {
     for (const bad of BANNED) {
       assert.ok(!WEEKLY_DATED_FREE_LINE[lang].toLowerCase().includes(bad.toLowerCase()), `FREE line ${lang}: banned "${bad}"`);
     }
@@ -139,7 +147,7 @@ test("koi darr/dosh/guarantee/price bhasha nahi — 52 weeks x 12 signs x en/hi"
 });
 
 test("meta title/description har week+sign ke liye alag hain (en + hi)", () => {
-  for (const lang of ["en", "hi"]) {
+  for (const lang of ["en", "hi", "hinglish"]) {
     const titles = new Set<string>();
     const descs = new Set<string>();
     for (const w of WEEKS) {
@@ -151,8 +159,8 @@ test("meta title/description har week+sign ke liye alag hain (en + hi)", () => {
         descs.add(d);
       }
     }
-    assert.equal(titles.size, 624, `${lang}: title duplicate (${titles.size}/624)`);
-    assert.equal(descs.size, 624, `${lang}: description duplicate (${descs.size}/624)`);
+    assert.equal(titles.size, 1248, `${lang}: title duplicate (${titles.size}/1248)`);
+    assert.equal(descs.size, 1248, `${lang}: description duplicate (${descs.size}/1248)`);
   }
   // Index meta alag hai aur sign meta se takrata nahi.
   assert.notEqual(weeklyDatedIndexMetaTitle("en"), weeklyDatedIndexMetaTitle("hi"), "index title en/hi");

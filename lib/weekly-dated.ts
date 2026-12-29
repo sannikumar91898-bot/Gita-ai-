@@ -41,10 +41,11 @@ export type WeeklyDatedContent = {
   remedy: string;
 };
 
-type WeeklyDatedContentLang = { en: WeeklyDatedContent; hi: WeeklyDatedContent };
+type WeeklyDatedContentLang = { en: WeeklyDatedContent; hi: WeeklyDatedContent; hinglish: WeeklyDatedContent };
 
 export type WeeklyDatedWeek = {
-  slug: string; // "2026-w01" ... "2026-w52"
+  slug: string; // "2026-w01" ... "2027-w52"
+  year: number;
   weekNumber: number; // 1 ... 52
   startDate: string; // Monday, "YYYY-MM-DD"
   endDate: string; // Sunday, "YYYY-MM-DD"
@@ -79,42 +80,54 @@ function weekLabel(startMs: number, endMs: number, lang: "en" | "hi"): string {
 }
 
 function buildWeeks(): WeeklyDatedWeek[] {
-  // W01 ka Somvaar 29 Dec 2025 hai (1 Jan 2026 Guruvaar hai).
-  const firstMonday = Date.UTC(2025, 11, 29);
+  // 2026 W01 Somvaar 29 Dec 2025; 2027 W01 Somvaar 28 Dec 2026
+  // (1 Jan 2027 Shukravaar hai) — beech me koi gap nahi, naya hafta
+  // 28 Dec 2026 – 3 Jan 2027 se fresh rehta hai.
+  const years: [number, number][] = [
+    [2026, Date.UTC(2025, 11, 29)],
+    [2027, Date.UTC(2026, 11, 28)],
+  ];
   const weeks: WeeklyDatedWeek[] = [];
-  for (let n = 1; n <= 52; n++) {
+  for (const [year, firstMonday] of years) {
+   for (let n = 1; n <= 52; n++) {
     const startMs = firstMonday + (n - 1) * 7 * 24 * 60 * 60 * 1000;
     const endMs = startMs + 6 * 24 * 60 * 60 * 1000;
-    const slug = `2026-w${String(n).padStart(2, "0")}`;
+    const slug = `${year}-w${String(n).padStart(2, "0")}`;
     weeks.push({
       slug,
+      year,
       weekNumber: n,
       startDate: isoDate(startMs),
       endDate: isoDate(endMs),
       labelEn: weekLabel(startMs, endMs, "en"),
       labelHi: weekLabel(startMs, endMs, "hi"),
     });
+   }
   }
   return weeks;
 }
 
-/** 2026 ke 52 hafte — Somvaar-start, W01 = 29 Dec 2025 – 4 Jan 2026. */
+/** 2026 + 2027 ke 104 hafte — Somvaar-start, bina gap ke lagatar. */
 export const WEEKS: WeeklyDatedWeek[] = buildWeeks();
 
 export function getWeek(slug: string): WeeklyDatedWeek | undefined {
   return WEEKS.find((w) => w.slug === slug);
 }
 
-export function getWeekByNumber(n: number): WeeklyDatedWeek | undefined {
-  return WEEKS.find((w) => w.weekNumber === n);
-}
-
 export function prevWeek(week: WeeklyDatedWeek): WeeklyDatedWeek | undefined {
-  return getWeekByNumber(week.weekNumber - 1);
+  const i = WEEKS.findIndex((w) => w.slug === week.slug);
+  return i > 0 ? WEEKS[i - 1] : undefined;
 }
 
 export function nextWeek(week: WeeklyDatedWeek): WeeklyDatedWeek | undefined {
-  return getWeekByNumber(week.weekNumber + 1);
+  const i = WEEKS.findIndex((w) => w.slug === week.slug);
+  return i >= 0 && i < WEEKS.length - 1 ? WEEKS[i + 1] : undefined;
+}
+
+/** Aaj (ya di gayi date) wala hafta — freshness ke liye current week. */
+export function currentWeek(date = new Date()): WeeklyDatedWeek | undefined {
+  const iso = date.toISOString().slice(0, 10);
+  return WEEKS.find((w) => iso >= w.startDate && iso <= w.endDate);
 }
 
 // ---- Moon phase (real computation) ----
@@ -127,17 +140,17 @@ export const MOON_PHASE_KEYS = [
 ] as const;
 export type MoonPhaseKey = (typeof MOON_PHASE_KEYS)[number];
 
-export type MoonPhase = { key: MoonPhaseKey; en: string; hi: string };
+export type MoonPhase = { key: MoonPhaseKey; en: string; hi: string; hinglish: string };
 
-const MOON_PHASE_NAMES: Record<MoonPhaseKey, { en: string; hi: string }> = {
-  new: { en: "New Moon", hi: "अमावस्या" },
-  "waxing-crescent": { en: "Waxing Crescent", hi: "बढ़ता अर्धचंद्र" },
-  "first-quarter": { en: "First Quarter", hi: "प्रथम चरण" },
-  "waxing-gibbous": { en: "Waxing Gibbous", hi: "बढ़ता हुआ चाँद" },
-  full: { en: "Full Moon", hi: "पूर्णिमा" },
-  "waning-gibbous": { en: "Waning Gibbous", hi: "घटता हुआ चाँद" },
-  "last-quarter": { en: "Last Quarter", hi: "अंतिम चरण" },
-  "waning-crescent": { en: "Waning Crescent", hi: "घटता अर्धचंद्र" },
+const MOON_PHASE_NAMES: Record<MoonPhaseKey, { en: string; hi: string; hinglish: string }> = {
+  new: { en: "New Moon", hi: "अमावस्या", hinglish: "Amavasya" },
+  "waxing-crescent": { en: "Waxing Crescent", hi: "बढ़ता अर्धचंद्र", hinglish: "Badhta Ardhachandra" },
+  "first-quarter": { en: "First Quarter", hi: "प्रथम चरण", hinglish: "Pehla Charan" },
+  "waxing-gibbous": { en: "Waxing Gibbous", hi: "बढ़ता हुआ चाँद", hinglish: "Badhta Hua Chaand" },
+  full: { en: "Full Moon", hi: "पूर्णिमा", hinglish: "Purnima" },
+  "waning-gibbous": { en: "Waning Gibbous", hi: "घटता हुआ चाँद", hinglish: "Ghatta Hua Chaand" },
+  "last-quarter": { en: "Last Quarter", hi: "अंतिम चरण", hinglish: "Aakhri Charan" },
+  "waning-crescent": { en: "Waning Crescent", hi: "घटता अर्धचंद्र", hinglish: "Ghatta Ardhachandra" },
 };
 
 const NEW_MOON_EPOCH_MS = Date.UTC(2000, 0, 6, 18, 14, 0);
@@ -172,21 +185,22 @@ type SignTraits = {
   planetHi: string;
   traitEn: string; // rashi ki khaasiyat — focus me istemal hoti hai
   traitHi: string;
+  traitHinglish: string;
 };
 
 const SIGN_TRAITS: Record<string, SignTraits> = {
-  aries: { slug: "aries", hindiName: "मेष", element: "Fire", elementHi: "अग्नि", planetKey: "Mars", planetHi: "मंगल", traitEn: "your courage to begin", traitHi: "शुरुआत करने का आपका साहस" },
-  taurus: { slug: "taurus", hindiName: "वृषभ", element: "Earth", elementHi: "पृथ्वी", planetKey: "Venus", planetHi: "शुक्र", traitEn: "your steady patience", traitHi: "आपका स्थिर धैर्य" },
-  gemini: { slug: "gemini", hindiName: "मिथुन", element: "Air", elementHi: "वायु", planetKey: "Mercury", planetHi: "बुध", traitEn: "your quick, curious mind", traitHi: "आपका तेज़, जिज्ञासु मन" },
-  cancer: { slug: "cancer", hindiName: "कर्क", element: "Water", elementHi: "जल", planetKey: "Moon", planetHi: "चंद्रमा", traitEn: "your deep intuition", traitHi: "आपकी गहरी अंतर्ज्ञान" },
-  leo: { slug: "leo", hindiName: "सिंह", element: "Fire", elementHi: "अग्नि", planetKey: "Sun", planetHi: "सूर्य", traitEn: "your warm leadership", traitHi: "आपका गर्मजोशी भरा नेतृत्व" },
-  virgo: { slug: "virgo", hindiName: "कन्या", element: "Earth", elementHi: "पृथ्वी", planetKey: "Mercury", planetHi: "बुध", traitEn: "your eye for detail", traitHi: "बारीकी पर आपकी नज़र" },
-  libra: { slug: "libra", hindiName: "तुला", element: "Air", elementHi: "वायु", planetKey: "Venus", planetHi: "शुक्र", traitEn: "your sense of fairness", traitHi: "आपकी निष्पक्षता की समझ" },
-  scorpio: { slug: "scorpio", hindiName: "वृश्चिक", element: "Water", elementHi: "जल", planetKey: "Mars", planetHi: "मंगल", traitEn: "your deep focus", traitHi: "आपकी गहरी एकाग्रता" },
-  sagittarius: { slug: "sagittarius", hindiName: "धनु", element: "Fire", elementHi: "अग्नि", planetKey: "Jupiter", planetHi: "गुरु", traitEn: "your hopeful curiosity", traitHi: "आपकी आशावादी जिज्ञासा" },
-  capricorn: { slug: "capricorn", hindiName: "मकर", element: "Earth", elementHi: "पृथ्वी", planetKey: "Saturn", planetHi: "शनि", traitEn: "your patient building", traitHi: "आपका धैर्य से बनाना" },
-  aquarius: { slug: "aquarius", hindiName: "कुंभ", element: "Air", elementHi: "वायु", planetKey: "Saturn", planetHi: "शनि", traitEn: "your fresh ideas", traitHi: "आपके नए विचार" },
-  pisces: { slug: "pisces", hindiName: "मीन", element: "Water", elementHi: "जल", planetKey: "Jupiter", planetHi: "गुरु", traitEn: "your kind imagination", traitHi: "आपकी दयालु कल्पना" },
+  aries: { slug: "aries", hindiName: "मेष", element: "Fire", elementHi: "अग्नि", planetKey: "Mars", planetHi: "मंगल", traitEn: "your courage to begin", traitHi: "शुरुआत करने का आपका साहस", traitHinglish: "shuruaat karne ka aapka sahas" },
+  taurus: { slug: "taurus", hindiName: "वृषभ", element: "Earth", elementHi: "पृथ्वी", planetKey: "Venus", planetHi: "शुक्र", traitEn: "your steady patience", traitHi: "आपका स्थिर धैर्य", traitHinglish: "aapka sthir dhairya" },
+  gemini: { slug: "gemini", hindiName: "मिथुन", element: "Air", elementHi: "वायु", planetKey: "Mercury", planetHi: "बुध", traitEn: "your quick, curious mind", traitHi: "आपका तेज़, जिज्ञासु मन", traitHinglish: "aapka tez, jigyasu mann" },
+  cancer: { slug: "cancer", hindiName: "कर्क", element: "Water", elementHi: "जल", planetKey: "Moon", planetHi: "चंद्रमा", traitEn: "your deep intuition", traitHi: "आपकी गहरी अंतर्ज्ञान", traitHinglish: "aapki gehri samajh" },
+  leo: { slug: "leo", hindiName: "सिंह", element: "Fire", elementHi: "अग्नि", planetKey: "Sun", planetHi: "सूर्य", traitEn: "your warm leadership", traitHi: "आपका गर्मजोशी भरा नेतृत्व", traitHinglish: "aapka garamjoshi bhara netritva" },
+  virgo: { slug: "virgo", hindiName: "कन्या", element: "Earth", elementHi: "पृथ्वी", planetKey: "Mercury", planetHi: "बुध", traitEn: "your eye for detail", traitHi: "बारीकी पर आपकी नज़र", traitHinglish: "baariki par aapki nazar" },
+  libra: { slug: "libra", hindiName: "तुला", element: "Air", elementHi: "वायु", planetKey: "Venus", planetHi: "शुक्र", traitEn: "your sense of fairness", traitHi: "आपकी निष्पक्षता की समझ", traitHinglish: "aapki sahi-galat ki samajh" },
+  scorpio: { slug: "scorpio", hindiName: "वृश्चिक", element: "Water", elementHi: "जल", planetKey: "Mars", planetHi: "मंगल", traitEn: "your deep focus", traitHi: "आपकी गहरी एकाग्रता", traitHinglish: "aapki gehri ekagrata" },
+  sagittarius: { slug: "sagittarius", hindiName: "धनु", element: "Fire", elementHi: "अग्नि", planetKey: "Jupiter", planetHi: "गुरु", traitEn: "your hopeful curiosity", traitHi: "आपकी आशावादी जिज्ञासा", traitHinglish: "aapki ummeed bhari jigyasa" },
+  capricorn: { slug: "capricorn", hindiName: "मकर", element: "Earth", elementHi: "पृथ्वी", planetKey: "Saturn", planetHi: "शनि", traitEn: "your patient building", traitHi: "आपका धैर्य से बनाना", traitHinglish: "aapka dhairya se banana" },
+  aquarius: { slug: "aquarius", hindiName: "कुंभ", element: "Air", elementHi: "वायु", planetKey: "Saturn", planetHi: "शनि", traitEn: "your fresh ideas", traitHi: "आपके नए विचार", traitHinglish: "aapke naye vichaar" },
+  pisces: { slug: "pisces", hindiName: "मीन", element: "Water", elementHi: "जल", planetKey: "Jupiter", planetHi: "गुरु", traitEn: "your kind imagination", traitHi: "आपकी दयालु कल्पना", traitHinglish: "aapki dayalu kalpana" },
 };
 
 export function getSignTraits(slug: string): SignTraits | undefined {
@@ -449,7 +463,49 @@ const PLANET_REMEDY: Record<string, { en: string; hi: string }> = {
   },
 };
 
-/** Is hafte + rashi ka content (en/hi) — week ya sign nahi mila to undefined. */
+// ---- Hinglish poora content (English fallback nahi) ----
+const THEMES_HINGLISH = [
+  { focus: "Shuruaat aur yojna ka hafta", guide: "Is hafte saaf shuruaat achhi rehti hai. Ek cheez chunein jise shuru karna hai, aur use chhote kadmon me baantein jinhe aap sach me nibha sakein.", remedy: "hafte ke liye ek saaf lakshya likh lein" },
+  { focus: "Kadam-dar-kadam banane ka hafta", guide: "Is hafte sthir mehnat ka phal milta hai. Apne mukhya kaam ko din ka pehla ghanta dein, aur roz ki chhoti pragati ko judne dein.", remedy: "apne mukhya kaam ko har din ka pehla ghanta dein" },
+  { focus: "Sameeksha aur safai ka hafta", guide: "Is hafte dheere se peeche dekhna achha rehta hai. Dekhein kya achha hua, ek adhoora kaam poora karein, aur sirf wahi saath rakhein jo ab bhi mayne rakhta hai.", remedy: "ek adhoora kaam poora karein, aur ek cheez vyavasthit karein" },
+  { focus: "Aaram aur taazgi ka hafta", guide: "Is hafte aaram hi kaam hai. Ek shaam khaali rakhein, samay par soyein, aur agle vyast daur se pehle apni urja ko lautne dein.", remedy: "ek shaam khaali rakhein aur samay par soyein" },
+];
+const INTENTIONS_HINGLISH = [
+  { focus: "ek saaf baatcheet", action: "Is hafte ek saaf baatcheet karein — chhoti, imaandar aur dayalu.", remedy: "use ek baar shanti se kahein, phir chhod dein" },
+  { focus: "bachat ki chhoti aadat", action: "Har din thoda paisa alag rakhein, aur chhoti aadat ko badhte dekhein.", remedy: "har din thoda alag rakhein, bina do baar soche" },
+  { focus: "har subah das minute ki shanti", action: "Har subah phone aur shor se pehle das minute ki shanti rakhein.", remedy: "har subah phone chhoone se pehle das minute shanti se baithein" },
+  { focus: "ek ruka hua kaam", action: "Is hafte ek ruka hua kaam poora karein, aur uske baad ke halke-pan ka anand lein.", remedy: "woh ek ruka hua kaam Shukravaar se pehle poora karein" },
+  { focus: "kisi apne ke liye ek dayalu shabd", action: "Kisi apne se ek dayalu shabd kahein, aur dil se kahein — isme kuch kharch nahi hota aur woh unke saath rehta hai.", remedy: "woh dayalu shabd aaj hi zor se kahein" },
+  { focus: "kuch naya seekhne ka ek panna", action: "Har din kuch naya ek panna seekhein, aur baaki jigyasa par chhod dein.", remedy: "har raat kuch naya ek panna padhein" },
+  { focus: "raat ke khane ke baad chhoti sair", action: "Raat ke khane ke baad chhoti sair karein, aur sone se pehle din ko theherne dein.", remedy: "raat ke khane ke baad dheere-dheere tahlein, bina phone ke" },
+  { focus: "khud ke liye ek imaandar note", action: "Khud ke liye ek imaandar note likhein — abhi sabse zyada kya mayne rakhta hai, ek line me.", remedy: "woh ek imaandar line aaj raat likhein, aur jahan dikhe wahan rakhein" },
+  { focus: "ghar ka ek saaf kona", action: "Apne ghar ka ek kona saaf karein, aur dekhein poora kamra kitna halka lagta hai.", remedy: "ek chhota kona saaf karein, aur use saaf hi chhodein" },
+  { focus: "ek purane dost ko call", action: "Is hafte ek purane dost ko call karein, bas yeh poochhne ke liye ki woh kaisa hai.", remedy: "woh call hafte ke ant se pehle karein, chaahe chhoti hi ho" },
+  { focus: "ek chhota dhanyavaad", action: "Jisne aapki madad ki, use ek chhota dhanyavaad kahein, aur dekhein yeh aap dono ko kaise uthata hai.", remedy: "ek vyakti ka sacche mann se shabdon me dhanyavaad karein" },
+  { focus: "aaram ke liye bachaya ek ghanta", action: "Har din aaram ke liye ek ghanta khaali rakhein, aur use kisi niyukti ki tarah bachayein.", remedy: "us ek khaali ghante ki raksha karein, aur use sirf aaram ke liye rakhein" },
+  { focus: "likha hua ek hi lakshya", action: "Is hafte ke liye ek hi lakshya likh lein, aur har subah use padhein.", remedy: "har subah apna likha lakshya padhein, aur uski or ek kadam badhayein" },
+];
+const MOON_GUIDANCE_HINGLISH: Record<MoonPhaseKey, string> = {
+  new: "Is hafte Chandra naya hai — bina jaldbazi ke koi chhoti shuruaat karne ka shaant samay hai.",
+  "waxing-crescent": "Is hafte Chandra badh raha hai — ek chhoti aadat ko ek-ek din karke jaari rakhne ka achha samay hai.",
+  "first-quarter": "Is hafte Chandra aadha roshan hai — jo shuru kiya hai use ek-ek kadam karke jaari rakhne ka sthir samay hai.",
+  "waxing-gibbous": "Is hafte Chandra lagbhag poora hai — ek kaam ko achhi tarah poora karne aur yeh dekhne ka achha samay hai ki woh kitna aage aaya hai.",
+  full: "Is hafte Chandra poora hai — rukne, yeh dekhne ki kya achha chal raha hai, aur jisne madad ki use dhanyavaad kehne ka ujjwal samay hai.",
+  "waning-gibbous": "Is hafte Chandra Purnima se aage hai — jo hai use baantne aur ek chhoti chinta ko chhodne ka shaant samay hai.",
+  "last-quarter": "Is hafte Chandra aadha roshan aur ghatta hua hai — aaram karne, sameeksha karne aur aage ke liye jagah banane ka shaant samay hai.",
+  "waning-crescent": "Is hafte Chandra naye ki or ghat raha hai — achhi tarah aaram karne aur dheere-dheere phir shuru karne ka naram samay hai.",
+};
+const PLANET_REMEDY_HINGLISH: Record<string, string> = {
+  Mars: "Subah ki shuruaat chhoti tez sair aur ek gilaas paani se karein",
+  Venus: "Ghar me ek phool, ya ek saaf aur suhavna kona rakhein",
+  Mercury: "Aaj jo teen baatein yaad rakhni hain, unhein likh lein",
+  Moon: "Sone se pehle dheere-dheere ek gilaas paani piyein, aur samay par soyein",
+  Sun: "Subah ki halki dhoop me das minute bitayein",
+  Jupiter: "Kisi bade ke saath ek baar ka khana, ya ek dayalu shabd baantein",
+  Saturn: "Kuch naya shuru karne se pehle ek chhota ruka hua kaam poora karein",
+};
+
+/** Is hafte + rashi ka content (en/hi/hinglish) — week ya sign nahi mila to undefined. */
 export function getWeeklyDatedContent(
   weekSlug: string,
   signSlug: string,
@@ -457,8 +513,11 @@ export function getWeeklyDatedContent(
   const week = getWeek(weekSlug);
   const traits = getSignTraits(signSlug);
   if (!week || !traits) return undefined;
-  const theme = THEMES[(week.weekNumber - 1) % THEMES.length];
-  const intention = INTENTIONS[(week.weekNumber - 1) % INTENTIONS.length];
+  const globalIdx = WEEKS.findIndex((w) => w.slug === week.slug);
+  const theme = THEMES[globalIdx % THEMES.length];
+  const intention = INTENTIONS[globalIdx % INTENTIONS.length];
+  const themeH = THEMES_HINGLISH[globalIdx % THEMES_HINGLISH.length];
+  const intentionH = INTENTIONS_HINGLISH[globalIdx % INTENTIONS_HINGLISH.length];
   const moon = moonPhaseForWeek(week);
   const moonGuide = MOON_GUIDANCE[moon.key];
   const planet = PLANET_REMEDY[traits.planetKey] ?? PLANET_REMEDY.Moon;
@@ -473,18 +532,25 @@ export function getWeeklyDatedContent(
       guidance: `${theme.guideHi} ${intention.actionHi} ${moonGuide.hi}`,
       remedy: `${planet.hi} — ${theme.remedyHi} — और ${intention.remedyHi}।`,
     },
+    hinglish: {
+      focus: `${themeH.focus} — ${traits.traitHinglish}, ${intentionH.focus} ke saath.`,
+      guidance: `${themeH.guide} ${intentionH.action} ${MOON_GUIDANCE_HINGLISH[moon.key]}`,
+      remedy: `${PLANET_REMEDY_HINGLISH[traits.planetKey] ?? PLANET_REMEDY_HINGLISH.Moon} — ${themeH.remedy} — aur ${intentionH.remedy}.`,
+    },
   };
 }
 
 /** Index page ki ek clean FREE line — en + hi. */
-export const WEEKLY_DATED_FREE_LINE: { en: string; hi: string } = {
-  en: "Dated weekly rashifal for 2026 is completely FREE — pick a week and your sign to read that week's guidance.",
-  hi: "2026 का तारीख वाला साप्ताहिक राशिफल बिल्कुल FREE है — हफ्ता और अपनी राशि चुनें और उस हफ्ते का मार्गदर्शन पढ़ें।",
+export const WEEKLY_DATED_FREE_LINE: { en: string; hi: string; hinglish: string } = {
+  en: "Dated weekly rashifal for 2026–2027 is completely FREE — pick a week and your sign to read that week's guidance.",
+  hi: "2026–2027 का तारीख वाला साप्ताहिक राशिफल बिल्कुल FREE है — हफ्ता और अपनी राशि चुनें और उस हफ्ते का मार्गदर्शन पढ़ें।",
+  hinglish: "2026–2027 ka tareekh wala saptahik rashifal bilkul FREE hai — hafta aur apni rashi chunein aur us hafte ka margdarshan padhein.",
 };
 
-export const WEEKLY_DATED_NAME: { en: string; hi: string } = {
-  en: "Weekly Horoscope 2026",
-  hi: "साप्ताहिक राशिफल 2026",
+export const WEEKLY_DATED_NAME: { en: string; hi: string; hinglish: string } = {
+  en: "Weekly Horoscope 2026–2027",
+  hi: "साप्ताहिक राशिफल 2026–2027",
+  hinglish: "Saptahik Rashifal 2026–2027",
 };
 
 /** Sign page ka meta title — har week+sign alag (date-range label se). */
@@ -510,25 +576,32 @@ export function weeklyDatedMetaDescription(
   lang: string,
 ): string {
   const content = getWeeklyDatedContent(week.slug, slug);
-  const cl = lang === "hi" ? "hi" : "en";
+  const cl = lang === "hi" ? "hi" : lang === "hinglish" ? "hinglish" : "en";
   const focus = content?.[cl].focus ?? "";
   const suffix =
     cl === "hi"
       ? " GitaTalk पर इस हफ्ते का मुफ्त साप्ताहिक राशिफल — शांत, उम्मीद भरा मार्गदर्शन।"
-      : " Free weekly rashifal on GitaTalk — calm, hopeful guidance for this week.";
-  return `${focus}${suffix}`;
+      : cl === "hinglish"
+        ? " GitaTalk par is hafte ka muft saptahik rashifal — shaant, ummeed bhara margdarshan."
+        : " Free weekly rashifal on GitaTalk — calm, hopeful guidance for this week.";
+  const label = cl === "hi" ? week.labelHi : week.labelEn;
+  return `${label}: ${focus}${suffix}`;
 }
 
 /** Index page (/weekly-dated) ka meta title. */
 export function weeklyDatedIndexMetaTitle(lang: string): string {
   return lang === "hi"
-    ? "साप्ताहिक राशिफल 2026 — सभी 52 हफ्ते"
-    : "Weekly Horoscope 2026 — All 52 Weeks";
+    ? "साप्ताहिक राशिफल 2026–2027 — सभी हफ्ते"
+    : lang === "hinglish"
+      ? "Saptahik Rashifal 2026–2027 — Sabhi Hafte"
+      : "Weekly Horoscope 2026–2027 — All Weeks";
 }
 
 /** Index page (/weekly-dated) ka meta description. */
 export function weeklyDatedIndexMetaDescription(lang: string): string {
   return lang === "hi"
-    ? "2026 के सभी 52 हफ्तों का मुफ्त साप्ताहिक राशिफल — सभी 12 राशियाँ। हफ्ता और अपनी राशि चुनें और शांत, उम्मीद भरा मार्गदर्शन पढ़ें।"
-    : "Free weekly horoscope for 2026 — all 52 weeks, all 12 zodiac signs. Pick a week and your sign to read calm, hopeful guidance.";
+    ? "2026–2027 के सभी हफ्तों का मुफ्त साप्ताहिक राशिफल — सभी 12 राशियाँ। हफ्ता और अपनी राशि चुनें और शांत, उम्मीद भरा मार्गदर्शन पढ़ें।"
+    : lang === "hinglish"
+      ? "2026–2027 ke sabhi hafton ka muft saptahik rashifal — sabhi 12 rashiyan. Hafta aur apni rashi chunein aur shaant, ummeed bhara margdarshan padhein."
+      : "Free weekly horoscope for 2026–2027 — all weeks, all 12 zodiac signs. Pick a week and your sign to read calm, hopeful guidance.";
 }
