@@ -45,10 +45,10 @@ export function ChatIntroSection() {
     },
   ];
   return (
-    <section className="border-t border-orange-100 bg-white px-5 py-10 text-slate-700">
+    <section className="border-t border-slate-700 bg-[#1E293B] px-5 py-10 text-slate-200">
       <FaqJsonLd faqs={faqs} />
       <div className="mx-auto max-w-3xl">
-        <h2 className="text-xl font-black text-slate-900">
+        <h2 className="text-xl font-black text-white">
           Free AI Astrologer Chat — First Chat FREE
         </h2>
         <p className="mt-3 text-[15px] leading-relaxed">
@@ -57,7 +57,7 @@ export function ChatIntroSection() {
           time of day. Your first chat is FREE. Start with your birth details
           and ask the question that matters most to you.
         </p>
-        <h3 className="mt-6 text-base font-bold text-slate-900">
+        <h3 className="mt-6 text-base font-bold text-white">
           Choose your astrologer
         </h3>
         <ul className="mt-2 space-y-1.5 text-[15px] leading-relaxed">
@@ -86,13 +86,13 @@ export function ChatIntroSection() {
             — remedies, Vastu and peace at home
           </li>
         </ul>
-        <h3 className="mt-8 text-base font-bold text-slate-900">
+        <h3 className="mt-8 text-base font-bold text-white">
           Frequently asked questions
         </h3>
         <div className="mt-2 space-y-4">
           {faqs.map((f) => (
             <div key={f.q}>
-              <h4 className="text-[15px] font-bold text-slate-900">{f.q}</h4>
+              <h4 className="text-[15px] font-bold text-white">{f.q}</h4>
               <p className="mt-1 text-[15px] leading-relaxed">{f.a}</p>
             </div>
           ))}
@@ -118,20 +118,20 @@ export function ChatPersonaSeoSection({ id }: { id: string }) {
   if (!isChatPersonaId(id)) return null;
   const meta = CHAT_PERSONA_META[id];
   return (
-    <section className="border-t border-orange-100 bg-white px-5 py-10 text-slate-700">
+    <section className="border-t border-slate-700 bg-[#1E293B] px-5 py-10 text-slate-200">
       <FaqJsonLd faqs={meta.faqs} />
       <div className="mx-auto max-w-3xl">
-        <h2 className="text-xl font-black text-slate-900">
+        <h2 className="text-xl font-black text-white">
           Chat with {meta.name} — First Chat FREE
         </h2>
         <p className="mt-3 text-[15px] leading-relaxed">{meta.intro}</p>
-        <h3 className="mt-8 text-base font-bold text-slate-900">
+        <h3 className="mt-8 text-base font-bold text-white">
           Frequently asked questions
         </h3>
         <div className="mt-2 space-y-4">
           {meta.faqs.map((f) => (
             <div key={f.q}>
-              <h4 className="text-[15px] font-bold text-slate-900">{f.q}</h4>
+              <h4 className="text-[15px] font-bold text-white">{f.q}</h4>
               <p className="mt-1 text-[15px] leading-relaxed">{f.a}</p>
             </div>
           ))}

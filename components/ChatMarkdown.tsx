@@ -7,12 +7,26 @@
 
 import type { ReactNode } from "react";
 
-// **bold** ko <strong> me badlo, baaki text waise ka waisa.
+// **bold** aur [Title](URL) ko render karo. Link sirf apni site
+// (gitatalk.in / relative path) ka clickable banta hai — model ka banaya
+// nakli link (example.com, .pdf) kabhi clickable nahi hoga, sirf shabd dikhega.
+function isSafeLink(url: string): boolean {
+  return url.startsWith("/") || /^https:\/\/(www\.)?gitatalk\.in(\/|$)/.test(url);
+}
 function renderInline(text: string, keyPrefix: string): ReactNode[] {
-  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  const parts = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
   return parts.map((part, i) => {
     if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
       return <strong key={`${keyPrefix}-${i}`}>{part.slice(2, -2)}</strong>;
+    }
+    const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+    if (link) {
+      if (!isSafeLink(link[2])) return <span key={`${keyPrefix}-${i}`}>{link[1]}</span>;
+      return (
+        <a key={`${keyPrefix}-${i}`} href={link[2]} className="font-semibold text-orange-500 underline underline-offset-2">
+          {link[1]}
+        </a>
+      );
     }
     return <span key={`${keyPrefix}-${i}`}>{part}</span>;
   });
