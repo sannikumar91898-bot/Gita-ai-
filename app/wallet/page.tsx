@@ -102,6 +102,9 @@ function WalletContent() {
   // Countdown back to the tool after a successful recharge (3 → 0).
   const [returnIn, setReturnIn] = useState<number | null>(null);
 
+  // SANNI 2026-12-29: Auto Recharge card hidden until backend + OTP
+  // mandate is 100% live and tested. Code kept; flip to true to show.
+  const SHOW_AUTO_RECHARGE = false;
   // Auto Recharge (SANNI 2026-12-03 10:52 IST): DEFAULT OFF, opt-in
   // only, wallet recharge only. Gurudakshina is never auto-pay.
   // `mandateStatus: "pending"` means the user turned it ON but has not
@@ -158,7 +161,7 @@ function WalletContent() {
 
   // Auto Recharge preference load (logged-in users only).
   useEffect(() => {
-    if (!isLoggedIn) return;
+    if (!SHOW_AUTO_RECHARGE || !isLoggedIn) return;
     (async () => {
       try {
         const res = await fetch("/api/wallet/autopay", { cache: "no-store" });
@@ -875,6 +878,7 @@ function WalletContent() {
             RBI: OTP permission, 24h pre-debit notice, 1-tap cancel,
             ₹500/month cap. Turning ON only saves the preference
             (mandate pending) — no debit happens without OTP permission. */}
+        {SHOW_AUTO_RECHARGE && (
         <section id="auto-recharge" className={`order-8 rounded-2xl border p-5 space-y-3 ${isDark ? "border-slate-800 bg-[#151E2E]" : "border-orange-100 bg-white shadow-lg"}`}>
           <div className="flex items-start justify-between gap-3">
             <div>
@@ -945,6 +949,7 @@ function WalletContent() {
             </>
           )}
         </section>
+        )}
       </div>
 
       {/* FIXED BOTTOM BANNER (orange) above the shared bottom nav */}
