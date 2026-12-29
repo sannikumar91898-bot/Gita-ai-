@@ -10,7 +10,6 @@
 "use client";
 
 import Link from "next/link";
-import { useApp } from "@/app/Providers";
 import SiteHeader from "@/components/SiteHeader";
 import SiteBottomNav from "@/components/SiteBottomNav";
 import {
@@ -33,6 +32,7 @@ import {
   type YearlyYear,
 } from "@/lib/yearly-rashifal";
 import { yearlyFaqs } from "@/lib/yearly-faqs";
+import { yearlySections2027 } from "@/lib/yearly-sections";
 
 const UI = {
   en: {
@@ -92,8 +92,7 @@ export default function YearlySignPageContent({
   sign: ZodiacSign;
   year: YearlyYear;
 }) {
-  const { theme } = useApp();
-  const isDark = theme === "dark";
+  const isDark = false; // cream-kesariya lock
   const cl = contentLangFor(lang);
   const t = UI[cl];
   const name = signNameFor(sign.slug, lang);
@@ -124,7 +123,7 @@ export default function YearlySignPageContent({
   const body = isDark ? "text-slate-200" : "text-slate-700";
 
   return (
-    <div className={`min-h-screen w-full pb-36 font-sans ${isDark ? "bg-[#070b14] text-slate-100" : "bg-[#FEF8EF] text-slate-900"}`}>
+    <div className={`min-h-screen w-full pb-36 font-sans ${isDark ? "bg-[#070b14] text-slate-100" : "bg-[#FFFBF5] text-slate-900"}`}>
       <SiteHeader />
       <main className="mx-auto w-full max-w-3xl px-4 pt-6">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
@@ -138,7 +137,7 @@ export default function YearlySignPageContent({
           </span>
         </nav>
 
-        <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight">
+        <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight text-[#9A3412]">
           {name} {yearName}
         </h1>
 
@@ -172,7 +171,14 @@ export default function YearlySignPageContent({
           </section>
         )}
 
-        {isFallback && (
+        {year===2027 && yearlySections2027(lang,name,planetName,elementName).map((sec,i)=>(
+          <section key={sec.h2} aria-label={sec.h2} className={`mt-5 rounded-2xl border border-[#FED7AA] bg-white p-5`}>
+            <h2 className="text-[19px] font-extrabold text-[#9A3412]">{i+1}. {sec.h2}</h2>
+            <p className="mt-2 text-[16px] leading-relaxed text-[#1F2937]">{sec.body}</p>
+          </section>
+        ))}
+
+        {isFallback && year!==2027 && (
           <p className={`mt-6 rounded-xl border px-4 py-3 text-[14px] leading-relaxed ${isDark ? "border-amber-900/50 bg-amber-950/30 text-amber-200" : "border-amber-200 bg-amber-50 text-amber-900"}`}>
             {FALLBACK_NOTE[lang]}{" "}
             <Link href={`/hi/yearly-${year}/${sign.slug}`} className="font-bold text-[#ff6b00] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00]">

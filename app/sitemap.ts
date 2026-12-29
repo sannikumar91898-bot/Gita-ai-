@@ -7,6 +7,7 @@ import { MONTHS } from '@/lib/monthly-dated';
 import { PAIR_SLUGS } from '@/lib/matching-pairs';
 import { DAYS } from '@/lib/daily-dated';
 import { PANCHANG_CITIES } from '@/lib/panchang-cities';
+import { FESTIVAL_SLUGS } from '@/lib/festivals-2027';
 
 /** Saari entries ek jagah banata hai — neeche chunked default export isko slice karta hai. */
 function buildSitemapEntries(): MetadataRoute.Sitemap {
@@ -1632,6 +1633,16 @@ ASTROLOGERS.forEach((a) => {
       },
     });
   }
+
+  // 2027 vrat/tyohar pages — 7 slug x 10 locale = 70 URL.
+  FESTIVAL_SLUGS.forEach((slug) => {
+    hreflangLocales.forEach((locale) => {
+      const languages: Record<string, string> = {};
+      hreflangLocales.forEach((l) => { languages[hreflangTag(l)] = `${baseUrl}/${l}/festivals-2027/${slug}`; });
+      languages['x-default'] = `${baseUrl}/en/festivals-2027/${slug}`;
+      sitemapEntries.push({ url: `${baseUrl}/${locale}/festivals-2027/${slug}`, lastModified: new Date("2026-12-29"), changeFrequency: "monthly", priority: 0.9, alternates: { languages } });
+    });
+  });
 
   return sitemapEntries;
 }
