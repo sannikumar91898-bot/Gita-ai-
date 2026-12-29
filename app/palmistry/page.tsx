@@ -13,6 +13,7 @@ import SiteHeader from "../../components/SiteHeader";
 import SiteBottomNav from "../../components/SiteBottomNav";
 import ReviewPrompt from "../../components/ReviewPrompt";
 import ShareResultCard from "../../components/ShareResultCard";
+import CheckAnotherTool from "../../components/CheckAnotherTool";
 import LanguageChooser from "../../components/LanguageChooser";
 import {
   buildChatSummary,
@@ -819,6 +820,7 @@ export default function PalmistryPage({ hideFooter = false }: { hideFooter?: boo
                     }
                     lang={lang}
                   />
+                  <CheckAnotherTool current="palmistry" lang={lang} />
                   {/* Review prompt (2026-12-05): halka link, result ke neeche — koi popup nahi. */}
                   <ReviewPrompt tool="palmistry" lang={lang} />
                 </div>
