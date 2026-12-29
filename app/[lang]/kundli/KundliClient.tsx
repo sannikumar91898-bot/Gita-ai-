@@ -29,6 +29,7 @@ import { displayRashi, displayPlanet, displayNakshatra } from "@/lib/kundli-i18n
 import ReviewPrompt from "@/components/ReviewPrompt";
 import ShareResultCard from "@/components/ShareResultCard";
 import CheckAnotherTool from "@/components/CheckAnotherTool";
+import FreeLimitCard from "@/components/FreeLimitCard";
 
 const FORM_KEY = "kundli_form_data";
 const WORRY_KEY = "kundli_worry";
@@ -377,7 +378,8 @@ function formatTime12h(hhmm: string): string {
 }
 
 export default function KundliClient() {
-  const { me, lang, theme } = useApp();
+  const { me, lang, theme, refresh } = useApp();
+  const [limitCardDismissed, setLimitCardDismissed] = useState(false);
   const router = useRouter();
   // Per-key fallback: a language with only some keys translated still
   // shows English for the rest, never the raw key name.
@@ -744,16 +746,9 @@ export default function KundliClient() {
             balance bhi charge se kam ho (balance hai to ye box nahi —
             user seedha Generate kar sakta hai). Wallet button tabhi,
             jab sach me recharge chahiye, taaki button kabhi dead na lage. */}
-        {!chart && needsWalletRedirect(freeLeft, me?.user?.walletBalancePaise, "kundli", me?.user?.premiumUntil) && (
-          <div className="mt-5 p-4 rounded-2xl border border-[#ff8a00]/50 bg-[#ff6b00]/10">
-            <p className="text-sm font-semibold leading-relaxed">{t("limitOver")}</p>
-            <button
-              type="button"
-              onClick={goWallet}
-              className="mt-3 px-5 py-2.5 rounded-xl bg-[#ff6b00] text-white text-sm font-semibold"
-            >
-              {t("goWallet")}
-            </button>
+        {!chart && !limitCardDismissed && needsWalletRedirect(freeLeft, me?.user?.walletBalancePaise, "kundli", me?.user?.premiumUntil) && (
+          <div className="mt-5 overflow-hidden rounded-2xl border border-[#FED7AA]">
+            <FreeLimitCard lang={lang} isDark={isDark} descOverride={t("limitOver")} onSuccess={() => { void refresh(); }} onDismiss={() => setLimitCardDismissed(true)} />
           </div>
         )}
 
