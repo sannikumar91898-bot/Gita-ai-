@@ -7,9 +7,13 @@ import { notFound } from "next/navigation";
 import SignPageContent from "@/components/SignPageContent";
 import { hreflangForPath } from "@/lib/seo-meta";
 import { ZODIAC_SIGNS, getSign, SITE_URL } from "@/lib/seo-index-data";
+import { buildDailyReading } from "@/lib/daily-reading";
+import { currentMoonSign } from "@/vedic";
 
 export const dynamicParams = false;
-export const revalidate = 86400;
+// Reading server HTML me jaati hai (Google ke liye); 3600 revalidate se
+// date badalne par page jald fresh banta hai.
+export const revalidate = 3600;
 
 export async function generateStaticParams() {
   return ZODIAC_SIGNS.map((sign) => ({ sign: sign.slug }));
@@ -41,5 +45,11 @@ export async function generateMetadata({
 export default function SignBarePage({ params }: { params: { sign: string } }) {
   const sign = getSign(params.sign);
   if (!sign) notFound();
-  return <SignPageContent lang="en" sign={sign} />;
+  const initialReading = buildDailyReading({
+    sign: sign.apiName,
+    lang: "en",
+    date: new Date(),
+    moonSign: currentMoonSign(new Date()).rashiName,
+  });
+  return <SignPageContent lang="en" sign={sign} initialReading={initialReading} />;
 }
