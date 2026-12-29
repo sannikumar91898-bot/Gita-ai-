@@ -104,7 +104,7 @@ const compressImage = async (file: File, maxWidth = 800, quality = 0.8): Promise
   });
 };
 
-export default function FaceReadingPage() {
+export default function FaceReadingPage({ hideFooter = false }: { hideFooter?: boolean } = {}) {
   const { lang, theme, me, loading: authLoading } = useApp();
   const router = useRouter();
   const isDark = theme === "dark";
@@ -609,17 +609,19 @@ export default function FaceReadingPage() {
         </section>
 
         {/* FOOTER */}
-        <footer className="mt-4 pt-6 pb-2 border-t border-slate-800/80 w-full text-center">
-          <div className="flex flex-wrap justify-center gap-4 mb-4 text-[12px] font-semibold text-slate-400">
-            <Link href={`/${lang}/privacy-policy`} className="hover:text-[#ff6b00] transition-colors">Privacy Policy</Link>
-            <Link href={`/${lang}/terms`} className="hover:text-[#ff6b00] transition-colors">Terms & Refund Policy</Link>
-            <Link href={`/${lang}/contact`} className="hover:text-[#ff6b00] transition-colors">Contact Us</Link>
-          </div>
-          <p className="text-[11px] font-medium text-slate-500 leading-relaxed">
-            © {new Date().getFullYear()} GitaTalk (gitatalk.in). All rights reserved.<br />
-            Astrology is for guidance purposes only. Not a substitute for professional advice.
-          </p>
-        </footer>
+        {!hideFooter && (
+          <footer className="mt-4 pt-6 pb-2 border-t border-slate-800/80 w-full text-center">
+            <div className="flex flex-wrap justify-center gap-4 mb-4 text-[12px] font-semibold text-slate-400">
+              <Link href={`/${lang}/privacy-policy`} className="hover:text-[#ff6b00] transition-colors">Privacy Policy</Link>
+              <Link href={`/${lang}/terms`} className="hover:text-[#ff6b00] transition-colors">Terms & Refund Policy</Link>
+              <Link href={`/${lang}/contact`} className="hover:text-[#ff6b00] transition-colors">Contact Us</Link>
+            </div>
+            <p className="text-[11px] font-medium text-slate-500 leading-relaxed">
+              © {new Date().getFullYear()} GitaTalk (gitatalk.in). All rights reserved.<br />
+              Astrology is for guidance purposes only. Not a substitute for professional advice.
+            </p>
+          </footer>
+        )}
 
       </div>
 
