@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import GemstoneSignPageContent from "@/components/GemstoneSignPageContent";
 import { SEO_LOCALES, hreflangForPath } from "@/lib/seo-meta";
-import { ZODIAC_SIGNS, getSign, SITE_URL } from "@/lib/seo-index-data";
+import { ZODIAC_SIGNS, getSign, SITE_URL, signNameFor } from "@/lib/seo-index-data";
 import { gemstoneMetaDescription, gemstoneMetaTitle } from "@/lib/gemstone-signs";
 
 export const dynamicParams = false;
@@ -26,7 +26,7 @@ export async function generateMetadata({
   if (!sign || !SEO_LOCALES.includes(params.lang as (typeof SEO_LOCALES)[number])) {
     return {};
   }
-  const title = gemstoneMetaTitle(sign, params.lang);
+  const title = gemstoneMetaTitle(sign, params.lang, signNameFor(sign.slug, params.lang));
   const description = gemstoneMetaDescription(sign.slug, params.lang);
   const path = `/gemstone/${sign.slug}`;
   const url = `${SITE_URL}/${params.lang}${path}`;

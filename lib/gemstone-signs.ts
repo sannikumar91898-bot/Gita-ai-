@@ -328,15 +328,15 @@ export function getGemstoneContent(slug: string): GemstoneContentLang | undefine
 }
 
 /** Sign page ka meta title — en/hi template, rashi + ratna ka naam usi bhasha me. */
-export function gemstoneMetaTitle(sign: GemstoneSign, lang: string): string {
+export function gemstoneMetaTitle(sign: GemstoneSign, lang: string, signName?: string): string {
   const content = getGemstoneContent(sign.slug);
-  if (lang === "hi") {
-    const stone = content?.hi.stone ?? "";
-    return `${sign.hindiName} राशि का रत्न — ${stone} | GitaTalk`;
-  }
-  const name = sign.slug.charAt(0).toUpperCase() + sign.slug.slice(1);
+  const name = signName || sign.slug.charAt(0).toUpperCase() + sign.slug.slice(1);
   const stone = content?.en.stone ?? "";
-  return `${name} Gemstone — ${stone} | GitaTalk`;
+  if (lang === "hi") return `${sign.hindiName} राशि का रत्न ${content?.hi.stone ?? ""} — लाभ, दिन, विधि FREE | GitaTalk`;
+  if (lang === "hinglish") return `${name} Rashi Ratna ${stone} — Labh, Din, Vidhi FREE | GitaTalk`;
+  const word: Record<string,string> = { te:"రాశి రత్నం", ta:"ராசி ரத்தினம்", kn:"ರಾಶಿ ರತ್ನ", bn:"রাশির রত্ন", mr:"राशीचे रत्न", gu:"રાશિનું રત્ન", ml:"രാശി രത്നം" };
+  if (word[lang]) return `${name} ${word[lang]} ${stone} FREE | GitaTalk`;
+  return `${name} Gemstone ${stone} — Benefits, Day, How to Wear FREE | GitaTalk`;
 }
 
 /** Sign page ka meta description — ratna ke benefits ka pehla vakya, isliye har page alag. */
@@ -353,4 +353,89 @@ export function gemstoneMetaDescription(slug: string, lang: string): string {
       ? " GitaTalk पर मुफ्त रत्न जानकारी — शांत, उम्मीद भरा पारंपरिक मार्गदर्शन।"
       : " Free gemstone guide on GitaTalk — calm, hopeful traditional guidance.";
   return `${firstSentence}${suffix}`;
+}
+
+// ---- 5-section localized content (sab 10 bhasha) ----
+export type GemstoneFacts = { day: string; metal: string; finger: string };
+export const GEMSTONE_FACTS: Record<string, GemstoneFacts> = {
+  aries: { day: "tuesday", metal: "goldCopper", finger: "ring" },
+  taurus: { day: "friday", metal: "silverWhiteGold", finger: "middle" },
+  gemini: { day: "wednesday", metal: "gold", finger: "little" },
+  cancer: { day: "monday", metal: "silver", finger: "littleRing" },
+  leo: { day: "sunday", metal: "gold", finger: "ring" },
+  virgo: { day: "wednesday", metal: "gold", finger: "little" },
+  libra: { day: "friday", metal: "silver", finger: "middleRing" },
+  scorpio: { day: "tuesday", metal: "gold", finger: "ring" },
+  sagittarius: { day: "thursday", metal: "gold", finger: "index" },
+  capricorn: { day: "saturday", metal: "silver", finger: "middle" },
+  aquarius: { day: "saturday", metal: "silver", finger: "middle" },
+  pisces: { day: "thursday", metal: "gold", finger: "index" },
+};
+const DAYS: Record<string, Record<string,string>> = {
+  sunday:{en:"Sunday",hi:"रविवार",hinglish:"Ravivaar",te:"ఆదివారం",ta:"ஞாயிறு",kn:"ಭಾನುವಾರ",bn:"রবিবার",mr:"रविवार",gu:"રવિવાર",ml:"ഞായറാഴ്ച"},
+  monday:{en:"Monday",hi:"सोमवार",hinglish:"Somvaar",te:"సోమవారం",ta:"திங்கள்",kn:"ಸೋಮವಾರ",bn:"সোমবার",mr:"सोमवार",gu:"સોમવાર",ml:"തിങ്കളാഴ്ച"},
+  tuesday:{en:"Tuesday",hi:"मंगलवार",hinglish:"Mangalvaar",te:"మంగళవారం",ta:"செவ்வாய்",kn:"ಮಂಗಳವಾರ",bn:"মঙ্গলবার",mr:"मंगळवार",gu:"મંગળવાર",ml:"ചൊവ്വാഴ്ച"},
+  wednesday:{en:"Wednesday",hi:"बुधवार",hinglish:"Budhvaar",te:"బుధవారం",ta:"புதன்",kn:"ಬುಧವಾರ",bn:"বুধবার",mr:"बुधवार",gu:"બુધવાર",ml:"ബുധനാഴ്ച"},
+  thursday:{en:"Thursday",hi:"गुरुवार",hinglish:"Guruvaar",te:"గురువారం",ta:"வியாழன்",kn:"ಗುರುವಾರ",bn:"বৃহস্পতিবার",mr:"गुरुवार",gu:"ગુરુવાર",ml:"വ്യാഴാഴ്ച"},
+  friday:{en:"Friday",hi:"शुक्रवार",hinglish:"Shukravaar",te:"శుక్రవారం",ta:"வெள்ளி",kn:"ಶುಕ್ರವಾರ",bn:"শুক্রবার",mr:"शुक्रवार",gu:"શુક્રવાર",ml:"വെള്ളിയാഴ്ച"},
+  saturday:{en:"Saturday",hi:"शनिवार",hinglish:"Shanivaar",te:"శనివారం",ta:"சனி",kn:"ಶನಿವಾರ",bn:"শনিবার",mr:"शनिवार",gu:"શનિવાર",ml:"ശനിയാഴ്ച"},
+};
+const METALS: Record<string, Record<string,string>> = {
+  gold:{en:"Gold",hi:"सोना",hinglish:"Sona",te:"బంగారం",ta:"தங்கம்",kn:"ಚಿನ್ನ",bn:"সোনা",mr:"सोने",gu:"સોનું",ml:"സ്വർണം"},
+  silver:{en:"Silver",hi:"चाँदी",hinglish:"Chandi",te:"వెండి",ta:"வெள்ளி",kn:"ಬೆಳ್ಳಿ",bn:"রুপা",mr:"चांदी",gu:"ચાંદી",ml:"വെള്ളി"},
+  goldCopper:{en:"Gold or copper",hi:"सोना या तांबा",hinglish:"Sona ya tamba",te:"బంగారం లేదా రాగి",ta:"தங்கம் அல்லது செம்பு",kn:"ಚಿನ್ನ ಅಥವಾ ತಾಮ್ರ",bn:"সোনা বা তামা",mr:"सोने किंवा तांबे",gu:"સોનું અથવા તાંબુ",ml:"സ്വർണം അല്ലെങ്കിൽ ചെമ്പ്"},
+  silverWhiteGold:{en:"Silver or white gold",hi:"चाँदी या सफ़ेद सोना",hinglish:"Chandi ya safed sona",te:"వెండి లేదా తెల్ల బంగారం",ta:"வெள்ளி அல்லது வெள்ளை தங்கம்",kn:"ಬೆಳ್ಳಿ ಅಥವಾ ಬಿಳಿ ಚಿನ್ನ",bn:"রুপা বা সাদা সোনা",mr:"चांदी किंवा पांढरे सोने",gu:"ચાંદી અથવા સફેદ સોનું",ml:"വെള്ളി അല്ലെങ്കിൽ വെള്ള സ്വർണം"},
+};
+const FINGERS: Record<string, Record<string,string>> = {
+  ring:{en:"Ring finger",hi:"अनामिका",hinglish:"Anamika",te:"ఉంగరపు వేలు",ta:"மோதிர விரல்",kn:"ಉಂಗುರ ಬೆರಳು",bn:"অনামিকা",mr:"अनामिका",gu:"અનામિકા",ml:"മോതിരവിരൽ"},
+  middle:{en:"Middle finger",hi:"बीच की उंगली",hinglish:"Beech ki ungli",te:"మధ్య వేలు",ta:"நடு விரல்",kn:"ಮಧ್ಯ ಬೆರಳು",bn:"মধ্যমা",mr:"मधले बोट",gu:"વચલી આંગળી",ml:"നടുവിരൽ"},
+  little:{en:"Little finger",hi:"छोटी उंगली",hinglish:"Chhoti ungli",te:"చిటికెన వేలు",ta:"சுண்டு விரல்",kn:"ಕಿರುಬೆರಳು",bn:"কনিষ্ঠা",mr:"करंगळी",gu:"ટચલી આંગળી",ml:"ചെറുവിരൽ"},
+  index:{en:"Index finger",hi:"तर्जनी",hinglish:"Tarjani",te:"చూపుడు వేలు",ta:"ஆள்காட்டி விரல்",kn:"ತೋರುಬೆರಳು",bn:"তর্জনী",mr:"तर्जनी",gu:"તર્જની",ml:"ചൂണ്ടുവിരൽ"},
+  littleRing:{en:"Little or ring finger",hi:"छोटी उंगली या अनामिका",hinglish:"Chhoti ungli ya anamika",te:"చిటికెన లేదా ఉంగరపు వేలు",ta:"சுண்டு அல்லது மோதிர விரல்",kn:"ಕಿರು ಅಥವಾ ಉಂಗುರ ಬೆರಳು",bn:"কনিষ্ঠা বা অনামিকা",mr:"करंगळी किंवा अनामिका",gu:"ટચલી અથવા અનામિકા",ml:"ചെറുവിരൽ അല്ലെങ്കിൽ മോതിരവിരൽ"},
+  middleRing:{en:"Middle or ring finger",hi:"बीच की उंगली या अनामिका",hinglish:"Beech ki ungli ya anamika",te:"మధ్య లేదా ఉంగరపు వేలు",ta:"நடு அல்லது மோதிர விரல்",kn:"ಮಧ್ಯ ಅಥವಾ ಉಂಗುರ ಬೆರಳು",bn:"মধ্যমা বা অনামিকা",mr:"मधले बोट किंवा अनामिका",gu:"વચલી અથવા અનામિકા",ml:"നടുവിരൽ അല്ലെങ്കിൽ മോതിരവിരൽ"},
+};
+export const GEMSTONE_LABELS: Record<string,{stone:string;benefits:string;how:string;dayMetal:string;caution:string;day:string;metal:string;finger:string;planet:string}> = {
+  en:{stone:"Auspicious stone",benefits:"Benefits",how:"How to wear",dayMetal:"Day and metal",caution:"Before you wear it",day:"Day",metal:"Metal",finger:"Finger",planet:"Planet"},
+  hi:{stone:"शुभ रत्न",benefits:"लाभ",how:"पहनने की विधि",dayMetal:"दिन और धातु",caution:"पहनने से पहले सावधानी",day:"दिन",metal:"धातु",finger:"उंगली",planet:"ग्रह"},
+  hinglish:{stone:"Shubh Ratna",benefits:"Labh",how:"Pehenne ki vidhi",dayMetal:"Din aur dhatu",caution:"Pehenne se pehle savdhani",day:"Din",metal:"Dhatu",finger:"Ungli",planet:"Grah"},
+  te:{stone:"శుభ రత్నం",benefits:"ప్రయోజనాలు",how:"ధరించే విధానం",dayMetal:"రోజు మరియు లోహం",caution:"ధరించే ముందు జాగ్రత్త",day:"రోజు",metal:"లోహం",finger:"వేలు",planet:"గ్రహం"},
+  ta:{stone:"சுப ரத்தினம்",benefits:"பலன்கள்",how:"அணியும் முறை",dayMetal:"நாள் மற்றும் உலோகம்",caution:"அணிவதற்கு முன் எச்சரிக்கை",day:"நாள்",metal:"உலோகம்",finger:"விரல்",planet:"கிரகம்"},
+  kn:{stone:"ಶುಭ ರತ್ನ",benefits:"ಪ್ರಯೋಜನಗಳು",how:"ಧರಿಸುವ ವಿಧಾನ",dayMetal:"ದಿನ ಮತ್ತು ಲೋಹ",caution:"ಧರಿಸುವ ಮೊದಲು ಎಚ್ಚರಿಕೆ",day:"ದಿನ",metal:"ಲೋಹ",finger:"ಬೆರಳು",planet:"ಗ್ರಹ"},
+  bn:{stone:"শুভ রত্ন",benefits:"উপকারিতা",how:"পরার পদ্ধতি",dayMetal:"দিন ও ধাতু",caution:"পরার আগে সতর্কতা",day:"দিন",metal:"ধাতু",finger:"আঙুল",planet:"গ্রহ"},
+  mr:{stone:"शुभ रत्न",benefits:"फायदे",how:"घालण्याची पद्धत",dayMetal:"दिवस आणि धातू",caution:"घालण्यापूर्वी काळजी",day:"दिवस",metal:"धातू",finger:"बोट",planet:"ग्रह"},
+  gu:{stone:"શુભ રત્ન",benefits:"લાભ",how:"પહેરવાની રીત",dayMetal:"દિવસ અને ધાતુ",caution:"પહેરતા પહેલાં સાવધાની",day:"દિવસ",metal:"ધાતુ",finger:"આંગળી",planet:"ગ્રહ"},
+  ml:{stone:"ശുഭ രത്നം",benefits:"പ്രയോജനങ്ങൾ",how:"ധരിക്കുന്ന രീതി",dayMetal:"ദിവസവും ലോഹവും",caution:"ധരിക്കുന്നതിന് മുമ്പ് ശ്രദ്ധ",day:"ദിവസം",metal:"ലോഹം",finger:"വിരൽ",planet:"ഗ്രഹം"},
+};
+type Tpl = {intro:string;benefits:string;how:string;caution:string};
+const TPL: Record<string,Tpl> = {
+  hinglish:{intro:"{sign} rashi ka paramparik shubh ratna {stone} hai, jo {planet} grah se juda mana jata hai. Ye jaankari shant aur ummeed bhari paramparik margdarshan hai.",benefits:"Parampara me mana jata hai ki {stone} {sign} rashi walon ko man ki shanti, sahi faisle aur roz ke kaam me sthirta ka sahara deta hai. Ye koi pakka vaada nahi, ek shubh yaad dilane wala saath hai.",how:"{stone} aam taur par {day} ko {metal} me jadwakar {finger} me pehna jata hai. Pehle kuch din pehenkar dekhein ki kaisa lagta hai, phir roz ki aadat banayein.",caution:"Pehenne se pehle kisi achhe jyotishi se apni kundli zaroor check karwayein. Jo ratna kundli se mel na khaye wo shanti ki jagah chinta de sakta hai."},
+  te:{intro:"{sign} రాశి యొక్క సాంప్రదాయ శుభ రత్నం {stone}, ఇది {planet} గ్రహంతో ముడిపడి ఉందని నమ్ముతారు. ఇది ప్రశాంతమైన సాంప్రదాయ మార్గదర్శనం.",benefits:"సంప్రదాయం ప్రకారం {stone} {sign} రాశి వారికి మనశ్శాంతి, సరైన నిర్ణయాలు మరియు రోజువారీ పనిలో స్థిరత్వానికి తోడ్పడుతుందని నమ్ముతారు. ఇది ఖచ్చితమైన వాగ్దానం కాదు.",how:"{stone} సాధారణంగా {day} నాడు {metal} లో పొదిగి {finger} లో ధరిస్తారు. ముందు కొన్ని రోజులు ధరించి ఎలా అనిపిస్తుందో చూడండి.",caution:"ధరించే ముందు మంచి జ్యోతిష్యుడితో మీ జాతకం తప్పకుండా చూపించుకోండి. జాతకానికి సరిపోని రత్నం శాంతికి బదులు ఆందోళన ఇవ్వవచ్చు."},
+  ta:{intro:"{sign} ராசியின் பாரம்பரிய சுப ரத்தினம் {stone}, இது {planet} கிரகத்துடன் தொடர்புடையது என நம்பப்படுகிறது. இது அமைதியான பாரம்பரிய வழிகாட்டுதல்.",benefits:"பாரம்பரியத்தின்படி {stone} {sign} ராசியினருக்கு மன அமைதி, சரியான முடிவுகள் மற்றும் தினசரி வேலையில் நிலைத்தன்மைக்கு துணையாக இருக்கும் என நம்பப்படுகிறது. இது உறுதியான வாக்குறுதி அல்ல.",how:"{stone} பொதுவாக {day} அன்று {metal} இல் பதித்து {finger} இல் அணியப்படுகிறது. முதலில் சில நாட்கள் அணிந்து எப்படி இருக்கிறது என்று பாருங்கள்.",caution:"அணிவதற்கு முன் நல்ல ஜோதிடரிடம் உங்கள் ஜாதகத்தை கண்டிப்பாக காட்டுங்கள். ஜாதகத்திற்கு பொருந்தாத ரத்தினம் அமைதிக்கு பதில் கவலை தரலாம்."},
+  kn:{intro:"{sign} ರಾಶಿಯ ಸಾಂಪ್ರದಾಯಿಕ ಶುಭ ರತ್ನ {stone}, ಇದು {planet} ಗ್ರಹದೊಂದಿಗೆ ಸಂಬಂಧ ಹೊಂದಿದೆ ಎಂದು ನಂಬಲಾಗಿದೆ. ಇದು ಶಾಂತ ಸಾಂಪ್ರದಾಯಿಕ ಮಾರ್ಗದರ್ಶನ.",benefits:"ಸಂಪ್ರದಾಯದ ಪ್ರಕಾರ {stone} {sign} ರಾಶಿಯವರಿಗೆ ಮನಶ್ಶಾಂತಿ, ಸರಿಯಾದ ನಿರ್ಧಾರಗಳು ಮತ್ತು ದಿನನಿತ್ಯದ ಕೆಲಸದಲ್ಲಿ ಸ್ಥಿರತೆಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ ಎಂದು ನಂಬಲಾಗಿದೆ. ಇದು ಖಚಿತ ಭರವಸೆಯಲ್ಲ.",how:"{stone} ಸಾಮಾನ್ಯವಾಗಿ {day} ದಿನ {metal} ದಲ್ಲಿ ಕೂರಿಸಿ {finger} ದಲ್ಲಿ ಧರಿಸುತ್ತಾರೆ. ಮೊದಲು ಕೆಲವು ದಿನ ಧರಿಸಿ ಹೇಗನಿಸುತ್ತದೆ ನೋಡಿ.",caution:"ಧರಿಸುವ ಮೊದಲು ಒಳ್ಳೆಯ ಜ್ಯೋತಿಷಿಯಿಂದ ನಿಮ್ಮ ಜಾತಕವನ್ನು ಖಂಡಿತ ತೋರಿಸಿ. ಜಾತಕಕ್ಕೆ ಹೊಂದದ ರತ್ನ ಶಾಂತಿಯ ಬದಲು ಚಿಂತೆ ಕೊಡಬಹುದು."},
+  bn:{intro:"{sign} রাশির ঐতিহ্যবাহী শুভ রত্ন {stone}, এটি {planet} গ্রহের সঙ্গে যুক্ত বলে মনে করা হয়। এটি শান্ত ঐতিহ্যবাহী নির্দেশনা।",benefits:"ঐতিহ্য অনুযায়ী {stone} {sign} রাশির জাতকদের মনের শান্তি, সঠিক সিদ্ধান্ত ও দৈনন্দিন কাজে স্থিরতায় সাহায্য করে বলে মনে করা হয়। এটি কোনো নিশ্চিত প্রতিশ্রুতি নয়।",how:"{stone} সাধারণত {day} {metal} এ বসিয়ে {finger} এ পরা হয়। প্রথমে কয়েকদিন পরে দেখুন কেমন লাগে।",caution:"পরার আগে ভালো জ্যোতিষীর কাছে আপনার কুণ্ডলী অবশ্যই দেখিয়ে নিন। কুণ্ডলীর সঙ্গে না মেলা রত্ন শান্তির বদলে দুশ্চিন্তা দিতে পারে।"},
+  mr:{intro:"{sign} राशीचे पारंपरिक शुभ रत्न {stone} आहे, ते {planet} ग्रहाशी जोडलेले मानले जाते. हे शांत पारंपरिक मार्गदर्शन आहे.",benefits:"परंपरेनुसार {stone} {sign} राशीच्या लोकांना मनाची शांती, योग्य निर्णय आणि रोजच्या कामात स्थिरता यासाठी आधार देते असे मानले जाते. हे पक्के वचन नाही.",how:"{stone} साधारणपणे {day} रोजी {metal} मध्ये बसवून {finger} मध्ये घातले जाते. आधी काही दिवस घालून कसे वाटते ते पहा.",caution:"घालण्यापूर्वी चांगल्या ज्योतिषाकडून आपली कुंडली नक्की तपासून घ्या. कुंडलीशी न जुळणारे रत्न शांतीऐवजी चिंता देऊ शकते."},
+  gu:{intro:"{sign} રાશિનું પરંપરાગત શુભ રત્ન {stone} છે, તે {planet} ગ્રહ સાથે જોડાયેલું માનવામાં આવે છે. આ શાંત પરંપરાગત માર્ગદર્શન છે.",benefits:"પરંપરા મુજબ {stone} {sign} રાશિના લોકોને મનની શાંતિ, સાચા નિર્ણયો અને રોજના કામમાં સ્થિરતામાં સહારો આપે છે એમ માનવામાં આવે છે. આ પાક્કું વચન નથી.",how:"{stone} સામાન્ય રીતે {day} એ {metal} માં જડાવીને {finger} માં પહેરવામાં આવે છે. પહેલા થોડા દિવસ પહેરીને જુઓ કેવું લાગે છે.",caution:"પહેરતા પહેલાં સારા જ્યોતિષી પાસે તમારી કુંડળી જરૂર ચેક કરાવો. કુંડળી સાથે મેળ ન ખાતું રત્ન શાંતિને બદલે ચિંતા આપી શકે છે."},
+  ml:{intro:"{sign} രാശിയുടെ പരമ്പരാഗത ശുഭ രത്നം {stone} ആണ്, ഇത് {planet} ഗ്രഹവുമായി ബന്ധപ്പെട്ടതാണെന്ന് വിശ്വസിക്കുന്നു. ഇത് ശാന്തമായ പരമ്പരാഗത മാർഗനിർദേശമാണ്.",benefits:"പരമ്പരാഗതമായി {stone} {sign} രാശിക്കാർക്ക് മനസ്സമാധാനം, ശരിയായ തീരുമാനങ്ങൾ, ദൈനംദിന ജോലിയിൽ സ്ഥിരത എന്നിവയ്ക്ക് തുണയാകുമെന്ന് വിശ്വസിക്കുന്നു. ഇത് ഉറപ്പുള്ള വാഗ്ദാനമല്ല.",how:"{stone} സാധാരണയായി {day} {metal} ൽ പതിച്ച് {finger} ൽ ധരിക്കുന്നു. ആദ്യം കുറച്ച് ദിവസം ധരിച്ച് എങ്ങനെയുണ്ടെന്ന് നോക്കുക.",caution:"ധരിക്കുന്നതിന് മുമ്പ് നല്ല ജ്യോതിഷിയെക്കൊണ്ട് നിങ്ങളുടെ ജാതകം തീർച്ചയായും പരിശോധിപ്പിക്കുക. ജാതകത്തിന് ചേരാത്ത രത്നം സമാധാനത്തിന് പകരം ആശങ്ക നൽകാം."},
+};
+export function gemstoneFactValues(slug:string, lang:string){
+  const f=GEMSTONE_FACTS[slug]; const l=lang in GEMSTONE_LABELS?lang:"en";
+  return f?{day:DAYS[f.day][l],metal:METALS[f.metal][l],finger:FINGERS[f.finger][l]}:{day:"",metal:"",finger:""};
+}
+export function gemstoneSections(slug:string, lang:string, signName:string, planetName:string){
+  const c=getGemstoneContent(slug); if(!c) return [];
+  const l=lang in GEMSTONE_LABELS?lang:"en"; const lb=GEMSTONE_LABELS[l]; const fv=gemstoneFactValues(slug,l);
+  const stone=l==="hi"?c.hi.stone:c.en.stone;
+  const fill=(s:string)=>s.replaceAll("{sign}",signName).replaceAll("{stone}",stone).replaceAll("{planet}",planetName).replaceAll("{day}",fv.day).replaceAll("{metal}",fv.metal).replaceAll("{finger}",fv.finger);
+  let intro:string,benefits:string,how:string,caution:string;
+  if(l==="en"){intro=`The traditional auspicious stone for ${signName} is ${stone}, linked with ${planetName}. This is calm, hopeful traditional guidance.`;benefits=c.en.benefits;how=c.en.howToWear;caution=c.en.caution;}
+  else if(l==="hi"){intro=`${signName} राशि का पारंपरिक शुभ रत्न ${stone} है, जो ${planetName} ग्रह से जुड़ा माना जाता है। यह शांत, उम्मीद भरा पारंपरिक मार्गदर्शन है।`;benefits=c.hi.benefits;how=c.hi.howToWear;caution=c.hi.caution;}
+  else {const t=TPL[l];intro=fill(t.intro);benefits=fill(t.benefits);how=fill(t.how);caution=fill(t.caution);}
+  const dayMetal=`${lb.day}: ${fv.day} • ${lb.metal}: ${fv.metal} • ${lb.finger}: ${fv.finger}`;
+  return [
+    {heading:lb.stone,body:intro},
+    {heading:lb.benefits,body:benefits},
+    {heading:lb.how,body:how},
+    {heading:lb.dayMetal,body:dayMetal},
+    {heading:lb.caution,body:caution},
+  ];
 }

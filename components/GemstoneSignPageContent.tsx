@@ -13,18 +13,18 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteBottomNav from "@/components/SiteBottomNav";
 import {
   contentLangFor,
-  isFullContentLocale,
   neighbourSigns,
   signNameFor,
   planetKeyFor,
   ELEMENT_NAMES,
   PLANET_NAMES,
   FACT_LABELS,
-  FALLBACK_NOTE,
   type ZodiacSign,
 } from "@/lib/seo-index-data";
 import {
   GEMSTONE_FREE_LINE,
+  GEMSTONE_LABELS,
+  gemstoneSections,
   getGemstoneContent,
 } from "@/lib/gemstone-signs";
 
@@ -84,13 +84,11 @@ export default function GemstoneSignPageContent({
   lang: string;
   sign: ZodiacSign;
 }) {
-  const { theme } = useApp();
-  const isDark = theme === "dark";
+  useApp();
   const cl = contentLangFor(lang);
   const t = UI[cl];
   const name = signNameFor(sign.slug, lang);
   const labels = FACT_LABELS[lang] || FACT_LABELS.en;
-  const isFallback = !isFullContentLocale(lang);
   const { prev, next } = neighbourSigns(sign.slug);
   const content = getGemstoneContent(sign.slug);
   const text = content?.[cl];
@@ -98,14 +96,14 @@ export default function GemstoneSignPageContent({
   const planetName = PLANET_NAMES[planetKeyFor(sign)]?.[lang] || sign.rulingPlanet;
   const stoneName = text?.stone ?? content?.en.stone ?? "";
 
-  const card = isDark
-    ? "border-slate-800 bg-[#151d2c]"
-    : "border-orange-100 bg-white";
-  const muted = isDark ? "text-slate-400" : "text-slate-500";
-  const body = isDark ? "text-slate-200" : "text-slate-700";
+  const card = "border-[#FED7AA] bg-white shadow-sm";
+  const muted = "text-slate-500";
+  const body = "text-[#1F2937]";
+  const sections = gemstoneSections(sign.slug, lang, name, planetName);
+  const lb = GEMSTONE_LABELS[lang] || GEMSTONE_LABELS.en;
 
   return (
-    <div className={`min-h-screen w-full pb-36 font-sans ${isDark ? "bg-[#070b14] text-slate-100" : "bg-[#FEF8EF] text-slate-900"}`}>
+    <div className="min-h-screen w-full bg-[#FFFBF5] pb-36 font-sans text-[#1F2937]">
       <SiteHeader />
       <main className="mx-auto w-full max-w-3xl px-4 pt-6">
         <nav aria-label="Breadcrumb" className={`text-[13px] ${muted}`}>
@@ -118,7 +116,7 @@ export default function GemstoneSignPageContent({
           </span>
         </nav>
 
-        <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight">
+        <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight text-[#9A3412]">
           {name} {cl === "hi" ? "राशि का रत्न" : "Gemstone"}
         </h1>
 
@@ -141,29 +139,19 @@ export default function GemstoneSignPageContent({
           </div>
         </section>
 
-        {text && (
-          <section aria-label={t.primaryStone} className={`mt-6 rounded-2xl border p-5 ${card}`}>
-            <h2 className="text-[19px] font-extrabold">{t.benefits}</h2>
-            <p className={`mt-2 text-[16px] leading-relaxed ${body}`}>{text.benefits}</p>
-            <h3 className="mt-5 text-[16px] font-extrabold">{t.howToWear}</h3>
-            <p className={`mt-1 text-[16px] leading-relaxed ${body}`}>{text.howToWear}</p>
-            <p className={`mt-4 rounded-xl border px-4 py-3 text-[14px] leading-relaxed ${isDark ? "border-amber-900/50 bg-amber-950/30 text-amber-200" : "border-amber-200 bg-amber-50 text-amber-900"}`}>
-              <strong>{t.caution}:</strong> {text.caution}
-            </p>
-            <p className={`mt-4 rounded-xl border px-4 py-3 text-[14px] leading-relaxed ${isDark ? "border-orange-900/50 bg-orange-950/30 text-orange-200" : "border-orange-200 bg-orange-50 text-[#b34700]"}`}>
-              {GEMSTONE_FREE_LINE[cl]}
-            </p>
+        {sections.map((sec, i) => (
+          <section key={sec.heading} aria-label={sec.heading} className={`mt-5 rounded-2xl border p-5 ${card}`}>
+            <h2 className="text-[19px] font-extrabold text-[#9A3412]">{i + 1}. {sec.heading}</h2>
+            <p className={`mt-2 text-[16px] leading-relaxed ${body}`}>{sec.body}</p>
+            {i === 0 && (
+              <p className="mt-3 text-[15px] font-bold text-[#9A3412]">{lb.planet}: {planetName} • {t.primaryStone}: {stoneName}</p>
+            )}
           </section>
-        )}
+        ))}
+        <p className="mt-5 rounded-xl border border-orange-200 bg-orange-50 px-4 py-3 text-[14px] leading-relaxed text-[#b34700]">
+          {GEMSTONE_FREE_LINE[cl]}
+        </p>
 
-        {isFallback && (
-          <p className={`mt-6 rounded-xl border px-4 py-3 text-[14px] leading-relaxed ${isDark ? "border-amber-900/50 bg-amber-950/30 text-amber-200" : "border-amber-200 bg-amber-50 text-amber-900"}`}>
-            {FALLBACK_NOTE[lang]}{" "}
-            <Link href={`/hi/gemstone/${sign.slug}`} className="font-bold text-[#ff6b00] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00]">
-              {t.readHindi}
-            </Link>
-          </p>
-        )}
 
         <section aria-label={t.moreForSign} className="mt-8">
           <h2 className="text-[20px] font-extrabold">{t.moreForSign}</h2>
@@ -192,7 +180,7 @@ export default function GemstoneSignPageContent({
         </section>
 
         <section className="mt-8 grid gap-3 sm:grid-cols-3">
-          <Link href={`/${lang}/matching`} className={`rounded-2xl border-2 border-[#ff6b00] p-5 text-[#ff6b00] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6b00] ${isDark ? "bg-[#151d2c] hover:bg-[#1f2937]" : "bg-white hover:bg-orange-50"}`}>
+          <Link href={`/${lang}/matching`} className={`rounded-2xl border-2 border-[#ff6b00] p-5 text-[#ff6b00] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6b00] bg-white hover:bg-orange-50`}>
             <span className="block text-[16px] font-extrabold">{t.matchingCta}</span>
             <span className="mt-1 block text-[13px] opacity-90">{t.matchingSub}</span>
           </Link>
@@ -200,13 +188,13 @@ export default function GemstoneSignPageContent({
             <span className="block text-[16px] font-extrabold">{t.kundliCta}</span>
             <span className="mt-1 block text-[13px] opacity-90">{t.kundliSub}</span>
           </Link>
-          <Link href={`/${lang}/chat`} className={`rounded-2xl border-2 border-[#ff6b00] p-5 text-[#ff6b00] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6b00] ${isDark ? "bg-[#151d2c] hover:bg-[#1f2937]" : "bg-white hover:bg-orange-50"}`}>
+          <Link href={`/${lang}/chat`} className={`rounded-2xl border-2 border-[#ff6b00] p-5 text-[#ff6b00] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6b00] bg-white hover:bg-orange-50`}>
             <span className="block text-[16px] font-extrabold">{t.chatCta}</span>
             <span className="mt-1 block text-[13px] opacity-90">{t.chatSub}</span>
           </Link>
         </section>
 
-        <p className={`mt-8 rounded-xl px-4 py-3 text-[13px] leading-relaxed ${isDark ? "bg-slate-800/60 text-slate-300" : "bg-slate-100 text-slate-600"}`}>
+        <p className={`mt-8 rounded-xl px-4 py-3 text-[13px] leading-relaxed bg-white text-slate-600 border border-[#FED7AA]`}>
           <strong>{t.disclaimerTitle}:</strong> {t.disclaimer}
         </p>
       </main>
