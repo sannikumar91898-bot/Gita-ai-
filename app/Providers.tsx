@@ -26,9 +26,9 @@ function readSavedLanguage(): Lang | null {
 
 function readSavedTheme(): Theme {
   try {
-    return localStorage.getItem("gita_theme") === "light" ? "light" : "dark";
+    return localStorage.getItem("gita_theme") === "dark" ? "dark" : "light";
   } catch {
-    return "dark";
+    return "light";
   }
 }
 
@@ -100,7 +100,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [localLang, setLocalLang] = useState<Lang>(
     () => langFromPath(pathname) ?? "en",
   );
-  const [theme, setThemeState] = useState<Theme>("dark");
+  const [theme, setThemeState] = useState<Theme>("light");
 
   const mountedRef = useRef(false);
   const languageLoadedRef = useRef(false);
