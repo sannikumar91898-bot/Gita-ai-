@@ -355,6 +355,31 @@ export function neighbourMonths(slug: string): { prev: DatedMonth | null; next: 
   };
 }
 
+/** Internal linking: daily/weekly page se is mahine + agle mahine ke dated
+ *  monthly page ka link (sab 12 rashi). Anchor text search shabd ke saath:
+ *  en "Leo January 2027 Rashifal", hi "जनवरी 2027 सिंह राशिफल",
+ *  hinglish "Singh Rashi January 2027 Rashifal". Range (2026-01..2027-12)
+ *  ke bahar jo mahina nahi hai wo link nahi banta. */
+export function datedMonthlyLinks(
+  signSlug: string,
+  lang: string,
+  now: Date = new Date(),
+): { href: string; label: string }[] {
+  const ist = new Date(now.getTime() + 5.5 * 60 * 60 * 1000);
+  const cur = `${ist.getUTCFullYear()}-${String(ist.getUTCMonth() + 1).padStart(2, "0")}`;
+  const i = MONTHS.findIndex((m) => m.slug === cur);
+  const months = i < 0 ? [] : MONTHS.slice(i, i + 2);
+  return months.map((m) => ({
+    href: `/${lang}/monthly-dated/${m.slug}/${signSlug}`,
+    label:
+      lang === "hi"
+        ? `${m.labelHi} ${SIGN_HINDI_NAMES[signSlug] || signSlug} राशिफल`
+        : lang === "hinglish"
+          ? `${SIGN_ROMAN_NAMES[signSlug] || signSlug} Rashi ${m.labelEn} Rashifal`
+          : `${signDisplayName(signSlug, "en")} ${m.labelEn} Rashifal`,
+  }));
+}
+
 /** Har rashi ka base profile — focus + margdarshan + upay (en + hi).
  *  Dated page ka content is profile ko us mahine ke theme + backdrop se
  *  jodkar banta hai, isliye har mahina-sign ka text alag hota hai. */

@@ -30,6 +30,7 @@ import {
   periodRangeLabel,
   type RashifalPeriod,
 } from "@/lib/rashifal-periods";
+import { datedMonthlyLinks } from "@/lib/monthly-dated";
 
 const UI = {
   en: {
@@ -178,6 +179,11 @@ export default function PeriodSignPageContent({
             {RASHIFAL_PERIODS.filter((p) => p !== period).map((p) => (
               <Link key={p} href={`/${lang}/${p}/${sign.slug}`} className={`rounded-full border px-4 py-2 text-[14px] font-bold transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
                 {PERIOD_SHORT[p][cl]}
+              </Link>
+            ))}
+            {datedMonthlyLinks(sign.slug, lang).map((l) => (
+              <Link key={l.href} href={l.href} className={`rounded-full border px-4 py-2 text-[14px] font-bold transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
+                {l.label}
               </Link>
             ))}
           </div>

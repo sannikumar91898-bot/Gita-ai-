@@ -16,6 +16,7 @@ import {
   monthlyDatedMetaTitle,
   monthLabelFor,
   neighbourMonths,
+  datedMonthlyLinks,
 } from "./monthly-dated";
 // ZODIAC_SIGNS (lib/seo-index-data.ts) — test me slug list local hai, taaki
 // standalone tsc compile (@/ alias ke bina) chale.
@@ -207,4 +208,21 @@ test("content refresh: title me Free Rashifal, pehle paragraph me search shabd",
     assert.ok(!intro.includes("₹"), "intro me keemat");
     for (const bad of BANNED) assert.ok(!intro.toLowerCase().includes(bad.toLowerCase()), `intro banned ${bad}`);
   }
+});
+
+test("datedMonthlyLinks: Dec 2026 me Dec+Jan link, sab rashi, anchor search shabd", () => {
+  const now = new Date("2026-12-29T10:00:00Z");
+  for (const slug of ZODIAC_SLUGS) {
+    const links = datedMonthlyLinks(slug, "hinglish", now);
+    assert.deepEqual(links.map((l) => l.href), [
+      `/hinglish/monthly-dated/2026-12/${slug}`,
+      `/hinglish/monthly-dated/2027-01/${slug}`,
+    ]);
+  }
+  assert.equal(datedMonthlyLinks("leo", "en", now)[1].label, "Leo January 2027 Rashifal");
+  assert.equal(datedMonthlyLinks("leo", "hi", now)[1].label, "जनवरी 2027 सिंह राशिफल");
+  assert.equal(datedMonthlyLinks("leo", "hinglish", now)[1].label, "Singh Rashi January 2027 Rashifal");
+  // Range ke aakhir me sirf ek, bahar koi nahi
+  assert.equal(datedMonthlyLinks("leo", "en", new Date("2027-12-15T10:00:00Z")).length, 1);
+  assert.equal(datedMonthlyLinks("leo", "en", new Date("2028-01-15T10:00:00Z")).length, 0);
 });
