@@ -1612,6 +1612,24 @@ ASTROLOGERS.forEach((a) => {
     },
   });
 
+  // Makar Sankranti 2027 festival page — hi/hinglish/en = 3 URL.
+  for (const locale of ["hi", "hinglish", "en"] as const) {
+    sitemapEntries.push({
+      url: `${baseUrl}/${locale}/makar-sankranti-2027`,
+      lastModified: new Date("2026-12-29"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+      alternates: {
+        languages: {
+          hi: `${baseUrl}/hi/makar-sankranti-2027`,
+          "hi-Latn": `${baseUrl}/hinglish/makar-sankranti-2027`,
+          en: `${baseUrl}/en/makar-sankranti-2027`,
+          "x-default": `${baseUrl}/en/makar-sankranti-2027`,
+        },
+      },
+    });
+  }
+
   return sitemapEntries;
 }
 
