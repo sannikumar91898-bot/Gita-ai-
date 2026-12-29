@@ -133,11 +133,27 @@ export default function BlogArticlePage({
     })),
   };
 
+  // Naam Rashi (2026-12-29): sirf is page par Panchang jaisi shubh theme —
+  // cream background, safed card, kesariya/maroon heading. Baaki blog
+  // page bilkul pehle jaise rahenge.
+  const isNaamRashi = post.slug === "naam-rashi";
   return (
-    <main className="mx-auto max-w-3xl px-5 py-10 text-[17px] leading-8 sm:text-lg sm:leading-9 [&_h1]:mb-3 [&_h1]:text-3xl [&_h1]:font-bold [&_h1]:leading-snug sm:[&_h1]:text-4xl [&_h2]:mb-3 [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:leading-snug [&_h3]:mb-2 [&_h3]:mt-6 [&_h3]:text-xl [&_h3]:font-semibold [&_p]:mb-5 [&_li]:mb-2 [&_ul]:mb-5 [&_ul]:list-disc [&_ul]:pl-6 [&_a]:font-semibold [&_a]:text-amber-300 [&_a]:underline [&_table]:mb-6 [&_table]:w-full [&_td]:p-2 [&_th]:p-2">
+    <main
+      className={
+        isNaamRashi
+          ? "bg-[#FFFBF5] px-4 py-8 text-[17px] leading-8 text-[#1F2937] sm:px-5 sm:py-10 sm:text-lg sm:leading-9 [&_h1]:mb-3 [&_h1]:text-3xl [&_h1]:font-bold [&_h1]:leading-snug [&_h1]:text-[#9A3412] sm:[&_h1]:text-4xl [&_h2]:mb-3 [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:leading-snug [&_h2]:text-[#9A3412] [&_h3]:mb-2 [&_h3]:mt-6 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-[#7F1D1D] [&_p]:mb-5 [&_li]:mb-2 [&_ul]:mb-5 [&_ul]:list-disc [&_ul]:pl-6 [&_a]:font-semibold [&_a]:text-[#9A3412] [&_a]:underline [&_table]:mb-6 [&_table]:w-full [&_td]:p-2 [&_th]:p-2"
+          : "mx-auto max-w-3xl px-5 py-10 text-[17px] leading-8 sm:text-lg sm:leading-9 [&_h1]:mb-3 [&_h1]:text-3xl [&_h1]:font-bold [&_h1]:leading-snug sm:[&_h1]:text-4xl [&_h2]:mb-3 [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:leading-snug [&_h3]:mb-2 [&_h3]:mt-6 [&_h3]:text-xl [&_h3]:font-semibold [&_p]:mb-5 [&_li]:mb-2 [&_ul]:mb-5 [&_ul]:list-disc [&_ul]:pl-6 [&_a]:font-semibold [&_a]:text-amber-300 [&_a]:underline [&_table]:mb-6 [&_table]:w-full [&_td]:p-2 [&_th]:p-2"
+      }
+    >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <article>
+      <article
+        className={
+          isNaamRashi
+            ? "mx-auto max-w-3xl rounded-3xl border border-[#FED7AA] bg-white px-5 py-8 shadow-sm sm:px-8"
+            : undefined
+        }
+      >
         <h1>
           {post.slug === "naam-rashi"
             ? isHi
