@@ -35,8 +35,8 @@ const BANNED = [
   "will die", "मर जाओ", "मौत",
 ];
 
-test("78/78 pairs ka content hai (en + hi, khaali nahi) aur score 1–5 me hai", () => {
-  assert.equal(PAIR_SLUGS.length, 78, "78 pair slugs nahi");
+test("144/144 ordered pairs ka content hai (en + hi, khaali nahi) aur score 1–5 me hai", () => {
+  assert.equal(PAIR_SLUGS.length, 144, "144 pair slugs nahi");
   assert.equal(Object.keys(PAIR_CONTENT).length, 78, "78 pair content nahi");
   for (const slug of PAIR_SLUGS) {
     const c = getPairContent(slug);
@@ -52,8 +52,8 @@ test("78/78 pairs ka content hai (en + hi, khaali nahi) aur score 1–5 me hai",
   }
 });
 
-test("pair slugs: 66 cross-sign + 12 same-sign, koi duplicate/ulta pair nahi", () => {
-  assert.equal(new Set(PAIR_SLUGS).size, 78, "duplicate slug");
+test("pair slugs: 144 ordered (132 cross + 12 same), ulta kram valid", () => {
+  assert.equal(new Set(PAIR_SLUGS).size, 144, "duplicate slug");
   let cross = 0;
   let same = 0;
   for (const slug of PAIR_SLUGS) {
@@ -61,26 +61,22 @@ test("pair slugs: 66 cross-sign + 12 same-sign, koi duplicate/ulta pair nahi", (
     assert.ok(parts, `${slug}: pairSignSlugs ne reject kiya`);
     const [a, b] = parts!;
     assert.ok(ZODIAC_SLUGS.includes(a) && ZODIAC_SLUGS.includes(b), `${slug}: galat sign`);
-    assert.ok(
-      ZODIAC_SLUGS.indexOf(a) <= ZODIAC_SLUGS.indexOf(b),
-      `${slug}: order galat (ulta pair)`,
-    );
     if (a === b) same++;
     else cross++;
   }
-  assert.equal(cross, 66, "cross-sign pairs 66 nahi");
+  assert.equal(cross, 132, "cross-sign pairs 132 nahi");
   assert.equal(same, 12, "same-sign pairs 12 nahi");
-  // Ulte pair reject hone chahiye.
-  assert.equal(pairSignSlugs("taurus-aries"), undefined, "ulta pair accept hua");
-  assert.equal(pairSignSlugs("pisces-aries"), undefined, "ulta pair accept hua");
+  // Ulta kram valid hai (var-kanya disha alag page).
+  assert.deepEqual(pairSignSlugs("taurus-aries"), ["taurus", "aries"]);
+  assert.deepEqual(pairSignSlugs("pisces-aries"), ["pisces", "aries"]);
   assert.equal(pairSignSlugs("aries-unknown"), undefined, "galat sign accept hua");
   assert.equal(pairSignSlugs("aries"), undefined, "adhura slug accept hua");
-  assert.equal(getPairContent("taurus-aries"), undefined, "ulte pair ka content mila");
+  assert.ok(getPairContent("taurus-aries"), "ulte pair ka content nahi mila");
 });
 
-test("78/78 strengths, watchOut aur guidance alag hain — en + hi", () => {
+test("78 unordered strengths alag hain — en + hi", () => {
   for (const lang of ["en", "hi"] as const) {
-    const rows = PAIR_SLUGS.map((s) => getPairContent(s)![lang]);
+    const rows = Object.values(PAIR_CONTENT).map((c) => c[lang]);
     assert.equal(new Set(rows.map((r) => r.strengths)).size, 78, `${lang}: strengths duplicate`);
     assert.equal(new Set(rows.map((r) => r.watchOut)).size, 78, `${lang}: watchOut duplicate`);
     assert.equal(new Set(rows.map((r) => r.guidance)).size, 78, `${lang}: guidance duplicate`);
@@ -116,9 +112,9 @@ test("meta title/description har pair ke liye alag hain (en + hi)", () => {
       return { a: { slug: a, hindiName: HINDI_NAMES[a] }, b: { slug: b, hindiName: HINDI_NAMES[b] } };
     });
     const titles = pairs.map((p) => pairMetaTitle(p, lang));
-    assert.equal(new Set(titles).size, 78, `${lang}: title duplicate`);
+    assert.equal(new Set(titles).size, 144, `${lang}: title duplicate`);
     const descs = PAIR_SLUGS.map((s) => pairMetaDescription(s, lang));
-    assert.equal(new Set(descs).size, 78, `${lang}: description duplicate`);
+    assert.equal(new Set(descs).size, 144, `${lang}: description duplicate`);
     for (const d of descs) {
       assert.ok(d.length > 40, `${lang}: description khaali`);
       assert.ok(!d.includes("₹"), `${lang}: description me ₹`);

@@ -8,18 +8,15 @@
 "use client";
 
 import Link from "next/link";
-import { useApp } from "@/app/Providers";
 import SiteHeader from "@/components/SiteHeader";
 import SiteBottomNav from "@/components/SiteBottomNav";
 import {
   contentLangFor,
-  isFullContentLocale,
   signNameFor,
   planetKeyFor,
   ELEMENT_NAMES,
   PLANET_NAMES,
   FACT_LABELS,
-  FALLBACK_NOTE,
   type ZodiacSign,
 } from "@/lib/seo-index-data";
 import {
@@ -28,7 +25,9 @@ import {
   getPairContent,
   neighbourPairs,
   pairSignSlugs,
+  reversePairSlug,
 } from "@/lib/matching-pairs";
+import { pairSection } from "@/lib/matching-pair-sections";
 
 const UI = {
   en: {
@@ -86,14 +85,12 @@ export default function MatchingPairPageContent({
   pair: { a: ZodiacSign; b: ZodiacSign };
   slug: string;
 }) {
-  const { theme } = useApp();
-  const isDark = theme === "dark";
+  const isDark = false; // cream-kesariya theme (SANNI 29 Dec)
   const cl = contentLangFor(lang);
   const t = UI[cl];
   const nameA = signNameFor(pair.a.slug, lang);
   const nameB = signNameFor(pair.b.slug, lang);
   const labels = FACT_LABELS[lang] || FACT_LABELS.en;
-  const isFallback = !isFullContentLocale(lang);
   const { prev, next } = neighbourPairs(slug);
   const prevSlugs = pairSignSlugs(prev);
   const nextSlugs = pairSignSlugs(next);
@@ -101,6 +98,9 @@ export default function MatchingPairPageContent({
   const text = content?.[cl];
   const factsA = signFacts(pair.a, lang);
   const factsB = signFacts(pair.b, lang);
+  const sec = pairSection(lang, nameA, nameB);
+  const reverse = reversePairSlug(slug);
+  const showSpecific = lang === "en" || lang === "hi";
 
   const card = isDark
     ? "border-slate-800 bg-[#151d2c]"
@@ -112,12 +112,12 @@ export default function MatchingPairPageContent({
     slugs ? `${signNameFor(slugs[0], lang)} + ${signNameFor(slugs[1], lang)}` : "";
 
   return (
-    <div className={`min-h-screen w-full pb-36 font-sans ${isDark ? "bg-[#070b14] text-slate-100" : "bg-[#FEF8EF] text-slate-900"}`}>
+    <div className={`min-h-screen w-full pb-36 font-sans ${isDark ? "bg-[#070b14] text-slate-100" : "bg-[#FFFBF5] text-slate-900"}`}>
       <SiteHeader />
       <main className="mx-auto w-full max-w-3xl px-4 pt-6">
         <nav aria-label="Breadcrumb" className={`text-[13px] ${muted}`}>
           <Link href={`/${lang}/matching-pairs`} className="hover:text-[#ff6b00] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00]">
-            {t.allPairs}
+            {sec.allPairs}
           </Link>
           <span aria-hidden="true"> / </span>
           <span aria-current="page">
@@ -125,17 +125,18 @@ export default function MatchingPairPageContent({
           </span>
         </nav>
 
-        <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight">
+        <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight text-[#9A3412]">
           {nameA} + {nameB}
         </h1>
 
+        <p className="mt-3 text-[16px] leading-relaxed text-[#1F2937]">{sec.pairIntro}</p>
         {text && (
           <p className="mt-3">
-            <span className={`text-[14px] font-semibold ${muted}`}>{t.compatibilityScore}: </span>
+            <span className={`text-[14px] font-semibold ${muted}`}>{sec.score}: </span>
             <span className="text-[22px] font-extrabold text-[#ff6b00]">
               {text.score} / 5
             </span>
-            <span className={`text-[14px] ${muted}`}> {t.outOf}</span>
+            <span className={`text-[14px] ${muted}`}> {sec.outOf}</span>
           </p>
         )}
 
@@ -162,7 +163,7 @@ export default function MatchingPairPageContent({
           ))}
         </section>
 
-        {text && (
+        {text && showSpecific && (
           <section aria-label={`${nameA} + ${nameB}`} className={`mt-6 rounded-2xl border p-5 ${card}`}>
             <h2 className="text-[19px] font-extrabold">{t.strengths}</h2>
             <p className={`mt-2 text-[16px] leading-relaxed ${body}`}>{text.strengths}</p>
@@ -176,14 +177,35 @@ export default function MatchingPairPageContent({
           </section>
         )}
 
-        {isFallback && (
-          <p className={`mt-6 rounded-xl border px-4 py-3 text-[14px] leading-relaxed ${isDark ? "border-amber-900/50 bg-amber-950/30 text-amber-200" : "border-amber-200 bg-amber-50 text-amber-900"}`}>
-            {FALLBACK_NOTE[lang]}{" "}
-            <Link href={`/hi/matching/${slug}`} className="font-bold text-[#ff6b00] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00]">
-              {t.readHindi}
-            </Link>
-          </p>
-        )}
+
+
+        <section className="mt-6 rounded-2xl border border-[#FED7AA] bg-white p-5 shadow-sm">
+          <h2 className="text-[20px] font-extrabold text-[#9A3412]">{sec.ashtakootTitle}</h2>
+          <p className="mt-2 text-[16px] leading-relaxed text-[#1F2937]">{sec.ashtakootIntro}</p>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full text-left text-[15px]">
+              <thead><tr className="bg-[#9A3412] text-white"><th className="px-3 py-2">{sec.koot}</th><th className="px-3 py-2">{sec.points}</th><th className="px-3 py-2">{sec.meaning}</th></tr></thead>
+              <tbody>{sec.rows.map(([name, pts, mean], i) => (
+                <tr key={name} className={i % 2 ? "bg-[#FFFBF5]" : "bg-white"}><td className="px-3 py-2 font-bold text-[#9A3412]">{name}</td><td className="px-3 py-2">{pts}</td><td className="px-3 py-2 text-[#1F2937]">{mean}</td></tr>
+              ))}</tbody>
+            </table>
+          </div>
+          <h3 className="mt-5 text-[17px] font-extrabold text-[#9A3412]">{sec.directionTitle}</h3>
+          <p className="mt-1 text-[16px] leading-relaxed text-[#1F2937]">{sec.direction}</p>
+          {reverse && reverse !== slug && (
+            <Link href={`/${lang}/matching/${reverse}`} className="mt-3 inline-flex min-h-[44px] items-center rounded-full border border-[#FED7AA] bg-[#FFFBF5] px-4 py-2 font-bold text-[#EA580C]">{sec.reverseLink}: {nameB} + {nameA}</Link>
+          )}
+          <h3 className="mt-5 text-[17px] font-extrabold text-[#9A3412]">{sec.manglikTitle}</h3>
+          <p className="mt-1 text-[16px] leading-relaxed text-[#1F2937]">{sec.manglik}</p>
+          <p className="mt-4 rounded-xl border border-[#FED7AA] bg-[#FFFBF5] px-4 py-3 text-[15px] font-semibold text-[#9A3412]">{sec.freeLine}</p>
+        </section>
+
+        <section className="mt-6 rounded-2xl border border-[#FED7AA] bg-white p-5 shadow-sm">
+          <h2 className="text-[20px] font-extrabold text-[#9A3412]">{sec.faqTitle}</h2>
+          {sec.faq.map(([q, a]) => (
+            <div key={q} className="mt-4"><h3 className="text-[16px] font-extrabold text-[#1F2937]">{q}</h3><p className="mt-1 text-[16px] leading-relaxed text-[#1F2937]">{a}</p></div>
+          ))}
+        </section>
 
         <section aria-label={t.moreMatching} className="mt-8 flex items-center justify-between gap-2">
           <Link href={`/${lang}/matching/${prev}`} className={`flex-1 rounded-2xl border p-4 transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
@@ -198,15 +220,15 @@ export default function MatchingPairPageContent({
 
         <section className="mt-8 grid gap-3 sm:grid-cols-3">
           <Link href={`/${lang}/matching`} className={`rounded-2xl border-2 border-[#ff6b00] p-5 text-[#ff6b00] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6b00] ${isDark ? "bg-[#151d2c] hover:bg-[#1f2937]" : "bg-white hover:bg-orange-50"}`}>
-            <span className="block text-[16px] font-extrabold">{t.matchingCta}</span>
+            <span className="block text-[16px] font-extrabold">{sec.matchingCta}</span>
             <span className="mt-1 block text-[13px] opacity-90">{t.matchingSub}</span>
           </Link>
           <Link href={`/${lang}/kundli`} className="rounded-2xl bg-gradient-to-r from-[#ff6b00] to-[#ff8a00] p-5 text-white shadow-md transition-transform active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6b00]">
-            <span className="block text-[16px] font-extrabold">{t.kundliCta}</span>
+            <span className="block text-[16px] font-extrabold">{sec.kundliCta}</span>
             <span className="mt-1 block text-[13px] opacity-90">{t.kundliSub}</span>
           </Link>
           <Link href={`/${lang}/chat/kriti`} className={`rounded-2xl border-2 border-[#ff6b00] p-5 text-[#ff6b00] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6b00] ${isDark ? "bg-[#151d2c] hover:bg-[#1f2937]" : "bg-white hover:bg-orange-50"}`}>
-            <span className="block text-[16px] font-extrabold">{t.chatCta}</span>
+            <span className="block text-[16px] font-extrabold">{sec.chatCta}</span>
             <span className="mt-1 block text-[13px] opacity-90">{t.chatSub}</span>
           </Link>
         </section>
@@ -221,7 +243,7 @@ export default function MatchingPairPageContent({
         )}
 
         <p className={`mt-8 rounded-xl px-4 py-3 text-[13px] leading-relaxed ${isDark ? "bg-slate-800/60 text-slate-300" : "bg-slate-100 text-slate-600"}`}>
-          <strong>{t.disclaimerTitle}:</strong> {PAIR_DISCLAIMER[cl]}
+          <strong>{sec.disclaimerTitle}:</strong> {sec.disclaimer}
         </p>
       </main>
       <SiteBottomNav />
