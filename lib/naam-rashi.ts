@@ -48,3 +48,23 @@ export function findNaamRashi(name: string): NaamRashiRow | null {
   ).sort((a, b) => b.len - a.len);
   return matches.length > 0 ? matches[0].row : null;
 }
+
+export type NaamRashiLetterMatch = {
+  row: NaamRashiRow;
+  /** Us akshar se shuru hone wale Roman naam-akshar. */
+  syllables: string[];
+};
+
+/**
+ * A-Z quick filter: ek Roman akshar (A-Z) se shuru hone wale
+ * naam-akshar aur unki rashi. Ek akshar kai rashi me aa sakta hai
+ * (jaise K -> Ka/Ki Mithun, Kha Makar), isliye sab match milte hain.
+ */
+export function naamRashiByFirstLetter(letter: string): NaamRashiLetterMatch[] {
+  const l = letter.trim().toLowerCase().charAt(0);
+  if (!l || !/^[a-z]$/.test(l)) return [];
+  return NAAM_RASHI_ROWS.map((row) => ({
+    row,
+    syllables: row.syllables.filter((s) => s.startsWith(l)),
+  })).filter((m) => m.syllables.length > 0);
+}
