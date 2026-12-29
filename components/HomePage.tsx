@@ -393,6 +393,7 @@ export default function HomePage({ lang: langProp }: { lang?: string } = {}) {
           </div>
           <p className={`mt-3 text-[11px] font-medium leading-relaxed ${isDark ? "text-slate-500" : "text-slate-400"}`}>
             © {new Date().getFullYear()} GitaTalk (gitatalk.in). All rights reserved.<br />
+            Founded and operated by Sanni Thakur, Vaishali district, Bihar, India.<br />
             Astrology is for guidance purposes only. Not a substitute for professional advice.
           </p>
         </footer>

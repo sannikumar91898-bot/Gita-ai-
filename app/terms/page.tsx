@@ -190,7 +190,8 @@ export default function TermsPage() {
 
         {/* Footer Note */}
         <p className={`text-center text-[11px] font-medium ${isDark ? "text-slate-500" : "text-gray-500"}`}>
-          © {new Date().getFullYear()} GitaTalk (gitatalk.in). All Rights Reserved.
+          © {new Date().getFullYear()} GitaTalk (gitatalk.in). All Rights Reserved.<br />
+          GitaTalk is founded and operated by Sanni Thakur, Vaishali district, Bihar, India.
         </p>
 
       </div>
