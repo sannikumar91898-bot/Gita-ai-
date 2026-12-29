@@ -6,6 +6,7 @@ import { WEEKS } from '@/lib/weekly-dated';
 import { MONTHS } from '@/lib/monthly-dated';
 import { PAIR_SLUGS } from '@/lib/matching-pairs';
 import { DAYS } from '@/lib/daily-dated';
+import { PANCHANG_CITIES } from '@/lib/panchang-cities';
 
 /** Saari entries ek jagah banata hai — neeche chunked default export isko slice karta hai. */
 function buildSitemapEntries(): MetadataRoute.Sitemap {
@@ -22,7 +23,7 @@ function buildSitemapEntries(): MetadataRoute.Sitemap {
   // दिखाते हैं; बाकी पेजों की तारीख fixed रहती है, वरना Google को लगता है
   // हर पेज रोज़ बदला है और वह lastModified पर भरोसा छोड़ देता है।
   const fixedDate = new Date('2026-12-03');
-  const isDailyPage = (path: string) => path === '' || path === '/daily' || path === '/panchang';
+  const isDailyPage = (path: string) => path === '' || path === '/daily' || path.startsWith('/panchang');
 
   // About Us (PR #85, SANNI FINAL 2026-12-05): sirf 9 real languages —
   // en, hi, te, ta, kn, bn, mr, gu, ml. Hinglish koi language nahi hai,
@@ -56,6 +57,8 @@ function buildSitemapEntries(): MetadataRoute.Sitemap {
     { path: '/palmistry', changeFreq: 'monthly', priority: 0.8 },
     { path: '/face-reading', changeFreq: 'monthly', priority: 0.8 },
     { path: '/panchang', changeFreq: 'daily', priority: 0.8 },
+    // City Panchang: 50 sheher, sirf hi/hinglish (search yahi bhasha me aati hai)
+    ...PANCHANG_CITIES.map((c) => ({ path: `/panchang/${c.slug}`, changeFreq: 'daily' as const, priority: 0.7, locales: ['hi', 'hinglish'] })),
   ];
 
   // SEO: ये पेज पहले sitemap में थे ही नहीं (या सिर्फ bare URL थे)।
