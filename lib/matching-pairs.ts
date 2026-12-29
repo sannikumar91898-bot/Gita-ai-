@@ -1,7 +1,10 @@
 // lib/matching-pairs.ts — Kundli Matching sign-pair pages (sitemap 992 → ~1500,
 // phir 15,000 target ke hisse ke roop me 10 locales tak expand).
-// 12 rashiyon ke unordered pairs: 66 cross-sign (i<j) + 12 same-sign (i=j)
-// = 78 pair slugs, har ek en + hi me poora content, baaki 8 locale me
+// 12x12 = 144 ordered pairs: pehli rashi var (ladka), dusri kanya (ladki)
+// — Guna Milan me kram ka matlab hota hai, isliye Mesh-Kanya aur
+// Kanya-Mesh alag page hain. Asli vishesh content 78 unordered jodiyon ka
+// hai (en + hi); ulta kram wahi content disha wale section ke saath dikhata
+// hai (lib/matching-pair-sections.ts, sab 10 bhasha).
 // naam + facts usi bhasha me aur guidance English fallback (daily /
 // rashifal-periods wala pattern). Tone: calm/hopeful — koi darr, dosh panic,
 // guarantee, exact-date promise ya fixed price nahi. Ek hi clean FREE line.
@@ -45,11 +48,11 @@ export const PAIR_SIGN_ORDER = [
   "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces",
 ] as const;
 
-/** 78 pair slugs: unordered pairs i<=j (66 cross-sign + 12 same-sign). */
+/** 144 pair slugs: ordered pairs 12x12 (var rashi pehle, kanya rashi baad me). */
 function buildPairSlugs(): string[] {
   const out: string[] = [];
   for (let i = 0; i < PAIR_SIGN_ORDER.length; i++) {
-    for (let j = i; j < PAIR_SIGN_ORDER.length; j++) {
+    for (let j = 0; j < PAIR_SIGN_ORDER.length; j++) {
       out.push(`${PAIR_SIGN_ORDER[i]}-${PAIR_SIGN_ORDER[j]}`);
     }
   }
@@ -58,14 +61,14 @@ function buildPairSlugs(): string[] {
 
 export const PAIR_SLUGS: string[] = buildPairSlugs();
 
-/** Pair slug ko uske do sign slugs me tode — galat / ulta slug ho to undefined. */
+/** Pair slug ko uske do sign slugs me tode — galat slug ho to undefined. Ulta kram valid hai (144). */
 export function pairSignSlugs(slug: string): [string, string] | undefined {
   const parts = slug.split("-");
   if (parts.length !== 2) return undefined;
   const [a, b] = parts;
   const ia = PAIR_SIGN_ORDER.indexOf(a as (typeof PAIR_SIGN_ORDER)[number]);
   const ib = PAIR_SIGN_ORDER.indexOf(b as (typeof PAIR_SIGN_ORDER)[number]);
-  if (ia === -1 || ib === -1 || ia > ib) return undefined;
+  if (ia === -1 || ib === -1) return undefined;
   if (slug !== `${a}-${b}`) return undefined;
   return [a, b];
 }
@@ -87,7 +90,7 @@ export const MATCHING_PAIRS_INDEX_META: Record<"en" | "hi", { title: string; des
   en: {
     title: "Kundli Matching by Sign | Free Sun-Sign Compatibility – GitaTalk",
     description:
-      "Free sun-sign compatibility for all 78 sign pairs — strengths, watch-outs and calm guidance. General guidance; for real Guna Milan, your full kundli matters.",
+      "Free sun-sign compatibility for all 144 sign pairs (12 x 12) — strengths, watch-outs and calm guidance. General guidance; for real Guna Milan, your full kundli matters.",
   },
   hi: {
     title: "राशि से कुंडली मिलान | फ्री सूर्य-राशि मिलान – GitaTalk",
@@ -1661,7 +1664,16 @@ export const PAIR_CONTENT: Record<string, PairContentLang> = {
 
 /** Is pair ka content (en/hi) — nahi mila to undefined. */
 export function getPairContent(slug: string): PairContentLang | undefined {
-  return PAIR_CONTENT[slug];
+  if (PAIR_CONTENT[slug]) return PAIR_CONTENT[slug];
+  const parts = pairSignSlugs(slug);
+  if (!parts) return undefined;
+  return PAIR_CONTENT[`${parts[1]}-${parts[0]}`];
+}
+
+/** Ulta kram wala slug (var-kanya badal kar) — internal link ke liye. */
+export function reversePairSlug(slug: string): string | undefined {
+  const parts = pairSignSlugs(slug);
+  return parts ? `${parts[1]}-${parts[0]}` : undefined;
 }
 
 /** Padosi pairs — prev/next links ke liye (circular, PAIR_SLUGS order me). */

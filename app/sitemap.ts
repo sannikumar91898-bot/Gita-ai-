@@ -1385,10 +1385,10 @@ function buildSitemapEntries(): MetadataRoute.Sitemap {
     });
   });
 
-  // 2g. Kundli Matching sign-pair pages — 78 pairs (66 cross-sign + 12
-  // same-sign) x 10 locales = 780 URLs + index 10 URLs. Content
-  // lib/matching-pairs.ts me hai (en + hi poora; baaki 8 locale me fallback
-  // pattern). Score element-compatibility se derive hota hai. Existing
+  // 2g. Kundli Matching sign-pair pages — 144 ordered pairs (12x12,
+  // var pehle kanya baad me) x 10 locales = 1,440 URLs + index 10 URLs.
+  // Content lib/matching-pairs.ts + lib/matching-pair-sections.ts
+  // (Ashtakoot/kram/Manglik/FAQ sab 10 bhasha). Existing
   // /{lang}/matching tool page ko chheda nahi.
   PAIR_SLUGS.forEach((pair) => {
     locales.forEach((locale) => {

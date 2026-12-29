@@ -4,7 +4,6 @@
 "use client";
 
 import Link from "next/link";
-import { useApp } from "@/app/Providers";
 import SiteHeader from "@/components/SiteHeader";
 import SiteBottomNav from "@/components/SiteBottomNav";
 import {
@@ -48,8 +47,7 @@ export default function MatchingPairIndex({
 }: {
   lang: string;
 }) {
-  const { theme } = useApp();
-  const isDark = theme === "dark";
+  const isDark = false; // cream-kesariya theme
   const cl = contentLangFor(lang);
   const t = UI[cl];
   const meta = MATCHING_PAIRS_INDEX_META[cl];
@@ -61,10 +59,10 @@ export default function MatchingPairIndex({
   const body = isDark ? "text-slate-200" : "text-slate-700";
 
   return (
-    <div className={`min-h-screen w-full pb-36 font-sans ${isDark ? "bg-[#070b14] text-slate-100" : "bg-[#FEF8EF] text-slate-900"}`}>
+    <div className={`min-h-screen w-full pb-36 font-sans ${isDark ? "bg-[#070b14] text-slate-100" : "bg-[#FFFBF5] text-slate-900"}`}>
       <SiteHeader />
       <main className="mx-auto w-full max-w-3xl px-4 pt-6">
-        <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight">
+        <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight text-[#9A3412]">
           {meta.title.replace(" – GitaTalk", "")}
         </h1>
         <p className={`mt-2 text-[16px] leading-relaxed ${body}`}>
