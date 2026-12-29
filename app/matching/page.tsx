@@ -12,6 +12,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useApp } from "../Providers";
 import { matchingPdfCredit } from "@/lib/matching-copy";
+import ShareResultCard from "@/components/ShareResultCard";
 
 // ============================================================
 // 1. CITIES DATA FOR SEARCH
@@ -1064,6 +1065,12 @@ export default function MatchingPage() {
                 <RefreshCw size={16} /> {t("reset")}
               </button>
             </div>
+
+            <ShareResultCard
+              title={t("title")}
+              highlight={`${boyName || t("boyPrefix")} ❤️ ${girlName || t("girlPrefix")} — ${score}/36 (${meta.label})`}
+              lang={language}
+            />
 
             <p className="text-center text-xs text-gray-500 mt-6">{t("disclaimer")}</p>
 

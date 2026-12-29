@@ -12,6 +12,7 @@ import { useApp } from "../Providers";
 import SiteHeader from "../../components/SiteHeader";
 import SiteBottomNav from "../../components/SiteBottomNav";
 import ReviewPrompt from "../../components/ReviewPrompt";
+import ShareResultCard from "../../components/ShareResultCard";
 import LanguageChooser from "../../components/LanguageChooser";
 import {
   buildChatSummary,
@@ -807,6 +808,17 @@ export default function PalmistryPage() {
                       <span>{getUIText(lang, "chatNow")}</span>
                     </button>
                   </div>
+                  <ShareResultCard
+                    title={getUIText(lang, "title")}
+                    highlight={
+                      palmData.scores
+                        ? Object.entries(palmData.scores)
+                            .map(([k, v]) => `${k}: ${v}`)
+                            .join(" • ")
+                        : getUIText(lang, "title")
+                    }
+                    lang={lang}
+                  />
                   {/* Review prompt (2026-12-05): halka link, result ke neeche — koi popup nahi. */}
                   <ReviewPrompt tool="palmistry" lang={lang} />
                 </div>
