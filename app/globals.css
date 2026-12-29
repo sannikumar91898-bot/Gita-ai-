@@ -562,3 +562,68 @@ html[data-theme="light"] ::selection {
 html[data-theme="light"] ::-webkit-scrollbar-thumb {
   background: rgba(234, 88, 12, 0.35);
 }
+
+/* Cream me bache hue kaale hisse (2026-12-29 audit):
+   kuch component bina isDark check ke dark class lagate the
+   (popup, sidebar, modal) — cream me wo safed card banenge.
+   Modal ke peeche wali halki kaali parat (bg-black/60 jaisi)
+   jaan-bujh kar nahi chhui, wo parat hi hai, page nahi. */
+html[data-theme="light"] .bg-slate-950,
+html[data-theme="light"] .bg-slate-900,
+html[data-theme="light"] .bg-slate-800,
+html[data-theme="light"] .bg-slate-700,
+html[data-theme="light"] .bg-gray-950,
+html[data-theme="light"] .bg-gray-900,
+html[data-theme="light"] .bg-gray-800,
+html[data-theme="light"] .bg-zinc-950,
+html[data-theme="light"] .bg-zinc-900,
+html[data-theme="light"] .bg-zinc-800,
+html[data-theme="light"] .bg-neutral-900,
+html[data-theme="light"] .bg-neutral-800,
+html[data-theme="light"] .bg-black,
+html[data-theme="light"] .bg-slate-950\/20,
+html[data-theme="light"] .bg-slate-900\/50,
+html[data-theme="light"] .bg-slate-900\/70,
+html[data-theme="light"] .bg-slate-900\/90,
+html[data-theme="light"] .bg-night-700,
+html[data-theme="light"] .bg-night-600 {
+  background-color: #ffffff;
+}
+
+html[data-theme="light"] .from-slate-950,
+html[data-theme="light"] .from-slate-900,
+html[data-theme="light"] .from-black,
+html[data-theme="light"] .from-night-950,
+html[data-theme="light"] .from-night-900 {
+  background-image: none;
+  background-color: #ffffff;
+}
+
+html[data-theme="light"] .border-slate-900,
+html[data-theme="light"] .border-slate-800,
+html[data-theme="light"] .border-slate-700,
+html[data-theme="light"] .border-slate-600,
+html[data-theme="light"] .border-gray-800,
+html[data-theme="light"] .border-gray-700,
+html[data-theme="light"] .border-slate-800\/50,
+html[data-theme="light"] .border-white\/5 {
+  border-color: #fed7aa;
+}
+
+html[data-theme="light"] .text-slate-500 {
+  color: #57534e;
+}
+
+html[data-theme="light"] .hover\:bg-slate-900:hover,
+html[data-theme="light"] .hover\:bg-slate-800:hover,
+html[data-theme="light"] .hover\:bg-white\/5:hover,
+html[data-theme="light"] .hover\:bg-white\/10:hover {
+  background-color: #fff7ed;
+}
+
+/* Kesariya button par safed text hi rahe */
+html[data-theme="light"] .bg-orange-500.text-white,
+html[data-theme="light"] .bg-orange-600.text-white,
+html[data-theme="light"] .bg-\[\#ff6b00\].text-white {
+  color: #ffffff;
+}

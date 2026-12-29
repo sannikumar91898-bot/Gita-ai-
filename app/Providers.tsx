@@ -24,9 +24,15 @@ function readSavedLanguage(): Lang | null {
   }
 }
 
+// Cream theme (2026-12-29, SANNI order): purani "gita_theme" me saved
+// "dark" ab nahi padhenge — warna cream order ke baad bhi weekly jaise
+// page kaale dikhte rahe. Nayi key sirf tab dark degi jab user cream
+// ke baad khud Dark button dabaye; tab tak har page cream-kesariya.
+const THEME_KEY = "gita_theme_cream_v2";
+
 function readSavedTheme(): Theme {
   try {
-    return localStorage.getItem("gita_theme") === "dark" ? "dark" : "light";
+    return localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light";
   } catch {
     return "light";
   }
@@ -160,7 +166,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
-    try { localStorage.setItem("gita_theme", theme); } catch {}
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+      localStorage.removeItem("gita_theme");
+    } catch {}
   }, [theme]);
 
   const lang: Lang = isLang(localLang) ? localLang : "en";

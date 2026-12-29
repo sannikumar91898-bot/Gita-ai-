@@ -147,7 +147,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en">
+    <html lang="en" data-theme="light">
       <body>
         <script
           type="application/ld+json"
