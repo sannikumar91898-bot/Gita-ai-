@@ -12,6 +12,7 @@ import { useApp } from "@/app/Providers";
 import SiteHeader from "@/components/SiteHeader";
 import SiteBottomNav from "@/components/SiteBottomNav";
 import DailyReadingBox from "@/components/DailyReadingBox";
+import type { DailyReading } from "@/lib/daily-reading";
 import { dateLocaleFor } from "@/lib/locale-path";
 import {
   dailyContentLangFor,
@@ -127,9 +128,13 @@ const H1_WORD: Record<string, string> = {
 export default function SignPageContent({
   lang,
   sign,
+  initialReading,
 }: {
   lang: string;
   sign: ZodiacSign;
+  // Server par bani aaj ki reading — pehle HTML me jaati hai taaki Google
+  // asal rashifal text padh sake.
+  initialReading?: DailyReading | null;
 }) {
   const { theme } = useApp();
   const isDark = theme === "dark";
@@ -198,7 +203,7 @@ export default function SignPageContent({
         <section aria-label={TODAY_HEADING[lang] || TODAY_HEADING.en} className={`mt-6 rounded-2xl border p-5 ${card}`}>
           <h2 className="text-[19px] font-extrabold">{TODAY_HEADING[lang] || TODAY_HEADING.en}</h2>
           <div className="mt-3">
-            <DailyReadingBox apiName={sign.apiName} lang={lang} />
+            <DailyReadingBox apiName={sign.apiName} lang={lang} initialReading={initialReading} />
           </div>
         </section>
 

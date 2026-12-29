@@ -3,8 +3,9 @@
 // me focus, lucky colour, lucky number aur affirmation deta hai (10 locales).
 // Devanagari naam (मेष...) yahan kabhi nahi bhejna — /api/daily ki FALLBACK_DATA
 // keys Roman hain, Devanagari sign par API 400 "Unknown sign." deta hai.
-// Public GET hai — guest ke liye bhi chalta hai. Reading roz badalti hai,
-// isliye ye client-side fetch hoti hai, static page me baked nahi.
+// Public GET hai — guest ke liye bhi chalta hai. Server initialReading
+// pehle HTML me deta hai (Google asal text padhe, "load ho raha hai" nahi);
+// client phir /api/daily se taaza reading laakar chup-chaap update karta hai.
 "use client";
 
 import { useEffect, useState } from "react";
@@ -36,15 +37,17 @@ const LABELS: Record<string, { luckyColour: string; luckyNumber: string; affirma
 export default function DailyReadingBox({
   apiName,
   lang,
+  initialReading,
 }: {
   apiName: string;
   lang: string;
+  initialReading?: DailyReading | null;
 }) {
   const { theme } = useApp();
   const isDark = theme === "dark";
-  const [reading, setReading] = useState<DailyReading | null>(null);
+  const [reading, setReading] = useState<DailyReading | null>(initialReading ?? null);
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!initialReading);
   const [attempt, setAttempt] = useState(0);
   const l = LABELS[lang] || LABELS.en;
   const chip = isDark
@@ -55,7 +58,8 @@ export default function DailyReadingBox({
     const controller = new AbortController();
     let active = true;
     async function load() {
-      if (active) {
+      if (active && !initialReading) {
+        // Server reading pehle se dikh rahi hai to loading flash nahi.
         setLoading(true);
         setError("");
       }
@@ -74,7 +78,8 @@ export default function DailyReadingBox({
         }
         if (active) setReading(data.reading as DailyReading);
       } catch (e) {
-        if (active && (e as Error).name !== "AbortError") {
+        if (active && !initialReading && (e as Error).name !== "AbortError") {
+          // Server reading hai to refresh fail hone par wahi dikhti rahe.
           setError((LABELS[lang] || LABELS.en).error);
         }
       } finally {
