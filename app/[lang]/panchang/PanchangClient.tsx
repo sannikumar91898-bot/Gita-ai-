@@ -424,18 +424,7 @@ export default function PanchangClient() {
           </div>
         </section>
 
-        {/* FOOTER */}
-        <footer className="mt-4 pt-6 pb-2 border-t border-slate-800/80 w-full text-center">
-          <div className="flex flex-wrap justify-center gap-4 mb-4 text-[12px] font-semibold text-slate-400">
-            <Link href={`/${lang}/privacy-policy`} className="hover:text-orange-500 transition-colors">Privacy Policy</Link>
-            <Link href={`/${lang}/terms`} className="hover:text-orange-500 transition-colors">Terms & Refund Policy</Link>
-            <Link href={`/${lang}/contact`} className="hover:text-orange-500 transition-colors">Contact Us</Link>
-          </div>
-          <p className="text-[11px] font-medium text-slate-500 leading-relaxed">
-            © {new Date().getFullYear()} GitaTalk (gitatalk.in). All rights reserved.<br />
-            {t("disclaimer")}
-          </p>
-        </footer>
+        <p className="mt-4 text-center text-[11px] font-medium text-slate-500 leading-relaxed">{t("disclaimer")}</p>
       </div>
 
       {/* Bottom Sticky Banner */}

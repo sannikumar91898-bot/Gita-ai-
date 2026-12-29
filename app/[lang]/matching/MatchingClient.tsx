@@ -799,15 +799,7 @@ export default function MatchingClient() {
           </div>
         </section>
 
-        <footer className={`rounded-2xl border p-5 text-center space-y-3 ${cardClass}`}>
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[13px] font-bold">
-            <Link href={`/${lang}/privacy`} className="text-[#ff6b00] hover:underline">Privacy Policy</Link>
-            <Link href={`/${lang}/terms`} className="text-[#ff6b00] hover:underline">Terms &amp; Refund Policy</Link>
-            <Link href={`/${lang}/contact`} className="text-[#ff6b00] hover:underline">Contact Us</Link>
-          </div>
-          <p className={`text-[12px] ${isDark ? "text-slate-400" : "text-gray-500"}`}>{faq.disclaimer}</p>
-          <p className={`text-[12px] font-bold ${isDark ? "text-slate-400" : "text-gray-500"}`}>{faq.copyright}</p>
-        </footer>
+        <p className={`text-center text-[12px] ${isDark ? "text-slate-400" : "text-gray-500"}`}>{faq.disclaimer}</p>
       </div>
     </main>
   );

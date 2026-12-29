@@ -200,7 +200,7 @@ const getUIText = (lang: string, key: string): string => {
   return ui[lang]?.[key] || ui["hinglish"][key] || key;
 };
 
-export default function PalmistryPage() {
+export default function PalmistryPage({ hideFooter = false }: { hideFooter?: boolean } = {}) {
   const router = useRouter();
   // FIX (2026-12-03): Providers Ctx has only `lang` — there is no
   // `language` field, so `const { language } = useApp()` was always
@@ -935,23 +935,25 @@ export default function PalmistryPage() {
         </section>
 
         {/* FOOTER LINKS */}
-        <footer className={`w-full pt-3 pb-4 text-center space-y-2 text-[11px] ${muted}`}>
-          <div className={`flex items-center justify-center gap-4 ${body2} font-medium`}>
-            <Link href={`/${lang}/privacy-policy`} className="hover:text-[#ff6b00]">
-              Privacy Policy
-            </Link>
-            <Link href={`/${lang}/terms`} className="hover:text-[#ff6b00]">
-              Terms &amp; Refund Policy
-            </Link>
-            <Link href={`/${lang}/contact`} className="hover:text-[#ff6b00]">
-              Contact Us
-            </Link>
-          </div>
-          <p>© 2026 GitaTalk (gitatalk.in). All rights reserved.</p>
-          <p className={`text-[10px] ${faint}`}>
-            Astrology is for guidance purposes only, not a substitute for professional advice.
-          </p>
-        </footer>
+        {!hideFooter && (
+          <footer className={`w-full pt-3 pb-4 text-center space-y-2 text-[11px] ${muted}`}>
+            <div className={`flex items-center justify-center gap-4 ${body2} font-medium`}>
+              <Link href={`/${lang}/privacy-policy`} className="hover:text-[#ff6b00]">
+                Privacy Policy
+              </Link>
+              <Link href={`/${lang}/terms`} className="hover:text-[#ff6b00]">
+                Terms &amp; Refund Policy
+              </Link>
+              <Link href={`/${lang}/contact`} className="hover:text-[#ff6b00]">
+                Contact Us
+              </Link>
+            </div>
+            <p>© 2026 GitaTalk (gitatalk.in). All rights reserved.</p>
+            <p className={`text-[10px] ${faint}`}>
+              Astrology is for guidance purposes only, not a substitute for professional advice.
+            </p>
+          </footer>
+        )}
       </main>
 
       {/* BOTTOM STICKY ASTROLOGER BANNER (Deep Burgundy / Night Indigo + Gold Glow) */}
