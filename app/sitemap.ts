@@ -8,6 +8,7 @@ import { PAIR_SLUGS } from '@/lib/matching-pairs';
 import { DAYS } from '@/lib/daily-dated';
 import { PANCHANG_CITIES } from '@/lib/panchang-cities';
 import { FESTIVAL_SLUGS } from '@/lib/festivals-2027';
+import { CHALISA_SLUGS } from '@/lib/chalisa-aarti';
 
 /** Saari entries ek jagah banata hai — neeche chunked default export isko slice karta hai. */
 function buildSitemapEntries(): MetadataRoute.Sitemap {
@@ -1641,6 +1642,16 @@ ASTROLOGERS.forEach((a) => {
       hreflangLocales.forEach((l) => { languages[hreflangTag(l)] = `${baseUrl}/${l}/festivals-2027/${slug}`; });
       languages['x-default'] = `${baseUrl}/en/festivals-2027/${slug}`;
       sitemapEntries.push({ url: `${baseUrl}/${locale}/festivals-2027/${slug}`, lastModified: new Date("2026-12-29"), changeFrequency: "monthly", priority: 0.9, alternates: { languages } });
+    });
+  });
+
+  // Chalisa-Aarti sangrah — 10 slug x 10 locale = 100 URL.
+  CHALISA_SLUGS.forEach((slug) => {
+    hreflangLocales.forEach((locale) => {
+      const languages: Record<string, string> = {};
+      hreflangLocales.forEach((l) => { languages[hreflangTag(l)] = `${baseUrl}/${l}/chalisa-aarti/${slug}`; });
+      languages['x-default'] = `${baseUrl}/en/chalisa-aarti/${slug}`;
+      sitemapEntries.push({ url: `${baseUrl}/${locale}/chalisa-aarti/${slug}`, lastModified: new Date("2026-12-29"), changeFrequency: "monthly", priority: 0.9, alternates: { languages } });
     });
   });
 
