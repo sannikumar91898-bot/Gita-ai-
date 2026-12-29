@@ -71,10 +71,54 @@ export const autoPaySettings = pgTable("auto_pay_settings", {
   // to the user, never exceeded.
   monthlyCapPaise: integer("monthly_cap_paise").notNull().default(50000),
   mandateStatus: text("mandate_status").notNull().default("none"),
+  // Razorpay recurring token (mandate) — SANNI approval 2026-12-29.
+  // Token id hi asal permission hai; bina confirmed token ke debit
+  // code chalta hi nahi. Contact recurring debit API ke liye chahiye,
+  // mandate authorisation payment se capture hota hai.
+  razorpayCustomerId: text("razorpay_customer_id"),
+  razorpayTokenId: text("razorpay_token_id"),
+  tokenMethod: text("token_method"),
+  contact: text("contact"),
+  mandateExpiresAt: timestamp("mandate_expires_at", { withTimezone: true }),
   updatedAt: timestamp("updated_at", { withTimezone: true })
     .notNull()
     .defaultNow(),
 });
+
+// Ek row = ek auto-recharge debit koshish. Order `payments` table me
+// bhi banta hai (wallet credit wahi purana webhook/verify path deta
+// hai, bonus samet); ye table sirf debit ka lifecycle rakhti hai:
+// created → notice_sent (RBI 24h PDN Razorpay bhejta hai) →
+// paid / failed / cancelled. Open debit (created/notice_sent) hote
+// hue doosra debit kabhi nahi banta.
+export const autoRechargeDebits = pgTable(
+  "auto_recharge_debits",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    orderId: text("order_id").notNull().unique(),
+    paymentId: text("payment_id").unique(),
+    amountPaise: integer("amount_paise").notNull(),
+    status: text("status").notNull().default("created"),
+    noticeAt: timestamp("notice_at", { withTimezone: true }),
+    scheduledFor: timestamp("scheduled_for", { withTimezone: true }),
+    failureReason: text("failure_reason"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    paidAt: timestamp("paid_at", { withTimezone: true }),
+  },
+  (table) => ({
+    userCreatedIdx: index("auto_recharge_debits_user_created_idx").on(
+      table.userId,
+      table.createdAt
+    ),
+    statusCheck: check(
+      "auto_recharge_debits_status_check",
+      sql`${table.status} IN ('created', 'notice_sent', 'paid', 'failed', 'cancelled')`
+    ),
+  })
+);
 
 export const sessions = pgTable("sessions", {
   token: text("token").primaryKey(),
