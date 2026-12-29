@@ -107,5 +107,8 @@ export function priorityPageUrls(): string[] {
   // Hinglish long-tail article #5
   urls.add(`${PRIORITY_BASE_URL}/hinglish/blog/18-guna-se-kam-nadi-dosh-shaadi`);
 
+  // Hinglish long-tail article #6
+  urls.add(`${PRIORITY_BASE_URL}/hinglish/blog/shadi-mein-deri-kyun-hoti-hai`);
+
   return [...urls];
 }
