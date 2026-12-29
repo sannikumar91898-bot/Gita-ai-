@@ -57,8 +57,8 @@ function buildSitemapEntries(): MetadataRoute.Sitemap {
     { path: '/palmistry', changeFreq: 'monthly', priority: 0.8 },
     { path: '/face-reading', changeFreq: 'monthly', priority: 0.8 },
     { path: '/panchang', changeFreq: 'daily', priority: 0.8 },
-    // City Panchang: 50 sheher, sirf hi/hinglish (search yahi bhasha me aati hai)
-    ...PANCHANG_CITIES.map((c) => ({ path: `/panchang/${c.slug}`, changeFreq: 'daily' as const, priority: 0.7, locales: ['hi', 'hinglish'] })),
+    // City Panchang: 50 sheher x 10 bhasha = 500 URL
+    ...PANCHANG_CITIES.map((c) => ({ path: `/panchang/${c.slug}`, changeFreq: 'daily' as const, priority: 0.7 })),
   ];
 
   // SEO: ये पेज पहले sitemap में थे ही नहीं (या सिर्फ bare URL थे)।
