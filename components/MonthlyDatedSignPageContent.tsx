@@ -31,6 +31,7 @@ import {
   neighbourMonths,
   type DatedMonth,
 } from "@/lib/monthly-dated";
+import { monthlyDatedSections } from "@/lib/monthly-sections";
 
 const UI = {
   en: {
@@ -85,6 +86,32 @@ const UI = {
     disclaimer:
       "यह आपकी सूर्य राशि पर आधारित सामान्य मार्गदर्शन है, आपके जीवन की भविष्यवाणी नहीं। व्यक्तिगत जानकारी के लिए आपकी पूरी कुंडली, सूर्य राशि से ज़्यादा मायने रखती है।",
   },
+  hinglish: {
+    allMonths: "Saare Mahine",
+    focus: "Mukhya Baat",
+    guidance: "Margdarshan",
+    remedy: "Saral Upay",
+    moreRashifal: "Is Rashi ka aur Rashifal",
+    daily: "Roz ka",
+    weekly: "Hafte ka",
+    monthly: "Mahine ka",
+    love: "Prem",
+    finance: "Paisa",
+    kundliCta: "Apni FREE Kundli banayein",
+    kundliSub: "Lagna, grahon ki sthiti aur Vimshottari Dasha — FREE.",
+    matchingCta: "Kundli Matching dekhein",
+    matchingSub: "36 Guna Milan score — FREE.",
+    chatCta: "Jyotishi se chat karein",
+    chatSub: "Pehli chat FREE — koi per-minute charge nahi, 100% private.",
+    prevMonth: "Pichhla Mahina",
+    nextMonth: "Agla Mahina",
+    prevSign: "Pichhli Rashi",
+    nextSign: "Agli Rashi",
+    readHindi: "Hindi me padhein",
+    disclaimerTitle: "Dhyaan dein",
+    disclaimer:
+      "Ye aapki surya rashi par aadharit aam margdarshan hai, aapke jeevan ki bhavishyavani nahi. Vyaktigat jaankari ke liye aapki poori kundli, surya rashi se zyada mayne rakhti hai.",
+  },
 } as const;
 
 export default function MonthlyDatedSignPageContent({
@@ -99,13 +126,14 @@ export default function MonthlyDatedSignPageContent({
   const { theme } = useApp();
   const isDark = theme === "dark";
   const cl = contentLangFor(lang);
-  const t = UI[cl];
+  const t = lang === "hinglish" ? UI.hinglish : UI[cl];
   const name = signNameFor(sign.slug, lang);
   const labels = FACT_LABELS[lang] || FACT_LABELS.en;
-  const isFallback = !isFullContentLocale(lang);
+  const isFallback = !isFullContentLocale(lang) && lang !== "hinglish";
   const { prev, next } = neighbourSigns(sign.slug);
   const { prev: prevMonth, next: nextMonth } = neighbourMonths(month.slug);
   const content = getMonthlyDatedContent(month.slug, sign.slug);
+  const sections = monthlyDatedSections(lang, name, monthLabelFor(month, lang));
   const text = content?.[cl];
   const monthLabel = monthLabelFor(month, lang);
   const elementName = ELEMENT_NAMES[sign.element]?.[lang] || sign.element;
@@ -117,9 +145,11 @@ export default function MonthlyDatedSignPageContent({
   const jupiterName = PLANET_NAMES.Jupiter?.[lang] || "Jupiter";
   const saturnName = PLANET_NAMES.Saturn?.[lang] || "Saturn";
   const backdropShort =
-    cl === "hi"
-      ? `पूर्णिमा ${fmName} में · ${jupiterName} ${jupName} में · ${saturnName} ${satName} में`
-      : `Full Moon in ${fmName} · ${jupiterName} in ${jupName} · ${saturnName} in ${satName}`;
+    lang === "hinglish"
+      ? `Purnima ${fmName} me · ${jupiterName} ${jupName} me · ${saturnName} ${satName} me`
+      : cl === "hi"
+        ? `पूर्णिमा ${fmName} में · ${jupiterName} ${jupName} में · ${saturnName} ${satName} में`
+        : `Full Moon in ${fmName} · ${jupiterName} in ${jupName} · ${saturnName} in ${satName}`;
 
   const card = isDark
     ? "border-slate-800 bg-[#151d2c]"
@@ -171,16 +201,25 @@ export default function MonthlyDatedSignPageContent({
         {text && (
           <section aria-label={monthLabel} className={`mt-6 rounded-2xl border p-5 ${card}`}>
             <h2 className="text-[19px] font-extrabold">{t.focus}</h2>
-            <p className={`mt-2 text-[16px] font-semibold leading-relaxed ${body}`}>{text.focus}</p>
-            <h3 className="mt-5 text-[16px] font-extrabold">{t.guidance}</h3>
-            <p className={`mt-1 text-[16px] leading-relaxed ${body}`}>{text.guidance}</p>
-            <p className={`mt-4 rounded-xl border px-4 py-3 text-[14px] leading-relaxed ${isDark ? "border-orange-900/40 bg-orange-950/30 text-slate-200" : "border-orange-100 bg-orange-50 text-slate-700"}`}>
-              <strong>{t.remedy}:</strong> {text.remedy}
+            <p className={`mt-2 text-[16px] font-semibold leading-relaxed ${body}`}>
+              {lang === "hinglish"
+                ? `${name} Rashi ke liye ${monthLabel} shant aur sthir kadmon ka mahina hai — naukri, paisa, prem aur sehat, chaaron me ek-ek karke sudhaar aayega.`
+                : text.focus}
             </p>
+            {sections.map((section) => (
+              <div key={section.heading}>
+                <h2 className="mt-6 text-[19px] font-extrabold">{section.heading}</h2>
+                <p className={`mt-2 text-[16px] leading-relaxed ${body}`}>{section.body}</p>
+              </div>
+            ))}
             <p className={`mt-4 rounded-xl border px-4 py-3 text-[14px] leading-relaxed ${isDark ? "border-orange-900/50 bg-orange-950/30 text-orange-200" : "border-orange-200 bg-orange-50 text-[#b34700]"}`}>
-              {MONTHLY_DATED_FREE_LINE[cl]}
+              {lang === "hinglish"
+                ? "Masik rashifal bilkul FREE hai — mahina aur apni rashi chunein aur margdarshan padhein."
+                : MONTHLY_DATED_FREE_LINE[cl]}
             </p>
-            <p className={`mt-4 text-[13px] leading-relaxed ${muted}`}>{backdrop}</p>
+            {lang !== "hinglish" && (
+              <p className={`mt-4 text-[13px] leading-relaxed ${muted}`}>{backdrop}</p>
+            )}
           </section>
         )}
 

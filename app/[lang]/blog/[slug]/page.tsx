@@ -13,6 +13,7 @@ import { notFound } from "next/navigation";
 import { BLOG_LOCALES, BLOG_POSTS, getBlogPost, getBlogContent, SITE_URL } from "@/lib/blog";
 import type { BlogFaq, BlogLocale } from "@/lib/blog";
 import { MANGLIK_FAQS } from "@/lib/manglik-faq";
+import NaamRashiFinder from "@/components/NaamRashiFinder";
 
 type PageFaq = BlogFaq & { link?: { href: string; label: string } };
 
@@ -37,15 +38,33 @@ export async function generateMetadata({
   }
   const content = getBlogContent(post, params.lang);
   const url = `${SITE_URL}/${params.lang}/blog/${post.slug}`;
+  // Naam Rashi (2026-12-29): position 12 par 0 click — chhota, saaf
+  // title/description jo search shabd se seedha match kare.
+  const naamMeta =
+    post.slug === "naam-rashi"
+      ? params.lang === "hi"
+        ? {
+            title: "नाम से राशि कैसे जानें? (A to Z नाम अक्षर राशि लिस्ट) | GitaTalk",
+            description:
+              "अपने नाम के पहले अक्षर (अ से ज्ञ / A to Z) से अपनी सही राशि जानें। जानिए मेष से मीन तक किस अक्षर की कौन सी राशि होती है और उसका स्वभाव।",
+          }
+        : {
+            title: "Naam Rashi: Find Your Rashi by First Letter (A to Z List) | GitaTalk",
+            description:
+              "Find your correct rashi from the first letter of your name (A to Z). See which letter belongs to which sign, from Aries to Pisces, and its nature.",
+          }
+      : null;
   // Article titles lib/blog.ts me pehle se "| GitaTalk" par khatm hote hain
   // aur root layout ka template "%s | GitaTalk" hai — isliye absolute title,
   // warna "GitaTalk | GitaTalk" do baar aa jata hai.
-  const metaTitle = content.title.endsWith("| GitaTalk")
-    ? { absolute: content.title }
-    : content.title;
+  const pageTitle = naamMeta?.title ?? content.title;
+  const pageDescription = naamMeta?.description ?? content.description;
+  const metaTitle = pageTitle.endsWith("| GitaTalk")
+    ? { absolute: pageTitle }
+    : pageTitle;
   return {
     title: metaTitle,
-    description: content.description,
+    description: pageDescription,
     alternates: {
       canonical: url,
       // Sirf maujood locales ke hreflang — hinglish-only article ka
@@ -63,8 +82,8 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      title: content.title,
-      description: content.description,
+      title: pageTitle,
+      description: pageDescription,
       url,
       siteName: "GitaTalk",
       type: "article",
@@ -119,7 +138,13 @@ export default function BlogArticlePage({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <article>
-        <h1>{content.title}</h1>
+        <h1>
+          {post.slug === "naam-rashi"
+            ? isHi
+              ? "नाम से राशि कैसे जानें? (A to Z नाम अक्षर राशि लिस्ट)"
+              : "Naam Rashi: Find Your Rashi by First Letter (A to Z List)"
+            : content.title}
+        </h1>
         <p>
           <time dateTime={post.datePublished}>{post.datePublished}</time>
           {" — GitaTalk"}
@@ -127,6 +152,7 @@ export default function BlogArticlePage({
         {content.intro.map((p, i) => (
           <p key={i}>{p}</p>
         ))}
+        {post.slug === "naam-rashi" && <NaamRashiFinder lang={lang} />}
         <p>
           <Link href={`/${lang}/kundli`}>
             {isHi ? "अपनी फ्री AI कुंडली बनाएं" : "Make your free AI Kundli"}
