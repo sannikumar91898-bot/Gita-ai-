@@ -565,15 +565,34 @@ export function getMonthlyDatedContent(
   };
 }
 
-/** Dated sign page ka meta title — mahina + rashi, har page alag. */
+/** Dated sign page ka meta title — mahina + rashi, har page alag.
+ *  Content refresh 2026-12-29 (Three Kings): title me search shabd
+ *  "Free Rashifal / मुफ्त" joda, taaki "leo jan 2027 horoscope" jaisi
+ *  search se title aur saaf match kare. */
 export function monthlyDatedMetaTitle(month: DatedMonth, sign: MonthlyDatedSign, lang: string): string {
   if (lang === "hi") {
-    return `${sign.hindiName} मासिक राशिफल ${month.labelHi}`;
+    return `${sign.hindiName} मासिक राशिफल ${month.labelHi} — मुफ्त`;
   }
   if (lang === "hinglish") {
     return `${SIGN_ROMAN_NAMES[sign.slug] || sign.slug} Rashi ${month.labelEn} Rashifal — Monthly Horoscope Free`;
   }
-  return `${signDisplayName(sign.slug, "en")} Monthly Horoscope ${month.labelEn}`;
+  return `${signDisplayName(sign.slug, "en")} Monthly Horoscope ${month.labelEn} — Free Rashifal`;
+}
+
+/** Page ka pehla paragraph (Three Kings refresh 2026-12-29): H1 ke turant
+ *  neeche rashi + mahina + horoscope/rashifal shabd ke saath naukri-paisa,
+ *  prem-shaadi aur sehat — wahi baatein jo log search karke aate hain.
+ *  Koi pakka daava, darr ya keemat nahi. */
+export function monthlyDatedIntro(month: DatedMonth, sign: MonthlyDatedSign, lang: string): string {
+  if (lang === "hi") {
+    return `${sign.hindiName} मासिक राशिफल ${month.labelHi} में नौकरी और पैसे, प्रेम और शादी, और सेहत — तीनों पर शांत, उम्मीद भरा मार्गदर्शन मिलेगा। ${month.themeHi}`;
+  }
+  if (lang === "hinglish") {
+    const roman = SIGN_ROMAN_NAMES[sign.slug] || sign.slug;
+    return `${roman} Rashi ${month.labelEn} Rashifal me naukri aur paisa, prem aur shaadi, aur sehat — teeno par saaf, ummeed bhara margdarshan milega. ${month.themeEn}`;
+  }
+  const name = signDisplayName(sign.slug, "en");
+  return `Your ${name} monthly horoscope for ${month.labelEn} covers career and money, love and marriage, and health — calm, hopeful guidance for the whole month. ${month.themeEn}`;
 }
 
 /** Dated sign page ka meta description — rashi ka us mahine ka focus. */

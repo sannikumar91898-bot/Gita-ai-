@@ -11,6 +11,7 @@ import {
   getDatedMonth,
   getMonthlyDatedContent,
   monthlyBackdropLine,
+  monthlyDatedIntro,
   monthlyDatedMetaDescription,
   monthlyDatedMetaTitle,
   monthLabelFor,
@@ -180,4 +181,30 @@ test("neighbourMonths: range ke kinaron par null, beech me dono taraf", () => {
     next: getDatedMonth("2026-07"),
   });
   assert.deepEqual(neighbourMonths("2025-01"), { prev: null, next: null });
+});
+
+test("content refresh: title me Free Rashifal, pehle paragraph me search shabd", () => {
+  const jan27 = getDatedMonth("2027-01")!;
+  assert.equal(
+    monthlyDatedMetaTitle(jan27, { slug: "leo", hindiName: "सिंह" }, "en"),
+    "Leo Monthly Horoscope January 2027 — Free Rashifal",
+  );
+  assert.ok(
+    monthlyDatedMetaTitle(jan27, { slug: "capricorn", hindiName: "मकर" }, "hi").endsWith("मुफ्त"),
+    "hi title me muft",
+  );
+  const introEn = monthlyDatedIntro(jan27, { slug: "leo", hindiName: "सिंह" }, "en");
+  for (const w of ["Leo monthly horoscope", "January 2027", "career and money", "love and marriage", "health"]) {
+    assert.ok(introEn.includes(w), `intro en me ${w}`);
+  }
+  const introHi = monthlyDatedIntro(jan27, { slug: "capricorn", hindiName: "मकर" }, "hi");
+  for (const w of ["मकर मासिक राशिफल", "जनवरी 2027", "नौकरी", "प्रेम और शादी", "सेहत"]) {
+    assert.ok(introHi.includes(w), `intro hi me ${w}`);
+  }
+  const introHinglish = monthlyDatedIntro(jan27, { slug: "capricorn", hindiName: "मकर" }, "hinglish");
+  assert.ok(introHinglish.startsWith("Makar Rashi January 2027 Rashifal"), "intro hinglish shuruaat");
+  for (const intro of [introEn, introHi, introHinglish]) {
+    assert.ok(!intro.includes("₹"), "intro me keemat");
+    for (const bad of BANNED) assert.ok(!intro.toLowerCase().includes(bad.toLowerCase()), `intro banned ${bad}`);
+  }
 });

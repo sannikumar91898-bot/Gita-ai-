@@ -27,6 +27,7 @@ import {
   getMonthlyDatedContent,
   monthLabelFor,
   monthlyBackdropLine,
+  monthlyDatedIntro,
   neighbourMonths,
   type DatedMonth,
 } from "@/lib/monthly-dated";
@@ -143,9 +144,14 @@ export default function MonthlyDatedSignPageContent({
         </nav>
 
         <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight">
-          {name} {cl === "hi" ? "मासिक राशिफल" : "Monthly Horoscope"} {monthLabel}
+          {lang === "hinglish"
+            ? `${name} Rashi ${monthLabel} Rashifal`
+            : `${name} ${cl === "hi" ? "मासिक राशिफल" : "Monthly Horoscope"} ${monthLabel}`}
         </h1>
         <p className={`mt-1 text-[14px] ${muted}`}>{backdropShort}</p>
+        <p className={`mt-3 text-[16px] leading-relaxed ${body}`}>
+          {monthlyDatedIntro(month, sign, lang)}
+        </p>
 
         <section aria-label={labels.dates} className="mt-5 grid grid-cols-3 gap-2">
           <div className={`rounded-2xl border px-3 py-3 ${card}`}>
