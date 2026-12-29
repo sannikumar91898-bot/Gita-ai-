@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { localizedMeta } from "@/lib/seo-meta";
 import FaceReadingPage from "../../face-reading/page";
-import ToolGuideSection from "@/components/ToolGuideSection";
+import ToolGuideSection, { ToolPageFooter } from "@/components/ToolGuideSection";
 import ToolSchema from "@/components/ToolSchema";
 
 export async function generateMetadata({
@@ -20,8 +20,9 @@ export default function FaceReadingLangPage({
   return (
     <>
       <ToolSchema tool="face-reading" lang={params.lang} />
-      <FaceReadingPage />
+      <FaceReadingPage hideFooter />
       <ToolGuideSection tool="face-reading" lang={params.lang} />
+      <ToolPageFooter lang={params.lang} />
     </>
   );
 }
