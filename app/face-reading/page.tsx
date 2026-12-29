@@ -12,6 +12,7 @@ import { useApp } from "../Providers";
 import SiteHeader from "../../components/SiteHeader";
 import SiteBottomNav from "../../components/SiteBottomNav";
 import ReviewPrompt from "../../components/ReviewPrompt";
+import ShareResultCard from "../../components/ShareResultCard";
 import LanguageChooser from "../../components/LanguageChooser";
 import {
   buildChatSummary,
@@ -549,6 +550,11 @@ export default function FaceReadingPage() {
                   {t("tryAnother")}
                 </button>
               </div>
+              <ShareResultCard
+                title={result.title}
+                highlight={result.hook}
+                lang={lang}
+              />
               {/* Review prompt (2026-12-05): halka link, result ke neeche — koi popup nahi. */}
               <ReviewPrompt tool="face-reading" lang={lang} />
             </div>
