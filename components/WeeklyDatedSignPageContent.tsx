@@ -45,6 +45,8 @@ const UI = {
     daily: "Daily",
     currentWeekly: "This week",
     monthly: "Monthly",
+    monthlyDated: "Monthly dated",
+    yearly: "Yearly",
     kundliCta: "Make your free kundli",
     kundliSub: "Lagna, planet positions and Vimshottari Dasha — free.",
     matchingCta: "Check Kundli Matching",
@@ -71,6 +73,8 @@ const UI = {
     daily: "दैनिक",
     currentWeekly: "इस हफ्ते",
     monthly: "मासिक",
+    monthlyDated: "महीने का राशिफल",
+    yearly: "साल का राशिफल",
     kundliCta: "अपनी मुफ्त कुंडली बनाएँ",
     kundliSub: "लग्न, ग्रहों की स्थिति और विंशोत्तरी दशा — मुफ्त।",
     matchingCta: "कुंडली मिलान देखें",
@@ -86,6 +90,18 @@ const UI = {
     disclaimer:
       "यह आपकी सूर्य राशि पर आधारित सामान्य मार्गदर्शन है, आपके जीवन की भविष्यवाणी नहीं। व्यक्तिगत जानकारी के लिए आपकी पूरी कुंडली, सूर्य राशि से ज़्यादा मायने रखती है।",
   },
+  hinglish: {
+    allWeeks: "2026–2027 ke sabhi hafte", moonPhase: "Chandra ki sthiti", week: "Hafta",
+    focus: "Mukhya baat", guidance: "Margdarshan", remedy: "Aasan upay",
+    moreRashifal: "Is rashi ka aur rashifal", daily: "Dainik", currentWeekly: "Is hafte",
+    monthly: "Masik", monthlyDated: "Mahine ka rashifal", yearly: "Saal ka rashifal",
+    kundliCta: "Apni muft kundli banayein", kundliSub: "Lagna, grahon ki sthiti aur Vimshottari Dasha — muft.",
+    matchingCta: "Kundli milan dekhein", matchingSub: "36 gun milan score — free.",
+    chatCta: "Jyotishi se chat karein", chatSub: "Pehli chat FREE — koi per-minute charge nahi, 100% private.",
+    prevWeek: "Pichhla hafta", nextWeek: "Agla hafta", prevSign: "Pichhli rashi", nextSign: "Agli rashi",
+    readHindi: "Hindi me padhein", disclaimerTitle: "Kripya dhyan dein",
+    disclaimer: "Yeh aapki surya rashi par aadharit samanya margdarshan hai, aapke jeevan ki bhavishyavani nahi. Vyaktigat jaankari ke liye aapki poori kundli, surya rashi se zyada mayne rakhti hai.",
+  },
 } as const;
 
 export default function WeeklyDatedSignPageContent({
@@ -99,18 +115,18 @@ export default function WeeklyDatedSignPageContent({
 }) {
   const { theme } = useApp();
   const isDark = theme === "dark";
-  const cl = contentLangFor(lang);
+  const cl = lang === "hinglish" ? "hinglish" as const : contentLangFor(lang);
   const t = UI[cl];
   const name = signNameFor(sign.slug, lang);
   const labels = FACT_LABELS[lang] || FACT_LABELS.en;
-  const isFallback = !isFullContentLocale(lang);
+  const isFallback = lang !== "hinglish" && !isFullContentLocale(lang);
   const { prev, next } = neighbourSigns(sign.slug);
   const content = getWeeklyDatedContent(week.slug, sign.slug);
   const text = content?.[cl];
   const periodName = WEEKLY_DATED_NAME[cl];
   const range = cl === "hi" ? week.labelHi : week.labelEn;
   const moon = moonPhaseForWeek(week);
-  const moonName = cl === "hi" ? moon.hi : moon.en;
+  const moonName = moon[cl];
   const prevW = prevWeek(week);
   const nextW = nextWeek(week);
   const elementName = ELEMENT_NAMES[sign.element]?.[lang] || sign.element;
@@ -196,6 +212,12 @@ export default function WeeklyDatedSignPageContent({
             </Link>
             <Link href={`/${lang}/monthly/${sign.slug}`} className={`rounded-full border px-4 py-2 text-[14px] font-bold transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
               {t.monthly}
+            </Link>
+            <Link href={`/${lang}/monthly-dated/${week.endDate.slice(0, 7)}/${sign.slug}`} className={`rounded-full border px-4 py-2 text-[14px] font-bold transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
+              {t.monthlyDated} {week.endDate.slice(0, 4)}
+            </Link>
+            <Link href={`/${lang}/yearly-${week.endDate.slice(0, 4)}/${sign.slug}`} className={`rounded-full border px-4 py-2 text-[14px] font-bold transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
+              {t.yearly} {week.endDate.slice(0, 4)}
             </Link>
           </div>
         </section>

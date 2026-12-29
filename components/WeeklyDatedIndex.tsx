@@ -17,6 +17,7 @@ import {
   WEEKLY_DATED_FREE_LINE,
   WEEKLY_DATED_NAME,
   moonPhaseForWeek,
+  currentWeek,
 } from "@/lib/weekly-dated";
 
 const UI = {
@@ -29,6 +30,7 @@ const UI = {
     daily: "Daily Rashifal",
     weekly: "This week's Rashifal",
     monthly: "Monthly Rashifal",
+    thisWeek: "This week's rashifal",
     kundliCta: "Make your free kundli",
     kundliSub: "Lagna, planet positions and Vimshottari Dasha — free.",
     chatCta: "Chat with an astrologer",
@@ -46,6 +48,7 @@ const UI = {
     daily: "दैनिक राशिफल",
     weekly: "इस हफ्ते का राशिफल",
     monthly: "मासिक राशिफल",
+    thisWeek: "इस हफ्ते का राशिफल",
     kundliCta: "अपनी मुफ्त कुंडली बनाएँ",
     kundliSub: "लग्न, ग्रहों की स्थिति और विंशोत्तरी दशा — मुफ्त।",
     chatCta: "ज्योतिषी से चैट करें",
@@ -54,12 +57,23 @@ const UI = {
     disclaimer:
       "यह आपकी सूर्य राशि पर आधारित सामान्य मार्गदर्शन है, आपके जीवन की भविष्यवाणी नहीं। व्यक्तिगत जानकारी के लिए आपकी पूरी कुंडली, सूर्य राशि से ज़्यादा मायने रखती है।",
   },
+  hinglish: {
+    chooseWeek: "Hafta chunein", weekWord: "Hafta", read: "Padhein", moonPhase: "Chandra",
+    otherRashifal: "Aur rashifal", daily: "Dainik Rashifal", weekly: "Is hafte ka Rashifal",
+    monthly: "Masik Rashifal", thisWeek: "Is hafte ka rashifal",
+    kundliCta: "Apni muft kundli banayein", kundliSub: "Lagna, grahon ki sthiti aur Vimshottari Dasha — muft.",
+    chatCta: "Jyotishi se chat karein", chatSub: "Pehli chat FREE — koi per-minute charge nahi, 100% private.",
+    disclaimerTitle: "Kripya dhyan dein",
+    disclaimer: "Yeh aapki surya rashi par aadharit samanya margdarshan hai, aapke jeevan ki bhavishyavani nahi. Vyaktigat jaankari ke liye aapki poori kundli, surya rashi se zyada mayne rakhti hai.",
+  },
 } as const;
 
 export default function WeeklyDatedIndex({ lang }: { lang: string }) {
   const { theme } = useApp();
   const isDark = theme === "dark";
-  const cl = contentLangFor(lang);
+  const cl = lang === "hinglish" ? "hinglish" as const : contentLangFor(lang);
+  const nowWeek = currentWeek();
+  const orderedWeeks = [...WEEKS].reverse();
   const t = UI[cl];
   const periodName = WEEKLY_DATED_NAME[cl];
 
@@ -80,12 +94,22 @@ export default function WeeklyDatedIndex({ lang }: { lang: string }) {
           {WEEKLY_DATED_FREE_LINE[cl]}
         </p>
 
+        {nowWeek && (
+          <section aria-label={t.thisWeek} className={`mt-6 rounded-2xl border-2 border-orange-300 p-4 ${card}`}>
+            <h2 className="text-[18px] font-extrabold">{t.thisWeek} — {cl === "hi" ? nowWeek.labelHi : nowWeek.labelEn}</h2>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {ZODIAC_SIGNS.map((sign) => (
+                <Link key={sign.slug} href={`/${lang}/weekly-dated/${nowWeek.slug}/${sign.slug}`} className="rounded-full border border-orange-200 px-3 py-1.5 text-[13px] font-bold text-[#ff6b00] hover:bg-orange-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00]">{signNameFor(sign.slug, lang)}</Link>
+              ))}
+            </div>
+          </section>
+        )}
         <section aria-label={t.chooseWeek} className="mt-6">
           <h2 className="text-[20px] font-extrabold">{t.chooseWeek}</h2>
           <div className="mt-3 grid gap-3">
-            {WEEKS.map((week) => {
+            {orderedWeeks.map((week) => {
               const moon = moonPhaseForWeek(week);
-              const moonName = cl === "hi" ? moon.hi : moon.en;
+              const moonName = moon[cl];
               const label = cl === "hi" ? week.labelHi : week.labelEn;
               return (
                 <article key={week.slug} className={`rounded-2xl border p-4 ${card}`}>

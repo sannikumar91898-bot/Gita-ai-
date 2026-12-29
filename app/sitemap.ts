@@ -1293,8 +1293,8 @@ function buildSitemapEntries(): MetadataRoute.Sitemap {
     });
   });
 
-  // 2e. Dated Weekly Rashifal sign pages — 52 weeks (2026) x 12 signs x 10
-  // locales = 6,240 URLs + index 10 URLs. Content lib/weekly-dated.ts me
+  // 2e. Dated Weekly Rashifal sign pages — 104 weeks (2026–2027) x 12 signs x 10
+  // locales = 12,480 URLs + index 10 URLs. Content lib/weekly-dated.ts me
   // hai: Moon phase code se compute hoti hai (synodic month), guidance sign
   // traits + Moon phase + theme rotation se banta hai — har hafte-sign ka
   // text alag hai. Existing /{lang}/weekly/{sign} (current week) ko chheda
@@ -1650,14 +1650,14 @@ ASTROLOGERS.forEach((a) => {
 // Sitemap split (PR #151 fix): 15,042 URLs ek file me 20.61 MB ho jata
 // hai — Vercel ISR page limit 20 MB se zyada, isliye preview deploy
 // FALLBACK_BODY_TOO_LARGE par fail hua tha. Next.js 14.2+ ka
-// generateSitemaps /sitemap.xml ko index banata hai aur entries ko 4 chunk
-// files me baant ta hai (/sitemap/0.xml ... /sitemap/3.xml) —
+// generateSitemaps /sitemap.xml ko index banata hai aur entries ko 6 chunk
+// files me baant ta hai (/sitemap/0.xml ... /sitemap/5.xml) —
 // har chunk ~5,014 URLs, ~7 MB. Content bilkul wahi hai, sirf file banti hui hai.
 // DHYAAN: chunk count x chunk size total se kam hua to aakhri entries
 // chupchaap drop ho jati hain (slice) — naya cluster jodte time yahan
 // chunk badhana mat bhoolo.
 export function generateSitemaps() {
-  return [{ id: 0 }, { id: 1 }, { id: 2 }, { id: 3 }];
+  return [{ id: 0 }, { id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }, { id: 5 }];
 }
 
 const SITEMAP_CHUNK_SIZE = 5014;
