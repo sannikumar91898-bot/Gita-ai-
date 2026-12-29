@@ -6,7 +6,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { NAAM_RASHI_ROWS, findNaamRashi } from "@/lib/naam-rashi";
+import { NAAM_RASHI_ROWS, findNaamRashi, naamRashiByFirstLetter } from "@/lib/naam-rashi";
+
+const AZ_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
 const RASHI_SYMBOL: Record<string, string> = {
   aries: "♈",
@@ -26,7 +28,12 @@ const RASHI_SYMBOL: Record<string, string> = {
 export default function NaamRashiFinder({ lang }: { lang: string }) {
   const isHi = lang === "hi";
   const [name, setName] = useState("");
+  const [letter, setLetter] = useState("");
   const result = name.trim() ? findNaamRashi(name) : null;
+  const letterMatches = letter ? naamRashiByFirstLetter(letter) : [];
+  const visibleRows = letter
+    ? NAAM_RASHI_ROWS.filter((row) => letterMatches.some((m) => m.row.slug === row.slug))
+    : NAAM_RASHI_ROWS;
 
   return (
     <section aria-label={isHi ? "नाम राशि खोजें" : "Find your Naam Rashi"}>
@@ -34,6 +41,65 @@ export default function NaamRashiFinder({ lang }: { lang: string }) {
         <h2 className="!mt-0">
           {isHi ? "नाम के पहले अक्षर से अपनी राशि जानें" : "Find your rashi from the first letter of your name"}
         </h2>
+        <div className="mb-5 rounded-2xl border border-[#FED7AA] bg-[#FFFBF5] p-4">
+          <p className="!mb-1 font-semibold text-[#9A3412]">
+            {isHi ? "अपना नाम अक्षर चुनें (A to Z)" : "Choose your name letter (A to Z)"}
+          </p>
+          <p className="!mb-3 text-sm text-[#1F2937]">
+            {isHi
+              ? "अपने नाम का पहला अक्षर दबाएं, राशि और स्वभाव तुरंत दिखेगा।"
+              : "Tap the first letter of your name to see the rashi and nature at once."}
+          </p>
+          <div className="flex flex-wrap gap-2" role="group" aria-label={isHi ? "नाम अक्षर चुनें" : "Choose name letter"}>
+            {AZ_LETTERS.map((l) => (
+              <button
+                key={l}
+                type="button"
+                aria-pressed={letter === l}
+                onClick={() => setLetter(letter === l ? "" : l)}
+                className={
+                  letter === l
+                    ? "min-h-[44px] min-w-[44px] rounded-full bg-[#EA580C] px-3 py-2 font-bold text-white shadow-sm"
+                    : "min-h-[44px] min-w-[44px] rounded-full border border-orange-300 bg-white px-3 py-2 font-semibold text-[#9A3412]"
+                }
+              >
+                {l}
+              </button>
+            ))}
+            {letter && (
+              <button
+                type="button"
+                onClick={() => setLetter("")}
+                className="min-h-[44px] rounded-full border border-[#9A3412] bg-white px-4 py-2 font-semibold text-[#9A3412]"
+              >
+                {isHi ? "सभी राशियां दिखाएं" : "Show all rashis"}
+              </button>
+            )}
+          </div>
+          {letter &&
+            (letterMatches.length > 0 ? (
+              <ul className="!mb-0 mt-4 space-y-2">
+                {letterMatches.map(({ row, syllables }) => (
+                  <li key={row.slug} className="rounded-xl border border-[#FED7AA] bg-white px-4 py-3">
+                    <Link href={`/${lang}/daily/${row.slug}`} className="font-semibold text-[#9A3412]">
+                      <span aria-hidden="true">{RASHI_SYMBOL[row.slug]} </span>
+                      {isHi ? `${row.nameHi} (${row.nameEn})` : `${row.nameEn} (${row.nameHi})`}
+                    </Link>{" "}
+                    <span className="text-[#1F2937]">
+                      — {syllables.map((x) => x[0].toUpperCase() + x.slice(1)).join(", ")} ·{" "}
+                      {isHi ? row.natureHi : row.natureEn}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p role="status" className="!mb-0 mt-4 rounded-xl border border-[#FED7AA] bg-white px-4 py-3 text-[#1F2937]">
+                {isHi
+                  ? `"${letter}" अक्षर से शुरू होने वाला पारंपरिक नाम-अक्षर तालिका में नहीं है। नीचे पूरा नाम लिखकर देखें, या दूसरा अक्षर चुनें।`
+                  : `No traditional name syllable in the table starts with "${letter}". Type your full name below, or choose another letter.`}
+              </p>
+            ))}
+        </div>
         <label htmlFor="naam-rashi-input" className="font-semibold text-[#7F1D1D]">
           {isHi ? "अपना नाम लिखें (हिंदी या English में)" : "Type your name (Hindi or English)"}
         </label>
@@ -89,7 +155,14 @@ export default function NaamRashiFinder({ lang }: { lang: string }) {
             </tr>
           </thead>
           <tbody>
-            {NAAM_RASHI_ROWS.map((row, i) => (
+            {visibleRows.length === 0 && (
+              <tr className="bg-white">
+                <td colSpan={3} className="border-t border-orange-100 px-3 py-3 sm:px-4">
+                  {isHi ? "इस अक्षर की राशि नहीं मिली — ऊपर से सभी राशियां दिखाएं दबाएं।" : "No rashi found for this letter — tap Show all rashis above."}
+                </td>
+              </tr>
+            )}
+            {visibleRows.map((row, i) => (
               <tr key={row.slug} className={i % 2 === 0 ? "bg-white" : "bg-[#FFFBF5]"}>
                 <td className="border-t border-orange-100 px-3 py-3 align-top sm:px-4">
                   <Link href={`/${lang}/daily/${row.slug}`} className="whitespace-nowrap">
