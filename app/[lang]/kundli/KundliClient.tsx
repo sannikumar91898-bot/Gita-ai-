@@ -28,6 +28,7 @@ import {
 import { displayRashi, displayPlanet, displayNakshatra } from "@/lib/kundli-i18n";
 import ReviewPrompt from "@/components/ReviewPrompt";
 import ShareResultCard from "@/components/ShareResultCard";
+import CheckAnotherTool from "@/components/CheckAnotherTool";
 
 const FORM_KEY = "kundli_form_data";
 const WORRY_KEY = "kundli_worry";
@@ -1012,6 +1013,7 @@ export default function KundliClient() {
               highlight={`${t("lagna")}: ${displayRashi(chart.lagna.rashiName, lang)} • ${t("moon")}: ${displayRashi(chart.moonSign.rashiName, lang)} • ${t("nakshatra")}: ${displayNakshatra(chart.nakshatra.name, lang)}`}
               lang={lang}
             />
+            <CheckAnotherTool current="kundli" lang={lang} />
 
             {/* PDF branding — inside #kundli-result, so it prints at the end
                 of the PDF and shows who made this Kundli: GitaTalk. */}
