@@ -2,6 +2,8 @@
 // guide + FAQ + FAQPage JSON-LD (SEO). Tool UI same rehta hai, ye section
 // below-the-fold aata hai. Abhi hi/en/hinglish me hai; baaki locales me
 // language purity ke liye kuch nahi dikhta (anuvaad alag kadam hai).
+import Link from "next/link";
+
 type GuideLang = "hi" | "en" | "hinglish";
 export type ToolGuideId = "kundli" | "matching" | "palmistry" | "face-reading" | "panchang";
 
@@ -659,16 +661,16 @@ export default function ToolGuideSection({
   const faqTitle =
     lang === "hi" ? "अक्सर पूछे जाने वाले प्रश्न" : lang === "hinglish" ? "Aksar poochhe jane wale sawal" : "Frequently asked questions";
   return (
-    <section className="border-t border-orange-100 bg-white px-5 py-10 text-slate-700">
+    <section className="border-t border-slate-800 bg-[#0F172A] px-5 py-10 text-slate-300">
       <FaqJsonLd faqs={guide.faqs} />
-      <div className="mx-auto max-w-3xl">
-        <h2 className="text-xl font-black text-slate-900">{guide.title}</h2>
+      <div className="mx-auto max-w-3xl rounded-2xl border border-slate-800 bg-[#1E293B] px-5 py-6 sm:px-7">
+        <h2 className="text-xl font-black text-amber-300">{guide.title}</h2>
         {guide.intro.map((p, i) => (
           <p key={i} className="mt-3 text-[15px] leading-relaxed">{p}</p>
         ))}
         {guide.sections.map((s) => (
           <div key={s.heading}>
-            <h3 className="mt-6 text-base font-bold text-slate-900">{s.heading}</h3>
+            <h3 className="mt-6 text-base font-bold text-amber-200">{s.heading}</h3>
             {s.body.map((p, i) => (
               <p key={i} className="mt-2 text-[15px] leading-relaxed">{p}</p>
             ))}
@@ -682,16 +684,31 @@ export default function ToolGuideSection({
           </div>
         ))}
         <p className="mt-6 text-[15px] font-semibold text-[#ff6b00]">{guide.freeLine}</p>
-        <h3 className="mt-8 text-base font-bold text-slate-900">{faqTitle}</h3>
+        <h3 className="mt-8 text-base font-bold text-amber-200">{faqTitle}</h3>
         <div className="mt-3 space-y-4">
           {guide.faqs.map((f) => (
             <div key={f.q}>
-              <p className="text-[15px] font-semibold text-slate-900">{f.q}</p>
+              <p className="text-[15px] font-semibold text-slate-100">{f.q}</p>
               <p className="mt-1 text-[15px] leading-relaxed">{f.a}</p>
             </div>
           ))}
         </div>
       </div>
     </section>
+  );
+}
+
+// Tool pages ka footer — guide/FAQ ke BAAD, page ke sabse neeche.
+// Client components ke andar footer nahi hai (wo guide se pehle aa jata tha).
+export function ToolPageFooter({ lang }: { lang: string }) {
+  return (
+    <footer className="border-t border-slate-800 bg-[#0F172A] px-5 py-6 text-center">
+      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[13px] font-semibold">
+        <Link href={`/${lang}/privacy-policy`} className="text-[#ff6b00] hover:underline">Privacy Policy</Link>
+        <Link href={`/${lang}/terms`} className="text-[#ff6b00] hover:underline">Terms &amp; Refund Policy</Link>
+        <Link href={`/${lang}/contact`} className="text-[#ff6b00] hover:underline">Contact Us</Link>
+      </div>
+      <p className="mt-3 text-[12px] text-slate-400">© 2026 GitaTalk (gitatalk.in). All rights reserved.</p>
+    </footer>
   );
 }
