@@ -510,8 +510,8 @@ function WalletContent() {
     { price: 151, tag: "Best" },
   ];
 
-  // Ek pack card — chhote pack pay button se upar, bade pack neeche,
-  // dono grid yahi card use karte hain (pricing bilkul nahi badla).
+  // Ek pack card — saare pack ek hi barabar 3-column grid me
+  // (pricing bilkul nahi badla).
   const renderOffer = (offer: { price: number; tag: string }) => {
     const isSelected = amount === offer.price;
     return (
@@ -519,7 +519,7 @@ function WalletContent() {
         key={offer.price}
         onClick={() => { setAmount(offer.price); }}
         disabled={verifying || loading}
-        className={`relative flex flex-col items-center justify-center rounded-2xl border-2 p-4 transition-all duration-200 disabled:opacity-60 ${
+        className={`relative flex flex-col items-center justify-center rounded-2xl border-2 px-2 py-4 sm:p-4 transition-all duration-200 disabled:opacity-60 ${
           isSelected
             ? `border-[#ff6b00] shadow-lg shadow-[#ff6b00]/10 scale-[1.02] ${isDark ? "bg-[#1e293b]" : "bg-orange-50"}`
             : isDark ? "border-slate-700/50 bg-[#151E2E] hover:border-slate-600" : "border-gray-200 bg-white hover:border-orange-300 hover:shadow-md"
@@ -535,7 +535,7 @@ function WalletContent() {
           </span>
         )}
 
-        <span className={`text-2xl font-black ${isSelected ? (isDark ? "text-[#ff8a00]" : "text-[#ff6b00]") : isDark ? "text-white" : "text-gray-800"}`}>
+        <span className={`text-xl sm:text-2xl font-black ${isSelected ? (isDark ? "text-[#ff8a00]" : "text-[#ff6b00]") : isDark ? "text-white" : "text-gray-800"}`}>
           ₹{offer.price}
         </span>
 
@@ -684,14 +684,14 @@ function WalletContent() {
             </span>
           </div>
 
-          {/* Chhote pack pehle — pay button inke turant neeche hai. */}
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-            {offers.slice(0, 2).map(renderOffer)}
+          {/* Saare 6 pack ek hi barabar grid me — 3 upar, 3 neeche.
+              Pay button grid ke turant neeche hai. */}
+          <div className="grid grid-cols-3 gap-2 sm:gap-3">
+            {offers.map(renderOffer)}
           </div>
 
-          {/* PAYMENT BUTTON — chhote pack (pehli row) ke turant neeche,
-              taaki phone par scroll kiye bina pay dikhe. Bade pack iske
-              neeche hain; pack badalne par amount yahi update hota hai.
+          {/* PAYMENT BUTTON — pack grid ke turant neeche; pack badalne
+              par amount yahi update hota hai.
               Pricing/logic bilkul nahi badla. */}
           <div className={`rounded-2xl border p-5 ${isDark ? "border-slate-800 bg-[#151E2E]" : "border-orange-100 bg-white shadow-lg"}`}>
             <div className="flex items-center justify-between mb-4">
@@ -751,11 +751,6 @@ function WalletContent() {
             </p>
           </div>
 
-          {/* Bade pack pay button ke neeche — chunne par upar wala
-              total/pay amount update ho jata hai. */}
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-            {offers.slice(2).map(renderOffer)}
-          </div>
         </section>
 
         {/* GitaTalk Premium ₹499/month AutoPay (SANNI 2026-12-05) —
