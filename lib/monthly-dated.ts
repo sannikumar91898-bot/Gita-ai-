@@ -614,7 +614,7 @@ export function monthlyDatedIntro(month: DatedMonth, sign: MonthlyDatedSign, lan
   }
   if (lang === "hinglish") {
     const roman = SIGN_ROMAN_NAMES[sign.slug] || sign.slug;
-    return `${roman} Rashi ${month.labelEn} Rashifal me naukri aur paisa, prem aur shaadi, aur sehat — teeno par saaf, ummeed bhara margdarshan milega. ${month.themeEn}`;
+    return `${roman} Rashi ${month.labelEn} Rashifal me naukri aur paisa, prem aur shaadi, aur sehat — teeno par saaf, ummeed bhara margdarshan milega. Is mahine ka rang shant aur sthir hai, ek-ek kadam karke aage badhna sabse achha rahega.`;
   }
   const name = signDisplayName(sign.slug, "en");
   return `Your ${name} monthly horoscope for ${month.labelEn} covers career and money, love and marriage, and health — calm, hopeful guidance for the whole month. ${month.themeEn}`;
@@ -622,6 +622,10 @@ export function monthlyDatedIntro(month: DatedMonth, sign: MonthlyDatedSign, lan
 
 /** Dated sign page ka meta description — rashi ka us mahine ka focus. */
 export function monthlyDatedMetaDescription(month: DatedMonth, signSlug: string, lang: string): string {
+  if (lang === "hinglish") {
+    const roman = SIGN_ROMAN_NAMES[signSlug] || signSlug;
+    return `${roman} Rashi ${month.labelEn} Rashifal: naukri, paisa, prem, shaadi aur sehat ka poora haal aur saral upay. GitaTalk par bilkul FREE masik rashifal, shant aur ummeed bhara margdarshan.`;
+  }
   const content = getMonthlyDatedContent(month.slug, signSlug);
   const cl = lang === "hi" ? "hi" : "en";
   const focus = content?.[cl].focus ?? "";
