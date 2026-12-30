@@ -22,6 +22,7 @@
 import { NextResponse } from "next/server";
 import { searchIndianCities } from "@/lib/indian-cities";
 import { cleanPlaceDisplay } from "@/lib/place-display";
+import { rankPlaces } from "@/lib/place-rank";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -249,7 +250,6 @@ async function searchPincode(pin: string): Promise<PlaceResult[]> {
 // the same name (Bahua in UP vs Punjab vs MP) are all kept. Rank:
 // exact name first, then prefix, then India first.
 function mergeResults(lists: PlaceResult[][], q: string): PlaceResult[] {
-  const qn = norm(q);
   const byName = new Map<string, { region: string; index: number }>();
   const kept: PlaceResult[] = [];
   const push = (r: PlaceResult) => {
@@ -277,17 +277,9 @@ function mergeResults(lists: PlaceResult[][], q: string): PlaceResult[] {
     kept.push(r);
   };
   for (const list of lists) for (const r of list) push(r);
-  const scored = kept.map((r) => {
-    const rn = norm(r.name);
-    let score = 0;
-    if (rn === qn) score += 100;
-    else if (rn.startsWith(qn)) score += 50;
-    else if (rn.includes(qn)) score += 20;
-    if (r.display.includes("India")) score += 10;
-    return { r, score };
-  });
-  scored.sort((a, b) => b.score - a.score);
-  return scored.slice(0, 8).map((s) => s.r);
+  // Rank: exact naam > India > bada sheher (lib/place-rank.ts).
+  // "Patna" par Patna, Bihar, India pehle; gaon/videshi Patna neeche.
+  return rankPlaces(kept, q).slice(0, 8);
 }
 
 export async function GET(request: Request) {
