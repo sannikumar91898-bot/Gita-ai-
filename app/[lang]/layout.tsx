@@ -1,5 +1,6 @@
 // app/[lang]/layout.tsx
 import React from "react";
+import { htmlLangFor } from "../../lib/html-lang";
 
 export default function LangLayout({
   children,
@@ -10,7 +11,7 @@ export default function LangLayout({
 }) {
   return (
     // Ye wrapper Google ko batata hai ki is page ki language kya hai
-    <div lang={params.lang} className="contents">
+    <div lang={htmlLangFor(params.lang)} className="contents">
       {children}
     </div>
   );
