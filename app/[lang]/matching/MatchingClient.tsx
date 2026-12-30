@@ -745,7 +745,7 @@ export default function MatchingClient() {
                 <button onClick={handleChatNow} className="flex-1 bg-gradient-to-r from-[#FF6B00] to-[#FF8A00] hover:opacity-90 text-white font-bold py-4 rounded-xl transition-all flex items-center justify-center gap-2">
                   <MessageCircle size={18} /> {t("chatCTA")}
                 </button>
-                <button onClick={resetForm} className="flex-1 bg-[#0B0F19] hover:bg-black text-white font-bold py-4 rounded-xl transition-all">
+                <button onClick={resetForm} className="flex-1 bg-[#FFF8EB] hover:bg-[#FFEDD5] border border-[#FED7AA] text-[#9A3412] font-bold py-4 rounded-xl transition-all">
                   {t("doAgain")}
                 </button>
               </div>
@@ -765,7 +765,7 @@ export default function MatchingClient() {
                   </li>
                 ))}
               </ul>
-              <button onClick={handleDownloadPdf} className="w-full bg-[#0B0F19] hover:bg-black text-white font-bold py-4 rounded-xl transition-all flex items-center justify-center gap-2">
+              <button onClick={handleDownloadPdf} className="w-full bg-[#FFF8EB] hover:bg-[#FFEDD5] border border-[#FED7AA] text-[#9A3412] font-bold py-4 rounded-xl transition-all flex items-center justify-center gap-2">
                 <Download size={18} /> {t("downloadPdf")}
               </button>
             </div>
