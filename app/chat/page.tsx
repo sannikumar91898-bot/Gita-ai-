@@ -16,6 +16,7 @@ import { buildChatPdfTranscript, chatPdfFilename } from "@/lib/chat-pdf";
 import ChatMarkdown from "@/components/ChatMarkdown";
 import FreeLimitCard from "@/components/FreeLimitCard";
 import { saveChatContext } from "@/lib/chat-context";
+import { useChatScroll } from "@/lib/chat-scroll";
 
 type Message = { id: string; role: "user" | "assistant"; content: string; image?: string; handoff?: { toPersona: string; toName: string } };
 type Draft = { name: string; dob: string; time: string; place: string; gender: string };
@@ -91,7 +92,6 @@ function ChatPageContent() {
 
 
   const conversationId = useRef("");
-  const endRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const pdfRef = useRef<HTMLDivElement>(null);
   const [downloadingPdf, setDownloadingPdf] = useState(false);
@@ -297,7 +297,13 @@ function ChatPageContent() {
       }).catch(console.error).finally(() => setHistoryLoading(false));
   }, [persona, loading, me?.user, showOnboarding]);
 
-  useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages, isLoading, imagePreview]);
+  // Scroll sirf chat container ke andar, sirf jab user neeche ke paas ho
+  // ya usne khud message bheja ho (lib/chat-scroll.ts). scrollIntoView
+  // window ko bhi kheench deta tha — keyboard khulne par page jump karta tha.
+  const { setScrollRef, handleScroll, rootStyle } = useChatScroll(
+    [messages, isLoading, imagePreview],
+    messages[messages.length - 1]?.role === "user",
+  );
 
   // Wallet se wapas aane par (402 ke baad): save kiya hua draft wapas input me.
   useEffect(() => {
@@ -615,7 +621,7 @@ function ChatPageContent() {
   // 💬 CHAT UI
   // ==========================================
   return (
-    <div className={`flex h-[100dvh] w-full flex-col overflow-hidden transition-colors duration-300 ${isDark ? "bg-[#0B0F19]" : "bg-[#FEF8EF]"}`}>
+    <div style={rootStyle} className={`flex h-[100dvh] w-full flex-col overflow-hidden transition-colors duration-300 ${isDark ? "bg-[#0B0F19]" : "bg-[#FEF8EF]"}`}>
       
       <HistorySidebar 
         isOpen={sidebarOpen} 
@@ -685,7 +691,7 @@ function ChatPageContent() {
       )}
 
       {/* CHAT MESSAGES */}
-      <div className={`flex-1 overflow-y-auto p-4 space-y-6 custom-scrollbar pb-24 ${isDark ? "bg-[#0B0F19]" : "bg-[#FEF8EF]"}`}>
+      <div ref={setScrollRef} onScroll={handleScroll} className={`flex-1 overflow-y-auto overscroll-contain p-4 space-y-6 custom-scrollbar pb-24 ${isDark ? "bg-[#0B0F19]" : "bg-[#FEF8EF]"}`}>
         {historyLoading ? (
            <div className={`text-center py-10 flex flex-col items-center gap-2 ${isDark ? "text-slate-500" : "text-gray-400"}`}>
             <Sparkles className="animate-spin text-[#ff6b00]" size={28} /> 
@@ -752,7 +758,6 @@ function ChatPageContent() {
             </div>
           </div>
         )}
-        <div ref={endRef} />
       </div>
 
       {/* CHAT PDF TRANSCRIPT (hidden on screen, PDF only) — renders ONLY

@@ -17,7 +17,8 @@ import { useApp } from "../../Providers";
 import { needsWalletRedirect } from "@/lib/wallet-gate";
 import { Wallet, ArrowLeft, Send, Sparkles, X, Plus, Heart, ImageIcon, Loader2 } from "lucide-react";
 import ChatMarkdown from "@/components/ChatMarkdown";
-import FreeLimitCard from "@/components/FreeLimitCard"; 
+import FreeLimitCard from "@/components/FreeLimitCard";
+import { useChatScroll } from "@/lib/chat-scroll";
 
 type Message = {
   id: string;
@@ -83,7 +84,6 @@ export default function AstrologerChatPage() {
   const prefillAppliedRef = useRef(false);
   
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const endRef = useRef<HTMLDivElement>(null);
   const requestInProgress = useRef(false);
   const activePersonaRef = useRef(id);
 
@@ -253,9 +253,13 @@ export default function AstrologerChatPage() {
     clearChatContext();
   }, [prefillContext, input]);
 
-  useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [messages, loadingChat, imagePreview]);
+  // Scroll sirf chat container ke andar, sirf jab user neeche ke paas ho
+  // ya usne khud message bheja ho (lib/chat-scroll.ts). scrollIntoView
+  // window ko bhi kheench deta tha — keyboard khulne par page jump karta tha.
+  const { setScrollRef, handleScroll, rootStyle } = useChatScroll(
+    [messages, loadingChat, imagePreview],
+    messages[messages.length - 1]?.role === "user",
+  );
 
   // Wallet se wapas aane par (402 ke baad): save kiya hua draft wapas input me.
   // Prefill effect input ko overwrite nahi karta (khali hone par hi bharta
@@ -460,7 +464,7 @@ export default function AstrologerChatPage() {
   }
 
   return (
-    <div className={`flex h-[100dvh] flex-col overflow-hidden transition-colors duration-300 ${isDark ? "bg-[#0B0F19]" : "bg-[#FEF8EF]"}`}>
+    <div style={rootStyle} className={`flex h-[100dvh] flex-col overflow-hidden transition-colors duration-300 ${isDark ? "bg-[#0B0F19]" : "bg-[#FEF8EF]"}`}>
       
       {/* HEADER */}
       <header className={`sticky top-0 z-30 flex shrink-0 items-center justify-between gap-3 border-b px-4 py-3 shadow-sm ${isDark ? "border-slate-800 bg-[#151E2E]/95 backdrop-blur-md" : "border-orange-100 bg-white/95 backdrop-blur-md"}`}>
@@ -522,7 +526,7 @@ export default function AstrologerChatPage() {
       )}
 
       {/* CHAT MESSAGES */}
-      <main className="flex-1 space-y-5 overflow-y-auto px-4 py-5 pb-24 custom-scrollbar" aria-live="polite">
+      <main ref={setScrollRef} onScroll={handleScroll} className="flex-1 space-y-5 overflow-y-auto overscroll-contain px-4 py-5 pb-24 custom-scrollbar" aria-live="polite">
         <div className="w-full max-w-4xl mx-auto space-y-5">
           {historyLoading ? (
             <div className={`py-10 text-center flex flex-col items-center gap-2 ${isDark ? "text-slate-400" : "text-gray-500"}`}>
@@ -606,7 +610,6 @@ export default function AstrologerChatPage() {
                   </div>
                 </div>
               )}
-              <div ref={endRef} className="h-4" />
             </>
           )}
         </div>
