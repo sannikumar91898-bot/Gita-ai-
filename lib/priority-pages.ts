@@ -7,6 +7,12 @@
 
 export const PRIORITY_BASE_URL = "https://www.gitatalk.in";
 
+// Step 3 (2026-12-30): lastmod asli content-update date hai, roz auto
+// aaj ki date NAHI — warna Google lastmod ignore kar deta hai.
+// Jab priority page ka content sach me badle, ye date haath se badhao.
+// Daily rashifal page roz badalta hai, isliye unka lastmod aaj ka hai.
+export const PRIORITY_CONTENT_UPDATED = "2026-12-30";
+
 const SIGNS = [
   "aries", "taurus", "gemini", "cancer", "leo", "virgo",
   "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces",
@@ -123,4 +129,13 @@ export function priorityPageUrls(): string[] {
   }
 
   return [...urls];
+}
+
+/** Priority URL + uski asli lastmod date (sitemap-priority.xml ke liye). */
+export function priorityPageEntries(today: string): { url: string; lastmod: string }[] {
+  return priorityPageUrls().map((url) => ({
+    url,
+    // Daily page ka content roz naya hota hai — wahan aaj ki date sach hai.
+    lastmod: url.includes("/daily") ? today : PRIORITY_CONTENT_UPDATED,
+  }));
 }

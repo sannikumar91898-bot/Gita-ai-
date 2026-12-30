@@ -2,15 +2,16 @@
 // page ka sitemap. Search Console me pehle ye submit karna hai taaki Google
 // pehle inhi page ko index kare. Bada 15,050 wala sitemap (/sitemap.xml)
 // waise ka waisa hai — koi page delete/noindex nahi hua.
-import { priorityPageUrls } from "@/lib/priority-pages";
+import { priorityPageEntries } from "@/lib/priority-pages";
 
-export const dynamic = "force-static";
+// Daily page ka lastmod roz sahi rahe, isliye ghante bhar me refresh.
+export const revalidate = 3600;
 
 export function GET() {
-  const lastmod = new Date().toISOString().slice(0, 10);
-  const body = priorityPageUrls()
+  const today = new Date().toISOString().slice(0, 10);
+  const body = priorityPageEntries(today)
     .map(
-      (url) =>
+      ({ url, lastmod }) =>
         `  <url>\n    <loc>${url}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>`,
     )
     .join("\n");
