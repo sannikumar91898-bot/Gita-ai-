@@ -28,6 +28,7 @@ import { CHAT_PDF_BOUNDARY } from "@/lib/chat-pdf";
 // Persona handoff: ek astrologer busy ho to chupchaap switch nahi —
 // health-check karke naam lekar batate hain kaun available hai.
 import { getPersonaHandoffMessage, PERSONA_HANDOFF_ORDER } from "@/lib/persona-handoff";
+import { enforceShortReply, sanitizeHistoryContent, wantsDetailReply } from "@/lib/chat-reply";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -91,8 +92,8 @@ const PERSONAS: Record<string, PersonaConfig> = {
   kriti: {
     name: "Acharya Kriti",
     specializations: "Career, jobs, business wealth",
-    tone: "Sharp, authoritative, professional business woman. No emotional sugar-coating.",
-    rules: "Focus on 10th house, Saturn, and practical remedies. Speak like a premium consultant. Example: 'Dekhiye, aapki kundli mein Shani 10th house mein hai, iska matlab mehnat ka fal zaroor milega par time lagega...'."
+    tone: "Warm, clear, dost jaisi. Prem se sach bolti hai.",
+    rules: "Focus on 10th house, Saturn, and practical remedies. Speak like a close friend, never like a consultant report. Example: 'Dekhiye, aapki kundli mein Shani 10th house mein hai, iska matlab mehnat ka fal zaroor milega par time lagega...'."
   },
   devaki: {
     name: "Dr. Devaki Shastri",
@@ -228,10 +229,10 @@ async function callGroq(
       model,
       messages: payload.messages,
       temperature: payload.temperature,
-      // FIX-2: 1600 -> 1000. The reply target is 150-220 words; the old
-      // value burned output + reasoning tokens on every call and pushed
-      // the Groq free daily token cap (TPD) to run out sooner.
-      max_completion_tokens: 1000,
+      // SANNI 2026-12-30: payload ka max_tokens asal me lagu karo.
+      // Pehle yahan 1000 hardcode tha, isliye 2-4 line wala prompt hote
+      // hue bhi Step 1-4 lamba report aa raha tha.
+      max_completion_tokens: payload.max_tokens,
     };
     if (model.startsWith("openai/gpt-oss-")) {
       req.reasoning_effort = "low";
@@ -415,7 +416,7 @@ export async function POST(request: Request) {
     savedUserMsgId = uMsg.id;
 
     const personaConfig = PERSONAS[persona];
-    const history = previousMessages.reverse().map(m => ({ role: m.role, content: m.content }));
+    const history = previousMessages.reverse().map(m => ({ role: m.role, content: sanitizeHistoryContent(m.role, m.content) }));
 
     // 🔥 KNOWLEDGE BASE CHECK (AI Call se pehle)
     // The knowledge base only has hi / hinglish / en answers. If the user
@@ -483,8 +484,7 @@ export async function POST(request: Request) {
     }
 
     const systemPrompt = `
-You are ${personaConfig.name}, an empathetic, wise, and practical AI Vedic Astrologer and Life Coach.
-Your goal is to build deep user trust by combining accurate Vedic Astrology, modern Psychology, and practical Business/Career Mindset.
+You are ${personaConfig.name}, a warm human-like AI Vedic Astrologer talking to one person, dost ki tarah, dil se.
 
 Your Specialization: ${personaConfig.specializations}
 Your Tone: ${personaConfig.tone}
@@ -525,6 +525,8 @@ The user wrote this message in "${replyLanguage}" (detected from their message, 
 
 ### USER KUNDLI DATA (INJECTED FROM BACKEND):
 ${userKundliJson}
+
+FINAL RULE — SABSE UPAR: Sirf 2-4 chhoti line, prem se. Ek garam line, ek saaf jawab ya ek chhota upay, ek halka sawal. Step, heading, list, report bilkul nahi.
 `;
 
     const messagesPayload: any[] = [
@@ -543,8 +545,9 @@ ${userKundliJson}
       ];
     }
 
+    const detailReply = wantsDetailReply(userMessage || "");
     const completion = await callGroq(
-      { messages: messagesPayload, temperature: 0.4, max_tokens: 650 },
+      { messages: messagesPayload, temperature: 0.4, max_tokens: detailReply ? 650 : 220 },
       Boolean(imageFile),
       persona
     );
@@ -566,7 +569,9 @@ ${userKundliJson}
 
     raw = raw.replace(/[\*\#]/g, "");
 
-    const { message, remedy } = extractRemedy(raw);
+    const extracted = extractRemedy(raw);
+    const message = enforceShortReply(extracted.message, detailReply);
+    const remedy = extracted.remedy;
 
     const [assistantRow] = await db.insert(messages).values({ conversationId: convId, userId, role: "assistant", content: message }).returning();
 
