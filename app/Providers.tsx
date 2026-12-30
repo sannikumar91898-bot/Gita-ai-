@@ -24,6 +24,19 @@ function readSavedLanguage(): Lang | null {
   }
 }
 
+// Bhasha pasand localStorage ke saath cookie me bhi — middleware server
+// par localStorage nahi padh sakta, cookie padh sakta hai. Isi cookie se
+// /wallet jaisa bare link chuni bhasha (/hi/wallet) par jata hai, hamesha
+// /en/... par nahi (SANNI report 2026-12-30: Hindi chunne par bhi 2-3
+// page baad English aa jata tha; login se iska sambandh nahi tha).
+function saveLanguage(language: Lang) {
+  try { localStorage.setItem("gita_lang", language); } catch {}
+  try {
+    document.cookie =
+      "gita_lang=" + language + "; path=/; max-age=31536000; samesite=lax";
+  } catch {}
+}
+
 // Cream theme (2026-12-29, SANNI order): purani "gita_theme" me saved
 // "dark" ab nahi padhenge — warna cream order ke baad bhi weekly jaise
 // page kaale dikhte rahe. Nayi key sirf tab dark degi jab user cream
@@ -122,22 +135,26 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const savedTheme = readSavedTheme();
 
     if (urlLanguage) {
-      // [lang] पेज पर URL ही भाषा तय करता है — localStorage से ऊपर।
-      // बाद में non-locale पेज (/wallet, /chat, /login) पर यही भाषा रहे,
-      // इसलिए इसे localStorage में भी सहेज दें।
+      // [lang] page par URL hi dikhai dene wali bhasha tay karta hai.
+      // Lekin user ki chuni pasand (saved) ko URL se mitana nahi hai —
+      // /en/... wala ek page khulne se Hindi pasand English ban jati thi.
+      // Pasand pehle se hai to wahi cookie me bhi likh do (purane user
+      // jinke paas sirf localStorage hai); pasand nahi hai to URL wali
+      // bhasha hi pehli pasand ban jaye.
       hasLocalLanguageRef.current = true;
       setLocalLang(urlLanguage);
-      try { localStorage.setItem("gita_lang", urlLanguage); } catch {}
+      saveLanguage(savedLanguage ?? urlLanguage);
     } else if (savedLanguage) {
       hasLocalLanguageRef.current = true;
       setLocalLang(savedLanguage);
+      saveLanguage(savedLanguage);
     } else {
       // ✅ NEW — Guest के लिए browser language
       const browserLang = detectBrowserLanguage();
       if (browserLang) {
         hasLocalLanguageRef.current = true;
         setLocalLang(browserLang);
-        try { localStorage.setItem("gita_lang", browserLang); } catch {}
+        saveLanguage(browserLang);
       }
     }
     setThemeState(savedTheme);
@@ -159,7 +176,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (!urlLanguage) return;
     hasLocalLanguageRef.current = true;
     setLocalLang(urlLanguage);
-    try { localStorage.setItem("gita_lang", urlLanguage); } catch {}
+    // Chuni pasand URL se na mite (upar wala niyam); pasand hai hi nahi
+    // to URL wali bhasha pehli pasand ban jaye.
+    if (!readSavedLanguage()) saveLanguage(urlLanguage);
   }, [pathname]);
 
   // 2. Update HTML Theme
@@ -224,7 +243,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
       if (!hasLocalLanguageRef.current) {
         setLocalLang(serverLanguage);
-        try { localStorage.setItem("gita_lang", serverLanguage); } catch {}
+        saveLanguage(serverLanguage);
       }
 
       if (!mountedRef.current) return;
@@ -256,7 +275,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (!isLang(language)) return;
     hasLocalLanguageRef.current = true;
     setLocalLang(language);
-    try { localStorage.setItem("gita_lang", language); } catch {}
+    saveLanguage(language);
 
     setMe((current) => current?.user ? { ...current, user: { ...current.user, language } } : current);
 
