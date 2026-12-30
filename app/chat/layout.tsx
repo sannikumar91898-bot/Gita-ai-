@@ -3,7 +3,7 @@
 // canonical aur neeche wala intro + FAQ section yahin server side se aata hai.
 // Title me "| GitaTalk" suffix NAHI likhna — root layout ka title template
 // ("%s | GitaTalk") khud ek baar jod deta hai.
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { ChatIntroSection } from "@/components/ChatSeoSection";
 
@@ -20,6 +20,15 @@ export const metadata: Metadata = {
     siteName: "GitaTalk",
     type: "website",
   },
+};
+
+// Sirf chat pages ke liye: keyboard khulne par layout viewport bhi sikude
+// ("resizes-content"), taaki 100dvh wala chat layout input box ko keyboard
+// ke upar rakhe. Default "resizes-visual" par browser input dikhane ke liye
+// poore page ko scroll kar deta tha — wahi mobile par dikhne wala jump tha.
+// Baaki pages ka viewport (root layout) nahi badalta.
+export const viewport: Viewport = {
+  interactiveWidget: "resizes-content",
 };
 
 export default function ChatLayout({ children }: { children: ReactNode }) {
