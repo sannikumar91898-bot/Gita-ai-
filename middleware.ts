@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { preferredLocale } from './lib/locale-path';
 
 const locales = [
   'en',
@@ -118,11 +119,20 @@ export function middleware(request: NextRequest) {
   // Redirect permanent (308) hai — locale redirect temporary nahi hai.
   const url = request.nextUrl.clone();
   const aliasTarget = ALIAS_TO_CANONICAL[path];
+  // Bhasha pasand (2026-12-30): Hindi chunne ke baad bhi /wallet jaisa
+  // bare link hamesha /en/wallet khol deta tha. Ab chuni bhasha cookie
+  // (gita_lang) sabse upar, phir browser bhasha. Pasand English/default
+  // ho to purana 308 SEO redirect waisa hi; doosri bhasha vyaktigat hai,
+  // isliye 307 (temporary) — Google/cache use sabke liye pakka na samjhe.
+  const locale = preferredLocale(
+    request.cookies.get('gita_lang')?.value,
+    request.headers.get('accept-language'),
+  );
   url.pathname = aliasTarget
-    ? '/' + defaultLocale + aliasTarget
-    : '/' + defaultLocale + (path === '/' ? '' : path);
+    ? '/' + locale + aliasTarget
+    : '/' + locale + (path === '/' ? '' : path);
 
-  return NextResponse.redirect(url, 308);
+  return NextResponse.redirect(url, locale === defaultLocale ? 308 : 307);
 }
 
 export const config = {

@@ -37,3 +37,23 @@ const DATE_LOCALE: Record<Lang, string> = {
 export function dateLocaleFor(lang: string | null | undefined): string {
   return (lang && isLang(lang) ? DATE_LOCALE[lang] : DATE_LOCALE.en) || "en-IN";
 }
+
+// Bina-locale URL (/wallet, /kundli) kis bhasha par jaye — middleware
+// yahi use karta hai. Kram: user ki chuni bhasha (gita_lang cookie)
+// sabse upar, phir browser ki Accept-Language, warna English.
+// Pehle middleware hamesha /en/... bhejta tha, isliye Hindi chunne ke
+// baad bhi /wallet jaisa bare link English khol deta tha aur Providers
+// usi English ko saved pasand bana deta tha (SANNI report 2026-12-30).
+export function preferredLocale(
+  cookieValue: string | null | undefined,
+  acceptLanguage: string | null | undefined,
+): Lang {
+  if (isLang(cookieValue)) return cookieValue;
+  if (acceptLanguage) {
+    for (const part of acceptLanguage.split(",")) {
+      const code = part.split(";")[0].trim().split("-")[0].toLowerCase();
+      if (isLang(code)) return code;
+    }
+  }
+  return "en";
+}
