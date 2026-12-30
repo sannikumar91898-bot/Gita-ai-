@@ -20,15 +20,27 @@ const LANG_FAQ = {
     "GitaTalk 10 bhashaon me hai: English, Hindi, Hinglish, Telugu, Tamil, Kannada, Bengali, Marathi, Gujarati aur Malayalam. GitaTalk supports 10 languages: English, Hindi, Hinglish, Telugu, Tamil, Kannada, Bengali, Marathi, Gujarati and Malayalam.",
 };
 
-export default function AboutLangPage() {
+// Hindi page par FAQ bhi poora Devanagari me — Roman Hinglish nahi.
+const LANG_FAQ_HI = {
+  question: "GitaTalk कितनी भाषाओं में है?",
+  answer:
+    "GitaTalk 10 भाषाओं में है: अंग्रेज़ी, हिंदी, हिंग्लिश, तेलुगु, तमिल, कन्नड़, बंगाली, मराठी, गुजराती और मलयालम।",
+};
+
+export default function AboutLangPage({
+  params,
+}: {
+  params: { lang: string };
+}) {
+  const faq = params.lang === "hi" ? LANG_FAQ_HI : LANG_FAQ;
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: [
       {
         "@type": "Question",
-        name: LANG_FAQ.question,
-        acceptedAnswer: { "@type": "Answer", text: LANG_FAQ.answer },
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
       },
     ],
   };
@@ -48,10 +60,10 @@ export default function AboutLangPage() {
         }}
       >
         <h2 style={{ color: "#F59E0B", fontSize: "1.25rem", marginBottom: "0.75rem" }}>
-          {LANG_FAQ.question}
+          {faq.question}
         </h2>
         <p style={{ maxWidth: "42rem", margin: "0 auto", lineHeight: 1.7 }}>
-          {LANG_FAQ.answer}
+          {faq.answer}
         </p>
       </section>
     </>
