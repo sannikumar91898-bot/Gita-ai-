@@ -37,6 +37,21 @@ const KUNDLI_META_OVERRIDE: Record<string, [title: string, description: string]>
     "നിങ്ങളുടെ ജന്മ ജാതകം ഓൺലൈനിൽ സൗജന്യമായി ഉണ്ടാക്കൂ — ഗ്രഹസ്ഥിതിയോടെ നിങ്ങളുടെ ബർത്ത് ചാർട്ട്, AI ജ്യോതിഷിയിൽ നിന്ന് ലളിതമായ ഭാഷയിൽ അറിയൂ. ജാതക PDF സൗജന്യമായി ഡൗൺലോഡ് ചെയ്യൂ."],
 };
 
+// Step 3 (2026-12-30): Kundli page se matching ko mazboot internal link,
+// anchor me 36 Guna saaf likha hai.
+const MATCHING_LINK_LABEL: Record<string, string> = {
+  en: "36 Guna Kundli Matching",
+  hi: "36 गुण कुंडली मिलान",
+  hinglish: "36 Guna Kundli Matching",
+  te: "36 గుణ జాతక పొంతన",
+  ta: "36 குண ஜாதக பொருத்தம்",
+  kn: "36 ಗುಣ ಜಾತಕ ಹೊಂದಾಣಿಕೆ",
+  bn: "36 গুণ কুণ্ডলী মিলন",
+  mr: "36 गुण कुंडली मिलन",
+  gu: "36 ગુણ કુંડળી મેળ",
+  ml: "36 ഗുണ ജാതക പൊരുത്തം",
+};
+
 export async function generateMetadata({ params }: { params: { lang: string } }): Promise<Metadata> {
   const base = localizedMeta(params.lang, "kundli");
   const [title, description] = KUNDLI_META_OVERRIDE[params.lang] ?? KUNDLI_META_OVERRIDE.en;
@@ -89,6 +104,13 @@ export default function KundliPage({ params }: { params: { lang: string } }) {
           </p>
         </section>
       )}
+      <section className="bg-[#FFFBF5] px-4 py-4 text-center">
+        <p className="text-[#1F2937]">
+          <Link href={`/${params.lang}/matching`} className="font-semibold text-[#9A3412] underline">
+            {MATCHING_LINK_LABEL[params.lang] ?? MATCHING_LINK_LABEL.en}
+          </Link>
+        </p>
+      </section>
       <ToolGuideSection tool="kundli" lang={params.lang} />
       <ToolPageFooter lang={params.lang} />
     </>

@@ -285,7 +285,7 @@ export default function BlogArticlePage({
             </li>
             <li>
               <Link href={`/${lang}/matching`}>
-                {isHi ? "कुंडली मिलान देखें" : "Check Kundli matching"}
+                {isHi ? "36 गुण कुंडली मिलान" : "36 Guna Kundli Matching"}
               </Link>
             </li>
             <li>
