@@ -85,6 +85,9 @@ export default function AstrologerChatPage() {
   
   const fileInputRef = useRef<HTMLInputElement>(null);
   const requestInProgress = useRef(false);
+  // Wallet se recharge karke wapas aane par ruka hua sawal apne aap
+  // bhej diya jayega — user ko dobara Send nahi dabana padega.
+  const [autoSendText, setAutoSendText] = useState<string | null>(null);
   const activePersonaRef = useRef(id);
 
   // 🔥 10 LANGUAGES HELPER
@@ -267,12 +270,24 @@ export default function AstrologerChatPage() {
   useEffect(() => {
     try {
       const draftText = localStorage.getItem("gitalk_chat_draft");
+      const autoSend = localStorage.getItem("gitalk_chat_autosend") === "1";
+      localStorage.removeItem("gitalk_chat_autosend");
       if (draftText) {
-        setInput(draftText);
         localStorage.removeItem("gitalk_chat_draft");
+        if (autoSend) setAutoSendText(draftText);
+        else setInput(draftText);
       }
     } catch {}
   }, []);
+
+  useEffect(() => {
+    if (!autoSendText || isGuest || historyLoading || loadingChat || requestInProgress.current) return;
+    const text = autoSendText;
+    setAutoSendText(null);
+    void sendMessage(text);
+    // sendMessage har render me naya banta hai; sirf autoSendText par chalao.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoSendText, isGuest, historyLoading, loadingChat]);
 
   const handleImageSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -352,6 +367,13 @@ export default function AstrologerChatPage() {
         // card dikhao — wallet page par mat bhejo.
         setMessages((previous) => previous.filter((m) => m.id !== userMessage.id));
         setInput(content);
+        // Wallet par pack chunke wapas aane par yahi sawal auto-send ho.
+        try {
+          if (content) {
+            localStorage.setItem("gitalk_chat_draft", content);
+            localStorage.setItem("gitalk_chat_autosend", "1");
+          }
+        } catch {}
         setShowFreeLimitCard(true);
         return;
       }
@@ -522,7 +544,7 @@ export default function AstrologerChatPage() {
       )}
 
       {showFreeLimitCard && (
-        <FreeLimitCard lang={lang} isDark={isDark} onSuccess={() => { setShowFreeLimitCard(false); void refresh(); }} onDismiss={() => setShowFreeLimitCard(false)} />
+        <FreeLimitCard lang={lang} isDark={isDark} walletPath={`/wallet?reason=chat_limit&return=/chat/${id}`} onDismiss={() => { try { localStorage.removeItem("gitalk_chat_autosend"); } catch {} setShowFreeLimitCard(false); }} />
       )}
 
       {/* CHAT MESSAGES */}

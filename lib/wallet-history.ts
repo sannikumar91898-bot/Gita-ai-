@@ -16,6 +16,7 @@
 
 export type HistoryKind =
   | "recharge"
+  | "chat"
   | "kundli"
   | "matching"
   | "palmistry"
