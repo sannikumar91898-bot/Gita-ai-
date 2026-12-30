@@ -26,6 +26,7 @@ export type PairSection = {
   faqTitle: string;
   faq: [string, string][];
   matchingCta: string;
+  realBirthCta: string;
   kundliCta: string;
   chatCta: string;
   disclaimerTitle: string;
@@ -53,7 +54,7 @@ const S: Record<string, PairSection> = {
     faq: [["Is sun-sign matching enough for marriage?","No. This page is general guidance. Real Guna Milan needs both birth date, time and place, because the Moon sign and nakshatra decide the 36 points."],
     ["How many guna are considered good?","18 out of 36 or more is generally considered workable. Lower scores are also read with the full kundli, dasha and remedies — the number alone is not a verdict."],
     ["Can we check our real matching free?","Yes — the first Kundli Matching on GitaTalk is FREE. Enter both birth details and see the full Ashtakoot score with a calm explanation."]],
-    matchingCta: "Check Kundli Matching FREE", kundliCta: "Make your free kundli", chatCta: "Chat with an astrologer — first chat FREE",
+    matchingCta: "Check Kundli Matching FREE", realBirthCta: "Check 36 Guna Milan with your real birth dates (FREE)", kundliCta: "Make your free kundli", chatCta: "Chat with an astrologer — first chat FREE",
     disclaimerTitle: "Please note",
     disclaimer: "This is general sign compatibility, not a prediction about your relationship. For real Guna Milan, both full kundlis matter far more than sun signs alone.",
     freeLine: "First Kundli Matching FREE — Bharat ki sabse kam keemat mein, sabse behtareen jawab.",
@@ -74,7 +75,7 @@ const S: Record<string, PairSection> = {
     faq: [["क्या शादी के लिए सूर्य-राशि मिलान काफी है?","नहीं। यह पेज सामान्य मार्गदर्शन है। असली गुण मिलान के लिए दोनों की जन्म तिथि, समय और स्थान चाहिए, क्योंकि चंद्र राशि और नक्षत्र 36 गुण तय करते हैं।"],
     ["कितने गुण अच्छे माने जाते हैं?","36 में से 18 या अधिक सामान्यतः ठीक माने जाते हैं। कम गुण भी पूरी कुंडली, दशा और उपाय के साथ पढ़े जाते हैं — नंबर अकेला फैसला नहीं है।"],
     ["क्या हम अपना असली मिलान मुफ्त देख सकते हैं?","हाँ — GitaTalk पर पहली कुंडली मिलान FREE है। दोनों का जन्म विवरण डालें और पूरा अष्टकूट स्कोर शांत समझ के साथ देखें।"]],
-    matchingCta: "कुंडली मिलान FREE देखें", kundliCta: "अपनी मुफ्त कुंडली बनाएँ", chatCta: "ज्योतिषी से चैट करें — पहली चैट FREE",
+    matchingCta: "कुंडली मिलान FREE देखें", realBirthCta: "अपनी असली जन्म तारीख से 36 गुण मिलान करें (FREE)", kundliCta: "अपनी मुफ्त कुंडली बनाएँ", chatCta: "ज्योतिषी से चैट करें — पहली चैट FREE",
     disclaimerTitle: "कृपया ध्यान दें",
     disclaimer: "यह राशि पर आधारित सामान्य मिलान है, आपके रिश्ते की भविष्यवाणी नहीं। असली गुण मिलान के लिए दोनों की पूरी कुंडली सूर्य राशि से कहीं ज़्यादा मायने रखती है।",
     freeLine: "पहली कुंडली मिलान FREE — भारत की सबसे कम कीमत में, सबसे बेहतरीन जवाब।",
@@ -95,7 +96,7 @@ const S: Record<string, PairSection> = {
     faq: [["Kya shaadi ke liye Surya-rashi milan kaafi hai?","Nahi. Ye page saamanya margdarshan hai. Asli Guna Milan ke liye dono ki janm tithi, samay aur sthan chahiye, kyunki Chandra rashi aur nakshatra 36 gun tay karte hain."],
     ["Kitne gun achhe maane jate hain?","36 me se 18 ya zyada aam taur par theek maane jate hain. Kam gun bhi poori kundli, dasha aur upay ke saath padhe jate hain — number akela faisla nahi hai."],
     ["Kya hum apna asli milan free dekh sakte hain?","Haan — GitaTalk par pehli Kundli Matching FREE hai. Dono ka janm vivaran daalein aur poora Ashtakoot score shaant samajh ke saath dekhein."]],
-    matchingCta: "Kundli Matching FREE dekhein", kundliCta: "Apni free kundli banayein", chatCta: "Jyotishi se chat karein — pehli chat FREE",
+    matchingCta: "Kundli Matching FREE dekhein", realBirthCta: "Apni asli janm tithi se 36 gun milan karein (FREE)", kundliCta: "Apni free kundli banayein", chatCta: "Jyotishi se chat karein — pehli chat FREE",
     disclaimerTitle: "Kripya dhyaan dein",
     disclaimer: "Ye rashi par aadharit saamanya milan hai, aapke rishte ki bhavishyavaani nahi. Asli Guna Milan ke liye dono ki poori kundli Surya rashi se kahin zyada maayne rakhti hai.",
     freeLine: "Pehli Kundli Matching FREE — Bharat ki sabse kam keemat mein, sabse behtareen jawab.",
@@ -116,7 +117,7 @@ const S: Record<string, PairSection> = {
     faq: [["వివాహానికి సూర్య రాశి పొంతన సరిపోతుందా?","కాదు. ఇది సాధారణ మార్గదర్శనం. నిజమైన గుణ మిలన్‌కు ఇద్దరి జన్మ తేదీ, సమయం, స్థలం కావాలి, ఎందుకంటే చంద్ర రాశి, నక్షత్రం 36 గుణాలను నిర్ణయిస్తాయి."],
     ["ఎన్ని గుణాలు మంచివి?","36 లో 18 లేదా ఎక్కువ సాధారణంగా సరిపోతుంది. తక్కువ గుణాలను కూడా పూర్తి జాతకం, దశ, పరిహారంతో చదువుతారు — సంఖ్య ఒక్కటే తీర్పు కాదు."],
     ["మా నిజమైన పొంతన ఉచితంగా చూడవచ్చా?","అవును — GitaTalk లో మొదటి జాతక పొంతన ఉచితం. ఇద్దరి జన్మ వివరాలు ఇచ్చి పూర్తి అష్టకూట స్కోరు ప్రశాంత వివరణతో చూడండి."]],
-    matchingCta: "జాతక పొంతన ఉచితంగా చూడండి", kundliCta: "మీ ఉచిత జాతకం తయారుచేయండి", chatCta: "జ్యోతిష్కుడితో చాట్ — మొదటి చాట్ ఉచితం",
+    matchingCta: "జాతక పొంతన ఉచితంగా చూడండి", realBirthCta: "మీ అసలు జన్మ తేదీలతో 36 గుణ పొంతన చూడండి (ఉచితం)", kundliCta: "మీ ఉచిత జాతకం తయారుచేయండి", chatCta: "జ్యోతిష్కుడితో చాట్ — మొదటి చాట్ ఉచితం",
     disclaimerTitle: "గమనించండి",
     disclaimer: "ఇది రాశి ఆధారిత సాధారణ పొంతన, మీ సంబంధం గురించి భవిష్యవాణి కాదు. నిజమైన గుణ మిలన్‌కు ఇద్దరి పూర్తి జాతకాలు సూర్య రాశికంటే ముఖ్యం.",
     freeLine: "మొదటి జాతక పొంతన ఉచితం — భారతదేశంలో అతి తక్కువ ధరలో, అత్యుత్తమ సమాధానం.",
@@ -137,7 +138,7 @@ const S: Record<string, PairSection> = {
     faq: [["திருமணத்திற்கு சூரிய ராசிப் பொருத்தம் போதுமா?","இல்லை. இது பொது வழிகாட்டல். உண்மையான குணப் பொருத்தத்திற்கு இருவரின் பிறந்த தேதி, நேரம், இடம் தேவை, ஏனெனில் சந்திர ராசியும் நட்சத்திரமும் 36 குணங்களைத் தீர்மானிக்கின்றன."],
     ["எத்தனை குணங்கள் நல்லது?","36 இல் 18 அல்லது அதற்கு மேல் பொதுவாகப் பொருத்தமாகும். குறைந்த குணங்களும் முழு ஜாதகம், தசை, பரிகாரத்துடன் படிக்கப்படுகின்றன — எண் மட்டுமே தீர்ப்பு அல்ல."],
     ["எங்கள் உண்மையான பொருத்தத்தை இலவசமாகப் பார்க்கலாமா?","ஆம் — GitaTalk இல் முதல் ஜாதகப் பொருத்தம் இலவசம். இருவரின் பிறப்பு விவரங்களை இட்டு முழு அஷ்டகூட மதிப்பெண்ணை அமைதியான விளக்கத்துடன் பாருங்கள்."]],
-    matchingCta: "ஜாதகப் பொருத்தம் இலவசமாகப் பாருங்கள்", kundliCta: "உங்கள் இலவச ஜாதகத்தை உருவாக்குங்கள்", chatCta: "ஜோதிடருடன் அரட்டை — முதல் அரட்டை இலவசம்",
+    matchingCta: "ஜாதகப் பொருத்தம் இலவசமாகப் பாருங்கள்", realBirthCta: "உங்கள் உண்மையான பிறந்த தேதிகளுடன் 36 குண பொருத்தம் பாருங்கள் (இலவசம்)", kundliCta: "உங்கள் இலவச ஜாதகத்தை உருவாக்குங்கள்", chatCta: "ஜோதிடருடன் அரட்டை — முதல் அரட்டை இலவசம்",
     disclaimerTitle: "கவனிக்கவும்",
     disclaimer: "இது ராசி அடிப்படையிலான பொதுப் பொருத்தம், உங்கள் உறவைப் பற்றிய கணிப்பு அல்ல. உண்மையான குணப் பொருத்தத்திற்கு இருவரின் முழு ஜாதகங்கள் சூரிய ராசியைவிட முக்கியம்.",
     freeLine: "முதல் ஜாதகப் பொருத்தம் இலவசம் — இந்தியாவின் மிகக் குறைந்த விலையில், சிறந்த பதில்.",
@@ -158,7 +159,7 @@ const S: Record<string, PairSection> = {
     faq: [["ವಿವಾಹಕ್ಕೆ ಸೂರ್ಯ ರಾಶಿ ಹೊಂದಾಣಿಕೆ ಸಾಕೇ?","ಇಲ್ಲ. ಇದು ಸಾಮಾನ್ಯ ಮಾರ್ಗದರ್ಶನ. ನಿಜವಾದ ಗುಣ ಹೊಂದಾಣಿಕೆಗೆ ಇಬ್ಬರ ಜನ್ಮ ದಿನಾಂಕ, ಸಮಯ, ಸ್ಥಳ ಬೇಕು, ಏಕೆಂದರೆ ಚಂದ್ರ ರಾಶಿ, ನಕ್ಷತ್ರ 36 ಗುಣಗಳನ್ನು ನಿರ್ಧರಿಸುತ್ತವೆ."],
     ["ಎಷ್ಟು ಗುಣಗಳು ಒಳ್ಳೆಯದು?","36 ರಲ್ಲಿ 18 ಅಥವಾ ಹೆಚ್ಚು ಸಾಮಾನ್ಯವಾಗಿ ಸರಿ. ಕಡಿಮೆ ಗುಣಗಳನ್ನು ಸಹ ಪೂರ್ಣ ಜಾತಕ, ದಶೆ, ಪರಿಹಾರದೊಂದಿಗೆ ಓದಲಾಗುತ್ತದೆ — ಸಂಖ್ಯೆ ಒಂದೇ ತೀರ್ಪು ಅಲ್ಲ."],
     ["ನಮ್ಮ ನಿಜವಾದ ಹೊಂದಾಣಿಕೆ ಉಚಿತವಾಗಿ ನೋಡಬಹುದೇ?","ಹೌದು — GitaTalk ನಲ್ಲಿ ಮೊದಲ ಜಾತಕ ಹೊಂದಾಣಿಕೆ ಉಚಿತ. ಇಬ್ಬರ ಜನ್ಮ ವಿವರ ಹಾಕಿ ಪೂರ್ಣ ಅಷ್ಟಕೂಟ ಸ್ಕೋರ್ ಶಾಂತ ವಿವರಣೆಯೊಂದಿಗೆ ನೋಡಿ."]],
-    matchingCta: "ಜಾತಕ ಹೊಂದಾಣಿಕೆ ಉಚಿತವಾಗಿ ನೋಡಿ", kundliCta: "ನಿಮ್ಮ ಉಚಿತ ಜಾತಕ ಮಾಡಿ", chatCta: "ಜ್ಯೋತಿಷಿಯೊಂದಿಗೆ ಚಾಟ್ — ಮೊದಲ ಚಾಟ್ ಉಚಿತ",
+    matchingCta: "ಜಾತಕ ಹೊಂದಾಣಿಕೆ ಉಚಿತವಾಗಿ ನೋಡಿ", realBirthCta: "ನಿಮ್ಮ ನಿಜವಾದ ಜನ್ಮ ದಿನಾಂಕಗಳಿಂದ 36 ಗುಣ ಹೊಂದಾಣಿಕೆ ನೋಡಿ (ಉಚಿತ)", kundliCta: "ನಿಮ್ಮ ಉಚಿತ ಜಾತಕ ಮಾಡಿ", chatCta: "ಜ್ಯೋತಿಷಿಯೊಂದಿಗೆ ಚಾಟ್ — ಮೊದಲ ಚಾಟ್ ಉಚಿತ",
     disclaimerTitle: "ಗಮನಿಸಿ",
     disclaimer: "ಇದು ರಾಶಿ ಆಧಾರಿತ ಸಾಮಾನ್ಯ ಹೊಂದಾಣಿಕೆ, ನಿಮ್ಮ ಸಂಬಂಧದ ಭವಿಷ್ಯವಾಣಿ ಅಲ್ಲ. ನಿಜವಾದ ಗುಣ ಹೊಂದಾಣಿಕೆಗೆ ಇಬ್ಬರ ಪೂರ್ಣ ಜಾತಕಗಳು ಸೂರ್ಯ ರಾಶಿಗಿಂತ ಮುಖ್ಯ.",
     freeLine: "ಮೊದಲ ಜಾತಕ ಹೊಂದಾಣಿಕೆ ಉಚಿತ — ಭಾರತದ ಅತಿ ಕಡಿಮೆ ಬೆಲೆಯಲ್ಲಿ, ಅತ್ಯುತ್ತಮ ಉತ್ತರ.",
@@ -179,7 +180,7 @@ const S: Record<string, PairSection> = {
     faq: [["বিয়ের জন্য সূর্য-রাশি মিলনই যথেষ্ট?","না। এই পেজ সাধারণ পথনির্দেশ। আসল গুণ মিলনের জন্য দুজনের জন্ম তারিখ, সময় ও স্থান লাগে, কারণ চন্দ্র রাশি ও নক্ষত্র 36 গুণ ঠিক করে।"],
     ["কত গুণ ভালো ধরা হয়?","36-এর মধ্যে 18 বা বেশি সাধারণত ঠিক ধরা হয়। কম গুণও পুরো কুণ্ডলী, দশা ও উপায়ের সাথে পড়া হয় — সংখ্যা একা রায় নয়।"],
     ["আমাদের আসল মিলন ফ্রি দেখতে পারি?","হ্যাঁ — GitaTalk-এ প্রথম কুণ্ডলী মিলন ফ্রি। দুজনের জন্ম বিবরণ দিন ও পুরো অষ্টকূট স্কোর শান্ত ব্যাখ্যাসহ দেখুন।"]],
-    matchingCta: "কুণ্ডলী মিলন ফ্রি দেখুন", kundliCta: "আপনার ফ্রি কুণ্ডলী বানান", chatCta: "জ্যোতিষীর সাথে চ্যাট — প্রথম চ্যাট ফ্রি",
+    matchingCta: "কুণ্ডলী মিলন ফ্রি দেখুন", realBirthCta: "আপনার আসল জন্ম তারিখ দিয়ে 36 গুণ মিলন করুন (ফ্রি)", kundliCta: "আপনার ফ্রি কুণ্ডলী বানান", chatCta: "জ্যোতিষীর সাথে চ্যাট — প্রথম চ্যাট ফ্রি",
     disclaimerTitle: "দয়া করে খেয়াল করুন",
     disclaimer: "এটি রাশিভিত্তিক সাধারণ মিলন, আপনার সম্পর্কের ভবিষ্যদ্বাণী নয়। আসল গুণ মিলনের জন্য দুজনের পুরো কুণ্ডলী সূর্য রাশির চেয়ে অনেক বেশি গুরুত্বপূর্ণ।",
     freeLine: "প্রথম কুণ্ডলী মিলন ফ্রি — ভারতের সবচেয়ে কম দামে, সবচেয়ে ভালো উত্তর।",
@@ -200,7 +201,7 @@ const S: Record<string, PairSection> = {
     faq: [["लग्नासाठी सूर्य-रास मिलन पुरेसे आहे का?","नाही. हे पान सामान्य मार्गदर्शन आहे. खऱ्या गुण मिलनासाठी दोघांची जन्म तारीख, वेळ व ठिकाण लागते, कारण चंद्र रास व नक्षत्र 36 गुण ठरवतात."],
     ["किती गुण चांगले मानले जातात?","36 पैकी 18 किंवा अधिक सामान्यतः ठीक मानले जातात. कमी गुणही पूर्ण कुंडली, दशा व उपायांसह वाचले जातात — आकडा एकटाच निर्णय नाही."],
     ["आमचे खरे मिलन मोफत पाहू शकतो का?","हो — GitaTalk वर पहिले कुंडली मिलन मोफत आहे. दोघांचा जन्म तपशील टाका व पूर्ण अष्टकूट स्कोअर शांत स्पष्टीकरणासह पहा."]],
-    matchingCta: "कुंडली मिलन मोफत पहा", kundliCta: "तुमची मोफत कुंडली बनवा", chatCta: "ज्योतिषाशी चॅट — पहिला चॅट मोफत",
+    matchingCta: "कुंडली मिलन मोफत पहा", realBirthCta: "तुमच्या खऱ्या जन्म तारखेने 36 गुण मिलन करा (मोफत)", kundliCta: "तुमची मोफत कुंडली बनवा", chatCta: "ज्योतिषाशी चॅट — पहिला चॅट मोफत",
     disclaimerTitle: "कृपया लक्षात घ्या",
     disclaimer: "हे राशीवर आधारित सामान्य मिलन आहे, तुमच्या नात्याचे भविष्य नाही. खऱ्या गुण मिलनासाठी दोघांच्या पूर्ण कुंडल्या सूर्य राशीपेक्षा खूप जास्त महत्त्वाच्या आहेत.",
     freeLine: "पहिले कुंडली मिलन मोफत — भारतातील सर्वात कमी किमतीत, सर्वोत्तम उत्तर.",
@@ -221,7 +222,7 @@ const S: Record<string, PairSection> = {
     faq: [["લગ્ન માટે સૂર્ય-રાશિ મેળ પૂરતો છે?","ના. આ પેજ સામાન્ય માર્ગદર્શન છે. સાચા ગુણ મેળ માટે બંનેની જન્મ તારીખ, સમય અને સ્થળ જોઈએ, કારણ કે ચંદ્ર રાશિ અને નક્ષત્ર 36 ગુણ નક્કી કરે છે."],
     ["કેટલા ગુણ સારા માનવામાં આવે છે?","36 માંથી 18 કે વધુ સામાન્ય રીતે ઠીક માનવામાં આવે છે. ઓછા ગુણ પણ પૂરી કુંડળી, દશા અને ઉપાય સાથે વાંચવામાં આવે છે — આંકડો એકલો નિર્ણય નથી."],
     ["શું અમે અમારો સાચો મેળ મફત જોઈ શકીએ?","હા — GitaTalk પર પહેલો કુંડળી મેળ મફત છે. બંનેની જન્મ વિગતો નાખો અને પૂરો અષ્ટકૂટ સ્કોર શાંત સમજૂતી સાથે જુઓ."]],
-    matchingCta: "કુંડળી મેળ મફત જુઓ", kundliCta: "તમારી મફત કુંડળી બનાવો", chatCta: "જ્યોતિષી સાથે ચેટ — પહેલી ચેટ મફત",
+    matchingCta: "કુંડળી મેળ મફત જુઓ", realBirthCta: "તમારી સાચી જન્મ તારીખથી 36 ગુણ મેળ કરો (મફત)", kundliCta: "તમારી મફત કુંડળી બનાવો", chatCta: "જ્યોતિષી સાથે ચેટ — પહેલી ચેટ મફત",
     disclaimerTitle: "કૃપા કરીને ધ્યાન આપો",
     disclaimer: "આ રાશિ આધારિત સામાન્ય મેળ છે, તમારા સંબંધની ભવિષ્યવાણી નથી. સાચા ગુણ મેળ માટે બંનેની પૂરી કુંડળી સૂર્ય રાશિ કરતાં ઘણી વધુ મહત્વની છે.",
     freeLine: "પહેલો કુંડળી મેળ મફત — ભારતની સૌથી ઓછી કિંમતમાં, શ્રેષ્ઠ જવાબ.",
@@ -242,7 +243,7 @@ const S: Record<string, PairSection> = {
     faq: [["വിവാഹത്തിന് സൂര്യരാശി പൊരുത്തം മതിയോ?","ഇല്ല. ഇത് പൊതു മാർഗ്ഗനിർദ്ദേശമാണ്. യഥാർത്ഥ ഗുണപൊരുത്തത്തിന് ഇരുവരുടെയും ജനന തീയതി, സമയം, സ്ഥലം വേണം, കാരണം ചന്ദ്രരാശിയും നക്ഷത്രവും 36 ഗുണങ്ങൾ നിശ്ചയിക്കുന്നു."],
     ["എത്ര ഗുണങ്ങൾ നല്ലതായി കണക്കാക്കുന്നു?","36 ൽ 18 അല്ലെങ്കിൽ കൂടുതൽ പൊതുവേ അനുയോജ്യമാണ്. കുറഞ്ഞ ഗുണങ്ങളും പൂർണ്ണ ജാതകം, ദശ, പരിഹാരം എന്നിവയോടെ വായിക്കുന്നു — സംഖ്യ മാത്രം വിധിയല്ല."],
     ["ഞങ്ങളുടെ യഥാർത്ഥ പൊരുത്തം സൗജന്യമായി കാണാമോ?","അതെ — GitaTalk ൽ ആദ്യ ജാതകപൊരുത്തം സൗജന്യമാണ്. ഇരുവരുടെയും ജനന വിവരങ്ങൾ നൽകി പൂർണ്ണ അഷ്ടകൂട സ്കോർ ശാന്തമായ വിശദീകരണത്തോടെ കാണുക."]],
-    matchingCta: "ജാതകപൊരുത്തം സൗജന്യമായി കാണുക", kundliCta: "നിങ്ങളുടെ സൗജന്യ ജാതകം ഉണ്ടാക്കുക", chatCta: "ജ്യോതിഷിയുമായി ചാറ്റ് — ആദ്യ ചാറ്റ് സൗജന്യം",
+    matchingCta: "ജാതകപൊരുത്തം സൗജന്യമായി കാണുക", realBirthCta: "നിങ്ങളുടെ യഥാർത്ഥ ജനന തീയതികൾ കൊണ്ട് 36 ഗുണ പൊരുത്തം നോക്കൂ (സൗജന്യം)", kundliCta: "നിങ്ങളുടെ സൗജന്യ ജാതകം ഉണ്ടാക്കുക", chatCta: "ജ്യോതിഷിയുമായി ചാറ്റ് — ആദ്യ ചാറ്റ് സൗജന്യം",
     disclaimerTitle: "ദയവായി ശ്രദ്ധിക്കുക",
     disclaimer: "ഇത് രാശി അടിസ്ഥാനമാക്കിയ പൊതു പൊരുത്തമാണ്, നിങ്ങളുടെ ബന്ധത്തെക്കുറിച്ചുള്ള പ്രവചനമല്ല. യഥാർത്ഥ ഗുണപൊരുത്തത്തിന് ഇരുവരുടെയും പൂർണ്ണ ജാതകങ്ങൾ സൂര്യരാശിയെക്കാൾ പ്രധാനമാണ്.",
     freeLine: "ആദ്യ ജാതകപൊരുത്തം സൗജന്യം — ഇന്ത്യയിലെ ഏറ്റവും കുറഞ്ഞ വിലയിൽ, ഏറ്റവും നല്ല ഉത്തരം.",
@@ -257,4 +258,37 @@ export function pairSection(lang: string, nameA: string, nameB: string): PairSec
     directionTitle: fill(base.directionTitle, nameA, nameB),
     direction: fill(base.direction, nameA, nameB),
   };
+}
+
+// Rashi card ki tareekh page ki bhasha me (SANNI 30 Dec: Hindi page par
+// "Mar 21 - Apr 19" English me aa raha tha). Source dateRange English
+// short month me hai ("Mar 21 – Apr 19"); yahan mahina naam badalkar
+// "21 मार्च – 19 अप्रैल" jaisa roop banta hai, sab 10 bhasha me.
+const MONTH_NAMES: Record<string, string[]> = {
+  en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  hi: ["जनवरी", "फरवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"],
+  hinglish: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+  te: ["జనవరి", "ఫిబ్రవరి", "మార్చి", "ఏప్రిల్", "మే", "జూన్", "జూలై", "ఆగస్టు", "సెప్టెంబర్", "అక్టోబర్", "నవంబర్", "డిసెంబర్"],
+  ta: ["ஜனவரி", "பிப்ரவரி", "மார்ச்", "ஏப்ரல்", "மே", "ஜூன்", "ஜூலை", "ஆகஸ்ட்", "செப்டம்பர்", "அக்டோபர்", "நவம்பர்", "டிசம்பர்"],
+  kn: ["ಜನವರಿ", "ಫೆಬ್ರವರಿ", "ಮಾರ್ಚ್", "ಏಪ್ರಿಲ್", "ಮೇ", "ಜೂನ್", "ಜುಲೈ", "ಆಗಸ್ಟ್", "ಸೆಪ್ಟೆಂಬರ್", "ಅಕ್ಟೋಬರ್", "ನವೆಂಬರ್", "ಡಿಸೆಂಬರ್"],
+  bn: ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"],
+  mr: ["जानेवारी", "फेब्रुवारी", "मार्च", "एप्रिल", "मे", "जून", "जुलै", "ऑगस्ट", "सप्टेंबर", "ऑक्टोबर", "नोव्हेंबर", "डिसेंबर"],
+  gu: ["જાન્યુઆરી", "ફેબ્રુઆરી", "માર્ચ", "એપ્રિલ", "મે", "જૂન", "જુલાઈ", "ઓગસ્ટ", "સપ્ટેમ્બર", "ઓક્ટોબર", "નવેમ્બર", "ડિસેમ્બર"],
+  ml: ["ജനുവരി", "ഫെബ്രുവരി", "മാർച്ച്", "ഏപ്രിൽ", "മേയ്", "ജൂൺ", "ജൂലൈ", "ഓഗസ്റ്റ്", "സെപ്റ്റംബർ", "ഒക്ടോബർ", "നവംബർ", "ഡിസംബർ"],
+};
+const EN_MONTH_INDEX: Record<string, number> = {
+  Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5,
+  Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11,
+};
+
+export function dateRangeFor(dateRange: string, lang: string): string {
+  const months = MONTH_NAMES[lang];
+  if (!months || lang === "en") return dateRange;
+  const m = dateRange.match(/^([A-Z][a-z]{2}) (\d{1,2}) – ([A-Z][a-z]{2}) (\d{1,2})$/);
+  if (!m) return dateRange;
+  const [, m1, d1, m2, d2] = m;
+  const i1 = EN_MONTH_INDEX[m1];
+  const i2 = EN_MONTH_INDEX[m2];
+  if (i1 === undefined || i2 === undefined) return dateRange;
+  return `${d1} ${months[i1]} – ${d2} ${months[i2]}`;
 }

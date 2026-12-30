@@ -27,7 +27,7 @@ import {
   pairSignSlugs,
   reversePairSlug,
 } from "@/lib/matching-pairs";
-import { pairSection } from "@/lib/matching-pair-sections";
+import { pairSection, dateRangeFor } from "@/lib/matching-pair-sections";
 
 const UI = {
   en: {
@@ -140,6 +140,13 @@ export default function MatchingPairPageContent({
           </p>
         )}
 
+        <Link
+          href={`/${lang}/matching`}
+          className="mt-4 flex min-h-[52px] w-full items-center justify-center rounded-full bg-[#EA580C] px-5 py-3 text-center text-[16px] font-extrabold leading-snug text-white shadow-md transition-transform active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EA580C] sm:w-auto"
+        >
+          {sec.realBirthCta}
+        </Link>
+
         <section aria-label={`${nameA} + ${nameB}`} className="mt-5 grid gap-3 sm:grid-cols-2">
           {[
             { sign: pair.a, name: nameA, facts: factsA },
@@ -149,7 +156,7 @@ export default function MatchingPairPageContent({
               <p className="text-[17px] font-extrabold">{name}</p>
               <p className={`mt-2 text-[14px] leading-relaxed ${body}`}>
                 <span className={`font-semibold ${muted}`}>{labels.dates}: </span>
-                {sign.dateRange}
+                {dateRangeFor(sign.dateRange, lang)}
               </p>
               <p className={`mt-1 text-[14px] leading-relaxed ${body}`}>
                 <span className={`font-semibold ${muted}`}>{labels.element}: </span>
