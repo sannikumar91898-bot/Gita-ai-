@@ -2,6 +2,7 @@
 
 export type Lang = "en" | "hi" | "hinglish" | "te" | "ta" | "kn" | "bn" | "mr" | "gu" | "ml";
 
+// Language naam hamesha apni lipi (native) + English (label) me fixed — page ki bhasha ke saath translate kabhi nahi, taaki galti se badli bhasha wapas badli ja sake.
 export const LANGUAGES: { code: Lang; label: string; native: string }[] = [
   { code: "hi", label: "Hindi", native: "हिन्दी" },
   { code: "hinglish", label: "Hinglish", native: "Hinglish" },
@@ -18,6 +19,7 @@ export const LANGUAGES: { code: Lang; label: string; native: string }[] = [
 type Dict = Record<string, string>;
 
 const en: Dict = {
+  appName: "GitaTalk", // Brand naam hamesha English
   // ... (Purane words same rahenge)
   enterDetails: "Enter Your Details",
   chooseLanguage: "Choose your language",
@@ -39,6 +41,7 @@ const en: Dict = {
 };
 
 const hi: Dict = {
+  appName: "GitaTalk", // Brand naam hamesha English
   // ... (Purane words)
   enterDetails: "अपनी जानकारी दर्ज करें",
   chooseLanguage: "अपनी भाषा चुनें",
@@ -60,6 +63,7 @@ const hi: Dict = {
 };
 
 const hinglish: Dict = {
+  appName: "GitaTalk", // Brand naam hamesha English
   // ... (Purane words)
   enterDetails: "Apni Details Enter Karein",
   chooseLanguage: "Apni language chunein",
@@ -81,12 +85,12 @@ const hinglish: Dict = {
 };
 
 // Baaki 7 languages (te, ta, kn, bn, mr, gu, ml) ke liye English fallback use hoga.
-const te: Dict = { appName: "గీత AI", tagline: "మీ వ్యక్తిగత AI జ్యోతిష్యుడు", navHome: "హోమ్", navChat: "చాట్", next: "తదుపరి", login: "లాగిన్", createAccount: "ఖాతా సృష్టించండి" };
-const ta: Dict = { appName: "கீதா AI", tagline: "உங்கள் தனிப்பட்ட AI ஜோதிடர்", navHome: "முகப்பு", navChat: "அரட்டை", next: "அடுத்து", login: "உள்நுழைக", createAccount: "கணக்கை உருவாக்கு" };
-const kn: Dict = { appName: "ಗೀತಾ AI", tagline: "ನಿಮ್ಮ ವೈಯಕ್ತಿಕ AI ಜ್ಯೋತಿಷಿ", navHome: "ಮುಖಪುಟ", navChat: "ಚಾಟ್", next: "ಮುಂದೆ", login: "ಲಾಗಿನ್", createAccount: "ಖಾತೆ ರಚಿಸಿ" };
-const bn: Dict = { appName: "গীতা AI", tagline: "আপনার ব্যক্তিগত AI জ্যোতিষী", navHome: "হোম", navChat: "চ্যাট", next: "পরবর্তী", login: "লগইন", createAccount: "অ্যাকাউন্ট তৈরি করুন" };
+const te: Dict = { appName: "GitaTalk", tagline: "మీ వ్యక్తిగత AI జ్యోతిష్యుడు", navHome: "హోమ్", navChat: "చాట్", next: "తదుపరి", login: "లాగిన్", createAccount: "ఖాతా సృష్టించండి" };
+const ta: Dict = { appName: "GitaTalk", tagline: "உங்கள் தனிப்பட்ட AI ஜோதிடர்", navHome: "முகப்பு", navChat: "அரட்டை", next: "அடுத்து", login: "உள்நுழைக", createAccount: "கணக்கை உருவாக்கு" };
+const kn: Dict = { appName: "GitaTalk", tagline: "ನಿಮ್ಮ ವೈಯಕ್ತಿಕ AI ಜ್ಯೋತಿಷಿ", navHome: "ಮುಖಪುಟ", navChat: "ಚಾಟ್", next: "ಮುಂದೆ", login: "ಲಾಗಿನ್", createAccount: "ಖಾತೆ ರಚಿಸಿ" };
+const bn: Dict = { appName: "GitaTalk", tagline: "আপনার ব্যক্তিগত AI জ্যোতিষী", navHome: "হোম", navChat: "চ্যাট", next: "পরবর্তী", login: "লগইন", createAccount: "অ্যাকাউন্ট তৈরি করুন" };
 const mr: Dict = {
-  appName: "गीता AI",
+  appName: "GitaTalk",
   tagline: "तुमचा वैयक्तिक AI ज्योतिषी",
   navHome: "होम",
   navChat: "चॅट",
@@ -107,8 +111,8 @@ const mr: Dict = {
   login: "लॉगिन",
   createAccount: "खाते तयार करा",
 };
-const gu: Dict = { appName: "ગીતા AI", tagline: "તમારા અંગત AI જ્યોતિષી", navHome: "હોમ", navChat: "ચેટ", next: "આગળ", login: "લોગિન", createAccount: "એકાઉન્ટ બનાવો" };
-const ml: Dict = { appName: "ഗീത AI", tagline: "നിങ്ങളുടെ വ്യക്തിഗത AI ജ്യോതിഷി", navHome: "ഹോം", navChat: "ചാറ്റ്", next: "അടുത്തത്", login: "ലോഗിൻ", createAccount: "അക്കൗണ്ട് ഉണ്ടാക്കൂ" };
+const gu: Dict = { appName: "GitaTalk", tagline: "તમારા અંગત AI જ્યોતિષી", navHome: "હોમ", navChat: "ચેટ", next: "આગળ", login: "લોગિન", createAccount: "એકાઉન્ટ બનાવો" };
+const ml: Dict = { appName: "GitaTalk", tagline: "നിങ്ങളുടെ വ്യക്തിഗത AI ജ്യോതിഷി", navHome: "ഹോം", navChat: "ചാറ്റ്", next: "അടുത്തത്", login: "ലോഗിൻ", createAccount: "അക്കൗണ്ട് ഉണ്ടാക്കൂ" };
 
 export const DICTS: Record<Lang, Dict> = { en, hi, hinglish, te, ta, kn, bn, mr, gu, ml };
 

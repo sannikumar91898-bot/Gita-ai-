@@ -304,7 +304,7 @@ export default function ProfileDashboardPage() {
               >
                 {LANGUAGES.map((l) => (
                   <option key={l.code} value={l.code} className="text-black">
-                    {l.native}
+                    {l.native === l.label ? l.native : `${l.native} (${l.label})`}
                   </option>
                 ))}
               </select>

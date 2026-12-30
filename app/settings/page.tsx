@@ -171,7 +171,12 @@ export default function SettingsPage() {
   }, [me?.user?.id, me?.user?.isGuest]);
   const userAvatar = savedAvatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(me?.user?.email || me?.user?.id || "Guest")}&backgroundColor=FBBF24`;
   
-  const currentLangLabel = LANGUAGES.find((l) => l.code === lang)?.native || "English";
+  const currentLanguage = LANGUAGES.find((l) => l.code === lang);
+  const currentLangLabel = currentLanguage
+    ? currentLanguage.native === currentLanguage.label
+      ? currentLanguage.native
+      : `${currentLanguage.native} (${currentLanguage.label})`
+    : "English";
 
   const pageClass = isDark ? "bg-[#0A0F19] text-slate-100" : "bg-[#FEF8EF] text-slate-900";
   const cardClass = isDark ? "bg-[#151d2c] border-slate-800 shadow-md" : "bg-white border-orange-100 shadow-md";
@@ -437,7 +442,7 @@ export default function SettingsPage() {
                       : isDark ? "border-slate-800 bg-[#0A0F19] hover:border-slate-600" : "border-gray-200 bg-gray-50 hover:border-orange-300"
                   }`}
                 >
-                  <span className={`text-[14px] font-bold ${lang === l.code ? "text-[#ff6b00]" : textColorClass}`}>{l.native}</span>
+                  <span className={`text-[14px] font-bold ${lang === l.code ? "text-[#ff6b00]" : textColorClass}`}>{l.native}{l.native !== l.label && <span className="ml-2 text-[12px] font-medium opacity-60">({l.label})</span>}</span>
                   {lang === l.code && <Check size={18} className="text-[#ff6b00]" />}
                 </button>
               ))}
