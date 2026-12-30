@@ -327,16 +327,18 @@ export function getGemstoneContent(slug: string): GemstoneContentLang | undefine
   return GEMSTONE_CONTENT[slug];
 }
 
-/** Sign page ka meta title — en/hi template, rashi + ratna ka naam usi bhasha me. */
+/** Sign page ka meta title — en/hi template, rashi + ratna ka naam usi bhasha me.
+ *  Title me "| GitaTalk" suffix NAHI — root layout template "%s | GitaTalk"
+ *  ek baar jodta hai (pehle dohra "| GitaTalk | GitaTalk" banta tha). */
 export function gemstoneMetaTitle(sign: GemstoneSign, lang: string, signName?: string): string {
   const content = getGemstoneContent(sign.slug);
   const name = signName || sign.slug.charAt(0).toUpperCase() + sign.slug.slice(1);
   const stone = content?.en.stone ?? "";
-  if (lang === "hi") return `${sign.hindiName} राशि का रत्न ${content?.hi.stone ?? ""} — लाभ, दिन, विधि FREE | GitaTalk`;
-  if (lang === "hinglish") return `${name} Rashi Ratna ${stone} — Labh, Din, Vidhi FREE | GitaTalk`;
+  if (lang === "hi") return `${sign.hindiName} राशि का रत्न ${content?.hi.stone ?? ""} — लाभ, दिन, विधि FREE`;
+  if (lang === "hinglish") return `${name} Rashi Ratna ${stone} — Labh, Din, Vidhi FREE`;
   const word: Record<string,string> = { te:"రాశి రత్నం", ta:"ராசி ரத்தினம்", kn:"ರಾಶಿ ರತ್ನ", bn:"রাশির রত্ন", mr:"राशीचे रत्न", gu:"રાશિનું રત્ન", ml:"രാശി രത്നം" };
-  if (word[lang]) return `${name} ${word[lang]} ${stone} FREE | GitaTalk`;
-  return `${name} Gemstone ${stone} — Benefits, Day, How to Wear FREE | GitaTalk`;
+  if (word[lang]) return `${name} ${word[lang]} ${stone} FREE`;
+  return `${name} Gemstone ${stone} — Benefits, Day, How to Wear FREE`;
 }
 
 /** Sign page ka meta description — ratna ke benefits ka pehla vakya, isliye har page alag. */

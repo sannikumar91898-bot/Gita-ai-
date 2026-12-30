@@ -34,7 +34,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: url, languages: hreflangForPath(path) },
-    openGraph: { title, description, url, siteName: "GitaTalk", type: "website" },
+    openGraph: { title: `${title} | GitaTalk`, description, url, siteName: "GitaTalk", type: "website" },
   };
 }
 

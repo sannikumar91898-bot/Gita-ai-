@@ -11,7 +11,7 @@ export function generateStaticParams(){return LANGS.flatMap(lang=>CHALISA_SLUGS.
 export async function generateMetadata({params}:{params:Promise<{lang:string;slug:string}>}):Promise<Metadata>{
  const {lang,slug}=await params; const title=(CHALISA_TITLES[lang]||CHALISA_TITLES.en)[slug]; if(!title)return{};
  const url=`${SITE}/${lang}/chalisa-aarti/${slug}`;
- return {title:`${title} — ${ (CHALISA_UI[lang]||CHALISA_UI.en).path } FREE | GitaTalk`,description:chalisaIntro(lang,slug),alternates:{canonical:url,languages:Object.fromEntries([...LANGS.map(l=>[l==="hinglish"?"hi-Latn":l,`${SITE}/${l}/chalisa-aarti/${slug}`]),["x-default",`${SITE}/en/chalisa-aarti/${slug}`]])},openGraph:{title,url,siteName:"GitaTalk",type:"website"}};
+ return {title:`${title} — ${ (CHALISA_UI[lang]||CHALISA_UI.en).path } FREE`,description:chalisaIntro(lang,slug),alternates:{canonical:url,languages:Object.fromEntries([...LANGS.map(l=>[l==="hinglish"?"hi-Latn":l,`${SITE}/${l}/chalisa-aarti/${slug}`]),["x-default",`${SITE}/en/chalisa-aarti/${slug}`]])},openGraph:{title,url,siteName:"GitaTalk",type:"website"}};
 }
 export default async function Page({params}:{params:Promise<{lang:string;slug:string}>}){
  const {lang,slug}=await params;

@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const c = cityBySlug(city);
   if (!c || !LANGS.includes(lang as typeof LANGS[number])) return {};
   const t = L[lang as Lang]; const nm = cityName(lang,c);
-  const title = `${t.today} ${nm} — ${t.rows[7]}, ${t.chog} | GitaTalk`;
+  const title = `${t.today} ${nm} — ${t.rows[7]}, ${t.chog}`;
   const description = `${nm}: ${t.intro}`;
   return {
     title, description,
