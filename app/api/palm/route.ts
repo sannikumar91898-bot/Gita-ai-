@@ -8,6 +8,7 @@ import { users } from "@/schema";
 import { TOOL_PRICE_PAISE, TOOL_PRICE_RUPEES } from "@/lib/tool-pricing";
 import { recordWalletCharge } from "@/lib/wallet-ledger";
 import { logFunnelEvent } from "@/lib/analytics-log";
+import { rateLimit, getClientIp } from "@/rate-limit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -201,6 +202,19 @@ export async function POST(request: Request) {
           message: getPsychologicalUnauthorizedMessage(language),
         },
         { status: 401 }
+      );
+    }
+
+    // SECURITY: AI kharch ki raksha — ek user/IP baar-baar scan karke
+    // API bill na badha sake (invalid photo par bhi AI call hota hai).
+    if (
+      !rateLimit(`palm:user:${user.id}`, 6, 60_000) ||
+      !rateLimit(`palm:user:${user.id}:hr`, 30, 3_600_000) ||
+      !rateLimit(`palm:ip:${getClientIp(request)}`, 20, 60_000)
+    ) {
+      return NextResponse.json(
+        { code: "RATE_LIMITED", error: "Too many scans. Please wait a minute and try again." },
+        { status: 429 }
       );
     }
 
