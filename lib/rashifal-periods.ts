@@ -743,11 +743,12 @@ export function getPeriodContent(period: RashifalPeriod, slug: string): PeriodCo
   return RASHIFAL_PERIOD_CONTENT[period]?.[slug];
 }
 
-/** Sign page ka meta title — en/hi template, rashi ka naam usi bhasha me. */
+/** Sign page ka meta title — en/hi template, rashi ka naam usi bhasha me.
+ *  Title me "| GitaTalk" suffix NAHI — root layout template ek baar jodta hai. */
 export function periodMetaTitle(period: RashifalPeriod, sign: PeriodSign, lang: string): string {
   const name = lang === "hi" ? sign.hindiName : sign.slug.charAt(0).toUpperCase() + sign.slug.slice(1);
   const periodName = lang === "hi" ? PERIOD_NAMES[period].hi : PERIOD_NAMES[period].en;
-  return `${name} ${periodName} | GitaTalk`;
+  return `${name} ${periodName}`;
 }
 
 /** Sign page ka meta description — rashi ka apna focus, isliye har page alag. */

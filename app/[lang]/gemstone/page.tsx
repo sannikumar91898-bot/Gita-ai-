@@ -9,12 +9,12 @@ import { SITE_URL, contentLangFor } from "@/lib/seo-index-data";
 
 const INDEX_META = {
   en: {
-    title: "Gemstones by Zodiac Sign — Free Guide | GitaTalk",
+    title: "Gemstones by Zodiac Sign — Free Guide",
     description:
       "Find the traditional primary gemstone for each of the 12 zodiac signs — stone, planet, benefits and how it is usually worn. Free guide on GitaTalk.",
   },
   hi: {
-    title: "राशि के अनुसार रत्न — मुफ्त जानकारी | GitaTalk",
+    title: "राशि के अनुसार रत्न — मुफ्त जानकारी",
     description:
       "12 राशियों में से हर राशि का पारंपरिक मुख्य रत्न जानें — रत्न, स्वामी ग्रह, लाभ और पहनने का तरीका। GitaTalk पर मुफ्त जानकारी।",
   },
@@ -36,7 +36,7 @@ export async function generateMetadata({
     title: meta.title,
     description: meta.description,
     alternates: { canonical: url, languages: hreflangForPath(path) },
-    openGraph: { title: meta.title, description: meta.description, url, siteName: "GitaTalk", type: "website" },
+    openGraph: { title: `${meta.title} | GitaTalk`, description: meta.description, url, siteName: "GitaTalk", type: "website" },
   };
 }
 

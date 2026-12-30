@@ -9,7 +9,7 @@ import RemediesClient from "./RemediesClient";
 // recommendation (Option B, birth-data + computeChart) is a separate
 // decision for SANNI — it is NOT shipped here.
 export const metadata: Metadata = {
-  title: "Gemstones by Planet — General Reference (Free) | GitaTalk",
+  title: "Gemstones by Planet — General Reference (Free)",
   description:
     "A general reference of which gemstone is traditionally linked to each planet, with metal, finger, and wearing day. Not a personal recommendation — no birth details are used on this page.",
   keywords: [

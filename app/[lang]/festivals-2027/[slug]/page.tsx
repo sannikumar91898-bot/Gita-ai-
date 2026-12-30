@@ -11,7 +11,7 @@ export function generateStaticParams(){return LANGS.flatMap(lang=>FESTIVAL_SLUGS
 export async function generateMetadata({params}:{params:Promise<{lang:string;slug:string}>}):Promise<Metadata>{
  const {lang,slug}=await params; const title=(FESTIVAL_TITLES[lang]||FESTIVAL_TITLES.en)[slug]; if(!title)return{};
  const url=`${SITE}/${lang}/festivals-2027/${slug}`;
- return {title:`${title} | GitaTalk`,description:`${title} — ${FESTIVAL_NOTE[lang]||FESTIVAL_NOTE.en}`,alternates:{canonical:url,languages:Object.fromEntries([...LANGS.map(l=>[l==="hinglish"?"hi-Latn":l,`${SITE}/${l}/festivals-2027/${slug}`]),["x-default",`${SITE}/en/festivals-2027/${slug}`]])},openGraph:{title,url,siteName:"GitaTalk",type:"website"}};
+ return {title,description:`${title} — ${FESTIVAL_NOTE[lang]||FESTIVAL_NOTE.en}`,alternates:{canonical:url,languages:Object.fromEntries([...LANGS.map(l=>[l==="hinglish"?"hi-Latn":l,`${SITE}/${l}/festivals-2027/${slug}`]),["x-default",`${SITE}/en/festivals-2027/${slug}`]])},openGraph:{title,url,siteName:"GitaTalk",type:"website"}};
 }
 export default async function Page({params}:{params:Promise<{lang:string;slug:string}>}){
  const {lang,slug}=await params;
