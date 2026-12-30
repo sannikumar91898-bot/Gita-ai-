@@ -82,6 +82,19 @@ export default function PopularGuides({
             {label(g)}
           </Link>
         ))}
+        {/* Naam Rashi article sirf hi/en me hai — hinglish par 404 hoga */}
+        {(lang === "hi" || lang === "en") && (
+          <Link
+            href={`/${lang}/blog/naam-rashi`}
+            className={`rounded-full border px-3 py-1.5 text-[12px] font-semibold transition-colors hover:text-[#ff6b00] ${
+              isDark
+                ? "border-slate-700 text-slate-300"
+                : "border-orange-200 text-slate-600"
+            }`}
+          >
+            {lang === "hi" ? "नाम से राशि जानें" : "Find Rashi by Name"}
+          </Link>
+        )}
         {/* Hinglish long-tail article — sirf hinglish homepage par */}
         {lang === "hinglish" && (
           <Link

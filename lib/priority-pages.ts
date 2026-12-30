@@ -34,6 +34,7 @@ const CORE_PATHS = [
 
 // Khaas articles (en + hi dono me maujood) — shaadi/matching/kundli par zor.
 const PRIORITY_BLOG_SLUGS = [
+  "naam-rashi",
   "free-ai-kundli-online",
   "talk-to-astrologer-for-free",
   "how-to-read-your-kundli",
