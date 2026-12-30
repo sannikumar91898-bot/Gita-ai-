@@ -10,15 +10,29 @@ import SiteBottomNav from "@/components/SiteBottomNav";
 import {
   ZODIAC_SIGNS,
   signNameFor,
-  contentLangFor,
 } from "@/lib/seo-index-data";
 import {
   WEEKS,
   WEEKLY_DATED_FREE_LINE,
   WEEKLY_DATED_NAME,
   moonPhaseForWeek,
+  moonPhaseNameFor,
+  weekRangeLabel,
   currentWeek,
+  type WeeklyContentLang,
 } from "@/lib/weekly-dated";
+import { LOCAL, isLocalLang, type LocalLang } from "@/lib/weekly-monthly-local";
+
+function localIndexUi(lang: LocalLang) {
+  const u = LOCAL[lang].uiWeekly;
+  return {
+    chooseWeek: u.chooseWeek, weekWord: u.week, read: u.chooseWeek,
+    moonPhase: u.moonPhase, otherRashifal: u.otherRashifal, daily: u.daily,
+    weekly: u.currentWeekly, monthly: u.monthly, thisWeek: u.thisWeek,
+    kundliCta: u.kundliCta, kundliSub: u.kundliSub, chatCta: u.chatCta,
+    chatSub: u.chatSub, disclaimerTitle: u.disclaimerTitle, disclaimer: u.disclaimer,
+  };
+}
 
 const UI = {
   en: {
@@ -66,12 +80,15 @@ const UI = {
     disclaimerTitle: "Kripya dhyan dein",
     disclaimer: "Yeh aapki surya rashi par aadharit samanya margdarshan hai, aapke jeevan ki bhavishyavani nahi. Vyaktigat jaankari ke liye aapki poori kundli, surya rashi se zyada mayne rakhti hai.",
   },
+  te: localIndexUi("te"), ta: localIndexUi("ta"), kn: localIndexUi("kn"),
+  bn: localIndexUi("bn"), mr: localIndexUi("mr"), gu: localIndexUi("gu"),
+  ml: localIndexUi("ml"),
 } as const;
 
 export default function WeeklyDatedIndex({ lang }: { lang: string }) {
   const { theme } = useApp();
   const isDark = theme === "dark";
-  const cl = lang === "hinglish" ? "hinglish" as const : contentLangFor(lang);
+  const cl: WeeklyContentLang = isLocalLang(lang) ? lang : lang === "hinglish" ? "hinglish" : lang === "hi" ? "hi" : "en";
   const nowWeek = currentWeek();
   const orderedWeeks = [...WEEKS].reverse();
   const t = UI[cl];
@@ -96,7 +113,7 @@ export default function WeeklyDatedIndex({ lang }: { lang: string }) {
 
         {nowWeek && (
           <section aria-label={t.thisWeek} className={`mt-6 rounded-2xl border-2 border-orange-300 p-4 ${card}`}>
-            <h2 className="text-[18px] font-extrabold">{t.thisWeek} — {cl === "hi" ? nowWeek.labelHi : nowWeek.labelEn}</h2>
+            <h2 className="text-[18px] font-extrabold">{t.thisWeek} — {weekRangeLabel(nowWeek, lang)}</h2>
             <div className="mt-3 flex flex-wrap gap-2">
               {ZODIAC_SIGNS.map((sign) => (
                 <Link key={sign.slug} href={`/${lang}/weekly-dated/${nowWeek.slug}/${sign.slug}`} className="rounded-full border border-orange-200 px-3 py-1.5 text-[13px] font-bold text-[#ff6b00] hover:bg-orange-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00]">{signNameFor(sign.slug, lang)}</Link>
@@ -109,8 +126,8 @@ export default function WeeklyDatedIndex({ lang }: { lang: string }) {
           <div className="mt-3 grid gap-3">
             {orderedWeeks.map((week) => {
               const moon = moonPhaseForWeek(week);
-              const moonName = moon[cl];
-              const label = cl === "hi" ? week.labelHi : week.labelEn;
+              const moonName = moonPhaseNameFor(moon.key, lang);
+              const label = weekRangeLabel(week, lang);
               return (
                 <article key={week.slug} className={`rounded-2xl border p-4 ${card}`}>
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
