@@ -1,1 +1,8 @@
 node_modules/
+
+# Secrets — kabhi commit nahi
+.env
+.env.*
+!.env.example
+*.pem
+*.key
