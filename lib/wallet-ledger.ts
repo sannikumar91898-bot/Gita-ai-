@@ -10,13 +10,15 @@
  *
  * Free generations are not recorded (no money moved). Recharges are
  * not recorded here either — they already live in `payments`.
- * Chat message charges are not recorded (chat is out of scope).
+ * Chat message charges ARE recorded (kind 'chat') so the wallet
+ * history shows every ₹2 chat deduction too.
  */
 import { eq } from "drizzle-orm";
 import { db } from "@/index";
 import { users, walletTransactions } from "@/schema";
 
 export type WalletLedgerKind =
+  | "chat"
   | "kundli"
   | "matching"
   | "palmistry"

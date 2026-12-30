@@ -97,8 +97,8 @@ export async function GET() {
             paidAt: p.paidAt,
             createdAt: p.createdAt,
           })),
-          // kind is constrained in the DB to the four tool ids
-          // (see drizzle/0002_wallet_transactions.sql).
+          // kind is constrained in the DB to chat + the four tool ids
+          // (see drizzle/0002 + 0009 wallet_transactions migrations).
           charges.map((c) => ({
             id: c.id,
             kind: c.kind as HistoryKind,

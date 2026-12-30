@@ -748,7 +748,7 @@ export default function KundliClient() {
             jab sach me recharge chahiye, taaki button kabhi dead na lage. */}
         {!chart && !limitCardDismissed && needsWalletRedirect(freeLeft, me?.user?.walletBalancePaise, "kundli", me?.user?.premiumUntil) && (
           <div className="mt-5 overflow-hidden rounded-2xl border border-[#FED7AA]">
-            <FreeLimitCard lang={lang} isDark={isDark} descOverride={t("limitOver")} onSuccess={() => { void refresh(); }} onDismiss={() => setLimitCardDismissed(true)} />
+            <FreeLimitCard lang={lang} isDark={isDark} descOverride={t("limitOver")} walletPath="/wallet?reason=kundli_limit" onDismiss={() => setLimitCardDismissed(true)} />
           </div>
         )}
 

@@ -29,6 +29,7 @@ import { CHAT_PDF_BOUNDARY } from "@/lib/chat-pdf";
 // health-check karke naam lekar batate hain kaun available hai.
 import { getPersonaHandoffMessage, PERSONA_HANDOFF_ORDER } from "@/lib/persona-handoff";
 import { enforceShortReply, sanitizeHistoryContent, wantsDetailReply } from "@/lib/chat-reply";
+import { recordWalletCharge } from "@/lib/wallet-ledger";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -434,6 +435,11 @@ export async function POST(request: Request) {
       // Agar direct answer mil gaya, toh AI ko call mat karo
       const [assistantRow] = await db.insert(messages).values({ conversationId: convId, userId, role: "assistant", content: knowledgeAnswer }).returning();
 
+      // Katauti history me dikhe — safal jawab ke baad hi likho.
+      if (deductedType === "wallet") {
+        await recordWalletCharge(userId, "chat", COST_PER_MESSAGE_PAISE);
+      }
+
       await db.update(conversations).set({ updatedAt: new Date() }).where(eq(conversations.id, convId));
 
       const nextWalletBalance = !isPremium && deductedType === "wallet" ? (user.walletBalancePaise ?? 0) - COST_PER_MESSAGE_PAISE : user.walletBalancePaise;
@@ -574,6 +580,12 @@ FINAL RULE — SABSE UPAR: Sirf 2-4 chhoti line, prem se. Ek garam line, ek saaf
     const remedy = extracted.remedy;
 
     const [assistantRow] = await db.insert(messages).values({ conversationId: convId, userId, role: "assistant", content: message }).returning();
+
+    // Katauti history me dikhe — safal jawab ke baad hi likho.
+    // (Fail par upar refund hota hai, history me kuch nahi jata.)
+    if (deductedType === "wallet") {
+      await recordWalletCharge(userId, "chat", COST_PER_MESSAGE_PAISE);
+    }
 
     let remedyRow: { id: string; title: string; description: string } | null = null;
     if (remedy) {

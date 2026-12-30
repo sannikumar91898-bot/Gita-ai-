@@ -262,8 +262,7 @@ export const premiumSubscriptions = pgTable(
 // NOT duplicated here — they already live in the `payments` table
 // (status='paid'); the history API merges both sources. A row is only
 // written AFTER the generation succeeded, so a refunded/failed charge
-// never appears. Chat message charges are NOT recorded (chat files are
-// out of scope for this ledger).
+// never appears. Chat message charges are recorded too (kind 'chat').
 export const walletTransactions = pgTable(
   "wallet_transactions",
   {
@@ -271,7 +270,7 @@ export const walletTransactions = pgTable(
     userId: uuid("user_id")
       .notNull()
       .references(() => users.id, { onDelete: "cascade" }),
-    // Which paid tool was charged: 'kundli' | 'matching' | 'palmistry' | 'face-reading'
+    // Which paid use was charged: 'chat' | 'kundli' | 'matching' | 'palmistry' | 'face-reading'
     kind: text("kind").notNull(),
     // Signed paise: negative for a deduction (e.g. -200 for one ₹2 generation).
     amountPaise: integer("amount_paise").notNull(),

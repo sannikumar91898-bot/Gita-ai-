@@ -52,6 +52,17 @@ test("mergeHistory: empty sources give an empty list", () => {
   assert.deepEqual(mergeHistory([], []), []);
 });
 
+test("mergeHistory: chat deduction shows like any other charge", () => {
+  const charges: ChargeRow[] = [
+    { id: "chat1", kind: "chat", amountPaise: -200, balanceAfterPaise: 900, createdAt: new Date("2026-12-30T10:00:00Z") },
+  ];
+  const out = mergeHistory([], charges);
+  assert.equal(out.length, 1);
+  assert.equal(out[0].kind, "chat");
+  assert.equal(out[0].amountPaise, -200);
+  assert.equal(out[0].balanceAfterPaise, 900);
+});
+
 test("mergeHistory: respects the limit", () => {
   const charges: ChargeRow[] = Array.from({ length: 60 }, (_, i) => ({
     id: `c${i}`,

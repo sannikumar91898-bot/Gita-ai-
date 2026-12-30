@@ -71,7 +71,11 @@ function WalletContent() {
 
   const reason = searchParams.get("reason") || "";
   const reasonTool = REASON_TOOLS[reason] || null;
-  const returnPath = reasonTool ? reasonTool.path(lang) : null;
+  // Chat persona page se aaya user recharge ke baad wahi persona par
+  // wapas jaye. Sirf /chat/<persona> wala rasta allowed hai.
+  const returnParam = searchParams.get("return") || "";
+  const safeChatReturn = /^\/chat\/[a-z]+$/.test(returnParam) ? returnParam : null;
+  const returnPath = safeChatReturn || (reasonTool ? reasonTool.path(lang) : null);
 
   const [amount, setAmount] = useState(11);
   // Guru Dakshina — REAL donation (SANNI 2026-12-05): apna ALAG state.
