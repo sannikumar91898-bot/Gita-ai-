@@ -627,3 +627,21 @@ html[data-theme="light"] .bg-orange-600.text-white,
 html[data-theme="light"] .bg-\[\#ff6b00\].text-white {
   color: #ffffff;
 }
+
+/* Cream me bache hue arbitrary kaale hisse (2026-12-30 audit):
+   chat ke neeche wala SEO section bg-[#1E293B] tha — global override
+   me arbitrary class nahi thi, isliye kaala background reh gaya aur
+   upar ka text gehra ho kar padha hi nahi ja raha tha. Orders, family,
+   purana matching page aur language modal bhi aise hi the. Cream me
+   ye sab safed card banenge; dark theme par purana dark hi rahega. */
+html[data-theme="light"] .bg-\[\#1E293B\],
+html[data-theme="light"] .bg-\[\#0A0F19\],
+html[data-theme="light"] .bg-\[\#151d2c\],
+html[data-theme="light"] .bg-\[\#151D2C\],
+html[data-theme="light"] .bg-\[\#0f081d\],
+html[data-theme="light"] .bg-\[\#0f081d\]\/95,
+html[data-theme="light"] .bg-\[\#0f0c1a\],
+html[data-theme="light"] .bg-\[\#0f0c1a\]\/80,
+html[data-theme="light"] .bg-\[\#151E2E\] {
+  background-color: #ffffff;
+}
