@@ -30,12 +30,13 @@ import {
   moonPhaseForWeek,
   prevWeek,
   nextWeek,
+  currentWeek,
   type WeeklyDatedWeek,
 } from "@/lib/weekly-dated";
 
 const UI = {
   en: {
-    allWeeks: "All 52 weeks of 2026",
+    allWeeks: "All weeks of 2026–2027",
     moonPhase: "Moon phase",
     week: "Week",
     focus: "Focus",
@@ -53,6 +54,7 @@ const UI = {
     matchingSub: "36 Guna Milan score — free.",
     chatCta: "Chat with an astrologer",
     chatSub: "First chat FREE — no per-minute meter, 100% private.",
+    currentWeekBanner: "This is an earlier week. See this week's rashifal",
     prevWeek: "Previous week",
     nextWeek: "Next week",
     prevSign: "Previous sign",
@@ -63,7 +65,7 @@ const UI = {
       "This is general guidance based on your sun sign, not a prediction about your life. For a personal reading, your full kundli matters more than your sun sign.",
   },
   hi: {
-    allWeeks: "2026 के सभी 52 हफ्ते",
+    allWeeks: "2026–2027 के सभी हफ्ते",
     moonPhase: "चंद्रमा की स्थिति",
     week: "हफ्ता",
     focus: "मुख्य बात",
@@ -81,6 +83,7 @@ const UI = {
     matchingSub: "36 गुण मिलान स्कोर — फ्री।",
     chatCta: "ज्योतिषी से चैट करें",
     chatSub: "पहली चैट FREE — कोई प्रति-मिनट चार्ज नहीं, 100% प्राइवेट।",
+    currentWeekBanner: "यह पिछला हफ्ता है। इस हफ्ते का राशिफल देखें",
     prevWeek: "पिछला हफ्ता",
     nextWeek: "अगला हफ्ता",
     prevSign: "पिछली राशि",
@@ -98,7 +101,7 @@ const UI = {
     kundliCta: "Apni muft kundli banayein", kundliSub: "Lagna, grahon ki sthiti aur Vimshottari Dasha — muft.",
     matchingCta: "Kundli milan dekhein", matchingSub: "36 gun milan score — free.",
     chatCta: "Jyotishi se chat karein", chatSub: "Pehli chat FREE — koi per-minute charge nahi, 100% private.",
-    prevWeek: "Pichhla hafta", nextWeek: "Agla hafta", prevSign: "Pichhli rashi", nextSign: "Agli rashi",
+    currentWeekBanner: "Yeh pichhla hafta hai. Is hafte ka rashifal dekhein", prevWeek: "Pichhla hafta", nextWeek: "Agla hafta", prevSign: "Pichhli rashi", nextSign: "Agli rashi",
     readHindi: "Hindi me padhein", disclaimerTitle: "Kripya dhyan dein",
     disclaimer: "Yeh aapki surya rashi par aadharit samanya margdarshan hai, aapke jeevan ki bhavishyavani nahi. Vyaktigat jaankari ke liye aapki poori kundli, surya rashi se zyada mayne rakhti hai.",
   },
@@ -129,6 +132,8 @@ export default function WeeklyDatedSignPageContent({
   const moonName = moon[cl];
   const prevW = prevWeek(week);
   const nextW = nextWeek(week);
+  const nowWeek = currentWeek();
+  const isCurrentWeek = nowWeek?.slug === week.slug;
   const elementName = ELEMENT_NAMES[sign.element]?.[lang] || sign.element;
   const planetName = PLANET_NAMES[planetKeyFor(sign)]?.[lang] || sign.rulingPlanet;
 
@@ -161,6 +166,19 @@ export default function WeeklyDatedSignPageContent({
         <p className={`mt-1 text-[14px] font-semibold ${muted}`}>
           {t.moonPhase}: {moonName}
         </p>
+
+        {/* Audit fix (2026-12-30): purane hafte ke page se current hafte
+            ke usi rashi wale page ka saaf link, taaki Google se aaya user
+            purane rashifal par atka na rahe. Prev/next link neeche pehle
+            se hain. */}
+        {!isCurrentWeek && nowWeek && (
+          <Link
+            href={`/${lang}/weekly-dated/${nowWeek.slug}/${sign.slug}`}
+            className={`mt-4 block rounded-2xl border-2 border-[#EA580C] px-4 py-3 text-[15px] font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#EA580C] ${isDark ? "bg-[#151d2c] text-orange-200" : "bg-[#FFF8EB] text-[#9A3412]"}`}
+          >
+            {t.currentWeekBanner}: {cl === "hi" ? nowWeek.labelHi : nowWeek.labelEn} →
+          </Link>
+        )}
 
         <section aria-label={labels.dates} className="mt-5 grid grid-cols-3 gap-2">
           <div className={`rounded-2xl border px-3 py-3 ${card}`}>

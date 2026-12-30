@@ -5,6 +5,7 @@ import ServiceWorkerRegister from "./ServiceWorkerRegister";
 import AnalyticsTracker from "../components/AnalyticsTracker";
 import Script from "next/script";
 import type { Metadata, Viewport } from "next";
+import { HTML_LANG_BY_LOCALE } from "../lib/html-lang";
 
 // Google Analytics 4 — SANNI (2026-12-06): Measurement ID neeche ek baar.
 // Root layout me ek baar — har page / har locale par load hota hai.
@@ -149,6 +150,16 @@ export default function RootLayout({
   return (
     <html lang="en" data-theme="light">
       <body>
+        {/* Audit fix (2026-12-30): html lang locale ke hisab se. Root layout
+            ko child [lang] param nahi milta aur headers() poori site ko
+            dynamic kar dega (15k static page), isliye pehla inline script
+            URL ke pehle segment se documentElement.lang sahi karta hai —
+            paint se pehle, bina layout shift. Hinglish -> hi-Latn. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var m=${JSON.stringify(HTML_LANG_BY_LOCALE)};var s=location.pathname.split("/")[1];if(m[s])document.documentElement.lang=m[s];})();`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
