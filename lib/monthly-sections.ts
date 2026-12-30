@@ -1,21 +1,22 @@
 // lib/monthly-sections.ts — Dated monthly rashifal ke 5 vistarit section:
-// Career, Finance, Love, Health, Upay. Bhasha niyam: hi page par shudh
-// Hindi, hinglish page par poora Hinglish, en page par English — beech me
-// tooti English line nahi. Koi pakka daava, darr ya keemat nahi; har
-// section shant, ummeed bhara margdarshan hai.
+// Career, Finance, Love, Health, Upay. Sab 10 bhashaon me poora usi
+// bhasha me (te/ta/kn/bn/mr/gu/ml ka data lib/weekly-monthly-local.ts
+// me hai, English fallback nahi). Koi pakka daava, darr ya keemat nahi;
+// har section shant, ummeed bhara margdarshan hai.
+import { LOCAL, isLocalLang, type LocalLang } from "./weekly-monthly-local";
 
 export type MonthlySection = { heading: string; body: string };
 
-type SectionLang = "en" | "hi" | "hinglish";
+type SectionLang = "en" | "hi" | "hinglish" | LocalLang;
 
-const HEADINGS: Record<SectionLang, string[]> = {
+const HEADINGS: Record<"en" | "hi" | "hinglish", string[]> = {
   en: ["Career & Business", "Finance & Money", "Love & Marriage", "Health", "Simple Remedy for the Month"],
   hi: ["नौकरी और व्यापार", "आर्थिक स्थिति और धन", "प्रेम और वैवाहिक जीवन", "स्वास्थ्य और ऊर्जा", "महीने का सरल उपाय"],
   hinglish: ["Naukri aur Vyapaar", "Paisa aur Aamdani", "Prem aur Shaadi", "Sehat aur Urja", "Mahine ka Saral Upay"],
 };
 
 // {sign} = rashi ka naam usi bhasha me, {month} = mahine ka naam.
-const BODIES: Record<SectionLang, string[]> = {
+const BODIES: Record<"en" | "hi" | "hinglish", string[]> = {
   en: [
     "For {sign} in {month}, work moves best with one clear priority. Choose the task that matters most, give it your first hour each day, and finish it before starting the next. If you are looking for a job, apply steadily and prepare one skill at a time; if you run a business, serve existing customers well before chasing new ones. Avoid hurried decisions about money or partnership in the first days of the month. A calm word with a senior or partner can clear a pending matter. Steady effort, done daily, brings more than one big push.",
     "Money for {sign} in {month} stays steadier when you write it down. Note income and expenses on one page, clear one small due, and save a little before spending on wishes. Avoid lending or investing in a hurry because someone promises quick returns; simple, safe choices protect the month. A small extra income can come from a skill you already have, so offer it kindly to people who need it. Keep one day each week to check your budget. Saving slowly and regularly builds real comfort for the family.",
@@ -40,8 +41,7 @@ const BODIES: Record<SectionLang, string[]> = {
 };
 
 /**
- * 5 section banao. lang en/hi/hinglish ke alawa ho to English section
- * milte hain (baaki locale par fallback note component dikhata hai).
+ * 5 section banao — sab 10 bhashaon me usi bhasha me.
  * signName/monthLabel usi bhasha ke naam hone chahiye jo page dikhata hai.
  */
 export function monthlyDatedSections(
@@ -49,7 +49,14 @@ export function monthlyDatedSections(
   signName: string,
   monthLabel: string,
 ): MonthlySection[] {
-  const cl: SectionLang = lang === "hi" ? "hi" : lang === "hinglish" ? "hinglish" : "en";
+  if (isLocalLang(lang)) {
+    const d = LOCAL[lang];
+    return d.sectionHeadings.map((heading, i) => ({
+      heading,
+      body: d.sectionBodies[i].replaceAll("{sign}", signName).replaceAll("{month}", monthLabel),
+    }));
+  }
+  const cl = lang === "hi" ? "hi" : lang === "hinglish" ? "hinglish" : "en";
   return HEADINGS[cl].map((heading, i) => ({
     heading,
     body: BODIES[cl][i].replaceAll("{sign}", signName).replaceAll("{month}", monthLabel),

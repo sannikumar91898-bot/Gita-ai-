@@ -3,9 +3,9 @@
 // (10 locales x 52 weeks x 12 signs = 6,240 sign pages + 10 index pages).
 // Ye /{lang}/weekly/<sign> (current week, static per-sign content) se alag
 // hai — usko chheda nahi gaya; ye dated route uske saath rehta hai.
-// Content GitaTalk ka apna hai (en + hi me poora; baaki 8 locale me naam
-// + facts usi bhasha me, guidance English fallback — period pages wala
-// pattern). Tone: calm/hopeful — koi darr, dosh panic, exact-date promise,
+// Content GitaTalk ka apna hai — sab 10 locale me poora usi bhasha me
+// (te/ta/kn/bn/mr/gu/ml ka data lib/weekly-monthly-local.ts me hai,
+// English fallback nahi). Tone: calm/hopeful — koi darr, dosh panic, exact-date promise,
 // negative disclaimer ya fixed price nahi. Har week+sign ka text inputs se
 // compose hota hai, sirf date badal ke copy nahi:
 //   (a) rashi ke traits (tatva / swami grah),
@@ -21,7 +21,11 @@
 // ZodiacSign (lib/seo-index-data.ts) se sirf slug + hindiName chahiye —
 // @/ alias standalone tsc test compile me resolve nahi hota, isliye
 // structural type yahan define hai (poora ZodiacSign bhi chalta hai).
+import { LOCAL, LOCAL_LANGS, isLocalLang, localSignName, type LocalLang } from "./weekly-monthly-local";
+
 export type WeeklyDatedSign = { slug: string; hindiName: string };
+export type WeeklyContentLang = "en" | "hi" | "hinglish" | LocalLang;
+const SIGN_ORDER = ["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn","aquarius","pisces"];
 
 /** Rashi ke Roman (Hinglish) naam — yearly-title-meta.ts wali hi spelling,
  *  taaki "makar rashi january 2027" jaisi search se title match kare. */
@@ -41,7 +45,7 @@ export type WeeklyDatedContent = {
   remedy: string;
 };
 
-type WeeklyDatedContentLang = { en: WeeklyDatedContent; hi: WeeklyDatedContent; hinglish: WeeklyDatedContent };
+type WeeklyDatedContentLang = Record<WeeklyContentLang, WeeklyDatedContent>;
 
 export type WeeklyDatedWeek = {
   slug: string; // "2026-w01" ... "2027-w52"
@@ -171,6 +175,27 @@ export function moonPhaseForWeek(week: WeeklyDatedWeek): MoonPhase {
   const startMs = Date.parse(`${week.startDate}T00:00:00Z`);
   const wednesday = isoDate(startMs + 2 * 24 * 60 * 60 * 1000);
   return moonPhaseForDate(wednesday);
+}
+
+/** Moon phase ka naam page ki bhasha me (7 sthaniya bhashaon sahit). */
+export function moonPhaseNameFor(key: MoonPhaseKey, lang: string): string {
+  if (isLocalLang(lang)) return LOCAL[lang].moonNames[MOON_PHASE_KEYS.indexOf(key)];
+  if (lang === "hi") return MOON_PHASE_NAMES[key].hi;
+  if (lang === "hinglish") return MOON_PHASE_NAMES[key].hinglish;
+  return MOON_PHASE_NAMES[key].en;
+}
+
+/** Hafte ki date-range page ki bhasha me. */
+export function weekRangeLabel(week: WeeklyDatedWeek, lang: string): string {
+  if (lang === "hi") return week.labelHi;
+  if (!isLocalLang(lang)) return week.labelEn;
+  const names = LOCAL[lang].monthNames;
+  const s = new Date(`${week.startDate}T00:00:00Z`);
+  const e = new Date(`${week.endDate}T00:00:00Z`);
+  if (s.getUTCMonth() === e.getUTCMonth()) {
+    return `${s.getUTCDate()} – ${e.getUTCDate()} ${names[s.getUTCMonth()]} ${s.getUTCFullYear()}`;
+  }
+  return `${s.getUTCDate()} ${names[s.getUTCMonth()]} ${s.getUTCFullYear()} – ${e.getUTCDate()} ${names[e.getUTCMonth()]} ${e.getUTCFullYear()}`;
 }
 
 // ---- Rashi traits (lib/seo-index-data.ts ke ZODIAC_SIGNS se liye gaye
@@ -521,7 +546,20 @@ export function getWeeklyDatedContent(
   const moon = moonPhaseForWeek(week);
   const moonGuide = MOON_GUIDANCE[moon.key];
   const planet = PLANET_REMEDY[traits.planetKey] ?? PLANET_REMEDY.Moon;
+  const signIdx = SIGN_ORDER.indexOf(signSlug);
+  const local = {} as Record<LocalLang, WeeklyDatedContent>;
+  for (const lang of LOCAL_LANGS) {
+    const d = LOCAL[lang];
+    const th = d.themes[globalIdx % d.themes.length];
+    const it = d.intentions[globalIdx % d.intentions.length];
+    local[lang] = {
+      focus: `${th.focus} — ${d.trait[signIdx]}, ${it.focus}.`,
+      guidance: `${th.guide} ${it.action} ${d.moonGuide[MOON_PHASE_KEYS.indexOf(moon.key)]}`,
+      remedy: `${d.planetRemedy[traits.planetKey as keyof typeof d.planetRemedy] ?? d.planetRemedy.Moon} — ${th.remedy} — ${d.andWord} ${it.remedy}.`,
+    };
+  }
   return {
+    ...local,
     en: {
       focus: `${theme.focusEn} — ${traits.traitEn}, with ${intention.focusEn}.`,
       guidance: `${theme.guideEn} ${intention.actionEn} ${moonGuide.en}`,
@@ -541,16 +579,22 @@ export function getWeeklyDatedContent(
 }
 
 /** Index page ki ek clean FREE line — en + hi. */
-export const WEEKLY_DATED_FREE_LINE: { en: string; hi: string; hinglish: string } = {
+export const WEEKLY_DATED_FREE_LINE: Record<WeeklyContentLang, string> = {
   en: "Dated weekly rashifal for 2026–2027 is completely FREE — pick a week and your sign to read that week's guidance.",
   hi: "2026–2027 का तारीख वाला साप्ताहिक राशिफल बिल्कुल FREE है — हफ्ता और अपनी राशि चुनें और उस हफ्ते का मार्गदर्शन पढ़ें।",
   hinglish: "2026–2027 ka tareekh wala saptahik rashifal bilkul FREE hai — hafta aur apni rashi chunein aur us hafte ka margdarshan padhein.",
+  te: LOCAL.te.weeklyFree, ta: LOCAL.ta.weeklyFree, kn: LOCAL.kn.weeklyFree,
+  bn: LOCAL.bn.weeklyFree, mr: LOCAL.mr.weeklyFree, gu: LOCAL.gu.weeklyFree,
+  ml: LOCAL.ml.weeklyFree,
 };
 
-export const WEEKLY_DATED_NAME: { en: string; hi: string; hinglish: string } = {
+export const WEEKLY_DATED_NAME: Record<WeeklyContentLang, string> = {
   en: "Weekly Horoscope 2026–2027",
   hi: "साप्ताहिक राशिफल 2026–2027",
   hinglish: "Saptahik Rashifal 2026–2027",
+  te: LOCAL.te.weeklyName, ta: LOCAL.ta.weeklyName, kn: LOCAL.kn.weeklyName,
+  bn: LOCAL.bn.weeklyName, mr: LOCAL.mr.weeklyName, gu: LOCAL.gu.weeklyName,
+  ml: LOCAL.ml.weeklyName,
 };
 
 /** Sign page ka meta title — har week+sign alag (date-range label se). */
@@ -565,6 +609,9 @@ export function weeklyDatedMetaTitle(
   if (lang === "hinglish") {
     return `${SIGN_ROMAN_NAMES[sign.slug] || sign.slug} Rashi Weekly Rashifal ${week.labelEn}`;
   }
+  if (isLocalLang(lang)) {
+    return `${localSignName(sign.slug, lang)} ${LOCAL[lang].weeklyName} ${weekRangeLabel(week, lang)}`;
+  }
   const name = sign.slug.charAt(0).toUpperCase() + sign.slug.slice(1);
   return `${name} Weekly Horoscope ${week.labelEn}`;
 }
@@ -576,20 +623,21 @@ export function weeklyDatedMetaDescription(
   lang: string,
 ): string {
   const content = getWeeklyDatedContent(week.slug, slug);
-  const cl = lang === "hi" ? "hi" : lang === "hinglish" ? "hinglish" : "en";
+  const cl: WeeklyContentLang = isLocalLang(lang) ? lang : lang === "hi" ? "hi" : lang === "hinglish" ? "hinglish" : "en";
   const focus = content?.[cl].focus ?? "";
-  const suffix =
-    cl === "hi"
+  const suffix = isLocalLang(cl)
+    ? LOCAL[cl].weeklyMetaSuffix
+    : cl === "hi"
       ? " GitaTalk पर इस हफ्ते का मुफ्त साप्ताहिक राशिफल — शांत, उम्मीद भरा मार्गदर्शन।"
       : cl === "hinglish"
         ? " GitaTalk par is hafte ka muft saptahik rashifal — shaant, ummeed bhara margdarshan."
         : " Free weekly rashifal on GitaTalk — calm, hopeful guidance for this week.";
-  const label = cl === "hi" ? week.labelHi : week.labelEn;
-  return `${label}: ${focus}${suffix}`;
+  return `${weekRangeLabel(week, lang)}: ${focus}${suffix}`;
 }
 
 /** Index page (/weekly-dated) ka meta title. */
 export function weeklyDatedIndexMetaTitle(lang: string): string {
+  if (isLocalLang(lang)) return LOCAL[lang].weeklyIndexTitle;
   return lang === "hi"
     ? "साप्ताहिक राशिफल 2026–2027 — सभी हफ्ते"
     : lang === "hinglish"
@@ -599,6 +647,7 @@ export function weeklyDatedIndexMetaTitle(lang: string): string {
 
 /** Index page (/weekly-dated) ka meta description. */
 export function weeklyDatedIndexMetaDescription(lang: string): string {
+  if (isLocalLang(lang)) return LOCAL[lang].weeklyIndexDesc;
   return lang === "hi"
     ? "2026–2027 के सभी हफ्तों का मुफ्त साप्ताहिक राशिफल — सभी 12 राशियाँ। हफ्ता और अपनी राशि चुनें और शांत, उम्मीद भरा मार्गदर्शन पढ़ें।"
     : lang === "hinglish"

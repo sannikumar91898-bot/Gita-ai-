@@ -1,8 +1,7 @@
 // components/MonthlyDatedSignPageContent.tsx — ek rashi ka Dated Monthly
 // Rashifal page: /{lang}/monthly-dated/2026-01/aries ... /{lang}/monthly/2027-12/pisces.
-// PeriodSignPageContent jaisa pattern: en + hi me poora asli content;
-// baaki 8 locale me naam + facts usi bhasha me, guidance English fallback
-// (saaf label ke saath). Month label + Full Moon/Jupiter/Saturn backdrop
+// Sab 10 locale me poora content usi bhasha me (English fallback nahi).
+// Month label + Full Moon/Jupiter/Saturn backdrop
 // line, prev/next month links (same sign), prev/next sign links.
 "use client";
 
@@ -11,17 +10,16 @@ import { useApp } from "@/app/Providers";
 import SiteHeader from "@/components/SiteHeader";
 import SiteBottomNav from "@/components/SiteBottomNav";
 import {
-  contentLangFor,
-  isFullContentLocale,
   neighbourSigns,
   signNameFor,
   planetKeyFor,
   ELEMENT_NAMES,
   PLANET_NAMES,
   FACT_LABELS,
-  FALLBACK_NOTE,
   type ZodiacSign,
 } from "@/lib/seo-index-data";
+import { BACKDROP_SHORT_LOCAL, LOCAL, MONTHLY_NAME_LOCAL, isLocalLang } from "@/lib/weekly-monthly-local";
+import type { MonthlyContentLang } from "@/lib/monthly-dated";
 import {
   MONTHLY_DATED_FREE_LINE,
   getMonthlyDatedContent,
@@ -112,6 +110,9 @@ const UI = {
     disclaimer:
       "Ye aapki surya rashi par aadharit aam margdarshan hai, aapke jeevan ki bhavishyavani nahi. Vyaktigat jaankari ke liye aapki poori kundli, surya rashi se zyada mayne rakhti hai.",
   },
+  te: LOCAL.te.uiMonthly, ta: LOCAL.ta.uiMonthly, kn: LOCAL.kn.uiMonthly,
+  bn: LOCAL.bn.uiMonthly, mr: LOCAL.mr.uiMonthly, gu: LOCAL.gu.uiMonthly,
+  ml: LOCAL.ml.uiMonthly,
 } as const;
 
 export default function MonthlyDatedSignPageContent({
@@ -125,11 +126,10 @@ export default function MonthlyDatedSignPageContent({
 }) {
   const { theme } = useApp();
   const isDark = theme === "dark";
-  const cl = contentLangFor(lang);
+  const cl: MonthlyContentLang = isLocalLang(lang) ? lang : lang === "hi" ? "hi" : "en";
   const t = lang === "hinglish" ? UI.hinglish : UI[cl];
   const name = signNameFor(sign.slug, lang);
   const labels = FACT_LABELS[lang] || FACT_LABELS.en;
-  const isFallback = !isFullContentLocale(lang) && lang !== "hinglish";
   const { prev, next } = neighbourSigns(sign.slug);
   const { prev: prevMonth, next: nextMonth } = neighbourMonths(month.slug);
   const content = getMonthlyDatedContent(month.slug, sign.slug);
@@ -144,8 +144,14 @@ export default function MonthlyDatedSignPageContent({
   const satName = signNameFor(month.saturnSign, lang);
   const jupiterName = PLANET_NAMES.Jupiter?.[lang] || "Jupiter";
   const saturnName = PLANET_NAMES.Saturn?.[lang] || "Saturn";
-  const backdropShort =
-    lang === "hinglish"
+  const backdropShort = isLocalLang(lang)
+    ? BACKDROP_SHORT_LOCAL[lang]
+        .replaceAll("{fm}", fmName)
+        .replaceAll("{jupiter}", jupiterName)
+        .replaceAll("{jup}", jupName)
+        .replaceAll("{saturn}", saturnName)
+        .replaceAll("{sat}", satName)
+    : lang === "hinglish"
       ? `Purnima ${fmName} me · ${jupiterName} ${jupName} me · ${saturnName} ${satName} me`
       : cl === "hi"
         ? `पूर्णिमा ${fmName} में · ${jupiterName} ${jupName} में · ${saturnName} ${satName} में`
@@ -176,7 +182,9 @@ export default function MonthlyDatedSignPageContent({
         <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight">
           {lang === "hinglish"
             ? `${name} Rashi ${monthLabel} Rashifal`
-            : `${name} ${cl === "hi" ? "मासिक राशिफल" : "Monthly Horoscope"} ${monthLabel}`}
+            : isLocalLang(lang)
+              ? `${name} ${MONTHLY_NAME_LOCAL[lang]} ${monthLabel}`
+              : `${name} ${cl === "hi" ? "मासिक राशिफल" : "Monthly Horoscope"} ${monthLabel}`}
         </h1>
         <p className={`mt-1 text-[14px] ${muted}`}>{backdropShort}</p>
         <p className={`mt-3 text-[16px] leading-relaxed ${body}`}>
@@ -213,23 +221,12 @@ export default function MonthlyDatedSignPageContent({
               </div>
             ))}
             <p className={`mt-4 rounded-xl border px-4 py-3 text-[14px] leading-relaxed ${isDark ? "border-orange-900/50 bg-orange-950/30 text-orange-200" : "border-orange-200 bg-orange-50 text-[#b34700]"}`}>
-              {lang === "hinglish"
-                ? "Masik rashifal bilkul FREE hai — mahina aur apni rashi chunein aur margdarshan padhein."
-                : MONTHLY_DATED_FREE_LINE[cl]}
+              {MONTHLY_DATED_FREE_LINE[lang === "hinglish" ? "hinglish" : cl]}
             </p>
             {lang !== "hinglish" && (
               <p className={`mt-4 text-[13px] leading-relaxed ${muted}`}>{backdrop}</p>
             )}
           </section>
-        )}
-
-        {isFallback && (
-          <p className={`mt-6 rounded-xl border px-4 py-3 text-[14px] leading-relaxed ${isDark ? "border-amber-900/50 bg-amber-950/30 text-amber-200" : "border-amber-200 bg-amber-50 text-amber-900"}`}>
-            {FALLBACK_NOTE[lang]}{" "}
-            <Link href={`/hi/monthly-dated/${month.slug}/${sign.slug}`} className="font-bold text-[#ff6b00] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00]">
-              {t.readHindi}
-            </Link>
-          </p>
         )}
 
         <section aria-label={t.moreRashifal} className="mt-8">

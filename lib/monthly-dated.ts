@@ -42,7 +42,11 @@ export type MonthlyDatedContent = {
   remedy: string;
 };
 
-export type MonthlyDatedContentLang = { en: MonthlyDatedContent; hi: MonthlyDatedContent };
+import { LOCAL, LOCAL_LANGS, MONTHLY_NAME_LOCAL, isLocalLang, localSignName, type LocalLang } from "./weekly-monthly-local";
+
+export type MonthlyContentLang = "en" | "hi" | LocalLang;
+export type MonthlyDatedContentLang = Record<MonthlyContentLang, MonthlyDatedContent>;
+const SIGN_ORDER = ["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn","aquarius","pisces"];
 
 /** Dated monthly sign page ka sign — sirf slug + hindiName chahiye. */
 export type MonthlyDatedSign = { slug: string; hindiName: string };
@@ -64,11 +68,14 @@ export const SIGN_ROMAN_NAMES: Record<string, string> = {
 
 export function signDisplayName(slug: string, lang: string): string {
   if (lang === "hi") return SIGN_HINDI_NAMES[slug] || slug;
+  if (isLocalLang(lang)) return localSignName(slug, lang);
   return slug.charAt(0).toUpperCase() + slug.slice(1);
 }
 
 export function monthLabelFor(month: DatedMonth, lang: string): string {
-  return lang === "hi" ? month.labelHi : month.labelEn;
+  if (lang === "hi") return month.labelHi;
+  if (isLocalLang(lang)) return `${LOCAL[lang].monthNames[month.month - 1]} ${month.year}`;
+  return month.labelEn;
 }
 
 /** 24 mahine — Jan 2026 se Dec 2027. */
@@ -376,7 +383,9 @@ export function datedMonthlyLinks(
         ? `${m.labelHi} ${SIGN_HINDI_NAMES[signSlug] || signSlug} राशिफल`
         : lang === "hinglish"
           ? `${SIGN_ROMAN_NAMES[signSlug] || signSlug} Rashi ${m.labelEn} Rashifal`
-          : `${signDisplayName(signSlug, "en")} ${m.labelEn} Rashifal`,
+          : isLocalLang(lang)
+            ? `${localSignName(signSlug, lang)} ${monthLabelFor(m, lang)} ${MONTHLY_NAME_LOCAL[lang]}`
+            : `${signDisplayName(signSlug, "en")} ${m.labelEn} Rashifal`,
   }));
 }
 
@@ -555,6 +564,14 @@ const SATURN_LINES: Record<string, { en: string; hi: string }> = {
 
 /** Is mahine ka transit backdrop — ek vakya (en/hi). */
 export function monthlyBackdropLine(month: DatedMonth, lang: string): string {
+  if (isLocalLang(lang)) {
+    const d = LOCAL[lang];
+    return d.backdrop
+      .replaceAll("{sign}", localSignName(month.fullMoonSign, lang))
+      .replaceAll("{fm}", d.fullMoon[SIGN_ORDER.indexOf(month.fullMoonSign)])
+      .replaceAll("{jup}", d.jupiter[month.jupiterSign as keyof typeof d.jupiter] ?? "")
+      .replaceAll("{sat}", d.saturn[month.saturnSign as keyof typeof d.saturn] ?? "");
+  }
   const cl = lang === "hi" ? "hi" : "en";
   const fm = FULL_MOON_LINES[month.fullMoonSign]?.[cl] ?? "";
   const jup = JUPITER_LINES[month.jupiterSign]?.[cl] ?? "";
@@ -576,7 +593,20 @@ export function getMonthlyDatedContent(
   if (!month || !profile) return undefined;
   const backdropEn = monthlyBackdropLine(month, "en");
   const backdropHi = monthlyBackdropLine(month, "hi");
+  const signIdx = SIGN_ORDER.indexOf(signSlug);
+  const local = {} as Record<LocalLang, MonthlyDatedContent>;
+  for (const lang of LOCAL_LANGS) {
+    const d = LOCAL[lang];
+    const p = d.signProfiles[signIdx];
+    const mb = d.monthBlocks[month.month - 1];
+    local[lang] = {
+      focus: `${p.focus} ${mb.theme}`,
+      guidance: `${p.guide} ${mb.guide} ${monthlyBackdropLine(month, lang)}`,
+      remedy: `${p.remedy} ${mb.remedy}`,
+    };
+  }
   return {
+    ...local,
     en: {
       focus: `${profile.focusEn} ${month.themeEn}`,
       guidance: `${profile.guideEn} ${month.guideEn} ${backdropEn}`,
@@ -601,6 +631,9 @@ export function monthlyDatedMetaTitle(month: DatedMonth, sign: MonthlyDatedSign,
   if (lang === "hinglish") {
     return `${SIGN_ROMAN_NAMES[sign.slug] || sign.slug} Rashi ${month.labelEn} Rashifal — Monthly Horoscope Free`;
   }
+  if (isLocalLang(lang)) {
+    return `${localSignName(sign.slug, lang)} ${MONTHLY_NAME_LOCAL[lang]} ${monthLabelFor(month, lang)} — FREE`;
+  }
   return `${signDisplayName(sign.slug, "en")} Monthly Horoscope ${month.labelEn} — Free Rashifal`;
 }
 
@@ -616,6 +649,11 @@ export function monthlyDatedIntro(month: DatedMonth, sign: MonthlyDatedSign, lan
     const roman = SIGN_ROMAN_NAMES[sign.slug] || sign.slug;
     return `${roman} Rashi ${month.labelEn} Rashifal me naukri aur paisa, prem aur shaadi, aur sehat — teeno par saaf, ummeed bhara margdarshan milega. Is mahine ka rang shant aur sthir hai, ek-ek kadam karke aage badhna sabse achha rahega.`;
   }
+  if (isLocalLang(lang)) {
+    return LOCAL[lang].monthlyIntro
+      .replaceAll("{sign}", localSignName(sign.slug, lang))
+      .replaceAll("{month}", monthLabelFor(month, lang));
+  }
   const name = signDisplayName(sign.slug, "en");
   return `Your ${name} monthly horoscope for ${month.labelEn} covers career and money, love and marriage, and health — calm, hopeful guidance for the whole month. ${month.themeEn}`;
 }
@@ -627,17 +665,22 @@ export function monthlyDatedMetaDescription(month: DatedMonth, signSlug: string,
     return `${roman} Rashi ${month.labelEn} Rashifal: naukri, paisa, prem, shaadi aur sehat ka poora haal aur saral upay. GitaTalk par bilkul FREE masik rashifal, shant aur ummeed bhara margdarshan.`;
   }
   const content = getMonthlyDatedContent(month.slug, signSlug);
-  const cl = lang === "hi" ? "hi" : "en";
+  const cl: MonthlyContentLang = isLocalLang(lang) ? lang : lang === "hi" ? "hi" : "en";
   const focus = content?.[cl].focus ?? "";
-  const suffix =
-    cl === "hi"
+  const suffix = isLocalLang(cl)
+    ? LOCAL[cl].monthlyMetaSuffix
+    : cl === "hi"
       ? " GitaTalk पर मुफ्त मासिक राशिफल — शांत, उम्मीद भरा मार्गदर्शन।"
       : " Free monthly rashifal on GitaTalk — calm, hopeful guidance.";
   return `${focus}${suffix}`;
 }
 
 /** Index + sign page ki ek clean FREE line — en + hi. */
-export const MONTHLY_DATED_FREE_LINE: { en: string; hi: string } = {
+export const MONTHLY_DATED_FREE_LINE: Record<MonthlyContentLang | "hinglish", string> = {
   en: "Monthly rashifal is completely FREE — pick a month and your sign to read the guidance.",
   hi: "मासिक राशिफल बिल्कुल FREE है — महीना और अपनी राशि चुनें और मार्गदर्शन पढ़ें।",
+  hinglish: "Masik rashifal bilkul FREE hai — mahina aur apni rashi chunein aur margdarshan padhein.",
+  te: LOCAL.te.monthlyFree, ta: LOCAL.ta.monthlyFree, kn: LOCAL.kn.monthlyFree,
+  bn: LOCAL.bn.monthlyFree, mr: LOCAL.mr.monthlyFree, gu: LOCAL.gu.monthlyFree,
+  ml: LOCAL.ml.monthlyFree,
 };

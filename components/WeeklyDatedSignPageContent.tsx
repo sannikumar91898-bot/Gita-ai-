@@ -1,8 +1,7 @@
 // components/WeeklyDatedSignPageContent.tsx — ek rashi ka dated Weekly
 // Rashifal (2026 ka ek khaas hafta). /{lang}/weekly-dated/2026-wNN/<sign>.
-// PeriodSignPageContent jaisa pattern: en + hi me poora asli content;
-// baaki 8 locale me naam + facts usi bhasha me, guidance English fallback
-// (saaf label ke saath). Theme site ke pattern se (useApp, data-theme).
+// Sab 10 locale me poora content usi bhasha me (English fallback nahi).
+// Theme site ke pattern se (useApp, data-theme).
 // Page par hafte ki date-range + us hafte ki Moon phase (real computation)
 // dikhti hai; prev/next week (same sign) aur prev/next sign ke links hain.
 "use client";
@@ -12,15 +11,12 @@ import { useApp } from "@/app/Providers";
 import SiteHeader from "@/components/SiteHeader";
 import SiteBottomNav from "@/components/SiteBottomNav";
 import {
-  contentLangFor,
-  isFullContentLocale,
   neighbourSigns,
   signNameFor,
   planetKeyFor,
   ELEMENT_NAMES,
   PLANET_NAMES,
   FACT_LABELS,
-  FALLBACK_NOTE,
   type ZodiacSign,
 } from "@/lib/seo-index-data";
 import {
@@ -28,11 +24,15 @@ import {
   WEEKLY_DATED_NAME,
   getWeeklyDatedContent,
   moonPhaseForWeek,
+  moonPhaseNameFor,
+  weekRangeLabel,
   prevWeek,
   nextWeek,
   currentWeek,
+  type WeeklyContentLang,
   type WeeklyDatedWeek,
 } from "@/lib/weekly-dated";
+import { LOCAL, isLocalLang } from "@/lib/weekly-monthly-local";
 
 const UI = {
   en: {
@@ -105,6 +105,9 @@ const UI = {
     readHindi: "Hindi me padhein", disclaimerTitle: "Kripya dhyan dein",
     disclaimer: "Yeh aapki surya rashi par aadharit samanya margdarshan hai, aapke jeevan ki bhavishyavani nahi. Vyaktigat jaankari ke liye aapki poori kundli, surya rashi se zyada mayne rakhti hai.",
   },
+  te: LOCAL.te.uiWeekly, ta: LOCAL.ta.uiWeekly, kn: LOCAL.kn.uiWeekly,
+  bn: LOCAL.bn.uiWeekly, mr: LOCAL.mr.uiWeekly, gu: LOCAL.gu.uiWeekly,
+  ml: LOCAL.ml.uiWeekly,
 } as const;
 
 export default function WeeklyDatedSignPageContent({
@@ -118,18 +121,17 @@ export default function WeeklyDatedSignPageContent({
 }) {
   const { theme } = useApp();
   const isDark = theme === "dark";
-  const cl = lang === "hinglish" ? "hinglish" as const : contentLangFor(lang);
+  const cl: WeeklyContentLang = isLocalLang(lang) ? lang : lang === "hinglish" ? "hinglish" : lang === "hi" ? "hi" : "en";
   const t = UI[cl];
   const name = signNameFor(sign.slug, lang);
   const labels = FACT_LABELS[lang] || FACT_LABELS.en;
-  const isFallback = lang !== "hinglish" && !isFullContentLocale(lang);
   const { prev, next } = neighbourSigns(sign.slug);
   const content = getWeeklyDatedContent(week.slug, sign.slug);
   const text = content?.[cl];
   const periodName = WEEKLY_DATED_NAME[cl];
-  const range = cl === "hi" ? week.labelHi : week.labelEn;
+  const range = weekRangeLabel(week, lang);
   const moon = moonPhaseForWeek(week);
-  const moonName = moon[cl];
+  const moonName = moonPhaseNameFor(moon.key, lang);
   const prevW = prevWeek(week);
   const nextW = nextWeek(week);
   const nowWeek = currentWeek();
@@ -176,7 +178,7 @@ export default function WeeklyDatedSignPageContent({
             href={`/${lang}/weekly-dated/${nowWeek.slug}/${sign.slug}`}
             className={`mt-4 block rounded-2xl border-2 border-[#EA580C] px-4 py-3 text-[15px] font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#EA580C] ${isDark ? "bg-[#151d2c] text-orange-200" : "bg-[#FFF8EB] text-[#9A3412]"}`}
           >
-            {t.currentWeekBanner}: {cl === "hi" ? nowWeek.labelHi : nowWeek.labelEn} →
+            {t.currentWeekBanner}: {weekRangeLabel(nowWeek, lang)} →
           </Link>
         )}
 
@@ -210,15 +212,6 @@ export default function WeeklyDatedSignPageContent({
           </section>
         )}
 
-        {isFallback && (
-          <p className={`mt-6 rounded-xl border px-4 py-3 text-[14px] leading-relaxed ${isDark ? "border-amber-900/50 bg-amber-950/30 text-amber-200" : "border-amber-200 bg-amber-50 text-amber-900"}`}>
-            {FALLBACK_NOTE[lang]}{" "}
-            <Link href={`/hi/weekly-dated/${week.slug}/${sign.slug}`} className="font-bold text-[#ff6b00] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00]">
-              {t.readHindi}
-            </Link>
-          </p>
-        )}
-
         <section aria-label={t.moreRashifal} className="mt-8">
           <h2 className="text-[20px] font-extrabold">{t.moreRashifal}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -244,7 +237,7 @@ export default function WeeklyDatedSignPageContent({
           {prevW ? (
             <Link href={`/${lang}/weekly-dated/${prevW.slug}/${sign.slug}`} className={`rounded-2xl border p-4 transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
               <span className={`block text-[12px] font-semibold ${muted}`}>← {t.prevWeek}</span>
-              <span className="mt-0.5 block text-[15px] font-bold">{cl === "hi" ? prevW.labelHi : prevW.labelEn}</span>
+              <span className="mt-0.5 block text-[15px] font-bold">{weekRangeLabel(prevW, lang)}</span>
             </Link>
           ) : (
             <Link href={`/${lang}/weekly-dated`} className={`rounded-2xl border p-4 transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
@@ -255,7 +248,7 @@ export default function WeeklyDatedSignPageContent({
           {nextW ? (
             <Link href={`/${lang}/weekly-dated/${nextW.slug}/${sign.slug}`} className={`rounded-2xl border p-4 text-right transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>
               <span className={`block text-[12px] font-semibold ${muted}`}>{t.nextWeek} →</span>
-              <span className="mt-0.5 block text-[15px] font-bold">{cl === "hi" ? nextW.labelHi : nextW.labelEn}</span>
+              <span className="mt-0.5 block text-[15px] font-bold">{weekRangeLabel(nextW, lang)}</span>
             </Link>
           ) : (
             <Link href={`/${lang}/weekly-dated`} className={`rounded-2xl border p-4 text-right transition-colors hover:border-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff6b00] ${card}`}>

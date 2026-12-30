@@ -10,14 +10,26 @@ import SiteBottomNav from "@/components/SiteBottomNav";
 import {
   ZODIAC_SIGNS,
   signNameFor,
-  contentLangFor,
   PLANET_NAMES,
 } from "@/lib/seo-index-data";
 import {
   MONTHS,
   MONTHLY_DATED_FREE_LINE,
   monthLabelFor,
+  type MonthlyContentLang,
 } from "@/lib/monthly-dated";
+import { BACKDROP_SHORT_LOCAL, LOCAL, MONTHLY_INDEX_TITLE_LOCAL, isLocalLang, type LocalLang } from "@/lib/weekly-monthly-local";
+
+function localIndexUi(lang: LocalLang) {
+  const u = LOCAL[lang].uiMonthly;
+  return {
+    chooseMonth: u.chooseMonth, read: u.chooseMonth, otherRashifal: u.otherRashifal,
+    daily: u.daily, weekly: u.weekly, monthly: u.monthly, love: u.love,
+    finance: u.finance, kundliCta: u.kundliCta, kundliSub: u.kundliSub,
+    chatCta: u.chatCta, chatSub: u.chatSub,
+    disclaimerTitle: u.disclaimerTitle, disclaimer: u.disclaimer,
+  };
+}
 
 const UI = {
   en: {
@@ -54,12 +66,26 @@ const UI = {
     disclaimer:
       "यह आपकी सूर्य राशि पर आधारित सामान्य मार्गदर्शन है, आपके जीवन की भविष्यवाणी नहीं। व्यक्तिगत जानकारी के लिए आपकी पूरी कुंडली, सूर्य राशि से ज़्यादा मायने रखती है।",
   },
+  hinglish: {
+    chooseMonth: "Mahina chunein", read: "Padhein", otherRashifal: "Aur rashifal",
+    daily: "Roz ka Rashifal", weekly: "Hafte ka Rashifal", monthly: "Mahine ka Rashifal",
+    love: "Prem Rashifal", finance: "Paisa Rashifal",
+    kundliCta: "Apni FREE Kundli banayein",
+    kundliSub: "Lagna, grahon ki sthiti aur Vimshottari Dasha — FREE.",
+    chatCta: "Jyotishi se chat karein",
+    chatSub: "Pehli chat FREE — koi per-minute charge nahi, 100% private.",
+    disclaimerTitle: "Dhyaan dein",
+    disclaimer: "Ye aapki surya rashi par aadharit aam margdarshan hai, aapke jeevan ki bhavishyavani nahi. Vyaktigat jaankari ke liye aapki poori kundli, surya rashi se zyada mayne rakhti hai.",
+  },
+  te: localIndexUi("te"), ta: localIndexUi("ta"), kn: localIndexUi("kn"),
+  bn: localIndexUi("bn"), mr: localIndexUi("mr"), gu: localIndexUi("gu"),
+  ml: localIndexUi("ml"),
 } as const;
 
 export default function MonthlyDatedIndex({ lang }: { lang: string }) {
   const { theme } = useApp();
   const isDark = theme === "dark";
-  const cl = contentLangFor(lang);
+  const cl: MonthlyContentLang | "hinglish" = isLocalLang(lang) ? lang : lang === "hinglish" ? "hinglish" : lang === "hi" ? "hi" : "en";
   const t = UI[cl];
   const jupiterName = PLANET_NAMES.Jupiter?.[lang] || "Jupiter";
   const saturnName = PLANET_NAMES.Saturn?.[lang] || "Saturn";
@@ -75,7 +101,7 @@ export default function MonthlyDatedIndex({ lang }: { lang: string }) {
       <SiteHeader />
       <main className="mx-auto w-full max-w-3xl px-4 pt-6">
         <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight">
-          {cl === "hi" ? "महीने के अनुसार मासिक राशिफल" : "Monthly Horoscope by Month"}
+          {isLocalLang(lang) ? MONTHLY_INDEX_TITLE_LOCAL[lang] : cl === "hi" ? "महीने के अनुसार मासिक राशिफल" : cl === "hinglish" ? "Mahine ke hisab se Masik Rashifal" : "Monthly Horoscope by Month"}
         </h1>
         <p className={`mt-2 text-[16px] leading-relaxed ${body}`}>
           {MONTHLY_DATED_FREE_LINE[cl]}
@@ -88,10 +114,18 @@ export default function MonthlyDatedIndex({ lang }: { lang: string }) {
               const fmName = signNameFor(month.fullMoonSign, lang);
               const jupName = signNameFor(month.jupiterSign, lang);
               const satName = signNameFor(month.saturnSign, lang);
-              const backdrop =
-                cl === "hi"
+              const backdrop = isLocalLang(lang)
+                ? BACKDROP_SHORT_LOCAL[lang]
+                    .replaceAll("{fm}", fmName)
+                    .replaceAll("{jupiter}", jupiterName)
+                    .replaceAll("{jup}", jupName)
+                    .replaceAll("{saturn}", saturnName)
+                    .replaceAll("{sat}", satName)
+                : cl === "hi"
                   ? `पूर्णिमा ${fmName} में · ${jupiterName} ${jupName} में · ${saturnName} ${satName} में`
-                  : `Full Moon in ${fmName} · ${jupiterName} in ${jupName} · ${saturnName} in ${satName}`;
+                  : cl === "hinglish"
+                    ? `Purnima ${fmName} me · ${jupiterName} ${jupName} me · ${saturnName} ${satName} me`
+                    : `Full Moon in ${fmName} · ${jupiterName} in ${jupName} · ${saturnName} in ${satName}`;
               return (
                 <div key={month.slug} className={`rounded-2xl border p-4 ${card}`}>
                   <Link
