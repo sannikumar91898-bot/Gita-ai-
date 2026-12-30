@@ -36,5 +36,25 @@ for (const letter of "ABCDEFGHIJKLMNOPQRSTUVWXYZ") {
   );
 }
 
+
+// Poori 12x9 paramparik table (2026-12-30): har rashi ke 9 akshar.
+for (const row of NAAM_RASHI_ROWS) {
+  check(`${row.slug}: 9 Roman akshar`, row.syllables.length === 9);
+  check(`${row.slug}: 9 Devanagari akshar`, row.syllablesHi.length === 9);
+}
+// Pehle fail hone wale aam naam ab milne chahiye.
+check("दीपक -> Meen", findNaamRashi("दीपक")?.slug === "pisces");
+check("दिव्या -> Meen", findNaamRashi("दिव्या")?.slug === "pisces");
+check("तरुण -> Tula", findNaamRashi("तरुण")?.slug === "libra");
+check("धर्मेंद्र -> Dhanu", findNaamRashi("धर्मेंद्र")?.slug === "sagittarius");
+check("प्रिया -> Kanya", findNaamRashi("प्रिया")?.slug === "virgo");
+check("सन्नी -> Kumbh", findNaamRashi("सन्नी")?.slug === "aquarius");
+check("राहुल -> Tula", findNaamRashi("राहुल")?.slug === "libra");
+check("Deepak -> Meen", findNaamRashi("Deepak")?.slug === "pisces");
+check("Tarun -> Tula", findNaamRashi("Tarun")?.slug === "libra");
+check("Dharmendra -> Dhanu", findNaamRashi("Dharmendra")?.slug === "sagittarius");
+check("Priya -> Kanya", findNaamRashi("Priya")?.slug === "virgo");
+check("Sanni -> Kumbh", findNaamRashi("Sanni")?.slug === "aquarius");
+
 console.log(`naam-rashi test: ${pass} pass, ${fail} fail`);
 if (fail > 0) process.exit(1);

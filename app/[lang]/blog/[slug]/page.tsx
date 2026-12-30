@@ -112,12 +112,14 @@ export default function BlogArticlePage({
     post.slug === "manglik-dosh-upay"
       ? MANGLIK_FAQS[lang as BlogLocale]
       : content.faqs;
+  const isNaamRashiPost = post.slug === "naam-rashi";
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: content.title,
     description: content.description,
     datePublished: post.datePublished,
+    ...(isNaamRashiPost ? { dateModified: "2026-12-30" } : {}),
     author: { "@type": "Organization", name: "GitaTalk", url: SITE_URL },
     publisher: { "@type": "Organization", name: "GitaTalk", url: SITE_URL },
     mainEntityOfPage: url,
@@ -163,6 +165,13 @@ export default function BlogArticlePage({
         </h1>
         <p>
           <time dateTime={post.datePublished}>{post.datePublished}</time>
+          {isNaamRashi && (
+            <>
+              {" · "}
+              {isHi ? "अपडेट: " : "Updated: "}
+              <time dateTime="2026-12-30">{isHi ? "30 दिसंबर 2026" : "30 December 2026"}</time>
+            </>
+          )}
           {" — GitaTalk"}
         </p>
         {content.intro.map((p, i) => (

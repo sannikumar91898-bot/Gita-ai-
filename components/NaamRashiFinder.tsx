@@ -183,6 +183,42 @@ export default function NaamRashiFinder({ lang }: { lang: string }) {
           </tbody>
         </table>
       </div>
+      <div className="mt-6 rounded-2xl border border-[#FED7AA] bg-white p-4 shadow-sm sm:p-5">
+        <h2 className="!mt-0">{isHi ? "उदाहरण नाम — किस नाम की कौन सी राशि?" : "Example names — which name belongs to which rashi?"}</h2>
+        <p className="text-[#1F2937]">
+          {isHi
+            ? "नाम के पहले अक्षर से राशि ऐसे मिलती है — जैसे राहुल का 'रा' तुला राशि में आता है और दीपक का 'दी' मीन राशि में। अपने नाम का पहला अक्षर ऊपर वाली तालिका में देखें, या ऊपर खोज बॉक्स में पूरा नाम लिखें।"
+            : "Your rashi comes from the first syllable of your name — for example, Rahul starts with 'Ra' (Libra) and Deepak starts with 'Di' (Pisces). Check your first syllable in the table above, or type your full name in the finder."}
+        </p>
+        <ul className="!mb-0 grid gap-2 text-[#1F2937] sm:grid-cols-2">
+          {(isHi
+            ? [
+                "अर्जुन (अ) — मेष राशि",
+                "मीरा (मी) — सिंह राशि",
+                "प्रिया (पी) — कन्या राशि",
+                "राहुल (रा) — तुला राशि",
+                "तरुण (ता) — तुला राशि",
+                "धर्मेंद्र (धा) — धनु राशि",
+                "सन्नी (सा) — कुंभ राशि",
+                "दीपक (दी) — मीन राशि",
+              ]
+            : [
+                "Arjun (A) — Aries",
+                "Meera (Mi) — Leo",
+                "Priya (Pi) — Virgo",
+                "Rahul (Ra) — Libra",
+                "Tarun (Ta) — Libra",
+                "Dharmendra (Dha) — Sagittarius",
+                "Sanni (Sa) — Aquarius",
+                "Deepak (Di) — Pisces",
+              ]
+          ).map((line) => (
+            <li key={line} className="rounded-xl border border-[#FED7AA] bg-[#FFFBF5] px-4 py-2">
+              {line}
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

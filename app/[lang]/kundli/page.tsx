@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import { localizedMeta } from "@/lib/seo-meta";
 import KundliClient from './KundliClient';
 import ToolGuideSection, { ToolPageFooter } from "@/components/ToolGuideSection";
+import Link from "next/link";
 
 // 1. Dynamic SEO Metadata — title/description user ki bhasha me (10 locales),
 // canonical + hreflang lib/seo-meta.ts se.
@@ -76,6 +77,18 @@ export default function KundliPage({ params }: { params: { lang: string } }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
       <KundliClient />
+      {(params.lang === "hi" || params.lang === "en") && (
+        <section className="bg-[#FFFBF5] px-4 py-6 text-center">
+          <p className="text-[#1F2937]">
+            {params.lang === "hi"
+              ? "जन्म समय नहीं पता? "
+              : "Do not know your birth time? "}
+            <Link href={`/${params.lang}/blog/naam-rashi`} className="font-semibold text-[#9A3412] underline">
+              {params.lang === "hi" ? "नाम से राशि जानें" : "Find your rashi by name"}
+            </Link>
+          </p>
+        </section>
+      )}
       <ToolGuideSection tool="kundli" lang={params.lang} />
       <ToolPageFooter lang={params.lang} />
     </>
