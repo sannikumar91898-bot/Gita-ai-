@@ -3,6 +3,8 @@
 // Check Another Tool (2026-12-29): har tool result ke neeche doosre
 // tools ke link, taaki ek user site par 2-3 cheezein try kare.
 // Print/PDF me nahi dikhta (print:hidden).
+// Cream-kesariya card (2026-12-29): purana slate-800/80 card
+// cream page par kaala dikhta tha, ab #FFF8EB + sunheri border.
 
 type ToolKey = "kundli" | "matching" | "palmistry" | "face-reading";
 
@@ -36,13 +38,13 @@ export default function CheckAnotherTool({
   const heading = HEADING[lang] ?? HEADING.en;
   return (
     <div className="mt-6 print:hidden">
-      <p className="text-center text-sm font-semibold text-amber-300 mb-3">{heading}</p>
+      <p className="text-center text-sm font-semibold text-[#9A3412] mb-3">{heading}</p>
       <div className="grid grid-cols-3 gap-2">
         {TOOLS.filter((tool) => tool.key !== current).map((tool) => (
           <a
             key={tool.key}
             href={`/${lang}/${tool.key}`}
-            className="rounded-xl border border-amber-500/30 bg-slate-800/80 px-2 py-3 text-center text-xs font-medium text-slate-100 hover:border-amber-400/60"
+            className="rounded-xl border border-[#FED7AA] bg-[#FFF8EB] px-2 py-3 text-center text-xs font-medium text-[#1F2937] shadow-sm hover:border-[#EA580C]"
           >
             <span className="block text-lg mb-1" aria-hidden="true">{tool.icon}</span>
             {tool.label[lang] ?? tool.label.en}

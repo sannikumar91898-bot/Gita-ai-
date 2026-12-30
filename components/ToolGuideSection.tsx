@@ -661,16 +661,16 @@ export default function ToolGuideSection({
   const faqTitle =
     lang === "hi" ? "अक्सर पूछे जाने वाले प्रश्न" : lang === "hinglish" ? "Aksar poochhe jane wale sawal" : "Frequently asked questions";
   return (
-    <section className="border-t border-slate-800 bg-[#0F172A] px-5 py-10 text-slate-300">
+    <section className="border-t border-[#FED7AA] bg-[#FFFBF5] px-5 py-10 text-[#1F2937]">
       <FaqJsonLd faqs={guide.faqs} />
-      <div className="mx-auto max-w-3xl rounded-2xl border border-slate-800 bg-[#1E293B] px-5 py-6 sm:px-7">
-        <h2 className="text-xl font-black text-amber-300">{guide.title}</h2>
+      <div className="mx-auto max-w-3xl rounded-2xl border border-[#FED7AA] bg-white px-5 py-6 shadow-sm sm:px-7">
+        <h2 className="text-xl font-black text-[#9A3412]">{guide.title}</h2>
         {guide.intro.map((p, i) => (
           <p key={i} className="mt-3 text-[15px] leading-relaxed">{p}</p>
         ))}
         {guide.sections.map((s) => (
           <div key={s.heading}>
-            <h3 className="mt-6 text-base font-bold text-amber-200">{s.heading}</h3>
+            <h3 className="mt-6 text-base font-bold text-[#9A3412]">{s.heading}</h3>
             {s.body.map((p, i) => (
               <p key={i} className="mt-2 text-[15px] leading-relaxed">{p}</p>
             ))}
@@ -683,12 +683,12 @@ export default function ToolGuideSection({
             )}
           </div>
         ))}
-        <p className="mt-6 text-[15px] font-semibold text-[#ff6b00]">{guide.freeLine}</p>
-        <h3 className="mt-8 text-base font-bold text-amber-200">{faqTitle}</h3>
+        <p className="mt-6 text-[15px] font-semibold text-[#C2410C]">{guide.freeLine}</p>
+        <h3 className="mt-8 text-base font-bold text-[#9A3412]">{faqTitle}</h3>
         <div className="mt-3 space-y-4">
           {guide.faqs.map((f) => (
             <div key={f.q}>
-              <p className="text-[15px] font-semibold text-slate-100">{f.q}</p>
+              <p className="text-[15px] font-semibold text-[#1F2937]">{f.q}</p>
               <p className="mt-1 text-[15px] leading-relaxed">{f.a}</p>
             </div>
           ))}
@@ -702,13 +702,13 @@ export default function ToolGuideSection({
 // Client components ke andar footer nahi hai (wo guide se pehle aa jata tha).
 export function ToolPageFooter({ lang }: { lang: string }) {
   return (
-    <footer className="border-t border-slate-800 bg-[#0F172A] px-5 py-6 text-center">
+    <footer className="border-t border-[#FED7AA] bg-[#FFFBF5] px-5 py-6 text-center">
       <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[13px] font-semibold">
-        <Link href={`/${lang}/privacy-policy`} className="text-[#ff6b00] hover:underline">Privacy Policy</Link>
-        <Link href={`/${lang}/terms`} className="text-[#ff6b00] hover:underline">Terms &amp; Refund Policy</Link>
-        <Link href={`/${lang}/contact`} className="text-[#ff6b00] hover:underline">Contact Us</Link>
+        <Link href={`/${lang}/privacy-policy`} className="text-[#C2410C] hover:underline">Privacy Policy</Link>
+        <Link href={`/${lang}/terms`} className="text-[#C2410C] hover:underline">Terms &amp; Refund Policy</Link>
+        <Link href={`/${lang}/contact`} className="text-[#C2410C] hover:underline">Contact Us</Link>
       </div>
-      <p className="mt-3 text-[12px] text-slate-400">© 2026 GitaTalk (gitatalk.in). All rights reserved.</p>
+      <p className="mt-3 text-[12px] text-[#57534E]">© 2026 GitaTalk (gitatalk.in). All rights reserved.</p>
     </footer>
   );
 }
