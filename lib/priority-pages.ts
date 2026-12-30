@@ -111,6 +111,12 @@ export function priorityPageUrls(): string[] {
   // Hinglish long-tail article #6
   urls.add(`${PRIORITY_BASE_URL}/hinglish/blog/shadi-mein-deri-kyun-hoti-hai`);
 
+  // Regional daily index — ta/kn position peeche thi, baaki regional bhi
+  // priority me (hi/en/hinglish CORE_PATHS se pehle se hain).
+  for (const locale of ["te", "ta", "kn", "bn", "mr", "gu", "ml"] as const) {
+    urls.add(`${PRIORITY_BASE_URL}/${locale}/daily`);
+  }
+
   // Makar Sankranti 2027 festival page — hi/hinglish/en
   for (const locale of ["hi", "hinglish", "en"] as const) {
     urls.add(`${PRIORITY_BASE_URL}/${locale}/makar-sankranti-2027`);
