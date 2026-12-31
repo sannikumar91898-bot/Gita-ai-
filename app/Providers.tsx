@@ -4,10 +4,10 @@
 import {
   createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode,
 } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 import { translate, type Lang } from "../i18n";
-import { isLang, langFromPath, SUPPORTED_LANGUAGES } from "@/lib/locale-path";
+import { correctedPreferencePath, isLang, langFromPath, replaceLangInPath, SUPPORTED_LANGUAGES } from "@/lib/locale-path";
 import type { Entitlement } from "../entitlement";
 
 // Baaki jagah se bhi yahi list mile — ek hi source of truth (lib/locale-path.ts).
@@ -110,6 +110,7 @@ const AppContext = createContext<Ctx | null>(null);
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
   const [me, setMe] = useState<Me | null>(null);
   const [loading, setLoading] = useState(true);
   // Pehla paint/server render bhi URL ki bhasha me ho — /mr/daily par
@@ -134,7 +135,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const savedLanguage = readSavedLanguage();
     const savedTheme = readSavedTheme();
 
-    if (urlLanguage) {
+    const corrected = correctedPreferencePath(pathname, savedLanguage);
+    if (corrected && savedLanguage) {
+      // Profile/Settings par chuni pasand hi dikhegi (selector mismatch
+      // fix, SANNI 2026-12-31): URL ko pasand wali bhasha par sudhar do.
+      hasLocalLanguageRef.current = true;
+      setLocalLang(savedLanguage);
+      saveLanguage(savedLanguage);
+      router.replace(corrected);
+    } else if (urlLanguage) {
       // [lang] page par URL hi dikhai dene wali bhasha tay karta hai.
       // Lekin user ki chuni pasand (saved) ko URL se mitana nahi hai —
       // /en/... wala ek page khulne se Hindi pasand English ban jati thi.
@@ -174,12 +183,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
     lastPathnameRef.current = pathname;
     const urlLanguage = langFromPath(pathname);
     if (!urlLanguage) return;
+    const corrected = correctedPreferencePath(pathname, readSavedLanguage());
+    if (corrected) {
+      setLocalLang(readSavedLanguage() as Lang);
+      router.replace(corrected);
+      return;
+    }
     hasLocalLanguageRef.current = true;
     setLocalLang(urlLanguage);
     // Chuni pasand URL se na mite (upar wala niyam); pasand hai hi nahi
     // to URL wali bhasha pehli pasand ban jaye.
     if (!readSavedLanguage()) saveLanguage(urlLanguage);
-  }, [pathname]);
+  }, [pathname, router]);
 
   // 2. Update HTML Theme
   useEffect(() => {
@@ -276,6 +291,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     hasLocalLanguageRef.current = true;
     setLocalLang(language);
     saveLanguage(language);
+    // URL ka locale bhi badlo, warna reload par purani bhasha wapas
+    // aakar selector se mismatch karti thi.
+    const nextPath = replaceLangInPath(pathname, language);
+    if (nextPath) router.replace(nextPath);
 
     setMe((current) => current?.user ? { ...current, user: { ...current.user, language } } : current);
 
@@ -294,7 +313,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     } catch (error) { 
       console.warn("Could not sync language preference:", error); 
     }
-  }, []);
+  }, [pathname, router]);
 
   const setEntitlement = useCallback((entitlement: Entitlement) => {
     setMe((current) => (current ? { ...current, entitlement } : current));

@@ -55,3 +55,25 @@ test("preferredLocale: chuni bhasha cookie sabse upar, phir browser, warna en", 
   assert.equal(preferredLocale(null, null), "en");
   assert.equal(preferredLocale(undefined, ""), "en");
 });
+
+import { correctedPreferencePath, replaceLangInPath } from "./locale-path";
+
+test("correctedPreferencePath: profile/settings par chuni bhasha, SEO page par nahi", () => {
+  assert.equal(correctedPreferencePath("/hinglish/profile", "en"), "/en/profile");
+  assert.equal(correctedPreferencePath("/hinglish/settings", "en"), "/en/settings");
+  assert.equal(correctedPreferencePath("/hi/profile/edit", "en"), "/en/profile/edit");
+  assert.equal(correctedPreferencePath("/en/profile", "en"), null);
+  assert.equal(correctedPreferencePath("/hinglish/matching", "en"), null);
+  assert.equal(correctedPreferencePath("/hinglish/daily", "hi"), null);
+  assert.equal(correctedPreferencePath("/profile", "en"), null);
+  assert.equal(correctedPreferencePath("/hinglish/profile", null), null);
+});
+
+test("replaceLangInPath: bhasha badle to URL bhi badle", () => {
+  assert.equal(replaceLangInPath("/hinglish/profile", "en"), "/en/profile");
+  assert.equal(replaceLangInPath("/en/settings", "hi"), "/hi/settings");
+  assert.equal(replaceLangInPath("/hi/daily/aries", "hinglish"), "/hinglish/daily/aries");
+  assert.equal(replaceLangInPath("/en/profile", "en"), null);
+  assert.equal(replaceLangInPath("/wallet", "hi"), null);
+  assert.equal(replaceLangInPath(null, "hi"), null);
+});
