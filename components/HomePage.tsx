@@ -155,7 +155,7 @@ export default function HomePage({ lang: langProp }: { lang?: string } = {}) {
       <header className={`sticky top-0 z-40 flex items-center justify-between px-4 py-3.5 backdrop-blur-md border-b w-full ${isDark ? "bg-[#070b14]/95 border-white/5" : "bg-[#FEF8EF]/95 border-orange-100"}`}>
         <div className="flex items-center gap-2.5">
           {/* 🔥 FIX 1: Logo Alt Text */}
-          <img src="/icon-192.png" alt="GitaTalk - AI Astrologer" className="h-[38px] w-[38px] rounded-full object-cover border border-[#ff6b00]/50" onError={(e) => { (e.target as HTMLImageElement).src = 'https://ui-avatars.com/api/?name=G&background=ff6b00&color=fff'; }} />
+          <img src="/icon-192.png" alt="GitaTalk - AI Astrologer" width={38} height={38} decoding="async" className="h-[38px] w-[38px] rounded-full object-cover border border-[#ff6b00]/50" onError={(e) => { (e.target as HTMLImageElement).src = 'https://ui-avatars.com/api/?name=G&background=ff6b00&color=fff'; }} />
           <span className={`text-[20px] font-bold tracking-tight ${isDark ? "text-white" : "text-slate-900"}`}>{t("appName")}</span>
         </div>
         <div className="flex items-center gap-2.5">

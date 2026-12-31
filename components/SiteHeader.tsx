@@ -42,6 +42,9 @@ export default function SiteHeader() {
         <img
           src="/icon-192.png"
           alt="GitaTalk - AI Astrologer"
+          width={38}
+          height={38}
+          decoding="async"
           className="h-[38px] w-[38px] rounded-full border border-[#ff6b00]/50 object-cover"
           onError={(e) => {
             (e.target as HTMLImageElement).src =
