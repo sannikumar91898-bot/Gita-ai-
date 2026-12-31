@@ -22,3 +22,10 @@ test("matching priority me hai, duplicate nahi", () => {
   assert.ok(urls.includes("https://www.gitatalk.in/en/matching"));
   assert.equal(new Set(urls).size, urls.length);
 });
+
+test("About priority me hi/en hai, hinglish nahi (sitemap.ts se mel)", () => {
+  const urls = priorityPageUrls();
+  assert.ok(urls.includes("https://www.gitatalk.in/hi/about"));
+  assert.ok(urls.includes("https://www.gitatalk.in/en/about"));
+  assert.ok(!urls.includes("https://www.gitatalk.in/hinglish/about"));
+});

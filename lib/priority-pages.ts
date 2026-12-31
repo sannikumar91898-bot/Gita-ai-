@@ -18,7 +18,10 @@ const SIGNS = [
   "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces",
 ] as const;
 
-// Core tools + chat personas + About — hi/en/hinglish teeno me.
+// Core tools + chat personas — hi/en/hinglish teeno me.
+// About yahan NAHI hai: app/sitemap.ts me About sirf 9 real bhashaon me hai,
+// /hinglish/about jaan-bujhkar sitemap se bahar hai (English fallback khulta
+// hai) — isliye About neeche sirf hi/en me joda gaya hai.
 const CORE_PATHS = [
   "", // homepage
   "/kundli",
@@ -28,7 +31,6 @@ const CORE_PATHS = [
   "/panchang",
   "/remedies",
   "/daily",
-  "/about",
   "/blog",
   "/chat/gita",
   "/chat/kriti",
@@ -93,6 +95,8 @@ export function priorityPageUrls(): string[] {
   }
 
   for (const locale of ["hi", "en"] as const) {
+    // About — sirf asli bhashaon me, hinglish nahi (upar CORE_PATHS note dekho)
+    urls.add(`${PRIORITY_BASE_URL}/${locale}/about`);
     for (const slug of PRIORITY_BLOG_SLUGS) urls.add(`${PRIORITY_BASE_URL}/${locale}/blog/${slug}`);
     for (const pair of PRIORITY_PAIRS) urls.add(`${PRIORITY_BASE_URL}/${locale}/matching/${pair}`);
     for (const sign of SIGNS) {
