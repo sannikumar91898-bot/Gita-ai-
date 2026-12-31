@@ -4645,12 +4645,6 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
         sections: [
           {
-            heading: "What is Naam Rashi?",
-            paragraphs: [
-              "In Vedic astrology, Naam Rashi refers to the zodiac sign determined by the first syllable or sound of a person's everyday name. When exact birth details — such as birth time or place — are unknown, Naam Rashi serves as a simple, accessible, and comforting guide to understanding one's natural temperament, communication style, and daily planetary energy.",
-            ],
-          },
-          {
             heading: "The Power of Sound & First Syllables",
             paragraphs: [
               "Vedic philosophy places deep value on sacred sounds (Aksharas) and vibrations:",
@@ -4734,12 +4728,6 @@ export const BLOG_POSTS: BlogPost[] = [
           "GitaTalk पर हमारे human-like AI एस्ट्रोलॉजर्स नाम राशि और आपकी कुंडली को सरल शब्दों में समझाते हैं, ताकि आप 24x7 जान सकें कि आपके नाम की पहली ध्वनि आपके लिए क्या मायने रखती है।",
         ],
         sections: [
-          {
-            heading: "नाम राशि क्या है?",
-            paragraphs: [
-              "वैदिक ज्योतिष में नाम राशि उस राशि को कहा जाता है जो व्यक्ति के प्रचलित नाम के पहले अक्षर या ध्वनि के आधार पर जानी जाती है। जब किसी व्यक्ति के पास जन्म का सही समय या स्थान उपलब्ध न हो, तो नाम राशि उसके स्वभाव, व्यवहार और दैनिक ग्रह ऊर्जा को समझने का एक अत्यंत सरल और सहायक माध्यम बनती है।",
-            ],
-          },
           {
             heading: "नाम की ध्वनि और अक्षरों का महत्व",
             paragraphs: [
