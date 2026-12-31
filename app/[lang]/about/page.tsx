@@ -53,13 +53,13 @@ export default function AboutLangPage({
       <AboutContent />
       <section
         style={{
-          background: "#0F172A",
-          color: "#E2E8F0",
+          background: "#FFFBF5",
+          color: "#1F2937",
           padding: "2rem 1.25rem 3rem",
           textAlign: "center",
         }}
       >
-        <h2 style={{ color: "#F59E0B", fontSize: "1.25rem", marginBottom: "0.75rem" }}>
+        <h2 style={{ color: "#9A3412", fontSize: "1.25rem", marginBottom: "0.75rem" }}>
           {faq.question}
         </h2>
         <p style={{ maxWidth: "42rem", margin: "0 auto", lineHeight: 1.7 }}>
