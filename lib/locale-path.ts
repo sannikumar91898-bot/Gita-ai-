@@ -57,3 +57,37 @@ export function preferredLocale(
   }
   return "en";
 }
+
+// Profile/Settings private pasand wale page hain (SEO page nahi): waha
+// selector me user ki chuni bhasha hi dikhni chahiye. Pehle /hinglish/
+// profile khulne par selector "Hinglish" dikhata tha jabki chuni pasand
+// English saved thi (SANNI screenshot 2026-12-31) — do jagah do bhasha.
+// Aise page par URL ko chuni bhasha par sudhar do; SEO/tool page par
+// URL-wali bhasha ka niyam waisa hi rahega.
+const PREFERENCE_ROUTES = ["/profile", "/settings"];
+
+export function correctedPreferencePath(
+  pathname: string | null,
+  saved: Lang | null,
+): string | null {
+  if (!pathname || !saved) return null;
+  const urlLang = langFromPath(pathname);
+  if (!urlLang || urlLang === saved) return null;
+  const rest = pathname.slice(urlLang.length + 1) || "/";
+  const isPreference = PREFERENCE_ROUTES.some(
+    (route) => rest === route || rest.startsWith(route + "/"),
+  );
+  return isPreference ? "/" + saved + rest : null;
+}
+
+// Bhasha badalne par URL ka locale hissa bhi badlo, warna selector
+// badal jata tha lekin reload par purani URL-bhasha wapas aa jati thi.
+export function replaceLangInPath(
+  pathname: string | null,
+  language: Lang,
+): string | null {
+  if (!pathname) return null;
+  const urlLang = langFromPath(pathname);
+  if (!urlLang || urlLang === language) return null;
+  return "/" + language + pathname.slice(urlLang.length + 1);
+}
