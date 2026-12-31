@@ -112,10 +112,11 @@ export function middleware(request: NextRequest) {
 
   // Bina locale: alias ho to seedha final /en/<canonical> par (ek hop) —
   // pehle /premium -> /en/premium -> /en/wallet jaisi 2-hop chain banti thi.
-  // Baaki bare paths (/chat, /daily, /palmistry ...) pehle 200 par duplicate
+  // Baaki bare paths (/daily, /palmistry ...) pehle 200 par duplicate
   // content serve karte the (kabhi generic homepage title, kabhi self-
   // canonical) — ab wo bhi /en/<path> par 308 hote hain. Canonical URL
   // hamesha /<locale>/... hai, isliye bare URL index nahi hona chahiye.
+  // Exception sirf chat landing hai (neeche wala block).
   // Redirect permanent (308) hai — locale redirect temporary nahi hai.
   const url = request.nextUrl.clone();
   const aliasTarget = ALIAS_TO_CANONICAL[path];
@@ -128,6 +129,16 @@ export function middleware(request: NextRequest) {
     request.cookies.get('gita_lang')?.value,
     request.headers.get('accept-language'),
   );
+  // Chat landing (31 Dec fix): bare /chat aur /chat/<persona> indexable
+  // SEO page hain (apna canonical + intro/FAQ). Inhe /en/chat par 308
+  // bhejne se canonical kabhi serve nahi hota tha aur target noindex hai,
+  // isliye chat landing index hi nahi ho paati thi. Default bhasha par
+  // bare page seedha serve karo; chuni hui doosri bhasha par personal
+  // 307 redirect waisa hi rakho.
+  const CHAT_LANDING = /^\/chat(\/(gita|kriti|devaki|gargi))?$/;
+  if (locale === defaultLocale && CHAT_LANDING.test(path)) {
+    return NextResponse.next();
+  }
   url.pathname = aliasTarget
     ? '/' + locale + aliasTarget
     : '/' + locale + (path === '/' ? '' : path);
