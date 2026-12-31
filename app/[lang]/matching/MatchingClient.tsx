@@ -779,7 +779,7 @@ export default function MatchingClient() {
           </div>
         )}
 
-        {/* SEO INTRO + FAQ + FOOTER — ALWAYS render, form ho ya result.
+        {/* SEO INTRO + (FAQ ya Kundli/Chat link) — ALWAYS render, form ho ya result.
             (Pehle yeh sirf dead app/matching/page.tsx me tha, aur {!result}
             ke andar hone se result aate hi gayab ho jata tha.) */}
         <section className={`rounded-2xl border p-5 sm:p-6 ${cardClass}`}>
@@ -787,17 +787,34 @@ export default function MatchingClient() {
           <p className={`text-[13.5px] leading-relaxed ${isDark ? "text-slate-300" : "text-gray-700"}`}>{faq.introBody}</p>
         </section>
 
-        <section className={`rounded-2xl border p-5 sm:p-6 ${cardClass}`}>
-          <h2 className="text-[16px] sm:text-[18px] font-black mb-4">{faq.faqTitle}</h2>
-          <div className="space-y-4">
-            {faq.faqs.map((f, i) => (
-              <div key={i}>
-                <p className="text-[14px] font-black">{f.q}</p>
-                <p className={`mt-1 text-[13.5px] leading-relaxed ${isDark ? "text-slate-300" : "text-gray-700"}`}>{f.a}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+        {/* hi/en/hinglish me neeche ToolGuideSection ka guide + FAQ
+            (FAQPage schema ke saath) pehle se hai — yahan wahi FAQ dohra
+            tha. Un 3 bhashaon me yahan sirf Kundli + Chat link; baaki
+            7 bhashaon me guide nahi hai, isliye wahan ye FAQ bacha hai. */}
+        {lang === "hi" || lang === "en" || lang === "hinglish" ? (
+          <section className={`rounded-2xl border p-5 sm:p-6 ${cardClass}`}>
+            <div className="flex flex-wrap gap-x-5 gap-y-2 text-[14px] font-bold">
+              <Link href={`/${lang}/kundli`} className="text-[#C2410C] hover:underline">
+                {lang === "hi" ? "अपनी कुंडली बनाएं" : lang === "hinglish" ? "Apni kundli banayein" : "Make your kundli"}
+              </Link>
+              <Link href={`/${lang}/chat`} className="text-[#C2410C] hover:underline">
+                {t("chatCTA")}
+              </Link>
+            </div>
+          </section>
+        ) : (
+          <section className={`rounded-2xl border p-5 sm:p-6 ${cardClass}`}>
+            <h2 className="text-[16px] sm:text-[18px] font-black mb-4">{faq.faqTitle}</h2>
+            <div className="space-y-4">
+              {faq.faqs.map((f, i) => (
+                <div key={i}>
+                  <p className="text-[14px] font-black">{f.q}</p>
+                  <p className={`mt-1 text-[13.5px] leading-relaxed ${isDark ? "text-slate-300" : "text-gray-700"}`}>{f.a}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         <p className={`text-center text-[12px] ${isDark ? "text-slate-400" : "text-gray-500"}`}>{faq.disclaimer}</p>
       </div>
