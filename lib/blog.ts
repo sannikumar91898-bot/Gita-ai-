@@ -42,6 +42,11 @@ export type BlogPostContent = {
   // Optional CTA button label (chat article: "Start Free Chat").
   // Na ho to article page default label dikhata hai.
   ctaLabel?: string;
+  // Optional per-article CTA target (href lang prefix ke bina, jaise
+  // "/palmistry") + uska button label. Na ho to page ka generic
+  // Kundli/Chat CTA waisa hi rehta hai.
+  ctaHref?: string;
+  ctaPrimaryLabel?: string;
   // Optional per-post related links (this article: Kundli blog + astrologer
   // profiles). href lang prefix ke bina — page `/${lang}` jodta hai.
   relatedLinks?: { href: string; label: string }[];
@@ -8093,6 +8098,14 @@ export const BLOG_POSTS: BlogPost[] = [
             ],
           },
           {
+            heading: "The Marriage Line — the small line on the edge of your palm",
+            paragraphs: [
+              "Look at the outer edge of your palm, just below your little finger. Most people find one or two short horizontal lines there. In palmistry, these are called the marriage lines — not because they fix a wedding date, but because they are read as signs of deep emotional bonds in a person's life.",
+              "A clear, deep marriage line is traditionally read as a sign of a strong, lasting bond — a relationship where two people truly stand by each other. A faint line does not mean love will not come; it often simply means the heart takes its time, and the right bond forms slowly and honestly. If you see two lines, palm readers usually speak of two important emotional chapters in life, not two marriages.",
+              "One honest word: no line on any palm can promise when or with whom marriage will happen. The line only reflects the depth of feeling you carry. Your choices, your family's blessings, and time itself write the rest of the story. Read the line with hope, never with fear.",
+            ],
+          },
+          {
             heading: "What palmistry cannot tell you",
             paragraphs: [
               "Palmistry is a traditional art of self-reflection, not an exact science and not a medical tool. No line can predict a specific event, a date, or an outcome — and no honest reading claims otherwise. Lines are read as tendencies of character, and they change as your habits, mindset and life change.",
@@ -8121,11 +8134,21 @@ export const BLOG_POSTS: BlogPost[] = [
             q: "Can my palm tell me about my health?",
             a: "No. Palmistry never diagnoses illness and it is not a medical tool. If you have a real medical emergency or a serious medical condition, see a doctor first — GitaTalk is not a doctor.",
           },
+          {
+            q: "Where exactly is the marriage line on the palm?",
+            a: "On the outer edge of the palm, below the little finger and above the heart line. It is a short horizontal line, sometimes two. Check both hands — the line on your active hand is usually read first.",
+          },
+          {
+            q: "Does a faint or missing marriage line mean I will not marry?",
+            a: "No. Many happily married people have a faint line, and many lines deepen with age. A faint line is read as a heart that bonds slowly and deeply, not as a closed door. No palm line can deny anyone marriage.",
+          },
         ],
         ctaTitle: "Free AI Palmistry",
         ctaText:
           "See your own four lines explained calmly — upload a photo of your palm and try the Free AI Palmistry tool. Your first 2 uses of every tool are free, with no card and no per-minute meter. 100% private.",
         ctaLabel: "Try Free AI Palmistry",
+        ctaHref: "/palmistry",
+        ctaPrimaryLabel: "Read My Palm FREE",
         relatedLinks: [
           { href: "/palmistry", label: "Free AI Palmistry tool" },
           { href: "/face-reading", label: "Free AI Face Reading tool" },
@@ -8223,6 +8246,8 @@ export const BLOG_POSTS: BlogPost[] = [
         ctaText:
           "अपनी चारों रेखाएँ शांति से समझें — अपनी हथेली की फोटो अपलोड करें और Free AI Palmistry टूल आज़माएं। हर टूल के पहले 2 उपयोग फ्री हैं, कोई कार्ड नहीं और कोई प्रति-मिनट मीटर नहीं। 100% निजी।",
         ctaLabel: "फ्री AI पामिस्ट्री आज़माएं",
+        ctaHref: "/palmistry",
+        ctaPrimaryLabel: "अपनी हथेली FREE पढ़ें",
         relatedLinks: [
           { href: "/palmistry", label: "फ्री AI पामिस्ट्री टूल" },
           { href: "/face-reading", label: "फ्री AI फेस रीडिंग टूल" },

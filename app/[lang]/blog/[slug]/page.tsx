@@ -179,8 +179,8 @@ export default function BlogArticlePage({
         ))}
         {post.slug === "naam-rashi" && <NaamRashiFinder lang={lang} />}
         <div style={{ background: "#FFFBF5", border: "1px solid #FED7AA", borderRadius: 16, padding: 20, textAlign: "center", margin: "24px 0" }}>
-          <Link href={`/${lang}/chat`} style={{ background: "#EA580C", color: "#FFFFFF", borderRadius: 999, padding: "14px 24px", fontWeight: 800, textDecoration: "none", minHeight: 48, display: "inline-flex", alignItems: "center" }}>
-            {isHi ? "अपनी कुंडली से सटीक उपाय पूछें (पहला सवाल FREE)" : lang === "hinglish" ? "Apni kundli se sahi upay poochhein (pehla sawal FREE)" : "Ask the right remedy from your Kundli (first question FREE)"}
+          <Link href={content.ctaHref ? `/${lang}${content.ctaHref}` : `/${lang}/chat`} style={{ background: "#EA580C", color: "#FFFFFF", borderRadius: 999, padding: "14px 24px", fontWeight: 800, textDecoration: "none", minHeight: 48, display: "inline-flex", alignItems: "center" }}>
+            {content.ctaPrimaryLabel ?? (isHi ? "अपनी कुंडली से सटीक उपाय पूछें (पहला सवाल FREE)" : lang === "hinglish" ? "Apni kundli se sahi upay poochhein (pehla sawal FREE)" : "Ask the right remedy from your Kundli (first question FREE)")}
           </Link>
         </div>
         {content.sections.map((section) => (
@@ -261,8 +261,8 @@ export default function BlogArticlePage({
           <h2>{content.ctaTitle}</h2>
           <p>{content.ctaText}</p>
           <p>
-            <Link href={`/${lang}/kundli`}>
-              {isHi ? "अपनी फ्री AI कुंडली बनाएं" : "Make your free AI Kundli"}
+            <Link href={content.ctaHref ? `/${lang}${content.ctaHref}` : `/${lang}/kundli`}>
+              {content.ctaPrimaryLabel ?? (isHi ? "अपनी फ्री AI कुंडली बनाएं" : "Make your free AI Kundli")}
             </Link>
             {" · "}
             <Link href={`/${lang}/chat`}>
