@@ -4,6 +4,7 @@ import { desc } from "drizzle-orm";
 import { getUser } from "@/auth";
 import { db } from "@/index";
 import { supportTickets } from "@/schema";
+import { rateLimit, getClientIp } from "@/rate-limit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -95,6 +96,12 @@ async function sendSupportEmail(ticket: SupportTicketData): Promise<boolean> {
 
 export async function POST(request: Request) {
   try {
+    // Spam/flood rok: ek IP se 1 ghante me max 10 support request.
+    // Isse zyada par DB/email dono bachte hain; asal user itne ticket nahi bhejta.
+    if (!rateLimit(`support:ip:${getClientIp(request)}`, 10, 60 * 60 * 1000)) {
+      return jsonError("Too many support requests. Please wait a while and try again.", 429);
+    }
+
     const user = await getUser();
     const body: unknown = await request.json().catch(() => null);
 
