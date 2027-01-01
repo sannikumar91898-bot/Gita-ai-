@@ -642,6 +642,43 @@ html[data-theme="light"] .bg-\[\#0f081d\],
 html[data-theme="light"] .bg-\[\#0f081d\]\/95,
 html[data-theme="light"] .bg-\[\#0f0c1a\],
 html[data-theme="light"] .bg-\[\#0f0c1a\]\/80,
-html[data-theme="light"] .bg-\[\#151E2E\] {
+html[data-theme="light"] .bg-\[\#151E2E\],
+html[data-theme="light"] .bg-\[\#0a0f19\],
+html[data-theme="light"] .bg-\[\#0B0F19\],
+html[data-theme="light"] .bg-\[\#0B0F19\/95\],
+html[data-theme="light"] .bg-\[\#070b14\],
+html[data-theme="light"] .bg-\[\#070b14\/95\],
+html[data-theme="light"] .bg-\[\#070B14\],
+html[data-theme="light"] .bg-\[\#0c111b\],
+html[data-theme="light"] .bg-\[\#121927\],
+html[data-theme="light"] .bg-\[\#151D2C\/90\],
+html[data-theme="light"] .bg-\[\#0A0F19\/95\],
+html[data-theme="light"] .bg-\[\#0A0F19\/50\],
+html[data-theme="light"] .bg-\[\#151E2E\/95\],
+html[data-theme="light"] .bg-\[\#1e293b\],
+html[data-theme="light"] .bg-\[\#0f0c1a\/90\],
+html[data-theme="light"] .bg-\[\#0f0c1a\/85\],
+html[data-theme="light"] .bg-\[\#2a151a\],
+html[data-theme="light"] .bg-\[\#1e1e2d\],
+html[data-theme="light"] .bg-\[\#1c1730\],
+html[data-theme="light"] .bg-\[\#1b1630\],
+html[data-theme="light"] .bg-\[\#1a2138\],
+html[data-theme="light"] .bg-\[\#151b2d\],
+html[data-theme="light"] .bg-\[\#0f1526\],
+html[data-theme="light"] .bg-\[\#0b0f1a\],
+html[data-theme="light"] .bg-\[\#2e3a4e\],
+html[data-theme="light"] .bg-\[\#3b2517\],
+html[data-theme="light"] .bg-\[\#1C1507\] {
   background-color: #ffffff;
+}
+
+/* Orders nav wala case/opacity variant (2027-01-01): CSS class
+   case-sensitive hai, isliye bg-[#0a0f19] jaisi chhoti spelling aur
+   /90 /95 opacity wale dark nav cream override se bach gaye the.
+   Upar wali list me woh saare variant jod diye. Dark hover bhi
+   cream me halka kesariya hoga. */
+html[data-theme="light"] .hover\:bg-\[\#1f2937\]:hover,
+html[data-theme="light"] .hover\:bg-\[\#1a2332\]:hover,
+html[data-theme="light"] .hover\:bg-\[\#4a2e1c\]:hover {
+  background-color: #fff7ed;
 }
