@@ -33,6 +33,11 @@ Play Store sirf signed `.aab` (Android App Bundle) leta hai.
    `.gitignore` me `*.jks` / `*.keystore` band kiya gaya hai.
 
 ### AAB banana
+Pehle ek baar: repo root me rakhi `android-release-workflow.yml` file ka
+content GitHub website se `.github/workflows/android-release.yml` naam ki
+nayi file me rakho (App ko workflow badalne ki permission nahi hai).
+Saath me purane debug workflow me Render wala manifest URL badal kar
+`https://www.gitatalk.in/manifest.webmanifest` kar do.
 1. Actions tab me "Build GitaTalk Android Release (Signed AAB)" chuno.
 2. Run workflow dabao. Secrets na ho to workflow saaf error dekar ruk jayega.
 3. `gitatalk-android-release-aab` artifact download karo.
