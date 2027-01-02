@@ -40,6 +40,8 @@ function buildSitemapEntries(): MetadataRoute.Sitemap {
     // Kuch routes sabhi 10 locales me nahi hote (jaise /about sirf 9 me) —
     // diya ho to URL + hreflang dono sirf in locales me bante hain.
     locales?: string[];
+    // Asli content-update date (YYYY-MM-DD) — sirf jab page sach me badla ho.
+    lastModified?: string;
   };
 
   const mainRoutes: SitemapRoute[] = [
@@ -47,7 +49,7 @@ function buildSitemapEntries(): MetadataRoute.Sitemap {
     // /chat hata diya (SEO Phase 1): login-gated + noindex page sitemap me
     // nahi hona chahiye — Google use crawl karke bhi index nahi karega.
     { path: '/kundli', changeFreq: 'weekly', priority: 0.9 },
-    { path: '/matching', changeFreq: 'weekly', priority: 0.9 },
+    { path: '/matching', changeFreq: 'weekly', priority: 0.9, lastModified: '2026-12-31' }, // duplicate FAQ hata + links (PR #249)
     { path: '/daily', changeFreq: 'daily', priority: 0.9 },
     // Rashifal periods (Issue #7) — Weekly/Monthly/Love/Finance index
     // pages: app/[lang]/{weekly,monthly,love,finance}/page.tsx.
@@ -56,8 +58,8 @@ function buildSitemapEntries(): MetadataRoute.Sitemap {
     { path: '/love', changeFreq: 'weekly', priority: 0.7 },
     { path: '/finance', changeFreq: 'weekly', priority: 0.7 },
     { path: '/remedies', changeFreq: 'weekly', priority: 0.9 },
-    { path: '/palmistry', changeFreq: 'monthly', priority: 0.8 },
-    { path: '/face-reading', changeFreq: 'monthly', priority: 0.8 },
+    { path: '/palmistry', changeFreq: 'monthly', priority: 0.8, lastModified: '2027-01-02' }, // bn/te guide (PR #258)
+    { path: '/face-reading', changeFreq: 'monthly', priority: 0.8, lastModified: '2027-01-02' }, // guide gehra (PR #259)
     { path: '/panchang', changeFreq: 'daily', priority: 0.8 },
     // City Panchang: 50 sheher x 10 bhasha = 500 URL
     ...PANCHANG_CITIES.map((c) => ({ path: `/panchang/${c.slug}`, changeFreq: 'daily' as const, priority: 0.7 })),
@@ -101,7 +103,7 @@ function buildSitemapEntries(): MetadataRoute.Sitemap {
 
       sitemapEntries.push({
         url: `${baseUrl}/${locale}${route.path}`,
-        lastModified: isDailyPage(route.path) ? currentDate : fixedDate,
+        lastModified: isDailyPage(route.path) ? currentDate : route.lastModified ? new Date(route.lastModified) : fixedDate,
         changeFrequency: route.changeFreq,
         priority: route.priority,
         alternates: {
@@ -122,7 +124,7 @@ function buildSitemapEntries(): MetadataRoute.Sitemap {
     languages["x-default"] = `${baseUrl}/en${blogListPath}`;
     sitemapEntries.push({
       url: `${baseUrl}/${locale}${blogListPath}`,
-      lastModified: new Date("2026-12-04"),
+      lastModified: new Date("2027-01-02"),
       changeFrequency: "weekly",
       priority: 0.7,
       alternates: { languages },
@@ -596,7 +598,7 @@ function buildSitemapEntries(): MetadataRoute.Sitemap {
   ["en", "hi"].forEach((locale) => {
     sitemapEntries.push({
       url: `${baseUrl}/${locale}${blogNaamRashiPostPath}`,
-      lastModified: new Date("2026-12-05"),
+      lastModified: new Date("2026-12-31"),
       changeFrequency: "weekly",
       priority: 0.8,
       alternates: {
@@ -955,7 +957,7 @@ function buildSitemapEntries(): MetadataRoute.Sitemap {
   ["en", "hi"].forEach((locale) => {
     sitemapEntries.push({
       url: `${baseUrl}/${locale}${blogPalmistryPath}`,
-      lastModified: new Date("2026-12-04"),
+      lastModified: new Date("2027-01-02"),
       changeFrequency: "weekly",
       priority: 0.8,
       alternates: {
@@ -1529,11 +1531,10 @@ ASTROLOGERS.forEach((a) => {
   // 7. /terms अब 10-locale versions में ऊपर infoRoutes में है — bare
   // /en/terms entry हटाई गई (duplicate entry बनती थी)।
 
-  // Total: 992 URLs (before this change) + 260 (yearly: 240 sign + 20 index)
-  // + 130 (gemstone: 120 sign + 10 index) + 6,250 (weekly-dated: 6,240 sign
-  // + 10 index) + 2,890 (monthly-dated: 2,880 sign + 10 index) + 790
-  // (matching pairs: 780 pair + 10 index) + 3,730 (daily-dated: 3,720 sign
-  // + 10 index) + 8 (blog: 4 naye articles x en + hi) = 15,050 URLs
+  // Total (live ginati 2027-01-02): 20,056 URLs — 4 chunk x 5,014.
+  // Bade cluster: weekly-dated 12,480 sign + monthly-dated 2,880 sign
+  // + matching pairs 1,440 + daily-dated 3,720 sign, baaki tools/blog/
+  // yearly/gemstone/festival/chalisa/city-panchang wagera.
   // Hinglish long-tail article #1 — sirf hinglish locale = 1 URL.
   sitemapEntries.push({
     url: `${baseUrl}/hinglish/blog/28-guna-milan-shadi-kar-sakte-hain`,
