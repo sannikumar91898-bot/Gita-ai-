@@ -1,17 +1,20 @@
 {
   "id": "/",
-  "name": "Gita AI — Your Personal AI Astrologer",
-  "short_name": "Gita AI",
+  "name": "GitaTalk \u2014 Your Personal AI Astrologer",
+  "short_name": "GitaTalk",
   "description": "Personalised Vedic kundli, daily horoscope, palm reading and heartfelt AI astrology guidance.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0a0517",
+  "background_color": "#fffbf5",
   "theme_color": "#ea580c",
   "lang": "en",
   "dir": "ltr",
-  "categories": ["lifestyle", "education"],
+  "categories": [
+    "lifestyle",
+    "education"
+  ],
   "icons": [
     {
       "src": "/icon-192.png",
@@ -32,14 +35,24 @@
       "short_name": "Chat",
       "description": "Talk to our expert female astrologers",
       "url": "/chat",
-      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
       "name": "Free Kundli",
       "short_name": "Kundli",
       "description": "Check your Vedic birth chart",
       "url": "/kundli",
-      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }
