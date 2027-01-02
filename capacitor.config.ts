@@ -5,8 +5,9 @@ const config: CapacitorConfig = {
   appName: 'GitaTalk',
   webDir: 'public',
   server: {
-    url: 'https://gitatalk.in',
-    cleartext: true
+    url: 'https://www.gitatalk.in',
+    // HTTPS-only site hai, isliye cleartext (HTTP) band rakha hai.
+    cleartext: false
   }
 };
 

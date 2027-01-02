@@ -6,3 +6,8 @@ node_modules/
 !.env.example
 *.pem
 *.key
+
+# Android signing — keystore/password kabhi repo me nahi, sirf GitHub Secrets me
+*.jks
+*.keystore
+key.properties
