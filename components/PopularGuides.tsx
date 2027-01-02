@@ -9,12 +9,12 @@ type GuideLink = { href: string; hi: string; en: string; hinglish: string };
 const GUIDES: GuideLink[] = [
   { href: "/kundli", hi: "मुफ़्त ऑनलाइन कुंडली", en: "Free Online Kundli", hinglish: "Free Online Kundli" },
   { href: "/matching", hi: "कुंडली मिलान — 36 गुण", en: "Kundli Matching — 36 Guna", hinglish: "Kundli Matching — 36 Guna" },
+  { href: "/palmistry", hi: "हस्तरेखा देखें", en: "Palmistry Reading", hinglish: "Hastrekha dekhein" },
+  { href: "/face-reading", hi: "चेहरा वाचन", en: "Face Reading", hinglish: "Face Reading" },
   { href: "/chat/gita", hi: "गीता से बात करें — पहली चैट FREE", en: "Chat with Gita — First Chat FREE", hinglish: "Gita se baat karein — First Chat FREE" },
   { href: "/chat/kriti", hi: "आचार्य कृति से कुंडली समझें", en: "Understand Your Kundli with Acharya Kriti", hinglish: "Acharya Kriti se Kundli samjhein" },
   { href: "/daily", hi: "आज का राशिफल", en: "Today's Rashifal", hinglish: "Aaj ka Rashifal" },
   { href: "/panchang", hi: "आज का पंचांग", en: "Today's Panchang", hinglish: "Aaj ka Panchang" },
-  { href: "/palmistry", hi: "हस्तरेखा देखें", en: "Palmistry Reading", hinglish: "Hastrekha dekhein" },
-  { href: "/face-reading", hi: "चेहरा वाचन", en: "Face Reading", hinglish: "Face Reading" },
   { href: "/remedies", hi: "सरल उपाय", en: "Simple Remedies", hinglish: "Saral Upay" },
   { href: "/yearly-2027", hi: "2027 का वार्षिक राशिफल", en: "Yearly Horoscope 2027", hinglish: "2027 ka Varshik Rashifal" },
   { href: "/blog/kundli-matching-guna-milan-explained", hi: "गुण मिलान कैसे समझें", en: "Kundli Matching Guna Milan Explained", hinglish: "Guna Milan kaise samjhein" },
@@ -70,6 +70,7 @@ export default function PopularGuides({
       </h2>
       <nav className="mt-3 flex flex-wrap gap-2">
         {GUIDES.map((g) => (
+          <>
           <Link
             key={g.href}
             href={`/${lang}${g.href}`}
@@ -81,6 +82,20 @@ export default function PopularGuides({
           >
             {label(g)}
           </Link>
+          {/* Palmistry article sirf hi/en me hai — hinglish par 404 hoga */}
+          {g.href === "/palmistry" && (lang === "hi" || lang === "en") && (
+            <Link
+              href={`/${lang}/blog/palmistry-lines-explained`}
+              className={`rounded-full border px-3 py-1.5 text-[12px] font-semibold transition-colors hover:text-[#ff6b00] ${
+                isDark
+                  ? "border-slate-700 text-slate-300"
+                  : "border-orange-200 text-slate-600"
+              }`}
+            >
+              {lang === "hi" ? "हस्तरेखा की मुख्य रेखाएँ समझें" : "Palm Lines Explained"}
+            </Link>
+          )}
+          </>
         ))}
         {/* Naam Rashi article sirf hi/en me hai — hinglish par 404 hoga */}
         {(lang === "hi" || lang === "en") && (
