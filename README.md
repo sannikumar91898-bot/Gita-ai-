@@ -1,9 +1,9 @@
-# ✦ Gita AI — Your Personal AI Astrologer
+# ✦ GitaTalk — Your Personal AI Astrologer
 
 A premium, mobile-first AI astrology platform: personalised Vedic kundli, trilingual AI chat
-(Hindi / Hinglish / English), daily horoscope, palm reading, remedy tracking, a server-controlled
-20-second trial and verified ₹49/week Premium — built with Next.js, TypeScript, Drizzle ORM,
-PostgreSQL and the Gemini API. Installable as a PWA; Android APK packaging workflow included.
+(Hindi / Hinglish / English), daily horoscope, palm reading, remedy tracking, First Chat FREE,
+first 2 uses of every tool FREE, then ₹2/chat, and Premium ₹499/month — built with Next.js,
+TypeScript, Drizzle ORM, PostgreSQL and the Gemini API. Installable as a PWA; Android APK packaging workflow included.
 
 ## Stack
 
@@ -61,11 +61,10 @@ never assert its own premium status).
 
 ## Business rules
 
-- **Trial:** 20 seconds of AI chat, started server-side on the first AI request and persisted
-  in `users.trialStartedAt`. Expiry is computed on the server on every request.
-- **Premium:** ₹49/week (`4900` paise). Granted **only** after HMAC-SHA256 verification of
+- **Trial:** First Chat FREE and the first 2 uses of every tool FREE for every new user; after that, ₹2/chat. Free use is counted server-side on every request.
+- **Premium:** ₹499/month. Granted **only** after HMAC-SHA256 verification of
   `order_id|payment_id` or an authenticated, deduplicated `payment.captured` webhook.
-  Renewals stack from the current expiry. Access expires automatically after 7 days.
+  Renews monthly.
 - **Fair use:** 12 messages/min, 120/hour (disclosed in the UI).
 
 ## Deploying (GitHub → Vercel)
@@ -99,4 +98,4 @@ only shows a download button when a real artifact URL is configured.
 - Voice responses & lip-synced talking avatar are deliberately **not** faked; planned for a later phase.
 - Ayanāṁśa uses a linear Lahiri model (accurate to arc-minutes for modern dates).
 - Rate limiting is per server instance (in-memory); use a shared store for multi-instance scale.
-- Compatibility readings are interpretive reflections from available chart data, not a full guna-milan engine.
+- Compatibility readings use the full Vedic Ashtakoota (guna-milan) engine in `lib/vedic-matching.ts` — all 8 kootas scored out of 36, plus Manglik analysis.
