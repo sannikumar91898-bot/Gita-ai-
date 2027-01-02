@@ -2,8 +2,8 @@
 import { NextResponse } from "next/server";
 import crypto from "crypto";
 import { db } from "@/index";
-import { users, payments, dakshinaDonations } from "@/schema";
-import { eq, sql, and } from "drizzle-orm";
+import { users, payments, dakshinaDonations, autoPaySettings, autoRechargeDebits } from "@/schema";
+import { eq, sql, and, inArray } from "drizzle-orm";
 import {
   subscriptionEventToDbStatus,
 } from "@/lib/premium-subscription";
@@ -56,6 +56,32 @@ export async function POST(req: Request) {
     // nahi) yahan 200-ignored dega — retry se user nahi milega.
     // Aise subscription se Premium NAHI milega; user ko site se
     // subscribe karna hoga (PR body me flag hai).
+    // WALLET AUTO RECHARGE mandate token events (2026-12-29):
+    // token.confirmed = mandate active, cancelled/paused = band.
+    if (typeof body.event === "string" && body.event.startsWith("token.")) {
+      const entity = body.payload?.token?.entity;
+      const tokenId = entity?.id;
+      if (typeof tokenId !== "string")
+        return NextResponse.json({ status: "ignored" }, { status: 200 });
+      const status =
+        body.event === "token.confirmed" ? "active"
+        : body.event === "token.cancelled" ? "cancelled"
+        : body.event === "token.paused" ? "paused" : null;
+      if (!status) return NextResponse.json({ status: "ignored" }, { status: 200 });
+      try {
+        await db.update(autoPaySettings)
+          .set({
+            mandateStatus: status,
+            ...(status === "cancelled" ? { enabled: false } : {}),
+            updatedAt: new Date(),
+          })
+          .where(eq(autoPaySettings.razorpayTokenId, tokenId));
+      } catch (e: any) {
+        console.error("[auto-recharge] token webhook failed:", e?.message);
+      }
+      return NextResponse.json({ status: "success" }, { status: 200 });
+    }
+
     if (typeof body.event === "string" && body.event.startsWith("subscription.")) {
       const dbStatus = subscriptionEventToDbStatus(body.event);
       if (!dbStatus) {
@@ -77,6 +103,27 @@ export async function POST(req: Request) {
           { status: "ignored", reason: result.reason },
           { status: 200 }
         );
+      }
+      return NextResponse.json({ status: "success" }, { status: 200 });
+    }
+
+    // Auto-recharge debit fail: debit row + payments row failed mark
+    // karo taaki open-debit guard khule aur cap me na gina jaye.
+    if (body.event === "payment.failed") {
+      const failedEntity = body.payload?.payment?.entity;
+      if (failedEntity?.order_id) {
+        try {
+          await db.update(autoRechargeDebits)
+            .set({ status: "failed", paymentId: failedEntity.id ?? null,
+                   failureReason: String(failedEntity.error_description ?? "payment.failed").slice(0, 300) })
+            .where(and(eq(autoRechargeDebits.orderId, failedEntity.order_id),
+                       inArray(autoRechargeDebits.status, ["created", "notice_sent"])));
+          await db.update(payments).set({ status: "failed" })
+            .where(and(eq(payments.orderId, failedEntity.order_id),
+                       eq(payments.status, "created")));
+        } catch (e: any) {
+          console.error("[auto-recharge] payment.failed handling:", e?.message);
+        }
       }
       return NextResponse.json({ status: "success" }, { status: 200 });
     }
@@ -189,6 +236,15 @@ export async function POST(req: Request) {
         .where(eq(users.id, payment.userId)); 
     });
 
+    // Auto-recharge debit tha to paid mark karo (manual recharge par
+    // ye update khaali rahega, koi asar nahi).
+    try {
+      await db.update(autoRechargeDebits)
+        .set({ status: "paid", paymentId: razorpay_payment_id, paidAt: new Date() })
+        .where(eq(autoRechargeDebits.orderId, razorpay_order_id));
+    } catch (e: any) {
+      console.error("[auto-recharge] debit paid mark failed:", e?.message);
+    }
     return NextResponse.json({ status: "success" }, { status: 200 });
 
   } catch (error: any) {

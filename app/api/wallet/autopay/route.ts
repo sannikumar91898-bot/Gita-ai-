@@ -6,19 +6,18 @@
 //   - RBI e-mandate rules when ON: OTP permission, 24h pre-debit
 //     notice, 1-tap cancel, clear cap (₹500/month, shown in the UI).
 //
-// This route ONLY reads/writes the preference. It never triggers a
-// debit, never talks to Razorpay, and never creates a mandate.
-// Turning ON sets mandateStatus "pending": no money can move until
-// the user gives OTP permission in the (separate) mandate step.
-// Turning OFF cancels immediately (mandateStatus "cancelled").
-// The debit engine (mandate registration + scheduler + 24h notice)
-// is a separate, payment-sensitive step — it is NOT in this route.
+// SANNI approval 2026-12-29: debit engine asal bana hai
+// (lib/auto-recharge-engine.ts). Ye route preference + 1-tap cancel
+// sambhalti hai: OFF = enabled false turant (engine ruk gaya) +
+// Razorpay token cancel. ON bina confirmed token ke "pending" rehta
+// hai — mandate /mandate route + Checkout OTP/PIN se banta hai.
 
 import { NextResponse } from "next/server";
 import { eq, sql } from "drizzle-orm";
 import { getUser } from "@/auth";
 import { db } from "@/index";
 import { autoPaySettings } from "@/schema";
+import { ensureAutoRechargeTables, cancelMandateToken } from "@/lib/auto-recharge-engine";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -45,13 +44,7 @@ const CREATE_TABLE_SQL = sql`CREATE TABLE IF NOT EXISTS public.auto_pay_settings
 // by hand yet. Returns false only when the DB refuses DDL — the UI
 // then shows the toggle as unavailable instead of crashing.
 async function ensureTable(): Promise<boolean> {
-  try {
-    await db.execute(CREATE_TABLE_SQL);
-    return true;
-  } catch (error: any) {
-    console.error("[autopay] ensure table failed:", error?.message);
-    return false;
-  }
+  return ensureAutoRechargeTables();
 }
 
 function toResponse(row: typeof autoPaySettings.$inferSelect | undefined) {
@@ -110,6 +103,19 @@ export async function POST(request: Request) {
   }
 
   const now = new Date();
+  const existingRows = await db.select().from(autoPaySettings)
+    .where(eq(autoPaySettings.userId, user.id)).limit(1);
+  const existing = existingRows[0];
+  const hasActiveToken = !!existing?.razorpayTokenId &&
+    existing.mandateStatus === "active";
+  // OFF = 1-tap cancel: pehle hamari taraf band (engine turant rukta
+  // hai), phir Razorpay token cancel (mandate bank/NPCI se band).
+  if (!enabled && existing?.razorpayCustomerId && existing?.razorpayTokenId) {
+    await cancelMandateToken(existing.razorpayCustomerId, existing.razorpayTokenId);
+  }
+  const mandateStatus = !enabled
+    ? "cancelled"
+    : hasActiveToken ? "active" : "pending";
   await db
     .insert(autoPaySettings)
     .values({
@@ -118,19 +124,12 @@ export async function POST(request: Request) {
       amountPaise,
       thresholdPaise: DEFAULT_THRESHOLD_PAISE,
       monthlyCapPaise: DEFAULT_CAP_PAISE,
-      // ON = mandate still pending (OTP permission not given yet, so no
-      // debit is possible). OFF = cancelled immediately (1-tap cancel).
-      mandateStatus: enabled ? "pending" : "cancelled",
+      mandateStatus,
       updatedAt: now,
     })
     .onConflictDoUpdate({
       target: autoPaySettings.userId,
-      set: {
-        enabled,
-        amountPaise,
-        mandateStatus: enabled ? "pending" : "cancelled",
-        updatedAt: now,
-      },
+      set: { enabled, amountPaise, mandateStatus, updatedAt: now },
     });
 
   const rows = await db
