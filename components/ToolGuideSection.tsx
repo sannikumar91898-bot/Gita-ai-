@@ -522,6 +522,47 @@ const GUIDES: Record<ToolGuideId, Partial<Record<GuideLang, Guide>>> = {
           ],
         },
         {
+          heading: "माथा: सोच और शुरुआती जीवन",
+          body: [
+            "चौड़ा और साफ माथा गहरी सोच, याददाश्त और आगे की योजना बनाने की आदत से जोड़ा जाता है। माथे पर हल्की रेखाएं अनुभव और जिम्मेदारी का संकेत मानी जाती हैं, चिंता का नहीं। अगर माथा छोटा या ढलान वाला हो तो स्वभाव जल्दी फैसला लेने वाला और व्यावहारिक हो सकता है। याद रखिए, माथा सिर्फ एक संकेत है — असली ताकत आपकी मेहनत और आदतों से बनती है।",
+          ],
+        },
+        {
+          heading: "आंखें: दिल की सबसे साफ खिड़की",
+          body: [
+            "बड़ी और साफ आंखें भावुकता, कल्पना और लोगों से जुड़ने की चाह बताती हैं। स्थिर नजर आत्मविश्वास और सच्चाई का संकेत है, जबकि बार-बार नजर चुराना थकान या झिझक भी हो सकती है — किसी को एक नजर से जज न करें। भौंहें घनी हों तो स्वभाव में जोश, और पतली हों तो नाजुक संवेदनशीलता मानी जाती है।",
+          ],
+        },
+        {
+          heading: "नाक: आत्मसम्मान और कमाई की समझ",
+          body: [
+            "पारंपरिक विद्या में नाक को आत्मसम्मान और धन संभालने की समझ से जोड़ा जाता है। सीधी और संतुलित नाक स्थिर सोच, लंबी नाक महत्वाकांक्षा, और चौड़ी नाक मेहनत से कमाने की आदत का संकेत मानी जाती है। नाक के आकार से किसी की किस्मत तय नहीं होती — पैसा हमेशा सही काम और बचत की आदत से टिकता है।",
+          ],
+        },
+        {
+          heading: "होंठ: बोलने का अंदाज़ और रिश्ते",
+          body: [
+            "भरे हुए होंठ गर्माहट, खुलकर बोलने और रिश्तों में मिठास से जोड़े जाते हैं। पतले होंठ संभलकर बोलने और सोचकर फैसला लेने का संकेत हैं। होंठों के कोने ऊपर उठे हों तो स्वभाव आशावादी, और नीचे झुके हों तो मन में कोई पुरानी थकान हो सकती है। मीठी वाणी ही सबसे बड़ा उपाय है — बिना खर्च, रोज़ काम आने वाला।",
+          ],
+        },
+        {
+          heading: "ठुड्डी और जबड़ा: धैर्य और इच्छाशक्ति",
+          body: [
+            "मजबूत ठुड्डी धैर्य, टिककर काम करने और मुश्किल में न घबराने का संकेत मानी जाती है। चौकोर जबड़ा दृढ़ इच्छाशक्ति और नेतृत्व से, गोल ठुड्डी नरम स्वभाव और समझौते की आदत से जोड़ी जाती है। चेहरे का निचला हिस्सा बाद के जीवन और रिश्तों से जुड़ा माना जाता है, इसलिए यहां संतुलन शुभ संकेत है।",
+          ],
+        },
+        {
+          heading: "बिना खर्च के आसान उपाय",
+          body: [
+            "चेहरे पर कोई संकेत कमजोर लगे तो डरने की जरूरत नहीं है और न ही महंगे रत्न की। गीता का सार यही है — कर्म ही असली भाग्य है। रोज़ दस मिनट शांत बैठकर सांस पर ध्यान दें, मीठा बोलें, बड़ों का सम्मान करें और किसी जरूरतमंद को पानी पिलाएं या छोटी मदद करें। नींद पूरी लें और चेहरा साफ रखें — मन शांत होगा तो चेहरा खुद चमकेगा।",
+          ],
+          list: [
+            "रोज़ 10 मिनट ध्यान और गहरी सांस",
+            "मीठी वाणी, गुस्से में फैसला न लें",
+            "जरूरतमंद की छोटी मदद, बिना दिखावे के",
+          ],
+        },
+        {
           heading: "अच्छी फोटो के लिए ध्यान दें",
           body: [
             "सामने से, दिन की रोशनी में, बिना फिल्टर के फोटो लें ताकि चेहरे की असली बनावट दिखे। चश्मा उतारकर और बाल चेहरे से हटाकर फोटो लेना बेहतर रहता है। आपकी फोटो पूरी तरह निजी रहती है।",
@@ -539,6 +580,8 @@ const GUIDES: Record<ToolGuideId, Partial<Record<GuideLang, Guide>>> = {
         { q: "फोटो में फिल्टर लगाना चाहिए?", a: "नहीं, बिना फिल्टर की असली फोटो से बनावट साफ दिखती है और पढ़ना सही होता है।" },
         { q: "क्या मेरी फोटो सुरक्षित रहती है?", a: "हां, आपकी फोटो और जानकारी पूरी तरह निजी रहती है।" },
         { q: "चेहरे का कौन-सा हिस्सा सबसे जरूरी है?", a: "आंखें सबसे ज्यादा भाव दिखाती हैं, इसलिए पारंपरिक विद्या में उन्हें सबसे अधिक महत्व दिया जाता है।" },
+        { q: "क्या चेहरे के संकेत बदल सकते हैं?", a: "हां, आदतें, नींद, मन की शांति और उम्र के साथ चेहरे के भाव बदलते हैं। इसीलिए कर्म और अच्छी आदतें सबसे बड़ा उपाय हैं।" },
+        { q: "माथा चौड़ा होना क्या बताता है?", a: "चौड़ा माथा गहरी सोच और योजना बनाने की आदत का संकेत माना जाता है, लेकिन असली सफलता मेहनत से ही मिलती है।" },
       ],
     },
     en: {
@@ -562,6 +605,47 @@ const GUIDES: Record<ToolGuideId, Partial<Record<GuideLang, Guide>>> = {
           ],
         },
         {
+          heading: "Forehead: thinking and early life",
+          body: [
+            "A broad, clear forehead is linked with deep thought, memory and planning ahead. Light lines on the forehead are read as experience and responsibility, not worry. A smaller or sloping forehead may suggest quick, practical decisions. Remember, the forehead is only a sign — real strength is built by your effort and habits.",
+          ],
+        },
+        {
+          heading: "Eyes: the clearest window to the heart",
+          body: [
+            "Large, clear eyes suggest feeling, imagination and a wish to connect with people. A steady gaze signals confidence and honesty, while a wandering gaze may simply be tiredness or shyness — never judge anyone by one look. Thick brows are read as energy, fine brows as gentle sensitivity.",
+          ],
+        },
+        {
+          heading: "Nose: self-respect and money sense",
+          body: [
+            "Traditional teaching links the nose with self-respect and how wisely money is handled. A straight, balanced nose suggests steady thinking, a long nose ambition, and a broad nose the habit of earning through hard work. The shape of a nose never fixes anyone's fortune — money stays through right work and the habit of saving.",
+          ],
+        },
+        {
+          heading: "Lips: how you speak and relate",
+          body: [
+            "Full lips are linked with warmth, open speech and sweetness in relationships. Thin lips suggest careful words and thoughtful decisions. Mouth corners turned up suggest a hopeful nature; turned down, they may carry old tiredness. Sweet speech is the greatest remedy — free, and useful every day.",
+          ],
+        },
+        {
+          heading: "Chin and jaw: patience and willpower",
+          body: [
+            "A strong chin is read as patience, staying power and calm in difficulty. A square jaw is linked with firm willpower and leadership, a round chin with a soft nature and readiness to compromise. The lower face is linked with later life and relationships, so balance here is a good sign.",
+          ],
+        },
+        {
+          heading: "Simple remedies that cost nothing",
+          body: [
+            "If any sign on your face feels weak, there is no need to fear and no need for costly gems. The heart of the Gita is simple — karma is real fortune. Sit quietly for ten minutes daily and watch your breath, speak sweetly, respect elders, and offer water or small help to someone in need. Sleep well and keep your face clean — a calm mind makes the face shine on its own.",
+          ],
+          list: [
+            "10 minutes of meditation and deep breathing daily",
+            "Sweet speech; never decide in anger",
+            "Small help to someone in need, without show",
+          ],
+        },
+        {
           heading: "For a photo that reads well",
           body: [
             "Take the photo from the front, in daylight, without filters, so the real structure of your face shows. Removing glasses and keeping hair away from the face helps. Your photo stays completely private.",
@@ -579,6 +663,8 @@ const GUIDES: Record<ToolGuideId, Partial<Record<GuideLang, Guide>>> = {
         { q: "Should I use a filter in the photo?", a: "No, a natural photo without filters shows the structure clearly and reads correctly." },
         { q: "Is my photo kept safe?", a: "Yes, your photo and details stay completely private." },
         { q: "Which part of the face matters most?", a: "The eyes show feeling first, so traditional teaching gives them the most importance." },
+        { q: "Can the signs on a face change?", a: "Yes, habits, sleep, peace of mind and age change the expressions of a face. That is why karma and good habits are the greatest remedy." },
+        { q: "What does a broad forehead suggest?", a: "A broad forehead is read as deep thought and a planning nature, but real success always comes through effort." },
       ],
     },
     hinglish: {
@@ -602,6 +688,47 @@ const GUIDES: Record<ToolGuideId, Partial<Record<GuideLang, Guide>>> = {
           ],
         },
         {
+          heading: "Maatha: soch aur shuruaati jeevan",
+          body: [
+            "Chauda aur saaf maatha gehri soch, yaaddasht aur aage ki yojana banane ki aadat se joda jata hai. Maathe par halki rekhaayein anubhav aur zimmedari ka sanket maani jati hain, chinta ka nahi. Maatha chhota ya dhalaan wala ho to swabhav jaldi faisla lene wala aur vyavaharik ho sakta hai. Yaad rakhiye, maatha sirf ek sanket hai — asli taakat aapki mehnat aur aadaton se banti hai.",
+          ],
+        },
+        {
+          heading: "Aankhein: dil ki sabse saaf khidki",
+          body: [
+            "Badi aur saaf aankhein bhavukta, kalpana aur logon se judne ki chaah batati hain. Sthir nazar aatmavishwas aur sachchai ka sanket hai, jabki baar-baar nazar churana thakan ya jhijhak bhi ho sakti hai — kisi ko ek nazar se judge na karein. Bhauhein ghani hon to swabhav me josh, aur patli hon to nazuk samvedansheelta maani jati hai.",
+          ],
+        },
+        {
+          heading: "Naak: aatmasamman aur kamaai ki samajh",
+          body: [
+            "Paramparik vidya me naak ko aatmasamman aur dhan sambhalne ki samajh se joda jata hai. Seedhi aur santulit naak sthir soch, lambi naak mahatvakanksha, aur chaudi naak mehnat se kamaane ki aadat ka sanket maani jati hai. Naak ke aakar se kisi ki kismat tay nahi hoti — paisa hamesha sahi kaam aur bachat ki aadat se tikta hai.",
+          ],
+        },
+        {
+          heading: "Honth: bolne ka andaaz aur rishte",
+          body: [
+            "Bhare hue honth garmahat, khulkar bolne aur rishton me mithaas se jode jate hain. Patle honth sambhalkar bolne aur sochkar faisla lene ka sanket hain. Honthon ke kone upar uthe hon to swabhav aashavadi, aur neeche jhuke hon to man me koi purani thakan ho sakti hai. Meethi vaani hi sabse bada upay hai — bina kharch, roz kaam aane wala.",
+          ],
+        },
+        {
+          heading: "Thuddi aur jabda: dhairya aur ichhashakti",
+          body: [
+            "Majboot thuddi dhairya, tikkar kaam karne aur mushkil me na ghabrane ka sanket maani jati hai. Chaukor jabda dridh ichhashakti aur netritva se, gol thuddi naram swabhav aur samjhote ki aadat se jodi jati hai. Chehre ka nichla hissa baad ke jeevan aur rishton se juda mana jata hai, isliye yahan santulan shubh sanket hai.",
+          ],
+        },
+        {
+          heading: "Bina kharch ke aasaan upay",
+          body: [
+            "Chehre par koi sanket kamzor lage to darne ki zaroorat nahi hai aur na hi mahange ratna ki. Geeta ka saar yahi hai — karma hi asli bhagya hai. Roz dus minute shaant baithkar saans par dhyaan dein, meetha bolein, badon ka samman karein aur kisi zarooratmand ko paani pilayein ya chhoti madad karein. Neend poori lein aur chehra saaf rakhein — man shaant hoga to chehra khud chamkega.",
+          ],
+          list: [
+            "Roz 10 minute dhyaan aur gehri saans",
+            "Meethi vaani, gusse me faisla na lein",
+            "Zarooratmand ki chhoti madad, bina dikhave ke",
+          ],
+        },
+        {
           heading: "Achhi photo ke liye dhyaan dein",
           body: [
             "Saamne se, din ki roshni me, bina filter ke photo lein taaki chehre ki asli banavat dikhe. Chashma utaarkar aur baal chehre se hatakar photo lena behtar rehta hai. Aapki photo poori tarah niji rehti hai.",
@@ -619,6 +746,8 @@ const GUIDES: Record<ToolGuideId, Partial<Record<GuideLang, Guide>>> = {
         { q: "Photo me filter lagana chahiye?", a: "Nahi, bina filter ki asli photo se banavat saaf dikhti hai aur padhna sahi hota hai." },
         { q: "Kya meri photo surakshit rehti hai?", a: "Haan, aapki photo aur jaankari poori tarah niji rehti hai." },
         { q: "Chehre ka kaun-sa hissa sabse zaroori hai?", a: "Aankhein sabse zyada bhaav dikhati hain, isliye paramparik vidya me unhein sabse adhik mahatva diya jata hai." },
+        { q: "Kya chehre ke sanket badal sakte hain?", a: "Haan, aadatein, neend, man ki shaanti aur umr ke saath chehre ke bhaav badalte hain. Isiliye karma aur achhi aadatein sabse bada upay hain." },
+        { q: "Maatha chauda hona kya batata hai?", a: "Chauda maatha gehri soch aur yojana banane ki aadat ka sanket mana jata hai, lekin asli safalta mehnat se hi milti hai." },
       ],
     },
   },
