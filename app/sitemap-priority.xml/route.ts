@@ -1,6 +1,6 @@
-// app/sitemap-priority.xml/route.ts — sirf ~246 sabse mazboot evergreen
+// app/sitemap-priority.xml/route.ts — sirf 262 sabse mazboot evergreen
 // page ka sitemap. Search Console me pehle ye submit karna hai taaki Google
-// pehle inhi page ko index kare. Bada 15,050 wala sitemap (/sitemap.xml)
+// pehle inhi page ko index kare. Bada 20,056 wala sitemap (/sitemap.xml)
 // waise ka waisa hai — koi page delete/noindex nahi hua.
 import { priorityPageEntries } from "@/lib/priority-pages";
 

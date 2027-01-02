@@ -1,8 +1,8 @@
-// lib/priority-pages.ts — GitaTalk ke sabse mazboot ~250 evergreen page.
+// lib/priority-pages.ts — GitaTalk ke sabse mazboot 262 evergreen page.
 // Google ko pehle yehi page index karne ka signal dena hai (sitemap-priority.xml
 // + homepage 'Popular Guides & Tools' section dono yahi list use karte hain,
 // taaki dono kabhi out-of-sync na hon).
-// Niyam: koi page delete/noindex nahi — baaki 15,050 wala sitemap waise ka
+// Niyam: koi page delete/noindex nahi — baaki 20,056 wala sitemap waise ka
 // waisa hai, ye sirf priority ka ishara hai.
 
 export const PRIORITY_BASE_URL = "https://www.gitatalk.in";
@@ -136,10 +136,33 @@ export function priorityPageUrls(): string[] {
 }
 
 /** Priority URL + uski asli lastmod date (sitemap-priority.xml ke liye). */
+// Jin page ka content baad me sach me badla, unki asli date.
+// Baaki sab PRIORITY_CONTENT_UPDATED par hi rahenge — jhoothi fresh
+// date Google ko lastmod par bharosa todne par majboor karti hai.
+const PRIORITY_LASTMOD_OVERRIDES: Record<string, string> = {
+  // Naam Rashi: 30 Dec table/finder (PR #241), 31 Dec duplicate hata (PR #248)
+  "/blog/naam-rashi": "2026-12-31",
+  // Matching: 31 Dec duplicate FAQ hata + Kundli/Chat links (PR #249)
+  "/matching": "2026-12-31",
+  // Palmistry bn/te guide (PR #258), Face guide gehra (PR #259),
+  // Palmistry article Marriage line (PR #256), blog list nayi entry
+  "/palmistry": "2027-01-02",
+  "/face-reading": "2027-01-02",
+  "/blog/palmistry-lines-explained": "2027-01-02",
+  "/blog": "2027-01-02",
+  // Homepage Popular Guides order (PR #257)
+  "": "2027-01-02",
+};
+
 export function priorityPageEntries(today: string): { url: string; lastmod: string }[] {
-  return priorityPageUrls().map((url) => ({
-    url,
-    // Daily page ka content roz naya hota hai — wahan aaj ki date sach hai.
-    lastmod: url.includes("/daily") ? today : PRIORITY_CONTENT_UPDATED,
-  }));
+  return priorityPageUrls().map((url) => {
+    const path = url.slice(PRIORITY_BASE_URL.length).replace(/^\/(hi|en|hinglish)/, "");
+    return {
+      url,
+      // Daily page ka content roz naya hota hai — wahan aaj ki date sach hai.
+      lastmod: url.includes("/daily")
+        ? today
+        : PRIORITY_LASTMOD_OVERRIDES[path] ?? PRIORITY_CONTENT_UPDATED,
+    };
+  });
 }
